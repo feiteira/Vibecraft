@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "earthans.edict_mastery",
+  "slug": "earthans_edict_mastery",
+  "race": "earthans",
+  "displayName": "Court Mandate",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Great Edict switches recharge 5s faster; Census and Survey recharge 10s faster.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Court Mandate: Great Edict switches recharge 5s faster; Census and Survey recharge 10s faster.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "terrainKinds": ["land", "bridge", "shallow_water", "deep_water", "cliff"],
+  "movementClasses": {
+    "terrestrial": {
+      "displayName": "Terrestrial",
+      "description": "Land only. Blocked by all water; can use bridges.",
+      "speedMultipliers": {
+        "land": 1.0,
+        "bridge": 1.0,
+        "shallow_water": 0.0,
+        "deep_water": 0.0,
+        "cliff": 0.0
+      }
+    },
+    "wading": {
+      "displayName": "Wading",
+      "description": "Land and shallow water only. 15% slower in shallow water; blocked by deep water; can use bridges.",
+      "speedMultipliers": {
+        "land": 1.0,
+        "bridge": 1.0,
+        "shallow_water": 0.85,
+        "deep_water": 0.0,
+        "cliff": 0.0
+      }
+    },
+    "aquatic": {
+      "displayName": "Aquatic",
+      "description": "Shallow and deep water only. Cannot enter land or bridges.",
+      "speedMultipliers": {
+        "land": 0.0,
+        "bridge": 0.0,
+        "shallow_water": 1.0,
+        "deep_water": 1.0,
+        "cliff": 0.0
+      }
+    },
+    "hover": {
+      "displayName": "Hover",
+      "description": "Land and all water. Blocked by cliffs/void.",
+      "speedMultipliers": {
+        "land": 1.0,
+        "bridge": 1.0,
+        "shallow_water": 1.0,
+        "deep_water": 1.0,
+        "cliff": 0.0
+      }
+    },
+    "air": {
+      "displayName": "Air",
+      "description": "Flies over all terrain within map bounds.",
+      "speedMultipliers": {
+        "land": 1.0,
+        "bridge": 1.0,
+        "shallow_water": 1.0,
+        "deep_water": 1.0,
+        "cliff": 1.0
+      }
+    }
+  }
+}

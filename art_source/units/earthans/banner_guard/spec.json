@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.banner_guard",
+  "slug": "banner_guard",
+  "race": "earthans",
+  "displayName": "Banner Guard",
+  "role": "Melee / Standard Anchor",
+  "silhouetteClass": "unit_banner_guard",
+  "visualDesign": {
+    "coreConcept": "Frontline ceremonial shock-infantry clad in flared porcelain-white lamellar shoulder pauldrons, lacquer-red forearm vambraces, dark iron-ink greaves, and a face-framing ceramic kabuto/song-style open helm. Left arm locks an octagonal jade-inlaid buckler; right hand bears a towering **Standard Halberd** topped with a lotus-shaped gold finial and long vertical notched silk battle pennant.",
+    "silhouetteHooks": [
+      "Tallest vertical profile of all infantry (`1.6×` height with Standard pole) + broad lamellar shoulders + octagonal shield."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Resolute veteran soldier seen from a slight low angle, porcelain cheek-guards catching warm amber light, scarred jaw, flowing team-colored silk banner rising behind left shoulder."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.24,
+    "mass": 1.5,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 180,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Biological"
+    ],
+    "abilities": [
+      "earthans.rallying_cry"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.48
+  },
+  "rosettaStone": true
+}

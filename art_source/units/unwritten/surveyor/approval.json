@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.surveyor",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:39Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069242,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_surveyor/portrait_master/candidate_1.json",
+      "sha256": "c7ea822dbfa567222486a5305448e51b87e8a2074328807d203293fd7f3c064b"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/surveyor/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:28Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046006,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_surveyor/icon_master/candidate_1.json",
+      "sha256": "33e2060da9fa2ad5b08e5958fc2231e614eb73c64f1354829972e5bcc4379404"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2176,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Surveyor: articulated ivory/graphite icosahedral frame around glowing cyan drafting eye, rotating cyan protractor ring with quadrant ticks, stabilizer fins, wireframe scan cone to ground ring; 5k unit budget, 1024 race atlas.",
+      "sha256": "acbd2a3e68f9ba2afdbb84667d3c1e51495951735812c0e2303b4d395ebe8ca3"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4922,
+      "jobId": "gen-vid-1797526067-7JcWVjTqUGVtS8dDBwRn",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/surveyor/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:48:24Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_surveyor/headshot_video/candidate_1.json",
+      "sha256": "0e96377396ffd13e1a02c82ac692509aad940aba55799194dd6ff249889137a6",
+      "atlasSha256": "1e17c66747654ec88721ec15c0b27442421b58d6b0bf506f9d01283b49ae1109",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

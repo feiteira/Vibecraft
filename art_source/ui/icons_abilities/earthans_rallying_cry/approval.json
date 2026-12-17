@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.rallying_cry",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046509,
+      "sourceCandidate": "art_source/_staging/ability_icon/earthans_rallying_cry/icon_master/candidate_1.json",
+      "sha256": "f10721dd1b113a485949556222afe6582a73da79f73f059a17b9e844123eab2b"
+    }
+  }
+}

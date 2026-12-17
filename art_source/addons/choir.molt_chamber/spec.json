@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "addon",
+  "gameId": "choir.molt_chamber",
+  "slug": "choir.molt_chamber",
+  "race": "choir",
+  "displayName": "Molt Chamber",
+  "role": "Add-on",
+  "silhouetteClass": "addon_choir.molt_chamber",
+  "visualDesign": {
+    "coreConcept": "Production add-on: +25% training speed at this Brood Grove.",
+    "silhouetteHooks": [
+      "Production add-on: +25% training speed at this Brood Grove."
+    ],
+    "materials": [
+      "Snap-on faction materials matching parent building"
+    ],
+    "teamColorZones": "OwnerPrimary outer trim; OwnerSecondary base band; OwnerAccent glowing core.",
+    "portraitFraming": "Tight architectural close-up of the Molt Chamber add-on, matching its parent building's faction materials and glowing accent."
+  },
+  "model3d": {
+    "triangleBudget": 1100,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "AddonPBR",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "attachesTo": "choir.brood_grove",
+    "loam": 50,
+    "lumen": 0,
+    "buildTicks": 160,
+    "maxHp": 300,
+    "productionSpeedBonusPercent": 25
+  }
+}

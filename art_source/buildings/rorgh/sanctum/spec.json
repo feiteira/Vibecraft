@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.sanctum",
+  "slug": "sanctum",
+  "race": "rorgh",
+  "displayName": "Sanctum",
+  "role": "tech",
+  "silhouetteClass": "building_sanctum",
+  "visualDesign": {
+    "coreConcept": "Sacred **octagonal archive of Testimony** — tiered obsidian stained-glass rotunda wrapped in vertical golden harp-filigree ribs, housing three glowing floating memory-vessels (visually brightening as Earthan, Choir, and Unwritten Perspectives unlock!).",
+    "silhouetteHooks": [
+      "Sacred **octagonal archive of Testimony** — tiered obsidian stained-glass rotunda wrapped in vertical golden harp-filigree ribs, housing three glowing floating memory-vessels (visually brightening as Earthan, Choir, and Unwritten Perspectives unlock!)."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Reverent view of three hovering golden relic vessels glowing softly inside a stained-glass obsidian-and-porcelain rotunda."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 150,
+    "lumen": 50,
+    "maxHp": 750,
+    "buildTicks": 440,
+    "vision": 8,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 7.0,
+    "requires": "rorgh.chorus_hall",
+    "trains": [],
+    "researches": [
+      "rorgh.lattice_communion",
+      "rorgh.welcome_doctrine",
+      "rorgh.processional_industry"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

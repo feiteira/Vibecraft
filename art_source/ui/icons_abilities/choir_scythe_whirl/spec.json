@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.scythe_whirl",
+  "slug": "choir_scythe_whirl",
+  "race": "choir",
+  "displayName": "Scythe Whirl",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Deal 12 damage to hostile units within 1.6 tiles.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Scythe Whirl: Deal 12 damage to hostile units within 1.6 tiles.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

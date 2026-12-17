@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.procession_gate",
+  "slug": "procession_gate",
+  "race": "rorgh",
+  "displayName": "Procession Gate",
+  "role": "production",
+  "silhouetteClass": "building_procession_gate",
+  "visualDesign": {
+    "coreConcept": "Colossal **standing circular golden triumphal portal** framed by sweeping asymmetrical porcelain angel-wing buttresses — a shimmering vertical veil of warm choral starlight ripples inside the arch.",
+    "silhouetteHooks": [
+      "Colossal **standing circular golden triumphal portal** framed by sweeping asymmetrical porcelain angel-wing buttresses — a shimmering vertical veil of warm choral starlight ripples inside the arch."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Dramatic low-angle shot of the soaring white-and-gold circular Procession arch shimmering with golden harmonic mist."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 200,
+    "lumen": 100,
+    "maxHp": 1000,
+    "buildTicks": 560,
+    "vision": 8,
+    "radius": 1.1,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 8.0,
+    "requires": "rorgh.chorus_hall",
+    "trains": [
+      "rorgh.cantor",
+      "rorgh.censer",
+      "rorgh.herald",
+      "rorgh.seraph"
+    ],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

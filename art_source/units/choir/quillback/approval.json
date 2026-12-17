@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.quillback",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:24Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068789,
+      "sourceCandidate": "art_source/_staging/portrait/choir_quillback/portrait_master/candidate_1.json",
+      "sha256": "e9ff162a2410368a8c2bbb11e49db28305c4f644369f0a5e96b876c5f19a41e0"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/quillback/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046277,
+      "sourceCandidate": "art_source/_staging/icon/choir_quillback/icon_master/candidate_1.json",
+      "sha256": "ea81c24fc022da358037ab5d23a080c07afb4b6fcb55284a0ce09a0f90afbb2c"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2464,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:16Z",
+      "reviewerNotes": "Choir Quillback: domed armored wading porcupine-turtle with bark shell, fanned coral-tipped ivory quills, boar face, webbed feet, trailing moss; 5k unit budget, 1024 race atlas.",
+      "sha256": "eb6e192dc0fc83b8cc7d4ccd0ee07ba2ecf98b8f78d24f1136c85285cbc2c67e"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 7799,
+      "jobId": "gen-vid-1797525752-gnRInDEkxxoaLYMBhvmm",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/quillback/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:09Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_quillback/headshot_video/candidate_1.json",
+      "sha256": "e9a1eff6ad14aa063ff6e01aa6250f3ff705cd289af362f5c827ccaaa31668c1",
+      "atlasSha256": "76122113af3d380cebfdee66045923e6bfd990e0bba26e6628c195aee1fffb0e",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

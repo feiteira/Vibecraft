@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.hornet_cloud",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:23Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067915,
+      "sourceCandidate": "art_source/_staging/portrait/choir_hornet_cloud/portrait_master/candidate_1.json",
+      "sha256": "818504fb2b4594814e722e92c76c147dd869333852ea4bbcc39d85d219d215fe"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/hornet_cloud/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.04628,
+      "sourceCandidate": "art_source/_staging/icon/choir_hornet_cloud/icon_master/candidate_1.json",
+      "sha256": "39eb2940a6ac76a058c60441e76686324f20a6ffb0311bd8b040468c22c8376b"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2968,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:16Z",
+      "reviewerNotes": "Choir Hornet Cloud: trio of armored wasps with orbiting wingmates, animated wings, venomed stingers, glowing venoms; 5k unit budget, 1024 race atlas.",
+      "sha256": "624709038ebcff362e1583b50e4d04c2daf33998ec4bf4a4270e8464d699d261"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5179,
+      "jobId": "gen-vid-1797525753-OotWCOhAyOuFEijd7J5C",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/hornet_cloud/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:10Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_hornet_cloud/headshot_video/candidate_1.json",
+      "sha256": "4a5f3d57a0a35812177d44043b27668283a041cd9f18d6e28f6faeda51543baf",
+      "atlasSha256": "7b48ae5c63d767d548532771aadf49a8e0d17352072cbeca3f3f569d13612de0",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

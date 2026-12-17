@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.chorus_amplifier",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:03Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068686,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_chorus_amplifier/portrait_master/candidate_1.json",
+      "sha256": "65f5ef5ab03fc86b2d8998944ed864063ae9434a539ea316a6624777205bc108"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/addons/rorgh.chorus_amplifier/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:13Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_chorus_amplifier/icon_master/candidate_1.json",
+      "sha256": "aa83d4381d75505e2a67c33dd78892944eafc2d318dffa1fe273adf2bd67e2f8"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    }
+  }
+}

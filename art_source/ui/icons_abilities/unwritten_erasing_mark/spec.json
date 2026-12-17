@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "unwritten.erasing_mark",
+  "slug": "unwritten_erasing_mark",
+  "race": "unwritten",
+  "displayName": "Erasing Mark",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Mark a visible enemy unit: deals damage over time and slows it.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Erasing Mark: Mark a visible enemy unit: deals damage over time and slows it.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

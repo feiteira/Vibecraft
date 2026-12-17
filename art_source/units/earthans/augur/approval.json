@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.augur",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:28Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068454,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_augur/portrait_master/candidate_1.json",
+      "sha256": "00337f6781976f46ae3d306f897743380b82e0dddddcbb98ee89b6236df86dd4"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/augur/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:23Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046517,
+      "sourceCandidate": "art_source/_staging/icon/earthans_augur/icon_master/candidate_1.json",
+      "sha256": "8d4c65bc2809d901876d401ab219eb52741cdc6bc6c5a0516128040f6f29daf9"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2296,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Augur: layered ivory/indigo robes with porcelain tabard and back banner, gold geometric lenses and chest medallion, concentric gold/jade armillary rings behind head, tall crosshair staff with jade orb; 5k unit budget, 1024 race atlas.",
+      "sha256": "881a146a204e8643c2eb8dc0c629405a8ccd04e51d4188d764150ac74904e71a"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4983,
+      "jobId": "gen-vid-1797525809-LsVoHuAtDBtpk8Atk6Kc",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/augur/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:19Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_augur/headshot_video/candidate_1.json",
+      "sha256": "ac65f8b9164fbdd5ddc12bf660043dc31eab64e843014bea899e5d74cc0c7ac2",
+      "atlasSha256": "2206b494565a2d27c7142c9fec86a9b36508d3956d1b257444dd3dd3da3f15a1",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

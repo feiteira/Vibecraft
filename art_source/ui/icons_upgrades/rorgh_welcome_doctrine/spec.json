@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "rorgh.welcome_doctrine",
+  "slug": "rorgh_welcome_doctrine",
+  "race": "rorgh",
+  "displayName": "Open Welcome",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Welcome lasts 5s longer and marked kills yield +1 Testimony.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Open Welcome: Welcome lasts 5s longer and marked kills yield +1 Testimony.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

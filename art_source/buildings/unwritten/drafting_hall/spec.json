@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.drafting_hall",
+  "slug": "drafting_hall",
+  "race": "unwritten",
+  "displayName": "Drafting Hall",
+  "role": "production",
+  "silhouetteClass": "building_drafting_hall",
+  "visualDesign": {
+    "coreConcept": "Open-framed **cantilevered studio hall** whose folded parchment roof planes tilt upward like drafting tables, revealing glowing cyan holographic unit blueprints hanging in mid-air inside its double-width archway.",
+    "silhouetteHooks": [
+      "Open-framed **cantilevered studio hall** whose folded parchment roof planes tilt upward like drafting tables, revealing glowing cyan holographic unit blueprints hanging in mid-air inside its double-width archway."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Crisp studio-lit view into a layered vellum drafting studio where cyan schematic lines materialize into solid ivory figures."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 150,
+    "lumen": 0,
+    "maxHp": 1000,
+    "buildTicks": 480,
+    "vision": 8,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 4.0,
+    "trains": [
+      "unwritten.skirmisher",
+      "unwritten.eraser",
+      "unwritten.marginal",
+      "unwritten.revisionist",
+      "unwritten.skyfold"
+    ],
+    "researches": [
+      "unwritten.attack_1",
+      "unwritten.armor_1",
+      "unwritten.attack_2",
+      "unwritten.armor_2"
+    ],
+    "addons": [
+      "unwritten.revision_desk"
+    ]
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

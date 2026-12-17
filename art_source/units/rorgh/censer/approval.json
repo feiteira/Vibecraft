@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.censer",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:32Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068989,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_censer/portrait_master/candidate_1.json",
+      "sha256": "eeb347f814afc599f04e178430ca1584d7e9bf492106f88f7de4158866b19b91"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/censer/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:25Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_censer/icon_master/candidate_1.json",
+      "sha256": "11a79c729fff6c9ee91aaef2935a8aa4dff096a9681e2fd70b9ca55993c9f794"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2068,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Censer: towering tri-pedal stilt walker on three slender jointed bone-ceramic legs supporting a tiered bell-tower lantern with violet lancet windows, hanging censers, prism ring and obsidian prism beam; 5k unit budget, 1024 race atlas.",
+      "sha256": "06682d28ee737e9046f40610e47d67105c3822775e435412d301668731f24db0"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 12686,
+      "jobId": "gen-vid-1797525940-kVUOGSb9RceR5SeZXLKK",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/censer/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:17Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_censer/headshot_video/candidate_1.json",
+      "sha256": "a6a104638ca9f643ae800bdda063b47ac0a3b20a2dd019b70f0da51d6fc46c14",
+      "atlasSha256": "b9131785eb692a408ab541b8dea838c3bfe0d074a1b305a5295c695135d5792b",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

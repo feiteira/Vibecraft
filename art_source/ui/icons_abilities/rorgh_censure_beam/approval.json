@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.censure_beam",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045451,
+      "sourceCandidate": "art_source/_staging/ability_icon/rorgh_censure_beam/icon_master/candidate_1.json",
+      "sha256": "7d1ed0ac3a9229732bcf63befa1c04831ed39d4815448d68b10d3104f2afd3c2"
+    }
+  }
+}

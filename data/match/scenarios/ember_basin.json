@@ -1,0 +1,403 @@
+{
+  "id": "ember_basin",
+  "name": "Ember Basin",
+  "mapFile": "maps/ember_basin.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 46,
+    "waterRoutes": 1
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        4.5,
+        19.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        35.5,
+        4.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        7.368,
+        15.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.632,
+        8.596
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.422,
+        16.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.578,
+        7.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.147,
+        17.654
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.853,
+        6.346
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.481,
+        19.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.519,
+        4.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        9.571,
+        20.859
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        30.429,
+        3.141
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.939,
+        6.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.061,
+        17.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.973,
+        7.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.027,
+        16.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.673,
+        8.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.327,
+        15.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.064,
+        9.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.936,
+        14.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.125,
+        10.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.875,
+        13.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.349,
+        15.015
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.651,
+        8.985
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.477,
+        15.283
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.523,
+        8.717
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.481,
+        15.862
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.519,
+        8.138
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.277,
+        16.706
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.723,
+        7.294
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        19.105,
+        17.9
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        20.895,
+        6.1
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.985,
+        8.349
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.015,
+        15.651
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.717,
+        9.477
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.283,
+        14.523
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.138,
+        10.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.862,
+        13.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.294,
+        11.277
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.706,
+        12.723
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        17.105,
+        6.9
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        22.895,
+        17.1
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        4.5,
+        19.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        4.5
+      ]
+    },
+    {
+      "center": [
+        4.0,
+        7.0
+      ]
+    },
+    {
+      "center": [
+        36.0,
+        17.0
+      ]
+    },
+    {
+      "center": [
+        15.0,
+        19.0
+      ]
+    },
+    {
+      "center": [
+        25.0,
+        5.0
+      ]
+    },
+    {
+      "center": [
+        13.0,
+        8.0
+      ]
+    },
+    {
+      "center": [
+        27.0,
+        16.0
+      ]
+    }
+  ],
+  "elevationFile": "maps/ember_basin.elev.txt"
+}

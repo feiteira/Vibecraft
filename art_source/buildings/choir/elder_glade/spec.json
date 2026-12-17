@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.elder_glade",
+  "slug": "elder_glade",
+  "race": "choir",
+  "displayName": "Elder Glade",
+  "role": "production",
+  "silhouetteClass": "building_elder_glade",
+  "visualDesign": {
+    "coreConcept": "Massive **megalithic living root-arch & stone-moss clearing** wide enough for a Mammoth to stride through — colossal intertwined tusk-shaped cedar arches adorned with ancient carved bone-and-coral wind-totems.",
+    "silhouetteHooks": [
+      "Massive **megalithic living root-arch & stone-moss clearing** wide enough for a Mammoth to stride through — colossal intertwined tusk-shaped cedar arches adorned with ancient carved bone-and-coral wind-totems."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Grand framing of towering braided ancient cedar arches festooned with mossy totems and golden sunbeams piercing canopy mist."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 200,
+    "lumen": 100,
+    "maxHp": 1100,
+    "buildTicks": 600,
+    "vision": 8,
+    "radius": 1.15,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 5.0,
+    "requires": "choir.cloud_roost",
+    "trains": [
+      "choir.mammoth"
+    ],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.3,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

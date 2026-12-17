@@ -1,0 +1,1435 @@
+using Vibecraft.Sim.Movement;
+using Vibecraft.Sim.Terrain;
+
+namespace Vibecraft.Sim.Match;
+
+public sealed partial class MatchSimulation
+{
+    private void UpdateOrders()
+    {
+        var unitCount = _units.Count;
+        for (var unitIndex = 0; unitIndex < unitCount; unitIndex++)
+        {
+            var unit = _units[unitIndex];
+            if (!unit.IsAlive)
+            {
+                continue;
+            }
+
+            if (unit.CooldownTicks > 0)
+            {
+                unit.CooldownTicks--;
+            }
+
+            if (unit.RepathTicks > 0)
+            {
+                unit.RepathTicks--;
+            }
+
+            if (unit.StandardCooldownTicks > 0)
+            {
+                unit.StandardCooldownTicks--;
+            }
+
+            if (unit.AbilityCooldowns.Count > 0)
+            {
+                foreach (var abilityId in unit.AbilityCooldowns.Keys.ToArray())
+                {
+                    if (unit.AbilityCooldowns[abilityId] > 0)
+                    {
+                        unit.AbilityCooldowns[abilityId]--;
+                    }
+                }
+            }
+
+            switch (unit.Order)
+            {
+                case UnitOrderKind.Move:
+                    if (!unit.Body.HasWaypoints)
+                    {
+                        ClearActionState(unit, stopBody: false);
+                        unit.Order = UnitOrderKind.Idle;
+                    }
+                    break;
+                case UnitOrderKind.Gather:
+                    UpdateGather(unit);
+                    break;
+                case UnitOrderKind.Build:
+                    UpdateBuild(unit);
+                    break;
+                case UnitOrderKind.Attack:
+                    UpdateAttack(unit);
+                    break;
+                case UnitOrderKind.AttackMove:
+                    UpdateAttackMove(unit);
+                    break;
+                case UnitOrderKind.Patrol:
+                    UpdatePatrol(unit);
+                    break;
+                case UnitOrderKind.Hold:
+                    break;
+                case UnitOrderKind.Morph:
+                    UpdateMorph(unit);
+                    break;
+                case UnitOrderKind.Integrate:
+                    UpdateIntegration(unit);
+                    break;
+                case UnitOrderKind.Channel:
+                    UpdateChannel(unit);
+                    break;
+                case UnitOrderKind.Idle:
+                    TryIdleAcquire(unit);
+                    break;
+            }
+        }
+    }
+
+    private void UpdateGather(MatchUnit unit)
+    {
+        if (unit.GatherTargetNodeId is not int nodeId ||
+            !_nodeById.TryGetValue(nodeId, out var node))
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        if (unit.GatherPhase == GatherPhase.None)
+        {
+            unit.GatherPhase = unit.CarriedAmount > 0 ? GatherPhase.ToDropOff : GatherPhase.ToNode;
+        }
+
+        if (unit.CarriedAmount > 0 && unit.GatherPhase == GatherPhase.ToNode)
+        {
+            unit.GatherPhase = GatherPhase.ToDropOff;
+        }
+
+        switch (unit.GatherPhase)
+        {
+            case GatherPhase.ToNode:
+                UpdateGatherToNode(unit, node);
+                break;
+            case GatherPhase.Harvesting:
+                UpdateHarvesting(unit, node);
+                break;
+            case GatherPhase.ToDropOff:
+                UpdateGatherToDropOff(unit, node);
+                break;
+            default:
+                StopAndIdle(unit);
+                break;
+        }
+    }
+
+    private void UpdateGatherToNode(MatchUnit unit, ResourceNode node)
+    {
+        if (node.IsDepleted || !IsNodeAvailableTo(unit.OwnerId, node))
+        {
+            if (unit.CarriedAmount > 0)
+            {
+                BeginGatherDropOff(unit);
+            }
+            else if (!TryRetargetGatherNode(unit, node))
+            {
+                StopAndIdle(unit);
+            }
+
+            return;
+        }
+
+        if (Vec2.Distance(unit.Body.Position, node.Position) <= _catalog.Harvest.HarvestRange)
+        {
+            unit.Body.Stop();
+            unit.GatherPhase = GatherPhase.Harvesting;
+            unit.HarvestProgressTicks = 0;
+            return;
+        }
+
+        EnsureUnitPathTo(unit, node.Position);
+    }
+
+    private void UpdateHarvesting(MatchUnit unit, ResourceNode node)
+    {
+        if (node.IsDepleted || !IsNodeAvailableTo(unit.OwnerId, node))
+        {
+            if (unit.CarriedAmount > 0)
+            {
+                BeginGatherDropOff(unit);
+            }
+            else if (!TryRetargetGatherNode(unit, node))
+            {
+                StopAndIdle(unit);
+            }
+
+            return;
+        }
+
+        if (Vec2.Distance(unit.Body.Position, node.Position) > _catalog.Harvest.HarvestRange)
+        {
+            unit.GatherPhase = GatherPhase.ToNode;
+            EnsureUnitPathTo(unit, node.Position);
+            return;
+        }
+
+        unit.Body.Stop();
+
+        if (unit.CarriedAmount > 0 && unit.CarriedKind != node.Kind)
+        {
+            BeginGatherDropOff(unit);
+            return;
+        }
+
+        var capacity = node.Kind == ResourceKind.Loam
+            ? _catalog.Harvest.LoamCarry
+            : _catalog.Harvest.LumenCarry;
+        var ticksPerUnit = node.Kind == ResourceKind.Loam
+            ? _catalog.Harvest.LoamTicksPerUnit
+            : _catalog.Harvest.LumenTicksPerUnit;
+        if (_playerById.TryGetValue(unit.OwnerId, out var harvesterOwner) &&
+            (harvesterOwner.EdictId == "hearth" ||
+             (harvesterOwner.RaceId == "choir" &&
+              harvesterOwner.SuccessionBiomeId == "bloom" &&
+              IsInOwnCanopy(harvesterOwner.Id, unit.Body.Position))))
+        {
+            ticksPerUnit = Math.Max(1, ticksPerUnit - 1);
+        }
+        if (unit.CarriedAmount >= capacity)
+        {
+            BeginGatherDropOff(unit);
+            return;
+        }
+
+        unit.HarvestProgressTicks++;
+        while (unit.HarvestProgressTicks >= ticksPerUnit &&
+               unit.CarriedAmount < capacity &&
+               !node.IsDepleted)
+        {
+            unit.HarvestProgressTicks -= ticksPerUnit;
+            unit.CarriedKind ??= node.Kind;
+            unit.CarriedAmount++;
+            node.Remaining--;
+        }
+
+        if (unit.CarriedAmount >= capacity || node.IsDepleted)
+        {
+            BeginGatherDropOff(unit);
+        }
+    }
+
+    private void BeginGatherDropOff(MatchUnit unit)
+    {
+        unit.GatherPhase = GatherPhase.ToDropOff;
+        unit.HarvestProgressTicks = 0;
+        unit.HasPathTarget = false;
+        unit.RepathTicks = 0;
+        var dropOff = FindNearestDropOff(unit.OwnerId, unit.Body.Position);
+        if (dropOff is null)
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        EnsureUnitPathTo(unit, dropOff.Position);
+    }
+
+    private void UpdateGatherToDropOff(MatchUnit unit, ResourceNode node)
+    {
+        var dropOff = FindNearestDropOff(unit.OwnerId, unit.Body.Position);
+        if (dropOff is null)
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        var range = dropOff.Radius + unit.Definition.Radius + _catalog.Harvest.DropOffBuffer;
+        if (Vec2.Distance(unit.Body.Position, dropOff.Position) <= range)
+        {
+            unit.Body.Stop();
+            if (unit.CarriedAmount > 0 && unit.CarriedKind is ResourceKind kind)
+            {
+                if (_playerById.TryGetValue(unit.OwnerId, out var player))
+                {
+                    if (kind == ResourceKind.Loam)
+                    {
+                        player.Loam += unit.CarriedAmount;
+                        player.LoamGathered += unit.CarriedAmount;
+                    }
+                    else
+                    {
+                        player.Lumen += unit.CarriedAmount;
+                        player.LumenGathered += unit.CarriedAmount;
+                    }
+                }
+
+                unit.CarriedAmount = 0;
+                unit.CarriedKind = null;
+            }
+
+            if (!node.IsDepleted && IsNodeAvailableTo(unit.OwnerId, node))
+            {
+                unit.GatherPhase = GatherPhase.ToNode;
+                unit.HasPathTarget = false;
+                unit.RepathTicks = 0;
+                EnsureUnitPathTo(unit, node.Position);
+            }
+            else if (!TryRetargetGatherNode(unit, node))
+            {
+                StopAndIdle(unit);
+            }
+
+            return;
+        }
+
+        EnsureUnitPathTo(unit, dropOff.Position);
+    }
+
+    private bool TryRetargetGatherNode(MatchUnit unit, ResourceNode previousNode)
+    {
+        var self = new HashSet<int> { unit.Id };
+        var candidates = _nodes
+            .Where(candidate =>
+                candidate.Id != previousNode.Id &&
+                candidate.Kind == previousNode.Kind &&
+                !candidate.IsDepleted &&
+                IsNodeAvailableTo(unit.OwnerId, candidate) &&
+                Vec2.DistanceSquared(candidate.Position, previousNode.Position) <=
+                GatherSplitRadius * GatherSplitRadius)
+            .Select(candidate => (
+                Node: candidate,
+                Capacity: GatherCapacity(candidate.Kind),
+                Load: CountAssignedGatherers(candidate.Id, self),
+                DistanceSquared: Vec2.DistanceSquared(candidate.Position, previousNode.Position)))
+            .OrderBy(candidate => candidate.DistanceSquared)
+            .ThenBy(candidate => candidate.Node.Id)
+            .ToList();
+        if (candidates.Count == 0)
+        {
+            return false;
+        }
+
+        var choice = candidates
+            .Where(candidate => candidate.Load < candidate.Capacity)
+            .OrderBy(candidate => candidate.DistanceSquared)
+            .ThenBy(candidate => candidate.Load)
+            .ThenBy(candidate => candidate.Node.Id)
+            .Select(candidate => (candidate.Node, Found: true))
+            .FirstOrDefault();
+        if (!choice.Found)
+        {
+            var fallback = candidates
+                .OrderBy(candidate => candidate.Load)
+                .ThenBy(candidate => candidate.DistanceSquared)
+                .ThenBy(candidate => candidate.Node.Id)
+                .First();
+            choice = (fallback.Node, true);
+        }
+
+        unit.GatherTargetNodeId = choice.Node.Id;
+        unit.GatherPhase = GatherPhase.ToNode;
+        unit.HarvestProgressTicks = 0;
+        unit.HasPathTarget = false;
+        unit.RepathTicks = 0;
+        unit.Body.Stop();
+        return true;
+    }
+
+    private void UpdateBuild(MatchUnit unit)
+    {
+        if (unit.BuildBuildingId is not int buildingId ||
+            !_buildingById.TryGetValue(buildingId, out var building) ||
+            !building.IsAlive)
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        if (building.IsComplete)
+        {
+            // The structure may have been finished remotely (e.g. Unwritten Advance) or
+            // by another worker; a completed Lumen collector should put its builder to work.
+            if (!TryAutoGatherCompletedHearthtap(unit, building))
+            {
+                ClearActionState(unit, stopBody: true);
+                unit.Order = UnitOrderKind.Idle;
+            }
+
+            return;
+        }
+
+        var range = building.Radius + unit.Definition.Radius + _catalog.Harvest.BuildRangeBuffer;
+        if (Vec2.Distance(unit.Body.Position, building.Position) <= range)
+        {
+            unit.Body.Stop();
+            building.BuildProgressTicks++;
+            var proportionalHp = (int)MathF.Ceiling(
+                building.MaxHp * (float)building.BuildProgressTicks / building.BuildTicksRequired);
+            if (proportionalHp > building.Hp)
+            {
+                building.Hp = Math.Min(building.MaxHp, proportionalHp);
+            }
+
+            if (building.BuildProgressTicks >= building.BuildTicksRequired)
+            {
+                CompleteBuilding(building);
+                TryAutoGatherCompletedHearthtap(unit, building);
+            }
+
+            return;
+        }
+
+        EnsureUnitPathTo(unit, building.Position);
+    }
+
+    private bool TryAutoGatherCompletedHearthtap(MatchUnit unit, MatchBuilding building)
+    {
+        if (!unit.Definition.IsWorker ||
+            building.Definition.Role != BuildingRole.Hearthtap ||
+            building.BoundNodeId is not int nodeId ||
+            !_nodeById.TryGetValue(nodeId, out var node) ||
+            node.Kind != ResourceKind.Lumen ||
+            !IsNodeAvailableTo(unit.OwnerId, node))
+        {
+            return false;
+        }
+
+        ClearActionState(unit, stopBody: false);
+        unit.Body.Stop();
+        unit.Order = UnitOrderKind.Gather;
+        unit.GatherTargetNodeId = node.Id;
+        unit.HarvestProgressTicks = 0;
+        unit.GatherPhase = GatherPhase.ToNode;
+        if (!SetUnitPathToPoint(unit, node.Position))
+        {
+            unit.RepathTicks = 20;
+        }
+
+        return true;
+    }
+
+    private void CompleteBuilding(MatchBuilding building)
+    {
+        if (!building.IsAlive || building.IsComplete)
+        {
+            return;
+        }
+
+        building.IsComplete = true;
+        building.BuildProgressTicks = building.BuildTicksRequired;
+        building.Hp = building.MaxHp;
+        if (_playerById.TryGetValue(building.OwnerId, out var player))
+        {
+            player.BuildingsCompleted++;
+        }
+    }
+
+    private void UpdateAttack(MatchUnit unit)
+    {
+        if (!TryResolveAttackTarget(unit, out var target))
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        UpdateAttackOnTarget(unit, target);
+    }
+
+    private bool TryResolveAttackTarget(MatchUnit unit, out EntityInfo target)
+    {
+        if (unit.AttackTargetId is int targetId &&
+            TryGetEntityInfo(targetId, out target) &&
+            (target.Kind == EntityKind.Destructible || ArePlayersHostile(unit.OwnerId, target.OwnerId)) &&
+            IsEntityVisibleTo(unit.OwnerId, targetId))
+        {
+            return true;
+        }
+
+        target = default;
+        return false;
+    }
+
+    private void UpdateAttackOnTarget(MatchUnit unit, EntityInfo target)
+    {
+        if (InAttackRange(unit, target))
+        {
+            unit.Body.Stop();
+            unit.RepathTicks = 0;
+            if (unit.CooldownTicks <= 0)
+            {
+                if (unit.Definition.AttackRange > 1.5f)
+                {
+                    _projectiles.Add(new MatchProjectile(
+                        _nextEntityId++,
+                        unit.OwnerId,
+                        unit,
+                        target.EntityId,
+                        unit.Body.Position,
+                        16f));
+                }
+                else
+                {
+                    DamageEntity(target.EntityId, unit);
+                }
+
+                unit.CooldownTicks = unit.Definition.AttackCooldownTicks;
+            }
+
+            return;
+        }
+
+        if (unit.RepathTicks > 0)
+        {
+            return;
+        }
+
+        if (TrySetPathToEntity(unit, target))
+        {
+            unit.RepathTicks = 10;
+        }
+        else
+        {
+            unit.RepathTicks = 20;
+        }
+    }
+
+    private void UpdateAttackMove(MatchUnit unit)
+    {
+        var lostTarget = false;
+        if (unit.AttackTargetId is not null)
+        {
+            if (TryResolveAttackTarget(unit, out var target))
+            {
+                UpdateAttackOnTarget(unit, target);
+                return;
+            }
+
+            unit.AttackTargetId = null;
+            unit.RepathTicks = 0;
+            unit.HasPathTarget = false;
+            unit.Body.Stop();
+            lostTarget = true;
+        }
+
+        if (TryAcquireTarget(unit, out var enemyId))
+        {
+            unit.AttackTargetId = enemyId;
+            unit.RepathTicks = 0;
+            if (TryGetEntityInfo(enemyId, out var enemyInfo))
+            {
+                UpdateAttackOnTarget(unit, enemyInfo);
+            }
+            return;
+        }
+
+        if (!unit.HasAttackMoveGoal)
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        if (lostTarget)
+        {
+            if (!SetUnitPathToPoint(unit, unit.AttackMoveGoal))
+            {
+                StopAndIdle(unit);
+            }
+
+            return;
+        }
+
+        if (!unit.Body.HasWaypoints)
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+        }
+    }
+
+    private void UpdateMorph(MatchUnit unit)
+    {
+        unit.Body.Stop();
+        if (unit.MorphId is null ||
+            !_catalog.Morphs.TryGetValue(unit.MorphId, out var morph) ||
+            morph.FromUnitId != unit.TypeId)
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        if (unit.MorphRemainingTicks > 0)
+        {
+            unit.MorphRemainingTicks--;
+        }
+
+        if (unit.MorphRemainingTicks > 0)
+        {
+            return;
+        }
+
+        var oldMaxHp = unit.Definition.MaxHp;
+        var healthRatio = oldMaxHp <= 0 ? 1f : Math.Clamp((float)unit.Hp / oldMaxHp, 0f, 1f);
+        var target = _catalog.GetUnit(morph.ToUnitId);
+        ClearActionState(unit, stopBody: true);
+        unit.TypeId = target.Id;
+        unit.Definition = target;
+        unit.MaxHp = target.MaxHp;
+        unit.Hp = Math.Max(1, (int)MathF.Round(healthRatio * target.MaxHp));
+        unit.Shield = target.Shields;
+        unit.Body = new UnitBody(
+            unit.Id,
+            unit.Body.Position,
+            target.Radius,
+            target.Mass,
+            target.Speed,
+            target.MovementClass);
+        unit.Body.SpeedMultiplier = ComputeUnitSpeedMultiplier(unit);
+        unit.CooldownTicks = 0;
+        unit.Order = UnitOrderKind.Idle;
+    }
+
+    private void UpdateIntegration(MatchUnit unit)
+    {
+        unit.Body.Stop();
+        if (unit.IntegrationTargetId is not int targetId ||
+            !_unitById.TryGetValue(targetId, out var target) ||
+            !target.IsAlive ||
+            target.OwnerId == unit.OwnerId ||
+            !ArePlayersHostile(unit.OwnerId, target.OwnerId) ||
+            !IsIntegratableTarget(target) ||
+            unit.LastDamagedTick > unit.IntegrationStartedTick ||
+            Vec2.Distance(unit.Body.Position, target.Body.Position) > 5.5f ||
+            !target.StatusEffects.Any(status => status.Definition.Id == "rorgh.welcomed"))
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        if (unit.IntegrationRemainingTicks > 0)
+        {
+            unit.IntegrationRemainingTicks--;
+        }
+
+        if (unit.IntegrationRemainingTicks > 0)
+        {
+            return;
+        }
+
+        if (!_playerById.TryGetValue(unit.OwnerId, out var player) ||
+            player.HasIntegratedType(target.TypeId))
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        RemoveUnitFromTeamList(target);
+        target.OwnerId = player.Id;
+        AddUnitToTeamList(target);
+        target.IsWilling = true;
+        target.DecoyAvailable = player.PerspectiveUnwritten && !target.Definition.IsWorker;
+        target.ActiveStatuses.RemoveAll(status => status.Definition.Id == "rorgh.welcomed");
+        ClearActionState(target, stopBody: true);
+        target.Order = UnitOrderKind.Idle;
+        target.CooldownTicks = 0;
+        target.Body.SpeedMultiplier = ComputeUnitSpeedMultiplier(target);
+        player.IntegratedUnitTypes.Add(target.TypeId);
+        ClearActionState(unit, stopBody: true);
+        unit.Order = UnitOrderKind.Idle;
+    }
+
+    private void UpdateChannel(MatchUnit unit)
+    {
+        unit.Body.Stop();
+        if (unit.ChannelAbilityId is not string abilityId ||
+            !_catalog.Abilities.TryGetValue(abilityId, out var ability) ||
+            ability.ChannelTicks <= 0)
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        if (ability.InterruptOnDamage && unit.LastDamagedTick != unit.ChannelDamageBaselineTick)
+        {
+            ClearActionState(unit, stopBody: true);
+            unit.Order = UnitOrderKind.Idle;
+            return;
+        }
+
+        if (unit.ChannelTicksRemaining > 0)
+        {
+            unit.ChannelTicksRemaining--;
+        }
+
+        if (unit.ChannelTicksRemaining > 0)
+        {
+            return;
+        }
+
+        var targetId = unit.ChannelTargetEntityId;
+        MatchUnit? target = null;
+        if (targetId >= 0 && _unitById.TryGetValue(targetId, out var candidate) && candidate.IsAlive)
+        {
+            target = candidate;
+        }
+
+        ClearActionState(unit, stopBody: true);
+        unit.Order = UnitOrderKind.Idle;
+        if (ability.TargetMode is AbilityTargetMode.FriendlyUnit or AbilityTargetMode.EnemyUnit)
+        {
+            if (target is null)
+            {
+                return;
+            }
+
+            if (ability.TargetMode == AbilityTargetMode.FriendlyUnit &&
+                ArePlayersHostile(unit.OwnerId, target.OwnerId))
+            {
+                return;
+            }
+
+            if (ability.TargetMode == AbilityTargetMode.EnemyUnit &&
+                (!ArePlayersHostile(unit.OwnerId, target.OwnerId) ||
+                 !IsEntityVisibleTo(unit.OwnerId, target.Id)))
+            {
+                return;
+            }
+
+            if (Vec2.Distance(unit.Body.Position, target.Body.Position) >
+                ability.Range + target.Definition.Radius + 0.25f)
+            {
+                return;
+            }
+        }
+
+        ApplyAbilityEffect(
+            unit,
+            ability,
+            ability.TargetMode == AbilityTargetMode.Self ? unit : target);
+    }
+
+    private void UpdatePatrol(MatchUnit unit)
+    {
+        if (!unit.HasPatrolRoute)
+        {
+            StopAndIdle(unit);
+            return;
+        }
+
+        if (TryResolveAttackTarget(unit, out var target))
+        {
+            UpdateAttackOnTarget(unit, target);
+            return;
+        }
+
+        var goal = unit.PatrolHeadingToTarget ? unit.PatrolTarget : unit.PatrolOrigin;
+        if (unit.AttackTargetId is not null)
+        {
+            unit.AttackTargetId = null;
+            unit.RepathTicks = 0;
+            unit.HasPathTarget = false;
+            unit.Body.Stop();
+            if (!SetUnitPathToPoint(unit, goal))
+            {
+                StopAndIdle(unit);
+            }
+
+            return;
+        }
+
+        if (!unit.Definition.IsWorker && TryAcquireTarget(unit, out var enemyId))
+        {
+            unit.AttackTargetId = enemyId;
+            unit.RepathTicks = 0;
+            if (TryGetEntityInfo(enemyId, out var enemyInfo))
+            {
+                UpdateAttackOnTarget(unit, enemyInfo);
+            }
+
+            return;
+        }
+
+        if (!unit.Body.HasWaypoints)
+        {
+            if (Vec2.Distance(unit.Body.Position, goal) <= 0.75f)
+            {
+                unit.PatrolHeadingToTarget = !unit.PatrolHeadingToTarget;
+                goal = unit.PatrolHeadingToTarget ? unit.PatrolTarget : unit.PatrolOrigin;
+            }
+
+            unit.HasPathTarget = false;
+            unit.RepathTicks = 0;
+            if (!SetUnitPathToPoint(unit, goal))
+            {
+                StopAndIdle(unit);
+            }
+        }
+    }
+
+    private void TryIdleAcquire(MatchUnit unit)
+    {
+        if (unit.IsEcho || unit.Definition.IsWorker || unit.Definition.AttackDamage <= 0)
+        {
+            return;
+        }
+
+        if (!TryAcquireTarget(unit, out var enemyId))
+        {
+            return;
+        }
+
+        unit.Order = UnitOrderKind.AttackMove;
+        unit.HasAttackMoveGoal = true;
+        unit.AttackMoveGoal = unit.Body.Position;
+        unit.AttackTargetId = enemyId;
+        unit.RepathTicks = 0;
+        if (TryGetEntityInfo(enemyId, out var info))
+        {
+            UpdateAttackOnTarget(unit, info);
+        }
+    }
+
+    private bool TryAcquireTarget(MatchUnit unit, out int enemyId)
+    {
+        enemyId = -1;
+        var bestDistance = float.PositiveInfinity;
+        var vision = (float)unit.Definition.Vision;
+        var ownerId = unit.OwnerId;
+        var position = unit.Body.Position;
+        _visibilityByPlayer.TryGetValue(ownerId, out var visibility);
+        var gridWidth = _grid.Width;
+        var gridHeight = _grid.Height;
+        if (visibility is null)
+        {
+            return false;
+        }
+
+        if (!TryGetTeamId(ownerId, out var ownerTeamId))
+        {
+            return false;
+        }
+
+        foreach (var teamEntry in _unitsByTeam)
+        {
+            if (teamEntry.Key == ownerTeamId)
+            {
+                continue;
+            }
+
+            foreach (var other in teamEntry.Value)
+            {
+                if (!other.IsAlive)
+                {
+                    continue;
+                }
+
+                var dx = position.X - other.Body.Position.X;
+                var dy = position.Y - other.Body.Position.Y;
+                var distanceSquared = dx * dx + dy * dy;
+                var maxDistance = vision + other.Definition.Radius;
+                if (distanceSquared > maxDistance * maxDistance)
+                {
+                    continue;
+                }
+
+                var normalVisibility = other.StatusEffects.Count == 0 &&
+                                       !other.IsStealthed &&
+                                       other.TypeId != "choir.scythe_mantis";
+                if (normalVisibility)
+                {
+                    var cellX = (int)MathF.Floor(other.Body.Position.X);
+                    var cellY = (int)MathF.Floor(other.Body.Position.Y);
+                    if ((uint)cellX >= (uint)gridWidth ||
+                        (uint)cellY >= (uint)gridHeight ||
+                        !visibility[cellY * gridWidth + cellX])
+                    {
+                        continue;
+                    }
+                }
+                else if (!IsUnitVisibleTo(ownerId, other))
+                {
+                    continue;
+                }
+
+                var distance = MathF.Sqrt(distanceSquared);
+                if (distance < bestDistance - 1e-6f ||
+                    (MathF.Abs(distance - bestDistance) <= 1e-6f && (enemyId < 0 || other.Id < enemyId)))
+                {
+                    bestDistance = distance;
+                    enemyId = other.Id;
+                }
+            }
+        }
+
+        foreach (var building in _buildings)
+        {
+            if (!building.IsAlive || !ArePlayersHostile(ownerId, building.OwnerId))
+            {
+                continue;
+            }
+
+            var cellX = (int)MathF.Floor(building.Position.X);
+            var cellY = (int)MathF.Floor(building.Position.Y);
+            if ((uint)cellX >= (uint)gridWidth ||
+                (uint)cellY >= (uint)gridHeight ||
+                !visibility[cellY * gridWidth + cellX])
+            {
+                continue;
+            }
+
+            var dx = position.X - building.Position.X;
+            var dy = position.Y - building.Position.Y;
+            var distanceSquared = dx * dx + dy * dy;
+            var maxDistance = vision + building.Radius;
+            if (distanceSquared > maxDistance * maxDistance)
+            {
+                continue;
+            }
+
+            var distance = MathF.Sqrt(distanceSquared);
+            if (distance < bestDistance - 1e-6f ||
+                (MathF.Abs(distance - bestDistance) <= 1e-6f && (enemyId < 0 || building.Id < enemyId)))
+            {
+                bestDistance = distance;
+                enemyId = building.Id;
+            }
+        }
+
+        foreach (var standard in _standards)
+        {
+            if (!standard.IsAlive || !ArePlayersHostile(ownerId, standard.OwnerId))
+            {
+                continue;
+            }
+
+            var cellX = (int)MathF.Floor(standard.Position.X);
+            var cellY = (int)MathF.Floor(standard.Position.Y);
+            if ((uint)cellX >= (uint)gridWidth ||
+                (uint)cellY >= (uint)gridHeight ||
+                !visibility[cellY * gridWidth + cellX])
+            {
+                continue;
+            }
+
+            var dx = position.X - standard.Position.X;
+            var dy = position.Y - standard.Position.Y;
+            var distanceSquared = dx * dx + dy * dy;
+            var maxDistance = vision + standard.Radius;
+            if (distanceSquared > maxDistance * maxDistance)
+            {
+                continue;
+            }
+
+            var distance = MathF.Sqrt(distanceSquared);
+            if (distance < bestDistance - 1e-6f ||
+                (MathF.Abs(distance - bestDistance) <= 1e-6f && (enemyId < 0 || standard.Id < enemyId)))
+            {
+                bestDistance = distance;
+                enemyId = standard.Id;
+            }
+        }
+
+        return enemyId >= 0;
+    }
+
+    private static bool InAttackRange(MatchUnit unit, EntityInfo target)
+    {
+        return Vec2.Distance(unit.Body.Position, target.Position) <=
+               unit.Definition.AttackRange + target.Radius + 0.05f;
+    }
+
+    private bool TrySetPathToEntity(MatchUnit unit, EntityInfo target)
+    {
+        var targetCell = GridGeometry.CellOf(target.Position);
+        if (_grid.IsPassable(targetCell, unit.Definition.MovementClass, _table))
+        {
+            return SetUnitPathToPoint(unit, target.Position);
+        }
+
+        var maxCellRadius = Math.Max(1, (int)MathF.Ceiling(unit.Definition.AttackRange + target.Radius));
+        var candidates = new List<(GridPos Cell, float DistanceSquared)>();
+        for (var dy = -maxCellRadius; dy <= maxCellRadius; dy++)
+        {
+            for (var dx = -maxCellRadius; dx <= maxCellRadius; dx++)
+            {
+                var cell = new GridPos(targetCell.X + dx, targetCell.Y + dy);
+                if (!_grid.IsPassable(cell, unit.Definition.MovementClass, _table))
+                {
+                    continue;
+                }
+
+                var center = GridGeometry.CellCenter(cell);
+                if (Vec2.Distance(center, target.Position) - target.Radius > unit.Definition.AttackRange + 0.1f)
+                {
+                    continue;
+                }
+
+                candidates.Add((cell, Vec2.DistanceSquared(center, unit.Body.Position)));
+            }
+        }
+
+        candidates.Sort(static (a, b) =>
+        {
+            var comparison = a.DistanceSquared.CompareTo(b.DistanceSquared);
+            if (comparison != 0)
+            {
+                return comparison;
+            }
+
+            var yComparison = a.Cell.Y.CompareTo(b.Cell.Y);
+            return yComparison != 0 ? yComparison : a.Cell.X.CompareTo(b.Cell.X);
+        });
+
+        foreach (var candidate in candidates)
+        {
+            if (SetUnitPathToPoint(unit, GridGeometry.CellCenter(candidate.Cell)))
+            {
+                return true;
+            }
+        }
+
+        unit.Body.Stop();
+        return false;
+    }
+
+    private void EnsureUnitPathTo(MatchUnit unit, Vec2 target)
+    {
+        var sameTarget = unit.HasPathTarget &&
+                         Vec2.DistanceSquared(unit.PathTarget, target) <= 0.04f;
+        if (sameTarget)
+        {
+            if (unit.Body.HasWaypoints || unit.Body.HasHoldPosition)
+            {
+                return;
+            }
+
+            if (unit.RepathTicks > 0)
+            {
+                return;
+            }
+        }
+
+        if (SetUnitPathToPoint(unit, target))
+        {
+            unit.RepathTicks = 0;
+        }
+        else
+        {
+            unit.RepathTicks = 20;
+        }
+    }
+
+    private void DamageEntity(int entityId, MatchUnit attacker)
+    {
+        var raw = attacker.Definition.AttackDamage + GetAttackBonus(attacker.OwnerId) + GetUnitAttackBonus(attacker);
+        if (attacker.Definition.WaterTraits.DamageBonus > 0 &&
+            IsInWater(attacker.Body.Position))
+        {
+            raw += attacker.Definition.WaterTraits.DamageBonus;
+        }
+
+        if (raw <= 0)
+        {
+            return;
+        }
+
+        attacker.LastCombatTick = Tick;
+        if (_unitById.TryGetValue(entityId, out var target) && target.IsAlive)
+        {
+            target.LastCombatTick = Tick;
+            ApplyCanopyClearFromAttack(attacker, target.Body.Position);
+            if (attacker.Definition.BonusVs is DamageTag bonusTag &&
+                attacker.Definition.BonusDamage > 0 &&
+                target.Definition.Tags.Contains(bonusTag))
+            {
+                raw += attacker.Definition.BonusDamage;
+            }
+
+            raw += GetPackTacticsBonus(attacker, entityId);
+            raw += GetChoirBiomeDamageBonus(attacker, targetIsBuilding: false, target.Definition.Tags);
+            if (attacker.Definition.RaceId == "unwritten" &&
+                target.StatusEffects.Any(status => status.Definition.Id == "unwritten.observed"))
+            {
+                raw += 4;
+            }
+
+            if (attacker.IsEcho)
+            {
+                raw = Math.Max(1, (int)MathF.Round(raw * 0.35f));
+            }
+
+            var damage = Math.Max(1, raw - GetUnitArmorTotal(target));
+            if (damage > 0 && ConsumeDecoy(target))
+            {
+                damage = 0;
+            }
+
+            if (target.Shield > 0)
+            {
+                var absorbed = Math.Min(target.Shield, damage);
+                target.Shield -= absorbed;
+                damage -= absorbed;
+            }
+
+            if (damage > 0)
+            {
+                var protecting = FindProtectingStandard(target);
+                if (protecting is not null)
+                {
+                    var shared = Math.Max(1, damage / 4);
+                    damage -= shared;
+                    protecting.Hp = Math.Max(0, protecting.Hp - shared);
+                    if (protecting.Hp == 0)
+                    {
+                        protecting.IsAlive = false;
+                    }
+                }
+
+                if (damage > 0)
+                {
+                    target.Hp = Math.Max(0, target.Hp - damage);
+                    if (target.Hp == 0)
+                    {
+                        target.IsAlive = false;
+                    }
+                }
+            }
+
+            target.LastDamagedTick = Tick;
+            return;
+        }
+
+        if (_buildingById.TryGetValue(entityId, out var building) && building.IsAlive)
+        {
+            ApplyCanopyClearFromAttack(attacker, building.Position);
+            if (attacker.Definition.BonusVs is DamageTag bonusTag &&
+                attacker.Definition.BonusDamage > 0 &&
+                bonusTag is DamageTag.Armored or DamageTag.Mechanical)
+            {
+                raw += attacker.Definition.BonusDamage;
+            }
+
+            raw += GetPackTacticsBonus(attacker, entityId);
+            raw += GetChoirBiomeDamageBonus(attacker, targetIsBuilding: true, Array.Empty<DamageTag>());
+            if (attacker.IsEcho)
+            {
+                raw = Math.Max(1, (int)MathF.Round(raw * 0.35f));
+            }
+
+            var damage = Math.Max(1, raw - GetBuildingArmorTotal(building));
+            building.Hp = Math.Max(0, building.Hp - damage);
+            if (building.Hp == 0)
+            {
+                building.IsAlive = false;
+            }
+
+            return;
+        }
+
+        if (_destructibleById.TryGetValue(entityId, out var destructible) && destructible.IsAlive)
+        {
+            raw += GetPackTacticsBonus(attacker, entityId);
+            if (attacker.IsEcho)
+            {
+                raw = Math.Max(1, (int)MathF.Round(raw * 0.35f));
+            }
+
+            var damage = Math.Max(1, raw - 1);
+            destructible.Hp = Math.Max(0, destructible.Hp - damage);
+            if (destructible.Hp == 0)
+            {
+                destructible.IsAlive = false;
+                RebuildBlockedCells();
+            }
+
+            return;
+        }
+
+        if (_standardById.TryGetValue(entityId, out var standard) && standard.IsAlive)
+        {
+            ApplyCanopyClearFromAttack(attacker, standard.Position);
+            raw += GetPackTacticsBonus(attacker, entityId);
+            raw += GetChoirBiomeDamageBonus(attacker, targetIsBuilding: true, Array.Empty<DamageTag>());
+            if (attacker.IsEcho)
+            {
+                raw = Math.Max(1, (int)MathF.Round(raw * 0.35f));
+            }
+
+            var damage = Math.Max(1, raw - 1);
+            standard.Hp = Math.Max(0, standard.Hp - damage);
+            if (standard.Hp == 0)
+            {
+                standard.IsAlive = false;
+            }
+        }
+    }
+
+    private void UpdateBuildings()
+    {
+        var snapshot = _buildings.ToArray();
+        foreach (var building in snapshot)
+        {
+            if (!building.IsAlive || building.IsRelocating || building.AddonId is null || building.AddonComplete)
+            {
+                continue;
+            }
+
+            var addon = _catalog.GetAddon(building.AddonId);
+            building.AddonProgressTicks++;
+            if (building.AddonProgressTicks >= addon.BuildTicks)
+            {
+                building.AddonProgressTicks = addon.BuildTicks;
+                building.AddonComplete = true;
+            }
+        }
+
+        foreach (var building in snapshot)
+        {
+            if (!building.IsAlive || !building.IsComplete || building.IsRelocating || building.Queue.Count == 0)
+            {
+                continue;
+            }
+
+            var entry = building.Queue[0];
+            if (entry.RemainingTicks > 0)
+            {
+                entry.RemainingTicks--;
+                if (entry.RemainingTicks > 0)
+                {
+                    var speedBonus = GetProductionSpeedBonusPercent(building.OwnerId);
+                    if (building.AddonId is not null && building.AddonComplete)
+                    {
+                        speedBonus += _catalog.GetAddon(building.AddonId).ProductionSpeedBonusPercent;
+                    }
+
+                    if (speedBonus > 0)
+                    {
+                        building.AddonWorkAccumulator += speedBonus;
+                        while (building.AddonWorkAccumulator >= 100 && entry.RemainingTicks > 0)
+                        {
+                            building.AddonWorkAccumulator -= 100;
+                            entry.RemainingTicks--;
+                        }
+                    }
+                }
+            }
+
+            if (entry.RemainingTicks > 0)
+            {
+                continue;
+            }
+
+            var definition = _catalog.GetUnit(entry.UnitTypeId);
+            var spawn = FindSpawnPoint(building.Position, building.Radius, definition);
+            if (spawn is null)
+            {
+                continue;
+            }
+
+            building.Queue.RemoveAt(0);
+            var spawned = SpawnUnit(building.OwnerId, definition, spawn.Value, countAsTrained: true);
+            if (building.RallyPoint is Vec2 rally)
+            {
+                spawned.Order = UnitOrderKind.Move;
+                spawned.HasPathTarget = false;
+                spawned.RepathTicks = 0;
+                if (!SetUnitPathToPoint(spawned, rally))
+                {
+                    spawned.Body.Stop();
+                    spawned.Order = UnitOrderKind.Idle;
+                }
+            }
+        }
+
+        foreach (var building in snapshot)
+        {
+            if (!building.IsAlive || !building.IsComplete || building.IsRelocating || building.ResearchQueue.Count == 0)
+            {
+                continue;
+            }
+
+            var entry = building.ResearchQueue[0];
+            if (entry.RemainingTicks > 0)
+            {
+                entry.RemainingTicks--;
+            }
+
+            if (entry.RemainingTicks > 0)
+            {
+                continue;
+            }
+
+            building.ResearchQueue.RemoveAt(0);
+            if (_playerById.TryGetValue(building.OwnerId, out var owner))
+            {
+                owner.AddUpgrade(entry.UpgradeId);
+            }
+        }
+    }
+
+    private void CleanupDeadEntities()
+    {
+        if (_hasUnwrittenPlayer)
+        {
+            var hasDeadEcho = false;
+            foreach (var unit in _units)
+            {
+                if (!unit.IsAlive && unit.IsEcho)
+                {
+                    hasDeadEcho = true;
+                    break;
+                }
+            }
+
+            if (hasDeadEcho)
+            {
+                var snapshot = _units.ToArray();
+                foreach (var unit in snapshot)
+                {
+                    if (unit.IsAlive || !unit.IsEcho)
+                    {
+                        continue;
+                    }
+
+                    if (_playerById.TryGetValue(unit.OwnerId, out var echoOwner) &&
+                        echoOwner.RaceId == "unwritten" &&
+                        unit.EchoOfUnitId is int actualId &&
+                        _unitById.TryGetValue(actualId, out var actual) &&
+                        actual.IsAlive &&
+                        !actual.IsEcho &&
+                        actual.EchoUnitId == unit.Id)
+                    {
+                        actual.EchoUnitId = null;
+                        actual.EchoReformTicks = GetEchoReformTicks(actual.OwnerId);
+                    }
+
+                    RemoveUnitSilently(unit);
+                }
+            }
+
+            var hasDeadUnwrittenActual = false;
+            foreach (var unit in _units)
+            {
+                if (!unit.IsAlive && !unit.IsEcho && !unit.Definition.IsWorker &&
+                    unit.Definition.RaceId == "unwritten")
+                {
+                    hasDeadUnwrittenActual = true;
+                    break;
+                }
+            }
+
+            if (hasDeadUnwrittenActual)
+            {
+                var snapshot = _units.ToArray();
+                foreach (var unit in snapshot)
+                {
+                    if (unit.IsAlive || unit.IsEcho || unit.Definition.IsWorker ||
+                        unit.Definition.RaceId != "unwritten")
+                    {
+                        continue;
+                    }
+
+                    if (unit.EchoUnitId is int echoId &&
+                        _unitById.TryGetValue(echoId, out var echo) &&
+                        echo.IsAlive &&
+                        echo.IsEcho &&
+                        echo.EchoOfUnitId == unit.Id)
+                    {
+                        PromoteEchoToActual(unit, echo);
+                    }
+                }
+            }
+        }
+
+        for (var i = _units.Count - 1; i >= 0; i--)
+        {
+            var unit = _units[i];
+            if (unit.IsAlive)
+            {
+                continue;
+            }
+
+            if (unit.IsEcho)
+            {
+                RemoveUnitSilently(unit);
+                continue;
+            }
+
+            GrantTestimonyForDeath(unit);
+            if (unit.ExpiresAtTick is null)
+            {
+                var amount = Math.Clamp(1 + unit.Definition.Supply / 2, 1, 4);
+                _remains.Add(new MatchRemains(
+                    _nextEntityId++,
+                    unit.Body.Position,
+                    amount,
+                    Tick + 800));
+            }
+
+            _unitById.Remove(unit.Id);
+            RemoveUnitFromTeamList(unit);
+            if (_playerById.TryGetValue(unit.OwnerId, out var owner))
+            {
+                owner.UnitsLost++;
+                foreach (var passenger in unit.CargoUnits)
+                {
+                    passenger.IsAlive = false;
+                    owner.UnitsLost++;
+                }
+
+                unit.CargoUnits.Clear();
+            }
+
+            _units.RemoveAt(i);
+        }
+
+        var removedBuilding = false;
+        for (var i = _buildings.Count - 1; i >= 0; i--)
+        {
+            var building = _buildings[i];
+            if (building.IsAlive)
+            {
+                continue;
+            }
+
+            removedBuilding = true;
+            _buildingById.Remove(building.Id);
+            if (building.BoundNodeId is int nodeId &&
+                _nodeById.TryGetValue(nodeId, out var node) &&
+                node.ExtractorBuildingId == building.Id)
+            {
+                node.ExtractorBuildingId = null;
+            }
+
+            if (_playerById.TryGetValue(building.OwnerId, out var owner))
+            {
+                owner.BuildingsLost++;
+            }
+
+            _buildings.RemoveAt(i);
+        }
+
+        if (removedBuilding)
+        {
+            RebuildBlockedCells();
+        }
+
+        for (var i = _standards.Count - 1; i >= 0; i--)
+        {
+            var standard = _standards[i];
+            if (standard.IsAlive)
+            {
+                continue;
+            }
+
+            _standardById.Remove(standard.Id);
+            _standards.RemoveAt(i);
+        }
+    }
+
+    private void StopAndIdle(MatchUnit unit)
+    {
+        ClearActionState(unit, stopBody: true);
+        unit.Order = UnitOrderKind.Idle;
+    }
+}

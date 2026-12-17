@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "rorgh.seraph_lance",
+  "slug": "rorgh_seraph_lance",
+  "race": "rorgh",
+  "displayName": "Seraph Lance",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Deal 30 damage to a visible enemy within 6.5 tiles.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Seraph Lance: Deal 30 damage to a visible enemy within 6.5 tiles.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

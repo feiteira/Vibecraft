@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.dragon_cannon",
+  "slug": "dragon_cannon",
+  "race": "earthans",
+  "displayName": "Dragon Cannon",
+  "role": "Siege",
+  "silhouetteClass": "unit_dragon_cannon",
+  "visualDesign": {
+    "coreConcept": "Monumental tracked-and-legged porcelain siege battery shaped like a stylized coiled ceremonial dragon crouched on heavy folding bronze hydraulic recoil spades. Its massive tapered jade-and-lacquer barrel is ringed with gold accelerator coils and crowned with sculpted porcelain dragon horns; when using **`Brace`**, four armored jade-inlaid stabilization spades slam down into the earth and outer barrel plates flare open.",
+    "silhouetteHooks": [
+      "Huge long cannon barrel dominating top-down footprint + horned muzzle shroud + heavy folding stabilizer legs."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Stoic artillery commander wearing heavy ceramic acoustic ear-guards inside the cannon's open armored cupola, amber targeting telemetry glowing across the lens visor, massive dragon-barrel silhouette behind."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.45,
+    "mass": 6.0,
+    "supply": 3,
+    "loam": 150,
+    "lumen": 125,
+    "maxHp": 300,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "earthans.brace"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.9
+  },
+  "rosettaStone": false
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.willbearer",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "approved",
+      "model": "google/gemini-3-pro-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:33:03Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone turnaround sheet.",
+      "costUsd": 0.145152,
+      "sourceCandidate": "art_source/_staging/turnaround/rorgh_willbearer/turnaround_sheet/candidate_1.json",
+      "sha256": "b6bd3cf9e3961e427ad918e7de014b679facd6eecc7af7b86c27cdb2dc22ba63"
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/willbearer/2d/turnaround_sheet.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:34:13Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone selection portrait.",
+      "costUsd": 0.068983,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_willbearer/portrait_master/candidate_1.json",
+      "sha256": "2aa5aee2de2c6363e4397b4c60402d8734d09b7b72512b702cc39492ce277059"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/willbearer/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:35:38Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone command-card icon.",
+      "costUsd": 0.046517,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_willbearer/icon_master/candidate_1.json",
+      "sha256": "68be4e54cb075be91d88071bc72b3e94e622738f1ccb522332ec55ce626525b5"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 3112,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Willbearer: layered porcelain paladin plate, tall lancet obsidian visor with glowing rune, crescent horns and spinning double halo, broad gold/violet tower shield, tuning-fork resonant blade; 5k unit budget, 1024 race atlas.",
+      "sha256": "593b52758d2a7fb4bf70fc6113dd1edcbcfc78daffb7645d5798ad1711c7377a"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11891,
+      "jobId": "gen-vid-1797525994-rAO4OIbmwZ473azkzHks",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/willbearer/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:11Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_willbearer/headshot_video/candidate_1.json",
+      "sha256": "430cda984c505eab855cb91717f48241fbf5167008b8a1ac91aa9285242fef42",
+      "atlasSha256": "b1c424c4792fec0612ea95aca9e192d1f883f96fefaf6a192881b14cf341b329",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

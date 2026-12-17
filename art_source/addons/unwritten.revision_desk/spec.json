@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "addon",
+  "gameId": "unwritten.revision_desk",
+  "slug": "unwritten.revision_desk",
+  "race": "unwritten",
+  "displayName": "Revision Desk",
+  "role": "Add-on",
+  "silhouetteClass": "addon_unwritten.revision_desk",
+  "visualDesign": {
+    "coreConcept": "Production add-on: +25% training speed at this Drafting Hall.",
+    "silhouetteHooks": [
+      "Production add-on: +25% training speed at this Drafting Hall."
+    ],
+    "materials": [
+      "Snap-on faction materials matching parent building"
+    ],
+    "teamColorZones": "OwnerPrimary outer trim; OwnerSecondary base band; OwnerAccent glowing core.",
+    "portraitFraming": "Tight architectural close-up of the Revision Desk add-on, matching its parent building's faction materials and glowing accent."
+  },
+  "model3d": {
+    "triangleBudget": 1100,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "AddonPBR",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "attachesTo": "unwritten.drafting_hall",
+    "loam": 50,
+    "lumen": 0,
+    "buildTicks": 160,
+    "maxHp": 300,
+    "productionSpeedBonusPercent": 25
+  }
+}

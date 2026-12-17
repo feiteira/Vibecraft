@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.chanter",
+  "slug": "chanter",
+  "race": "rorgh",
+  "displayName": "Chanter",
+  "role": "Ranged Hover-Platform",
+  "silhouetteClass": "unit_chanter",
+  "visualDesign": {
+    "coreConcept": "Graceful levitating **choral dais / hover-skiff** sculpted from fluted white ceramic petals around a recessed obsidian basin where a merged choir-turret floats — twin golden harmonic bells aimed forward above a shimmering golden repulsion-ring that glides smoothly over land and deep water (`+2 dmg / +1 vision over water`).",
+    "silhouetteHooks": [
+      "Sleek crescent-shaped hover-platform + central floating harmonic bell-cannon + luminous under-hull water-skimming halo."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Serene armored turret-cantor nestled between twin golden acoustic bells, stained-glass optics glowing warm gold as faint water-reflection caustics dance on porcelain casing."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "hover",
+    "radiusTiles": 0.32,
+    "mass": 2.5,
+    "supply": 2,
+    "loam": 125,
+    "lumen": 50,
+    "maxHp": 130,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.chorus_ward"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.64
+  },
+  "rosettaStone": false
+}

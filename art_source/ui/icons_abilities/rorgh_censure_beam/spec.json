@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "rorgh.censure_beam",
+  "slug": "rorgh_censure_beam",
+  "race": "rorgh",
+  "displayName": "Censure Beam",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Sear a visible enemy: -1 armor and damage over time for 4 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Censure Beam: Sear a visible enemy: -1 armor and damage over time for 4 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

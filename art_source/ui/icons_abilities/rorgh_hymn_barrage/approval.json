@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.hymn_barrage",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046434,
+      "sourceCandidate": "art_source/_staging/ability_icon/rorgh_hymn_barrage/icon_master/candidate_1.json",
+      "sha256": "b44a08ceb1b0b3f09bd13ce2f87693932c7947f1bb99c6b84332eca49631f308"
+    }
+  }
+}

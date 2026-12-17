@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.nexus_beacon",
+  "slug": "nexus_beacon",
+  "race": "rorgh",
+  "displayName": "Nexus Beacon",
+  "role": "tech",
+  "silhouetteClass": "building_nexus_beacon",
+  "visualDesign": {
+    "coreConcept": "Tall slender **suspended censer-lighthouse** with three concentric counter-rotating golden gimbal rings projecting wide warm golden harmonic resonance waves across nearby Relays.",
+    "silhouetteHooks": [
+      "Tall slender **suspended censer-lighthouse** with three concentric counter-rotating golden gimbal rings projecting wide warm golden harmonic resonance waves across nearby Relays."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Crisp focused close-up of triple rotating gilded filigree rings enveloping a radiant starlight censer core."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 100,
+    "lumen": 50,
+    "maxHp": 600,
+    "buildTicks": 400,
+    "vision": 9,
+    "radius": 0.95,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraAttackBonus": 0,
+    "auraArmorBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 8.0,
+    "requires": "rorgh.sanctum",
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.9,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

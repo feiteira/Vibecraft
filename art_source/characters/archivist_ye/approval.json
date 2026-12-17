@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.archivist_ye",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:04Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068371,
+      "sourceCandidate": "art_source/_staging/character/character_archivist_ye/portrait_master/candidate_1.json",
+      "sha256": "af3647a4ebab264c328b09a09cfbfb3f657e85d0c2f08febc63fd51fbcee3a84"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

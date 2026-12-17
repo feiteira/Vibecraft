@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "faction": "curator",
+  "displayName": "The Long Garden & The Curator",
+  "ethos": "Precursor / Neutral Language — ancient, quiet, astronomical, melancholic",
+  "license": "CC-BY-SA-4.0",
+  "palette": [
+    {
+      "name": "Basalt",
+      "hex": "#2A2F36",
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "name": "Patinated Astrolabe Bronze",
+      "hex": "#9C845B",
+      "roughness": 0.45,
+      "metallic": 0.75
+    },
+    {
+      "name": "Moonlit Alabaster",
+      "hex": "#D6DCE2",
+      "roughness": 0.5,
+      "metallic": 0.0
+    },
+    {
+      "name": "Starlight Lumen",
+      "hex": "#FFF2C2",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissive": true
+    },
+    {
+      "name": "Quiet Void",
+      "hex": "#090C12",
+      "roughness": 0.9,
+      "metallic": 0.0
+    }
+  ],
+  "lightingMood": "Quiet moonlit starlight framing dark weathered basalt and bronze astrolabe rings; melancholic ancient astronomical atmosphere."
+}

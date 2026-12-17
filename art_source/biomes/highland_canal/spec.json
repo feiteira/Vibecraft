@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "biome",
+  "gameId": "biome.highland_canal",
+  "slug": "highland_canal",
+  "race": "curator",
+  "displayName": "Highland Canal",
+  "role": "Map Biome",
+  "silhouetteClass": "biome_highland_canal",
+  "visualDesign": {
+    "coreConcept": "Cool alpine slate-grass plateaus, carved stone canal embankments, dressed cobblestone ramps; clear glacier-jade canal shallows and dark steel-blue deep reservoirs; sharp dark basalt vertical strata with bronze precursor drainage vents; crisp high-altitude sun.",
+    "silhouetteHooks": [
+      "Cool alpine slate-grass plateaus, carved stone canal embankments, dressed cobblestone ramps; clear glacier-jade canal shallows and dark steel-blue deep reservoirs; sharp dark basalt vertical strata with bronze precursor drainage vents; crisp high-altitude sun."
+    ],
+    "materials": [
+      "terrain/water PBR tiles"
+    ],
+    "teamColorZones": "biome ground textures",
+    "portraitFraming": "Cool alpine slate-grass plateaus, carved stone canal embankments, dressed cobblestone ramps; clear glacier-jade canal shallows and dark steel-blue deep reservoirs; sharp dark basalt vertical strata with bronze precursor drainage vents; crisp high-altitude sun."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

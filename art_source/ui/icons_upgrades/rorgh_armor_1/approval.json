@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.armor_1",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:51Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046204,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/rorgh_armor_1/icon_master/candidate_1.json",
+      "sha256": "a35ad754ed876a2a56187efbf8b8880a39a1f665dc7ed576d36be8caddf74ecc"
+    }
+  }
+}

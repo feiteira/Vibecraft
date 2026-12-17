@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.mammoth",
+  "slug": "mammoth",
+  "race": "choir",
+  "displayName": "Mammoth",
+  "role": "Massive Tank",
+  "silhouetteClass": "unit_mammoth",
+  "visualDesign": {
+    "coreConcept": "Colossal, awe-inspiring **ancient tusked forest-mammoth matriarch** bearing a living terraced canopy-howdah of twisted heartwood, moss-draped shields, and flowering coral spires upon its massive shoulders. Sweeping ivory tusks bound in protective bronze-vine rings; shaggy dark-bark coat dusted with glowing turquoise lichen (`Stampede`).",
+    "silhouetteHooks": [
+      "Largest ground silhouette in the game — unmistakable sweeping curved tusks, long trunk, and towering living-tree back saddle!"
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Monumental, soulful matriarch mammoth head framed close-up — wise deep eyes, weathered mossy brow, huge ivory tusks bound with glowing coral-wood rings, lush canopy crown rising above."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.55,
+    "mass": 9.0,
+    "supply": 5,
+    "loam": 250,
+    "lumen": 150,
+    "maxHp": 650,
+    "armor": 3,
+    "tags": [
+      "Armored",
+      "Biological",
+      "Massive"
+    ],
+    "abilities": [
+      "choir.stampede"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 1.1
+  },
+  "rosettaStone": false
+}

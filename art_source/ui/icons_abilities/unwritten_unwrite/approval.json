@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.unwrite",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045448,
+      "sourceCandidate": "art_source/_staging/ability_icon/unwritten_unwrite/icon_master/candidate_1.json",
+      "sha256": "d7c235f43da8ca840212c951b5bb8c019ec6570154461d067212a7a24a4c8692"
+    }
+  }
+}

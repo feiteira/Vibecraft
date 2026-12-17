@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "entity": "choir.blastcap_beetle",
+  "file": "art_source/units/choir/blastcap_beetle/3d/export.glb",
+  "spec": "art_source/units/choir/blastcap_beetle/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1789720,
+    "sha256": "47b527f3b2c7023c912da7bbd81aa2dc1f2b928e2418a4499de0657c8f741c8f",
+    "triangles": 1788,
+    "nodes": 78,
+    "nodeNames": [
+      "bl_antennaL",
+      "bl_antennaR",
+      "bl_body",
+      "bl_cheekL",
+      "bl_cheekR",
+      "bl_collar_moss",
+      "bl_elytra_edgeL",
+      "bl_elytra_edgeR",
+      "bl_elytra_seamL",
+      "bl_elytra_seamR",
+      "bl_elytraL",
+      "bl_elytraR",
+      "bl_emblem",
+      "bl_eyeL",
+      "bl_eyeR",
+      "bl_face_plate",
+      "bl_harness_primary",
+      "bl_harness_trim",
+      "bl_head",
+      "bl_pronotum",
+      "bl_pronotum_rim",
+      "bl_mote0",
+      "bl_mote1",
+      "bl_mote2",
+      "bl_mote3",
+      "bl_mote4",
+      "bl_mote5",
+      "bl_mote6",
+      "bl_patch0",
+      "bl_patch1",
+      "bl_patch2",
+      "bl_patch3",
+      "bl_patch4",
+      "bl_patch5",
+      "bl_patch6",
+      "bl_sac",
+      "bl_sac_collar",
+      "bl_sac_weave",
+      "Glow",
+      "bl_w_horn0",
+      "bl_w_horn1",
+      "bl_w_horn2",
+      "bl_w_mand0L",
+      "bl_w_mand0R",
+      "bl_w_mand1L",
+      "bl_w_mand1R",
+      "bl_w_sidehornL",
+      "bl_w_sidehornR",
+      "Muzzle",
+      "Weapon",
+      "Body",
+      "bl_legL_0_claw",
+      "bl_legL_0_fem",
+      "bl_legL_0_spur",
+      "bl_legL_0_tib",
+      "bl_legL_1_claw",
+      "bl_legL_1_fem",
+      "bl_legL_1_spur",
+      "bl_legL_1_tib",
+      "bl_legL_2_claw",
+      "bl_legL_2_fem",
+      "bl_legL_2_spur",
+      "bl_legL_2_tib",
+      "LegL",
+      "bl_legR_0_claw",
+      "bl_legR_0_fem",
+      "bl_legR_0_spur",
+      "bl_legR_0_tib",
+      "bl_legR_1_claw",
+      "bl_legR_1_fem",
+      "bl_legR_1_spur",
+      "bl_legR_1_tib",
+      "bl_legR_2_claw",
+      "bl_legR_2_fem",
+      "bl_legR_2_spur",
+      "bl_legR_2_tib",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 71,
+    "primitives": 71,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "BodyPBR",
+      "OwnerAccent",
+      "EmissiveAccent",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "EmissiveGlow"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1624876
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -0.8138,
+        -0.0197,
+        -0.7
+      ],
+      "max": [
+        0.8138,
+        2.215,
+        1.1508
+      ],
+      "size": [
+        1.6277,
+        2.2347,
+        1.8508
+      ],
+      "center": [
+        0.0,
+        1.0977,
+        0.2254
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1789720,
+    "nodes": 78,
+    "meshes": 71,
+    "materials": 6,
+    "triangles": 1788,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.8138,
+        -0.0197,
+        -0.7
+      ],
+      "max": [
+        0.8138,
+        2.215,
+        1.1508
+      ],
+      "size": [
+        1.6277,
+        2.2347,
+        1.8508
+      ],
+      "center": [
+        0.0,
+        1.0977,
+        0.2254
+      ]
+    },
+    "sha256": "47b527f3b2c7023c912da7bbd81aa2dc1f2b928e2418a4499de0657c8f741c8f"
+  }
+}

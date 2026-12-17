@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.herald_orb",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "pending",
+      "model": null,
+      "inputReferences": [],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

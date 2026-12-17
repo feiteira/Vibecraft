@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.willbearer",
+  "slug": "willbearer",
+  "race": "rorgh",
+  "displayName": "Willbearer",
+  "role": "Melee Shield-Bearer",
+  "silhouetteClass": "unit_willbearer",
+  "visualDesign": {
+    "coreConcept": "Noble frontline paladin-shell in sculpted multi-layered bone-white ceramic plate shaped like stylized folded choir-vestments, crowned with a floating golden crescent halo behind a tall lancet-shaped obsidian visor. Bears a wide curved **translucent stained-glass energy tower-shield** on the left arm and a golden **tuning-fork resonant blade** in the right.",
+    "silhouetteHooks": [
+      "Broad luminous curved energy shield + tall mitre-like porcelain helm + hovering dorsal gold halo ring."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: Stained-glass shield core & shoulder mantle (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (dorsal halo), `Muzzle` (blade), `Glow`."
+    ],
+    "teamColorZones": "Stained-glass shield core & shoulder mantle (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (dorsal halo), `Muzzle` (blade), `Glow`.",
+    "portraitFraming": "Dignified ceramic paladin helm with glowing golden choral vertical rune across obsidian glass, radiant halo arc framing the crown, translucent warm shield edge catching foreground light."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.26,
+    "mass": 1.8,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 220,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.52
+  },
+  "rosettaStone": true
+}

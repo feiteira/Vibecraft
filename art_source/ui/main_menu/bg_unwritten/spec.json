@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "keyart",
+  "gameId": "ui.main_menu.bg_unwritten",
+  "slug": "bg_unwritten",
+  "race": "unwritten",
+  "displayName": "Unwritten",
+  "role": "Main Menu Key Art (16:9, 1920x1080)",
+  "visualDesign": {
+    "coreConcept": "Half-drawn soaring ivory Cathedral emerging out of glowing cyan architectural blueprint lines and floating vermilion proof-marks at the edge of the starry Margin; left third dark/quiet.",
+    "silhouetteHooks": [
+      "16:9 panoramic key art with dark quiet left third"
+    ],
+    "portraitFraming": "Half-drawn soaring ivory Cathedral emerging out of glowing cyan architectural blueprint lines and floating vermilion proof-marks at the edge of the starry Margin; left third dark/quiet."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9"
+  }
+}

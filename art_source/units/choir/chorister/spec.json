@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.chorister",
+  "slug": "chorister",
+  "race": "choir",
+  "displayName": "Chorister",
+  "role": "Brood Support / Seed Charge Cap",
+  "silhouetteClass": "unit_chorister",
+  "visualDesign": {
+    "coreConcept": "Dignified **tall crowned crane / corvid-heron songkeeper** standing upright on slender jointed legs, draped in an ornate living-petal mantle and carrying a suspended spiral coral resonance-chime around its long arched neck. Its songs amplify nearby Hearthroot/Brood Grove seed charges and project the protective `Brood Ward` aura.",
+    "silhouetteHooks": [
+      "Tall graceful avian S-neck silhouette + wide crown-feathers + glowing golden-emerald hanging song-chime."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Regal crowned crane-corvid head in crisp side-3/4 view, luminous turquoise throat feathers expanding mid-song, delicate coral chime catching warm canopy light."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.26,
+    "mass": 1.5,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 50,
+    "maxHp": 140,
+    "armor": 1,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": [
+      "choir.brood_ward"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.52
+  },
+  "rosettaStone": false
+}

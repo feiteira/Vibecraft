@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.skyherd",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:25Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068581,
+      "sourceCandidate": "art_source/_staging/portrait/choir_skyherd/portrait_master/candidate_1.json",
+      "sha256": "b094fd109e54579950d38f8f05ee7c1493def3920e9e0423d35dd400c0fd16fa"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/skyherd/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_skyherd/icon_master/candidate_1.json",
+      "sha256": "b74b34485578d2c016f1f4b5b9a9f8bf6c9609ff8d86e993f6c25be365a439e8"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 3168,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Skyherd: floating parasol jellyfish-manta biosphere with glowing canopy veins, drooping petals, manta wings, woven root-cradle with glowing pods, orbiting fireflies; 5k unit budget, 1024 race atlas.",
+      "sha256": "c05b14c428338fa34732af6f7ce5f9ca9214e800a6c29a41bd35f974bbbadec3"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 12562,
+      "jobId": "gen-vid-1797525809-06Sa9Ce0ECPNPuW5gYMm",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/skyherd/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:16Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_skyherd/headshot_video/candidate_1.json",
+      "sha256": "af0f17f72f6f3a978b177afcf49b986aea6d15dad4bb2c10ead75249aa361fc4",
+      "atlasSha256": "f80625097830a4a6a20eaba7056111e9ba3e43fd6bd112df02f1a8dbe4355a0a",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

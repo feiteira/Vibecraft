@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.draft_golem",
+  "slug": "draft_golem",
+  "race": "unwritten",
+  "displayName": "Draft Golem",
+  "role": "Heavy Pair",
+  "silhouetteClass": "unit_draft_golem",
+  "visualDesign": {
+    "coreConcept": "Hulking **half-sculpted colossal architectural mannequin** — massive blocky carved-ivory shoulders and crushing forearms literally held together across hollow negative-space joints by glowing cyan structural wireframe trusses and vermilion tension-pins! Every step echoes like heavy slate striking parchment (`Rewrite Slam`).",
+    "silhouetteHooks": [
+      "Huge broad-shouldered brute silhouette with unmistakably hollow glowing cyan wireframe chest & floating detached armor joints!"
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Monumental, half-chiseled ivory colossus head — one side solemn classical sculpture, the other exposed glowing cyan geometric wireframe ribs pinned with stark vermilion bolts."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.48,
+    "mass": 7.0,
+    "supply": 4,
+    "loam": 250,
+    "lumen": 150,
+    "maxHp": 420,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "unwritten.rewrite_slam"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.96
+  },
+  "rosettaStone": false
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "unwritten.rewrite_bolt",
+  "slug": "unwritten_rewrite_bolt",
+  "race": "unwritten",
+  "displayName": "Rewrite Bolt",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Deal 22 damage to a visible enemy within 5.5 tiles.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Rewrite Bolt: Deal 22 damage to a visible enemy within 5.5 tiles.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

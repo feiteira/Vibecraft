@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.radiance_spire",
+  "slug": "radiance_spire",
+  "race": "rorgh",
+  "displayName": "Radiance Spire",
+  "role": "production",
+  "silhouetteClass": "building_radiance_spire",
+  "visualDesign": {
+    "coreConcept": "Towering **cathedral pipe-organ bell-spire** composed of clustered ascending gilded resonant tubes encased in delicate white porcelain flying ribs and a hovering crown halo.",
+    "silhouetteHooks": [
+      "Towering **cathedral pipe-organ bell-spire** composed of clustered ascending gilded resonant tubes encased in delicate white porcelain flying ribs and a hovering crown halo."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Heroic upward portrait of gleaming ascending golden organ spires piercing warm cathedral haze beneath a levitating halo."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 200,
+    "lumen": 100,
+    "maxHp": 1000,
+    "buildTicks": 560,
+    "vision": 8,
+    "radius": 1.1,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 9.0,
+    "trains": [
+      "rorgh.hymn"
+    ],
+    "researches": [
+      "rorgh.radiance_doctrine"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

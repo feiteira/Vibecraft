@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "gameId": "destructible_rocks",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:20Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068835,
+      "sourceCandidate": "art_source/_staging/portrait/destructible_rocks/portrait_master/candidate_1.json",
+      "sha256": "93b4aebfd7b6569f8d07bedb830ec492611b84449d7a4fad5a0afcaaeebd9de7"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/props/destructible_rocks/2d/portrait_master.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    }
+  }
+}

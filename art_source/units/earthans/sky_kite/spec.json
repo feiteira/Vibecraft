@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.sky_kite",
+  "slug": "sky_kite",
+  "race": "earthans",
+  "displayName": "Sky Kite",
+  "role": "Air Control",
+  "silhouetteClass": "unit_sky_kite",
+  "visualDesign": {
+    "coreConcept": "Sleek high-speed interceptor craft modeled after a swallow-tailed imperial war kite — stretched tensioned silk-composite delta wings framed by articulated gold-and-lacquer struts, narrow needle-nosed porcelain fuselage housing a prone fighter pilot, twin wingtip repeater-bolt pods, and dual fluttering silk stabilizer tails that stream in flight.",
+    "silhouetteHooks": [
+      "Sharp swallow-tail crescent delta-wing silhouette (immediately distinct from the round Sky Lantern and massive Dragon Junk!)."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: Wing sail panels & twin tail streamers (`OwnerPrimary`); `WingL`, `WingR` (subtle bank/flex), `Muzzle` (twin wing pods), `Glow` (rear amber jet)."
+    ],
+    "teamColorZones": "Wing sail panels & twin tail streamers (`OwnerPrimary`); `WingL`, `WingR` (subtle bank/flex), `Muzzle` (twin wing pods), `Glow` (rear amber jet).",
+    "portraitFraming": "Razor-focused interceptor pilot in streamlined lacquer-red flight helmet with gold reflective visor and trailing silk scarf, windswept clouds and kite-wing struts behind."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.34,
+    "mass": 2.2,
+    "supply": 2,
+    "loam": 125,
+    "lumen": 75,
+    "maxHp": 140,
+    "armor": 1,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.68
+  },
+  "rosettaStone": false
+}

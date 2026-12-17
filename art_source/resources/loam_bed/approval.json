@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "loam_bed",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:21Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069451,
+      "sourceCandidate": "art_source/_staging/portrait/loam_bed/portrait_master/candidate_1.json",
+      "sha256": "f7fde769b6089b88dccdef4c5a19e65f8be0c9cb068b8a894619022122bab2f3"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/resources/loam_bed/2d/portrait_master.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1140,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T14:23:36Z",
+      "reviewerNotes": "Pilot vertical slice: reviewed Cycles preview sheet (terraced peat mound, basalt ring with jade glyph stone, jade shoots/ferns, orbiting emerald-gold motes); 1140 tris <=1400, two 1024 atlases.",
+      "sha256": "3596e868954681b63caafc1e39338b9eeefa4724d4ed662938e2b70ce151f521"
+    },
+    "portrait_depleted": {
+      "path": "2d/portrait_depleted.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [],
+      "approvedAt": null,
+      "reviewerNotes": "Depleted state portrait: quiet desaturated bare excavated soil basin with dormant mossy border stones."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5563,
+      "jobId": "gen-vid-1797525655-uV8DMZ6RIlz8HOfKB2D9",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/resources/loam_bed/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:41:29Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/loam_bed/headshot_video/candidate_1.json",
+      "sha256": "87ccd87b1f3b9c810585e0db4b59d59065b38ebe3eb6793698056f51f02e9a72",
+      "atlasSha256": "c329df51d27efc0a9826e5e8b747862b21af1016a5ebe7afb2a20d462518fcb3",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+### 1.2 `earthans.banner_guard` — Banner Guard *(Melee / Standard Anchor | Terrestrial | r=0.24 | 5,000 tris budget)*
+* **Visual Concept:** Frontline ceremonial shock-infantry clad in flared porcelain-white lamellar shoulder pauldrons, lacquer-red forearm vambraces, dark iron-ink greaves, and a face-framing ceramic kabuto/song-style open helm. Left arm locks an octagonal jade-inlaid buckler; right hand bears a towering **Standard Halberd** topped with a lotus-shaped gold finial and long vertical notched silk battle pennant.
+* **Silhouette Hook:** Tallest vertical profile of all infantry (`1.6×` height with Standard pole) + broad lamellar shoulders + octagonal shield.
+* **Turnaround Sheet Panels:** Front / Back (showing back-mounted Standard socket & lamellar spine) / Side Profile / Helmeted Bust / 35° Iso + Callout (Planted Standard with glowing lotus aura).
+* **Selection Portrait:** Resolute veteran soldier seen from a slight low angle, porcelain cheek-guards catching warm amber light, scarred jaw, flowing team-colored silk banner rising behind left shoulder.
+* **Ability & Rig Hooks:** `Rallying Cry` / planted Standard opens lotus finial with golden ground calligraphy ring; `LegL`, `LegR`, `Muzzle` (halberd), `Glow` (finial).

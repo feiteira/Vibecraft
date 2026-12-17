@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.cantor",
+  "slug": "cantor",
+  "race": "rorgh",
+  "displayName": "Cantor",
+  "role": "Caster / Welcome",
+  "silhouetteClass": "unit_cantor",
+  "visualDesign": {
+    "coreConcept": "Tall, stately robed **choir-conductor and diplomat of the Welcome** gliding inches above the ground in sweeping sculpted ceramic-and-plum liturgical vestments, arms outstretched in gentle invitation, crowned with an ornate **radiant multi-spoked golden halo sunburst** and three miniature floating incense thuribles orbiting its shoulders (`Welcome` mark!).",
+    "silhouetteHooks": [
+      "Tall robed silhouette + huge unmistakable radiant sunburst halo + three orbiting golden censer orbs."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Compassionate tilted ceramic mask with gentle curved golden filigree \"tears/chords\" across obsidian glass, vast glowing sunburst halo illuminating swirling warm incense behind."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.26,
+    "mass": 1.4,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 75,
+    "maxHp": 120,
+    "armor": 1,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.welcome"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.52
+  },
+  "rosettaStone": false
+}

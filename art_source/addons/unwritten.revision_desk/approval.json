@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.revision_desk",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:04Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067904,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_revision_desk/portrait_master/candidate_1.json",
+      "sha256": "288a0865e4f3903646661a08e0de54afd4cd303741e50da982cd22f32962ac51"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/addons/unwritten.revision_desk/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:13Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_revision_desk/icon_master/candidate_1.json",
+      "sha256": "fc6971c0ae5d1b0c8062096c59004794f517cb81369fbe745e619ad69a62c540"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    }
+  }
+}

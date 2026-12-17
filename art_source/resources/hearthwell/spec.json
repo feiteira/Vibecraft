@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "resource",
+  "gameId": "hearthwell",
+  "slug": "hearthwell",
+  "race": "curator",
+  "displayName": "Hearthwell",
+  "role": "Rare Resource Node (Lumen; requires Hearthtap)",
+  "silhouetteClass": "resource_hearthwell",
+  "visualDesign": {
+    "coreConcept": "Sunken circular Long Garden precursor basin carved from weathered dark basalt and inlaid with patinated bronze astrolabe arcs, filled with luminous swirling white-gold liquid starlight (Lumen) and ringed by gently levitating starlight droplets orbiting above the pool. Strictly soil-and-starlight aesthetic — NO sci-fi gas geysers or generic blue crystal spikes.",
+    "silhouetteHooks": [
+      "Carved stepped dark basalt rim with bronze astrolabe rings",
+      "Radiant swirling white-gold liquid starlight pool visible from 35-degree RTS camera",
+      "Levitating ring of luminous starlight droplets (SpinShards)"
+    ],
+    "materials": [
+      "Weathered dark precursor basalt (#2A2F36)",
+      "Patinated ancient bronze astrolabe inlays (#9C845B)",
+      "Swirling incandescent white-gold condensed starlight (#FFF2C2 / #FFD97D emissive)"
+    ],
+    "teamColorZones": "owner_primary: bronze astrolabe ring inlays; owner_secondary: basalt rim; owner_accent: starlight motes.",
+    "portraitFraming": "Mesmerizing close-up 3/4 view down into the carved dark-basalt and patinated-bronze Hearthwell basin brimming with luminous swirling white-gold liquid starlight, delicate floating golden light motes drifting upward into cool twilight shadow."
+  },
+  "model3d": {
+    "triangleBudget": 1600,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BasaltBronzePBR",
+      "LumenLiquidEmissive"
+    ],
+    "requiredNodes": [
+      "Root",
+      "SpinShards",
+      "GlowCore"
+    ],
+    "plannedClips": [
+      "idle_active",
+      "depleted"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

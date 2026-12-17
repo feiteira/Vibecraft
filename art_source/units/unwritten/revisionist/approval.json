@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.revisionist",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:39Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06887,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_revisionist/portrait_master/candidate_1.json",
+      "sha256": "bb1dc25bfa588df105580e250dc91850434c57e59e72dbca1b3f1dd53e8f5fee"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/revisionist/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:28Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046276,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_revisionist/icon_master/candidate_1.json",
+      "sha256": "3fa351bd7393795be353c2fb244ba57a119e15dba7b8c689993b8f507b0f1448"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2572,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Revisionist: four-legged caliper-legged drafting-table walker with hinged parchment baffles, luminous cyan blueprint sphere inside rotating cage rings, vermilion mortar and calibration needles; 5k unit budget, 1024 race atlas.",
+      "sha256": "3451e3c765136fdbd2660a44eac2cc3094ad2d85b5abc789a2b0824fb856bff8"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 7488,
+      "jobId": "gen-vid-1797526067-NzfEiHpahHXSMlSLZnFw",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/revisionist/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:48:23Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_revisionist/headshot_video/candidate_1.json",
+      "sha256": "91af251ac2becc169abba876cf63edaaf596fb02924ed6622e205c7014f2318f",
+      "atlasSha256": "ed591628ebb24ef4f59147fcb58108eacd3a47fe823cac2ba45dc7d2d444496a",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "entity": "rorgh.herald",
+  "file": "art_source/units/rorgh/herald/3d/export.glb",
+  "spec": "art_source/units/rorgh/herald/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1803288,
+    "sha256": "ea5ac6412e30380ad0bbd760994dc93ed3cbe0a24ec527de8cbcad779f991f57",
+    "triangles": 1676,
+    "nodes": 83,
+    "nodeNames": [
+      "BowlBasin",
+      "BowlRimGold",
+      "BowlTeamBand",
+      "CradleBowl",
+      "CradleFinial",
+      "CradleKnop",
+      "CradleSideClothL",
+      "CradleSideClothR",
+      "CradleStem",
+      "CradleStreamerB",
+      "CradleStreamerF",
+      "CradleStreamerFGem",
+      "CradleStreamerFTrim",
+      "DropCap0",
+      "DropCap1",
+      "DropCap2",
+      "DropCap3",
+      "DropChain0",
+      "DropChain1",
+      "DropChain2",
+      "DropChain3",
+      "DropGlow0",
+      "DropGlow1",
+      "DropGlow2",
+      "DropGlow3",
+      "OrbBandA",
+      "OrbBandB",
+      "OrbFacet0",
+      "OrbFacet1",
+      "OrbFacet2",
+      "OrbFacet3",
+      "OrbFacet4",
+      "OrbFacet5",
+      "ResonanceOrb",
+      "Glow",
+      "LotusPetalInner0",
+      "LotusPetalInner1",
+      "LotusPetalInner2",
+      "LotusPetalInner3",
+      "LotusPetalInner4",
+      "LotusPetalInner5",
+      "LotusPetalInner6",
+      "LotusPetalInner7",
+      "LotusPetalOuter0",
+      "LotusPetalOuter1",
+      "LotusPetalOuter2",
+      "LotusPetalOuter3",
+      "LotusPetalOuter4",
+      "LotusPetalOuter5",
+      "LotusPetalOuter6",
+      "LotusPetalOuter7",
+      "CrownGem",
+      "CrownHalo",
+      "CrownRay0",
+      "CrownRay1",
+      "CrownRay2",
+      "CrownRay3",
+      "OrbitBead0",
+      "OrbitBead1",
+      "OrbitBead2",
+      "OrbitBead3",
+      "OrbitBead4",
+      "OrbitBead5",
+      "OrbitRingEquator",
+      "OrbitRingTilt",
+      "Spin",
+      "FocusProng0",
+      "FocusProng1",
+      "FocusProng2",
+      "FocusProng3",
+      "FocusRing",
+      "Muzzle",
+      "Weapon",
+      "Body",
+      "PendulumBobL",
+      "PendulumChainL",
+      "PendulumGlowL",
+      "LegL",
+      "PendulumBobR",
+      "PendulumChainR",
+      "PendulumGlowR",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 75,
+    "primitives": 75,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "BodyPBR",
+      "OwnerSecondary",
+      "OwnerPrimary",
+      "OwnerAccent",
+      "EmissiveGlow",
+      "EmissiveAccent"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1631417
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 5,
+      "move": 6,
+      "attack": 6,
+      "cast": 5,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 5,
+      "move": 6,
+      "attack": 6,
+      "cast": 5,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -1.0026,
+        0.168,
+        -1.0026
+      ],
+      "max": [
+        1.0026,
+        2.2894,
+        1.0026
+      ],
+      "size": [
+        2.0053,
+        2.1214,
+        2.0053
+      ],
+      "center": [
+        -0.0,
+        1.2287,
+        0.0
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1803288,
+    "nodes": 83,
+    "meshes": 75,
+    "materials": 6,
+    "triangles": 1676,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -1.0026,
+        0.168,
+        -1.0026
+      ],
+      "max": [
+        1.0026,
+        2.2894,
+        1.0026
+      ],
+      "size": [
+        2.0053,
+        2.1214,
+        2.0053
+      ],
+      "center": [
+        -0.0,
+        1.2287,
+        0.0
+      ]
+    },
+    "sha256": "ea5ac6412e30380ad0bbd760994dc93ed3cbe0a24ec527de8cbcad779f991f57"
+  }
+}

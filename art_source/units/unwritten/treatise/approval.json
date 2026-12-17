@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.treatise",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:40Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068806,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_treatise/portrait_master/candidate_1.json",
+      "sha256": "73f212e5f053a215ec00fc4ad812b10777894dab04f33580aa52d125790c98c0"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/treatise/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:28Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046006,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_treatise/icon_master/candidate_1.json",
+      "sha256": "c708840e107c12de638e17a920acc936dfbd8271f136f987352649f5abc99a81"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 3180,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Treatise: cathedral-codex flagship with tower/rose window/scaffolding, tiered fanning page-bank wings, orbiting cyan astrolabe rings, hanging vermilion chapter ribbons, three suspended drafting cannons; 5k unit budget, 1024 race atlas.",
+      "sha256": "c5e786297393fefe458955a69c2fd80c792a0889a381859a624e685f21dbb7f4"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8027,
+      "jobId": "gen-vid-1797526062-enY9ADoauo0OyuecHV4i",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/treatise/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:48:18Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_treatise/headshot_video/candidate_1.json",
+      "sha256": "a5b3fe6fc3a48dff54ff83e0d77bb24692361789988be1cd7e3f1f849615b74c",
+      "atlasSha256": "acbe8803c64216b55c63f40c7f329e133bf4c8dd5b8ce505b10c34dce6764018",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

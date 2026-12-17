@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.skirmisher",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "approved",
+      "model": "google/gemini-3-pro-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:33:04Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone turnaround sheet.",
+      "costUsd": 0.140998,
+      "sourceCandidate": "art_source/_staging/turnaround/unwritten_skirmisher/turnaround_sheet/candidate_1.json",
+      "sha256": "3c7c14913169c4ff01b97b4b0dd4fd1281d91fe796b8916113dd2b545b195549"
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/skirmisher/2d/turnaround_sheet.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:34:14Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone selection portrait.",
+      "costUsd": 0.068881,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_skirmisher/portrait_master/candidate_1.json",
+      "sha256": "6ef4c45a72f89600b64066974b60d48994c7a9474e7c7c07cfc0833c81d7bc34"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/skirmisher/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:35:38Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone command-card icon.",
+      "costUsd": 0.046662,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_skirmisher/icon_master/candidate_1.json",
+      "sha256": "1fe9d8133579abc81e80dd2df965891be6b54184a791f87cc67ccd54f22c505e"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1788,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Skirmisher: folded-vellum marksman with origami shoulder mantle and cyan-edged cloak, cyan ghost outline behind head, split-rail cyan drafting-rule carbine, scroll case, ribbon tabs; 5k unit budget, 1024 race atlas.",
+      "sha256": "a27a0e0f375a2cb4a6ab6ecadce1b5bf05c055244b5cd5f26f281c844c06707b"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8058,
+      "jobId": "gen-vid-1797526065-hZO7L9qRDc6bbRgqPS4b",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/skirmisher/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:48:21Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_skirmisher/headshot_video/candidate_1.json",
+      "sha256": "e6a9d3a962ac83a81df5909151c66c237e43ac0dc8c40e5fb19628061890c374",
+      "atlasSha256": "f8c84dcd17370a4d21d6133221be04eb92f15681e95d8ea7ece76a257d988f73",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

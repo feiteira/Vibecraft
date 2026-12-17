@@ -1,0 +1,6 @@
+### 1.1 `earthans.artisan` — Artisan *(Worker | Terrestrial | r=0.22 | 5,000 tris budget)*
+* **Visual Concept:** Agile diaspora field-craftsman in a lacquered bamboo-weave wide conical sun-hat reinforced with gold sensor rims, lightweight porcelain chest vest over indigo-slate utility robes, carrying a multi-tool jade-tipped mattock and a woven collapsible Loam/Lumen背-basket (pannier) that visibly fills with glowing jade soil or amber starlight canisters.
+* **Silhouette Hook:** Wide conical hat + backpack pannier basket + angled mattock. *(During **Call the Banners / Militia**, the pannier drops and a folding lacquer buckler + short glaive unfold with an amber battle-seal glow.)*
+* **Turnaround Sheet Panels:** Neutral A-Pose Front / Back (showing pannier harness) / Left Profile / Bust Close-Up / 35° Iso + Callouts (Loam Mattock, Lumen Canister, Militia Shield).
+* **Selection Portrait:** Warm, earnest young technician smiling slightly beneath the wide lacquered conical hat's rim; brass caliper goggles pushed onto forehead; warm amber workshop glow reflecting off porcelain collar.
+* **Team-Color (`Owner*`) & Rig Hooks:** Hat ribbon & waist sash (`OwnerPrimary`), pannier trim (`OwnerSecondary`); nodes `LegL`, `LegR`, `Muzzle` (tool tip), `Glow` (carry pack).

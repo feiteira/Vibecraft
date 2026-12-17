@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.banner_guard",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "approved",
+      "model": "google/gemini-3-pro-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:33:02Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone turnaround sheet.",
+      "costUsd": 0.144064,
+      "sourceCandidate": "art_source/_staging/turnaround/earthans_banner_guard/turnaround_sheet/candidate_1.json",
+      "sha256": "ff6ed28b5e5317c1eb35d1e217ce7b9573122a43981a569df523922e7ef54db5"
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/banner_guard/2d/turnaround_sheet.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:34:13Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone selection portrait.",
+      "costUsd": 0.068809,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_banner_guard/portrait_master/candidate_1.json",
+      "sha256": "091994de9d9597a522e13a63751a6ce11f03b171ff7d3a35cd0ce6e18718593d"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/banner_guard/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:35:38Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone command-card icon.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/earthans_banner_guard/icon_master/candidate_1.json",
+      "sha256": "303b80c0d5393f35f1aeaa75758ba2e20968431c52156193b38ec3c480c927db"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 4612,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T14:57:04Z",
+      "reviewerNotes": "5k-budget rework: reviewed Cycles preview sheet; layered lamellar pauldrons/tassets, cuisses/greaves/toe caps, sculpted face/kabuto shikoro/crescent, layered jade buckler with studs, detailed halberd blade/lotus finial and wavy pennant; 4612 tris <=5000, 1024 atlas.",
+      "sha256": "97689f20bef0355338f0014b9530c19c86858b98fcbe22cd8abf8e564fa5ab17"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 12688,
+      "jobId": "gen-vid-1797525809-oUsddOtJWPpmrINEVYsd",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/banner_guard/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:17Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_banner_guard/headshot_video/candidate_1.json",
+      "sha256": "908ac7443361dacfbe53388f4dba95a427d46525a5afda21bce8efcf0ec3e9a6",
+      "atlasSha256": "352495119cf19466c50a38ba830756289c7c7680681bbbd2b962fb3dec840f7d",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

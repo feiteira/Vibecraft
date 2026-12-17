@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "openrouter": {
+      "env": ["OPENROUTER_API_KEY"],
+      "settings": {
+        "apiKey": "{file:./openrouter.key}"
+      }
+    }
+  }
+}

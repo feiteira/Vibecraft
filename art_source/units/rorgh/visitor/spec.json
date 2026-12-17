@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.visitor",
+  "slug": "visitor",
+  "race": "rorgh",
+  "displayName": "Visitor",
+  "role": "Detector / Scout",
+  "silhouetteClass": "unit_visitor",
+  "visualDesign": {
+    "coreConcept": "Ethereal floating **miniature seraph-eye / suspended golden reliquary sphere** — a polished dark obsidian sensor orb cradled inside two counter-rotating razor-thin white porcelain and gold filigree gimbal rings, trailing faint golden dust motes (`detector: true`).",
+    "silhouetteHooks": [
+      "Crisp small concentric orb-in-gyroscope silhouette (classic scout/observer legibility with unmistakable sacred-reliquary elegance)."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: Iris glow color & outer ring inlay (`OwnerPrimary`); `Spin` (outer gimbal), `SpinInner` (inner gimbal), `Glow`."
+    ],
+    "teamColorZones": "Iris glow color & outer ring inlay (`OwnerPrimary`); `Spin` (outer gimbal), `SpinInner` (inner gimbal), `Glow`.",
+    "portraitFraming": "Luminous faceted obsidian sensor eye pulsing with warm starlight constellation lines, surrounded by delicate rotating gold filigree rings against dark velvet sky."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.2,
+    "mass": 0.8,
+    "supply": 1,
+    "loam": 25,
+    "lumen": 75,
+    "maxHp": 80,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.4
+  },
+  "rosettaStone": false
+}

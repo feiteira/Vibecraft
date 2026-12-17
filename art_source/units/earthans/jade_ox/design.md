@@ -1,0 +1,6 @@
+### 1.7 `earthans.jade_ox` — Jade Ox *(Heavy Walker | Massive | Terrestrial | r=0.42 | 3,400 tris)*
+* **Visual Concept:** Towering quadruped/heavy bipedal armored siege-mech inspired by carved imperial guardian oxen and heavy field-crane walkers. Massive emerald-jade composite armor plates bolted over dark iron-ink hydraulic pistons, sweeping forward-curved gilded ceramic ox-horns mounted on an armored cockpit brow, and heavy twin seismic ram-fists / short-range shock hammers for close armored brawling.
+* **Silhouette Hook:** Broad hunched bull-like shoulders + unmistakable curved golden ox-horns + chunky glowing jade chest core + stomping pillar legs.
+* **Turnaround Sheet Panels:** Front / Back (vented hearth-furnace exhaust stacks) / Side / Head & Cockpit Bust / 35° Iso + Callout (Horned prow & Hydraulic Piston detail).
+* **Selection Portrait:** Veteran mech-pilot framed inside the dimly lit jade-glass cockpit slit, warm gold HUD calligraphy reflecting on face, massive curved ox-horn visible just outside the armored canopy.
+* **Team-Color & Rig Hooks:** Shoulder heraldic banners & horn-base lacquer collars (`OwnerPrimary`); `LegL`, `LegR`, `Glow` (chest hearth core), `Muzzle` (ram fists).

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.chancery",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:09Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068932,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_chancery/portrait_master/candidate_1.json",
+      "sha256": "f3e624c2ae2deb3bfe9926f159a3bb368229507e6310fb433be423aa1e478959"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/earthans/chancery/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:15Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046483,
+      "sourceCandidate": "art_source/_staging/icon/earthans_chancery/icon_master/candidate_1.json",
+      "sha256": "c63e9ed9199c0b063f12abd245ec7b4d55eff5ccf4845c82083f26ea25448dc9"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2196,
+      "textureResolution": 2048,
+      "validatedHooks": [
+        "Root",
+        "Spin",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T14:23:36Z",
+      "reviewerNotes": "Pilot vertical slice: reviewed Cycles preview sheet (two-tier vermilion pagoda, ivory plaster, stone/jade foundation, amber lantern braziers, golden Edict Mast and streaming Great Edict Banner); 2196 tris <=3000, 2048 atlas.",
+      "sha256": "baa7c36a2bb7baeaa092af20441892ae13d96a394b7b7b1b4dd86e155b57f80c"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 7709,
+      "jobId": "gen-vid-1797525616-y7hpoMEvQ2nHaMo0riLB",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/earthans/chancery/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:40:52Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_chancery/headshot_video/candidate_1.json",
+      "sha256": "21a831eb21d631c0615950e2889c58dffffa71f8ecb3aed0ea399a57406f60e9",
+      "atlasSha256": "771b5b7d1bab44b73dae3ce9c09fe4892511ee43aea9ec296bfb550a873757eb",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

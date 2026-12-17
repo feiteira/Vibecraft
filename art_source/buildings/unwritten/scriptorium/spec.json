@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.scriptorium",
+  "slug": "scriptorium",
+  "race": "unwritten",
+  "displayName": "Scriptorium",
+  "role": "headquarters",
+  "silhouetteClass": "building_scriptorium",
+  "visualDesign": {
+    "coreConcept": "Breathtaking **half-solid, half-wireframe stepped ivory pavilion** resting atop an oversized luminous cyan blueprint floorplan with crisp vermilion registration corners; a huge suspended **rotating golden-cyan architectural compass & quill-spire** hovers above its open roofless atrium.",
+    "silhouetteHooks": [
+      "Breathtaking **half-solid, half-wireframe stepped ivory pavilion** resting atop an oversized luminous cyan blueprint floorplan with crisp vermilion registration corners; a huge suspended **rotating golden-cyan architectural compass & quill-spire** hovers above its open roofless atrium."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Striking architectural portrait of layered ivory vellum walls emerging out of glowing cyan geometric wireframe lines beneath a suspended drafting compass."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "headquarters",
+    "loam": 400,
+    "lumen": 0,
+    "maxHp": 2000,
+    "buildTicks": 900,
+    "vision": 10,
+    "radius": 1.35,
+    "supplyProvided": 15,
+    "dropOff": true,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 6.0,
+    "trains": [
+      "unwritten.draughtsman"
+    ],
+    "researches": [
+      "unwritten.vision_1"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.7,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

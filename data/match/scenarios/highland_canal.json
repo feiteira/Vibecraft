@@ -1,0 +1,443 @@
+{
+  "id": "highland_canal",
+  "name": "Highland Canal",
+  "mapFile": "maps/highland_canal.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 54,
+    "waterRoutes": 1
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.5,
+        18.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        10.481,
+        5.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.519,
+        18.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.147,
+        7.346
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.853,
+        16.654
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.422,
+        8.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.578,
+        15.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.368,
+        9.596
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.632,
+        14.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.859,
+        10.571
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.141,
+        13.429
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.064,
+        5.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.936,
+        18.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.673,
+        6.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.327,
+        17.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.973,
+        7.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.027,
+        16.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.939,
+        8.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.061,
+        15.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        21.125,
+        4.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        18.875,
+        19.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.571,
+        20.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.429,
+        3.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.584,
+        20.673
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.416,
+        3.327
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.464,
+        20.973
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.536,
+        3.027
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        3.305,
+        20.939
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.695,
+        3.061
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        1.875,
+        20.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.125,
+        3.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.939,
+        2.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.061,
+        21.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.973,
+        3.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.027,
+        20.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.673,
+        4.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.327,
+        19.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.064,
+        5.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.936,
+        18.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        29.681,
+        0.875
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        10.319,
+        23.125
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "center": [
+        34.5,
+        18.5
+      ]
+    },
+    {
+      "center": [
+        19.0,
+        8.0
+      ]
+    },
+    {
+      "center": [
+        21.0,
+        16.0
+      ]
+    },
+    {
+      "center": [
+        4.0,
+        17.0
+      ]
+    },
+    {
+      "center": [
+        36.0,
+        7.0
+      ]
+    },
+    {
+      "center": [
+        26.0,
+        3.0
+      ]
+    },
+    {
+      "center": [
+        14.0,
+        21.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "canal_watch_0",
+      "position": [
+        11.0,
+        16.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "canal_watch_1",
+      "position": [
+        29.0,
+        8.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "canal_rock_0",
+      "position": [
+        16.0,
+        4.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "canal_rock_1",
+      "position": [
+        24.0,
+        19.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    }
+  ],
+  "elevationFile": "maps/highland_canal.elev.txt"
+}

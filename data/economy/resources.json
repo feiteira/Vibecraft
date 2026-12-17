@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "note": "Canonical shared economy definitions. POC roster costs use these resource ids. Supply is a shared logistics cap, not a spendable resource.",
+  "supply": {
+    "id": "supply",
+    "name": "Supply",
+    "cap": 200
+  },
+  "resources": [
+    {
+      "id": "loam",
+      "name": "Loam",
+      "role": "common",
+      "node": "Loam Bed",
+      "extractor": null,
+      "summary": "The Garden's living substrate. Funds workers, structures, basic units, production, and expansion."
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "role": "rare",
+      "node": "Hearthwell",
+      "extractor": "Hearthtap",
+      "summary": "Condensed starlight drawn from a Hearthwell. Funds advanced units, high-tier structures, upgrades, and signature powers."
+    }
+  ]
+}

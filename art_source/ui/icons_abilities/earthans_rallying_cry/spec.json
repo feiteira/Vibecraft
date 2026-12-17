@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "earthans.rallying_cry",
+  "slug": "earthans_rallying_cry",
+  "race": "earthans",
+  "displayName": "Rallying Cry",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Allied units within 3 tiles gain +2 attack, +1 armor, +1 vision and +15% speed for 8 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Rallying Cry: Allied units within 3 tiles gain +2 attack, +1 armor, +1 vision and +15% speed for 8 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

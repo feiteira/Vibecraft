@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.the_overchorus",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:06Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068721,
+      "sourceCandidate": "art_source/_staging/character/character_the_overchorus/portrait_master/candidate_1.json",
+      "sha256": "d8422686a958085afed4e582518e391357a005f4633581955c77cc2ce2a3c50d"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

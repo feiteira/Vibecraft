@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.jade_ox",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:30Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067909,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_jade_ox/portrait_master/candidate_1.json",
+      "sha256": "9a3171643b3c3cbd2aee3f555d65e0a98905f4a4454f3a7403e5cd4636f6937c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/jade_ox/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:24Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046444,
+      "sourceCandidate": "art_source/_staging/icon/earthans_jade_ox/icon_master/candidate_1.json",
+      "sha256": "0a7a7df3d1fb9c5ba2d019b646cdc2e2d22106b90de3cf88159b8d6d79da91cd"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2896,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Jade Ox: hunched guardian-ox walker with jade pauldrons and gold trim, armoured bull head with gilded ox-horns and nose ring, cockpit visor, jade chest core, pillar legs, twin jade ram-fists, furnace stacks and shoulder banners; 5k unit budget, 1024 race atlas.",
+      "sha256": "cf2c8f416d3d854e158761339b9f48fc7346ed7601eaa4272c5171131f67156f"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4599,
+      "jobId": "gen-vid-1797525880-hKfoA03Rv0gMH7tKogZk",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/jade_ox/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:16Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_jade_ox/headshot_video/candidate_1.json",
+      "sha256": "caabd126a9c9b01edce36f8847ac2c62639d28304ed4031b107c10e24e0a4439",
+      "atlasSha256": "db58f51d398e0ea1d1279965be7b80cd2892a233d37382ccae978a07e77e1168",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.forager",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:22Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068122,
+      "sourceCandidate": "art_source/_staging/portrait/choir_forager/portrait_master/candidate_1.json",
+      "sha256": "954af45237722f63e1ad727cc7b2bb8b468f8987138e629ec263d7a06fed0899"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/forager/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:20Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_forager/icon_master/candidate_1.json",
+      "sha256": "83b9df297c8f928b7b8826b1aa1a7cde09979c4331cd6e90a58482a5d72c8638"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1832,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:16Z",
+      "reviewerNotes": "Choir Forager worker: hunched badger-pangolin quadruped, ivory scutes, twin woven seed panniers, glowing mushroom crest, root-digging fork; 5k unit budget, 1024 race atlas.",
+      "sha256": "0b938eeff204eea6f2b5d09d7f185af7ad455e00d6d453367acb63a311307580"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4513,
+      "jobId": "gen-vid-1797525752-czfc6mzWLJwJnvUQ1bM3",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/forager/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:08Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_forager/headshot_video/candidate_1.json",
+      "sha256": "cfef9466c0563f7a229e98cf6dcc88e045973740cd7e75acf2e40867bd28ca67",
+      "atlasSha256": "2ed633001b2da493654ad9f0544ba137a27fdfdd01863423ca7c947f5ca86a59",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

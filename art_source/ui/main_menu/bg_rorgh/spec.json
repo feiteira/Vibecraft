@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "keyart",
+  "gameId": "ui.main_menu.bg_rorgh",
+  "slug": "bg_rorgh",
+  "race": "rorgh",
+  "displayName": "Rorgh",
+  "role": "Main Menu Key Art (16:9, 1920x1080)",
+  "visualDesign": {
+    "coreConcept": "Floating bone-white porcelain Reliquary spires and golden Procession rings suspended above mirrored obsidian water under warm cathedral starlight; left third dark/quiet.",
+    "silhouetteHooks": [
+      "16:9 panoramic key art with dark quiet left third"
+    ],
+    "portraitFraming": "Floating bone-white porcelain Reliquary spires and golden Procession rings suspended above mirrored obsidian water under warm cathedral starlight; left third dark/quiet."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9"
+  }
+}

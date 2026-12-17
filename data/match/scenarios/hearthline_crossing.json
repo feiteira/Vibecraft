@@ -1,0 +1,443 @@
+{
+  "id": "hearthline_crossing",
+  "name": "Hearthline Crossing",
+  "mapFile": "maps/hearthline_crossing.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 47,
+    "waterRoutes": 2
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        9.5,
+        16.0
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        42.5,
+        16.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        14.032,
+        13.887
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.968,
+        18.113
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.447,
+        15.275
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.553,
+        16.725
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.447,
+        16.725
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.553,
+        15.275
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.032,
+        18.113
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.968,
+        13.887
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        13.212,
+        19.712
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.788,
+        12.288
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.294,
+        2.723
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.706,
+        29.277
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.138,
+        3.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.862,
+        28.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.717,
+        4.523
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.283,
+        27.477
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.985,
+        5.651
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.015,
+        26.349
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        16.1,
+        1.895
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.9,
+        30.105
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.759,
+        26.368
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.241,
+        5.632
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.208,
+        27.389
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.792,
+        4.611
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.389,
+        28.208
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.611,
+        3.792
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.368,
+        28.759
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.632,
+        3.241
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        15.0,
+        29.25
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.0,
+        2.75
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.571,
+        19.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.429,
+        12.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.584,
+        19.673
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.416,
+        12.327
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.464,
+        19.973
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.536,
+        12.027
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.305,
+        19.939
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.695,
+        12.061
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        20.875,
+        19.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.125,
+        12.319
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        9.5,
+        16.0
+      ]
+    },
+    {
+      "center": [
+        42.5,
+        16.0
+      ]
+    },
+    {
+      "center": [
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "center": [
+        37.0,
+        26.0
+      ]
+    },
+    {
+      "center": [
+        15.0,
+        25.0
+      ]
+    },
+    {
+      "center": [
+        37.0,
+        7.0
+      ]
+    },
+    {
+      "center": [
+        23.0,
+        16.0
+      ]
+    },
+    {
+      "center": [
+        29.0,
+        16.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "crossing_watch_0",
+      "position": [
+        18.5,
+        16.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "crossing_watch_1",
+      "position": [
+        33.5,
+        16.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "crossing_rock_0",
+      "position": [
+        22.0,
+        25.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "crossing_rock_1",
+      "position": [
+        30.0,
+        6.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    }
+  ],
+  "elevationFile": "maps/hearthline_crossing.elev.txt"
+}

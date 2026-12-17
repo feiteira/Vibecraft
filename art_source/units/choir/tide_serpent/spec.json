@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.tide_serpent",
+  "slug": "tide_serpent",
+  "race": "choir",
+  "displayName": "Tide Serpent",
+  "role": "Aquatic Skirmisher",
+  "silhouetteClass": "unit_tide_serpent",
+  "visualDesign": {
+    "coreConcept": "Sinuous **bioluminescent sea-dragon / river-orca-eel** swimmer that lives exclusively in shallow and deep water. Sleek kelp-emerald and pearl-ivory scaled body with sweeping translucent fan-fins, coral-armored crest behind a streamlined dolphin-serpent snout, and glowing Understory lateral lines pulsing beneath the surface.",
+    "silhouetteHooks": [
+      "Undulating S-curved aquatic ribbon body + wide fanned pectoral & dorsal fins cutting cleanly above the waterline."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: Constant trailing wake foam + healing water shimmer (`4 HP/sec` in water); `Spin` / articulated sinuous spine wave, `Glow`, `Muzzle`."
+    ],
+    "teamColorZones": "Constant trailing wake foam + healing water shimmer (`4 HP/sec` in water); `Spin` / articulated sinuous spine wave, `Glow`, `Muzzle`.",
+    "portraitFraming": "Sleek aquatic serpent head breaking through shimmering teal water spray, glowing cyan-mint coral frills flared wide, keen ocean-intelligent eyes."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "aquatic",
+    "radiusTiles": 0.3,
+    "mass": 2.0,
+    "supply": 2,
+    "loam": 75,
+    "lumen": 25,
+    "maxHp": 120,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.6
+  },
+  "rosettaStone": false
+}

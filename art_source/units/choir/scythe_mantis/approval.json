@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.scythe_mantis",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:25Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068746,
+      "sourceCandidate": "art_source/_staging/portrait/choir_scythe_mantis/portrait_master/candidate_1.json",
+      "sha256": "68eb56efa3b94ee5066dff90aca87c553ab96ae17100ca334fc12af21f06ef19"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/scythe_mantis/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046489,
+      "sourceCandidate": "art_source/_staging/icon/choir_scythe_mantis/icon_master/candidate_1.json",
+      "sha256": "1cfabc0590577c8b41a94cd408685e4223149e60aa08c6a52780b024e5c74de1"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1824,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Scythe Mantis: tall stilt-legged mantis with folded leaf wings, triangular head, coral antennae, oversized twin curved scythes; 5k unit budget, 1024 race atlas.",
+      "sha256": "efe5e747bd07d7b59a5d003339a4b3edd9beaa313170b403884970e4ffdb51a6"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11094,
+      "jobId": "gen-vid-1797525751-x45l2z0cXc02XlV50JRt",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/scythe_mantis/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:07Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_scythe_mantis/headshot_video/candidate_1.json",
+      "sha256": "22613fe073964626768e69585f05b5b7fda7bd2f3b7f7127bd8e4d74c6e5d845",
+      "atlasSha256": "317af4a3d2483ea7b853d841ca288c8cc246cd3c0d2406f17ff40e07ea5400de",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

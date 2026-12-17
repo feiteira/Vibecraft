@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.hymn",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:33Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068663,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_hymn/portrait_master/candidate_1.json",
+      "sha256": "009307bbec3e6237af087dbd7927f9c7d85a9e9103d9b648123a43ab4993df39"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/hymn/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:25Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_hymn/icon_master/candidate_1.json",
+      "sha256": "05c84148f05c28044fc09c91af317f5e2d65782405bf39a4c609c88d5335add2"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2036,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Hymn: wide twin-pontoon porcelain catamaran with bridge arches, seven ascending golden organ barrels angled skyward, prow crests, plum valance, stabilizer ring and glow halo; 5k unit budget, 1024 race atlas.",
+      "sha256": "48cd94ad509aac393af64789388b39a6c2631187dccde400e64f9f50eea95100"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 10656,
+      "jobId": "gen-vid-1797525940-jqgkHb8irg0HF5mrFBGP",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/hymn/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:16Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_hymn/headshot_video/candidate_1.json",
+      "sha256": "1aea064e2a07b8f878be2a47903fd085f12da52616439b76dacfbe0ed5040471",
+      "atlasSha256": "940f5fbe7b30649fd4572d05520a679a35b7f84c29e8c9ef33b6e22cf57f8c28",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

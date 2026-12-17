@@ -1,0 +1,123 @@
+{
+  "id": "campaign_earthans_02",
+  "name": "Sanctuary Ridge",
+  "mapFile": "maps/campaign_earthans_02.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        4.5,
+        9.0
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        25.5,
+        4.5
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        25.5,
+        13.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        3.206,
+        4.17
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.794,
+        4.17
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        1.489,
+        4.699
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.67,
+        5.794
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.67,
+        3.206
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        21.199,
+        1.489
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.67,
+        14.794
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.67,
+        12.206
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        21.199,
+        16.511
+      ],
+      "amount": 1200
+    }
+  ],
+  "elevationFile": "maps/campaign_earthans_02.elev.txt",
+  "baseSites": [
+    {
+      "center": [
+        4.5,
+        9.0
+      ]
+    },
+    {
+      "center": [
+        25.5,
+        4.5
+      ]
+    },
+    {
+      "center": [
+        25.5,
+        13.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.palewing",
+  "slug": "palewing",
+  "race": "unwritten",
+  "displayName": "Palewing",
+  "role": "Air Fighter Pair",
+  "silhouetteClass": "unit_palewing",
+  "visualDesign": {
+    "coreConcept": "Razor-sharp **twin-blade folded vellum interceptor** — two offset, floating crescent parchment wing-blades suspended around a hollow cyan-lit graphite spine without physical struts, held in alignment purely by shimmering blueprint guide-lines (`Rewrite Bolt`).",
+    "silhouetteHooks": [
+      "Swept forward-canted floating crescent wing-blades with visible empty blueprint air-gap between wings and core."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Outer wing edge bands (`OwnerPrimary`); `WingL`, `WingR`, `Glow`, `Muzzle`."
+    ],
+    "teamColorZones": "Outer wing edge bands (`OwnerPrimary`); `WingL`, `WingR`, `Glow`, `Muzzle`.",
+    "portraitFraming": "Dynamic 3/4 nose-on close-up of twin cantilevered ivory-vellum wing-blades glowing bright cyan along their inner detached edges, sharp vermilion targeting chevrons flashing across the spine."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.32,
+    "mass": 2.2,
+    "supply": 2,
+    "loam": 150,
+    "lumen": 100,
+    "maxHp": 150,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "unwritten.rewrite_bolt"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.64
+  },
+  "rosettaStone": false
+}

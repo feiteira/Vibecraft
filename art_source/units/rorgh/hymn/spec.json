@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.hymn",
+  "slug": "hymn",
+  "race": "rorgh",
+  "displayName": "Hymn",
+  "role": "Long-Range Artillery",
+  "silhouetteClass": "unit_hymn",
+  "visualDesign": {
+    "coreConcept": "Grand levitating **pipe-organ siege catamaran** hovering effortlessly over land and deep water (`+2 dmg over water`). Twin elongated porcelain hull-pontoons flank a tiered row of **seven ascending golden acoustic organ-barrels** angled skyward, firing high-arcing harmonic starlight salvos (`Hymn Barrage`) that sing across the battlefield.",
+    "silhouetteHooks": [
+      "Wide catamaran twin-hull footprint + unmistakable ascending row of golden cathedral organ pipes jutting upward."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Majestic close-up of gleaming burnished-gold organ barrels lined in stepped symmetry beside white porcelain arches, warm harmonic starlight swelling from the central muzzle."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "hover",
+    "radiusTiles": 0.4,
+    "mass": 3.2,
+    "supply": 3,
+    "loam": 175,
+    "lumen": 125,
+    "maxHp": 160,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.hymn_barrage"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.8
+  },
+  "rosettaStone": false
+}

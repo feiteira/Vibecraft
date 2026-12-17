@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "rorgh.lattice_communion",
+  "slug": "rorgh_lattice_communion",
+  "race": "rorgh",
+  "displayName": "Lattice Communion",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Linked Rorgh units gain +1 armor and Lattice link radius expands by 1.5 tiles.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Lattice Communion: Linked Rorgh units gain +1 armor and Lattice link radius expands by 1.5 tiles.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

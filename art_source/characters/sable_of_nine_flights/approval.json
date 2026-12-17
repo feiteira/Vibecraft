@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.sable_of_nine_flights",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:04Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068726,
+      "sourceCandidate": "art_source/_staging/character/character_sable_of_nine_flights/portrait_master/candidate_1.json",
+      "sha256": "1bc807be3c95e4f3af768fad3833aedad4f06537bbc01118354c0a858feb6e51"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "unwritten.actualize",
+  "slug": "unwritten_actualize",
+  "race": "unwritten",
+  "displayName": "Actualize",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Spend 5 Insight to pin and reveal a visible enemy for 1.75 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Actualize: Spend 5 Insight to pin and reveal a visible enemy for 1.75 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

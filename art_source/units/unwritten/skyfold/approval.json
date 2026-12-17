@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.skyfold",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:39Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068903,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_skyfold/portrait_master/candidate_1.json",
+      "sha256": "9afe0d552b05ae5b93b937e526f11de4dc1c1eda429c8d2565faf777434c4eed"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/skyfold/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:28Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_skyfold/icon_master/candidate_1.json",
+      "sha256": "0ade9942106e16d64dbd38c82a0303bde1f00b44b2fca4329df5530f0139ac67"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1952,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Skyfold: origami crane-barge with wide layered folded wings, hollow cyan cargo cage with floating core, cyan grid pockets, tall folded crane neck/beak, folded tail fan, halo projection beams; 5k unit budget, 1024 race atlas.",
+      "sha256": "cec8c555019ce968aa42b5b1af53fdb9fdbe60ac0edd5e9d35509e7a497b77d1"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8658,
+      "jobId": "gen-vid-1797526067-KTyJ1MWOvOFerkEw1CiX",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/skyfold/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:48:22Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_skyfold/headshot_video/candidate_1.json",
+      "sha256": "5b730916f76520156f50ed3e589f900cce7a4520e58d29e65694b9162ab4c866",
+      "atlasSha256": "bd8a208ded2a0537cc02d78a092be431aa100a2986e010c380f2a13998768f22",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

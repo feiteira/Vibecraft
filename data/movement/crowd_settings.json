@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "hashCellSize": 2.0,
+  "collisionIterations": 4,
+  "pushStiffness": 0.9,
+  "collisionSlop": 0.001,
+  "waypointArrivalRadius": 0.4,
+  "holdArrivalRadius": 0.08,
+  "slotGap": 0.05,
+  "slotSearchStep": 0.25,
+  "slotSearchMaxRadius": 12.0,
+  "localAvoidance": true,
+  "avoidanceStrength": 0.85,
+  "avoidanceLookahead": 0.6
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.blastcap_burst",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:17Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045735,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_blastcap_burst/icon_master/candidate_1.json",
+      "sha256": "fca8447f916fe24cd6b0fddeb5812b4009f2bb1d6a09d49c245f9ddac981eab1"
+    }
+  }
+}

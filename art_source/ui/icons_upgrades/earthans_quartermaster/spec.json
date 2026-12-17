@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "earthans.quartermaster",
+  "slug": "earthans_quartermaster",
+  "race": "earthans",
+  "displayName": "Grand Quartermaster",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: all production buildings train 10% faster.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Grand Quartermaster: Upgrade: all production buildings train 10% faster.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

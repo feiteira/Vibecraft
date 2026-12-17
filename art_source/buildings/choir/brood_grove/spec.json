@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.brood_grove",
+  "slug": "brood_grove",
+  "race": "choir",
+  "displayName": "Brood Grove",
+  "role": "production",
+  "silhouetteClass": "building_brood_grove",
+  "visualDesign": {
+    "coreConcept": "Sheltered amphitheater of curved **ribbed coral-and-wood nesting cradles** encircling a warm mist-filled bioluminescent shallow nursery pool lined with glowing incubation seed-pods.",
+    "silhouetteHooks": [
+      "Sheltered amphitheater of curved **ribbed coral-and-wood nesting cradles** encircling a warm mist-filled bioluminescent shallow nursery pool lined with glowing incubation seed-pods."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Warm humid grove-eye view of mossy nested seed-cradles glowing softly beside a shimmering turquoise nursery pool."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 150,
+    "lumen": 0,
+    "maxHp": 1000,
+    "buildTicks": 480,
+    "vision": 8,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 4.0,
+    "trains": [
+      "choir.wolfpack",
+      "choir.quillback",
+      "choir.scythe_mantis",
+      "choir.tide_serpent",
+      "choir.skyherd",
+      "choir.spitter",
+      "choir.blastcap_beetle",
+      "choir.rootweaver"
+    ],
+    "researches": [
+      "choir.attack_1",
+      "choir.armor_1",
+      "choir.attack_2",
+      "choir.armor_2"
+    ],
+    "addons": [
+      "choir.molt_chamber"
+    ]
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

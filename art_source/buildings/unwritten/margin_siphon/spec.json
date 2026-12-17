@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.margin_siphon",
+  "slug": "margin_siphon",
+  "race": "unwritten",
+  "displayName": "Margin Siphon",
+  "role": "hearthtap",
+  "silhouetteClass": "building_margin_siphon",
+  "visualDesign": {
+    "coreConcept": "Precision **inverted fountain-nib & caliper tripod** straddling a Hearthwell — three graphite-and-ivory drafting legs suspend a glowing translucent inkwell siphon that draws golden starlight upward and refracts it into shimmering cyan-gold **Margin Ink**.",
+    "silhouetteHooks": [
+      "Precision **inverted fountain-nib & caliper tripod** straddling a Hearthwell — three graphite-and-ivory drafting legs suspend a glowing translucent inkwell siphon that draws golden starlight upward and refracts it into shimmering cyan-gold **Margin Ink**."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Dramatic close-up of an oversized sculpted ivory-and-graphite nib-siphon drawing swirling starlight into a luminous calibrated glass inkwell."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "hearthtap",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 500,
+    "buildTicks": 240,
+    "vision": 6,
+    "radius": 0.6,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 4.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

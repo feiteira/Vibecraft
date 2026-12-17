@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.acid_spit",
+  "slug": "choir_acid_spit",
+  "race": "choir",
+  "displayName": "Acid Spit",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Spit acid at a visible enemy: -1 armor and damage over time for 4 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Acid Spit: Spit acid at a visible enemy: -1 armor and damage over time for 4 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

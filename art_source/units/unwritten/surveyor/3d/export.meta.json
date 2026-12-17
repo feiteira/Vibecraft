@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "entity": "unwritten.surveyor",
+  "file": "art_source/units/unwritten/surveyor/3d/export.glb",
+  "spec": "art_source/units/unwritten/surveyor/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1851944,
+    "sha256": "acbd2a3e68f9ba2afdbb84667d3c1e51495951735812c0e2303b4d395ebe8ca3",
+    "triangles": 2176,
+    "nodes": 110,
+    "nodeNames": [
+      "Srv_EyeBall_1",
+      "Srv_EyeGlint_1",
+      "Srv_EyeIrisDark_1",
+      "Srv_EyeIrisGlow_1",
+      "Srv_EyeNode_1",
+      "Srv_EyeNode_2",
+      "Srv_EyeNode_3",
+      "Srv_EyeNode_4",
+      "Srv_EyePupil_1",
+      "Glow",
+      "Srv_RingCyan_1",
+      "Srv_RingEmblem_1",
+      "Srv_RingMain_1",
+      "Srv_RingQuadrant_1",
+      "Srv_RingQuadrant_2",
+      "Srv_RingQuadrant_3",
+      "Srv_RingQuadrant_4",
+      "Srv_RingRimBlock_1",
+      "Srv_RingRimBlock_2",
+      "Srv_RingRimBlock_3",
+      "Srv_RingRimBlock_4",
+      "Srv_RingTickMajor_1",
+      "Srv_RingTickMajor_2",
+      "Srv_RingTickMajor_3",
+      "Srv_RingTickMajor_4",
+      "Srv_RingTickMinor_1",
+      "Srv_RingTickMinor_2",
+      "Srv_RingTickMinor_3",
+      "Srv_RingTickMinor_4",
+      "Spin",
+      "Srv_InnerRingCyan_1",
+      "Srv_InnerRingGold_1",
+      "Srv_InnerTick_1",
+      "Srv_InnerTick_2",
+      "Srv_InnerTick_3",
+      "Srv_InnerTick_4",
+      "SpinInner",
+      "Srv_IcoEdge_1",
+      "Srv_IcoEdge_10",
+      "Srv_IcoEdge_11",
+      "Srv_IcoEdge_12",
+      "Srv_IcoEdge_13",
+      "Srv_IcoEdge_14",
+      "Srv_IcoEdge_15",
+      "Srv_IcoEdge_16",
+      "Srv_IcoEdge_17",
+      "Srv_IcoEdge_18",
+      "Srv_IcoEdge_19",
+      "Srv_IcoEdge_2",
+      "Srv_IcoEdge_20",
+      "Srv_IcoEdge_21",
+      "Srv_IcoEdge_22",
+      "Srv_IcoEdge_23",
+      "Srv_IcoEdge_24",
+      "Srv_IcoEdge_25",
+      "Srv_IcoEdge_26",
+      "Srv_IcoEdge_27",
+      "Srv_IcoEdge_28",
+      "Srv_IcoEdge_29",
+      "Srv_IcoEdge_3",
+      "Srv_IcoEdge_30",
+      "Srv_IcoEdge_4",
+      "Srv_IcoEdge_5",
+      "Srv_IcoEdge_6",
+      "Srv_IcoEdge_7",
+      "Srv_IcoEdge_8",
+      "Srv_IcoEdge_9",
+      "Srv_IcoNode_1",
+      "Srv_IcoNode_10",
+      "Srv_IcoNode_11",
+      "Srv_IcoNode_12",
+      "Srv_IcoNode_2",
+      "Srv_IcoNode_3",
+      "Srv_IcoNode_4",
+      "Srv_IcoNode_5",
+      "Srv_IcoNode_6",
+      "Srv_IcoNode_7",
+      "Srv_IcoNode_8",
+      "Srv_IcoNode_9",
+      "Srv_ScanBeam_1",
+      "Srv_ScanCross_1",
+      "Srv_ScanCross_2",
+      "Srv_ScanCross_3",
+      "Srv_ScanCross_4",
+      "Srv_ScanRingBottom_1",
+      "Srv_ScanRingInner_1",
+      "Srv_ScanRingTop_1",
+      "Srv_ScanStrut_1",
+      "Srv_ScanStrut_2",
+      "Srv_ScanStrut_3",
+      "Srv_ScanStrut_4",
+      "Muzzle",
+      "Srv_ScannerBarrel_1",
+      "Srv_ScannerGlowRing_1",
+      "Srv_ScannerLens_1",
+      "Weapon",
+      "Srv_Fin_1",
+      "Srv_FinBand_1",
+      "Srv_FinCrease_1",
+      "Srv_FinCyan_1",
+      "Srv_FinTip_1",
+      "WingL",
+      "Srv_Fin_2",
+      "Srv_FinBand_2",
+      "Srv_FinCrease_2",
+      "Srv_FinCyan_2",
+      "Srv_FinTip_2",
+      "WingR",
+      "Body",
+      "Root"
+    ],
+    "meshes": 101,
+    "primitives": 101,
+    "primitivesWithoutUv": 0,
+    "materials": 5,
+    "materialNames": [
+      "BodyPBR",
+      "EmissiveGlow",
+      "OwnerAccent",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1632326
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 7,
+      "move": 6,
+      "attack": 6,
+      "cast": 8,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 7,
+      "move": 6,
+      "attack": 6,
+      "cast": 8,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -1.38,
+        0.246,
+        -0.575
+      ],
+      "max": [
+        1.38,
+        2.4576,
+        0.575
+      ],
+      "size": [
+        2.76,
+        2.2116,
+        1.15
+      ],
+      "center": [
+        0.0,
+        1.3518,
+        0.0
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1851944,
+    "nodes": 110,
+    "meshes": 101,
+    "materials": 5,
+    "triangles": 2176,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -1.38,
+        0.246,
+        -0.575
+      ],
+      "max": [
+        1.38,
+        2.4576,
+        0.575
+      ],
+      "size": [
+        2.76,
+        2.2116,
+        1.15
+      ],
+      "center": [
+        0.0,
+        1.3518,
+        0.0
+      ]
+    },
+    "sha256": "acbd2a3e68f9ba2afdbb84667d3c1e51495951735812c0e2303b4d395ebe8ca3"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.shepherd",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:35Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067908,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_shepherd/portrait_master/candidate_1.json",
+      "sha256": "4aa3d37846238adad345c73ea628762a077fab23b926a7ea0094a92c851e2409"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/shepherd/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:26Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046006,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_shepherd/icon_master/candidate_1.json",
+      "sha256": "8796181bd5f30072557ba5e4630e0c9e0db950b98af548dab76b8b2b9cc5058a"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1952,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Shepherd: sanctuary-barge with twin curved porcelain cathedral wings framing a central vertical gold portal ring with violet glass veil and glow heart, tilted orbit rings and underside cradle; 5k unit budget, 1024 race atlas.",
+      "sha256": "d117c87d84b15ac67c4f6e1790679aefa72c306d0115cb28f244ab465127745b"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 10182,
+      "jobId": "gen-vid-1797525941-PmeBpWAOFxcl0Ns4P04z",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/shepherd/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:19Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_shepherd/headshot_video/candidate_1.json",
+      "sha256": "e4faba9c1d68553a7066cf9dbf84d7a36d8453aceb1a04b51f6845b7a069f10f",
+      "atlasSha256": "50b3e66528fd7f033875eb87ac680abeeee4c40b5964a6a70cc84beaac002aa5",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

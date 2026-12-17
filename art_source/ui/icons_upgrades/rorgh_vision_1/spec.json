@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "rorgh.vision_1",
+  "slug": "rorgh_vision_1",
+  "race": "rorgh",
+  "displayName": "Chorus Sight",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +2 vision.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Chorus Sight: Upgrade: +2 vision.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

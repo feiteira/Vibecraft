@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.mammoth",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:23Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.0688,
+      "sourceCandidate": "art_source/_staging/portrait/choir_mammoth/portrait_master/candidate_1.json",
+      "sha256": "66c0f98e85f7413d24ebe31f0dc027e4a45a7b7e0001f2a568c58b81195c2ffc"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/mammoth/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046408,
+      "sourceCandidate": "art_source/_staging/icon/choir_mammoth/icon_master/candidate_1.json",
+      "sha256": "14b77abf597a4fd34bdc92d11a393e35775772eec5a0349ba051a0f8d31bc5dd"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 3724,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:16Z",
+      "reviewerNotes": "Choir Mammoth: massive tusked forest mammoth, trunk, bark fan ears, terraced living-canopy howdah with rails, moss, coral spires and glow heart; 5k unit budget, 1024 race atlas.",
+      "sha256": "06b521fa4049e2099246b4363adae39c6ebef658833fbf96cb191d4e0570660d"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 6859,
+      "jobId": "gen-vid-1797525752-g4z0a0qQK7jAYVqwCzXb",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/mammoth/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:09Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_mammoth/headshot_video/candidate_1.json",
+      "sha256": "d2ac8b8d412511fcc56167ea88bee8d6fc27ff4d229f9dd0d2c20c347fd7ee34",
+      "atlasSha256": "d5e2f2c67d5d7b5515a79bfb80bb44cdb7222099ee42ce8c13a4d1ba6cf348c4",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

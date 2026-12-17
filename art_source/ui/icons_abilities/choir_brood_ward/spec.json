@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.brood_ward",
+  "slug": "choir_brood_ward",
+  "race": "choir",
+  "displayName": "Brood Ward",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Allied units within 3 tiles gain +1 armor, +1 vision and +15% speed for 7 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Brood Ward: Allied units within 3 tiles gain +1 armor, +1 vision and +15% speed for 7 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.censer",
+  "slug": "censer",
+  "race": "rorgh",
+  "displayName": "Censer",
+  "role": "Tall Beam Walker",
+  "silhouetteClass": "unit_censer",
+  "visualDesign": {
+    "coreConcept": "Towering, hauntingly graceful **tri-pedal stilt-walker** (Rorgh's Colossus-analogue) rising high above infantry on three ultra-slender articulated bone-ceramic legs, supporting an ornate tiered **suspended bell-tower swinging censer** whose central obsidian prism focuses a scorching golden-white `Censure Beam` downward.",
+    "silhouetteHooks": [
+      "Unmistakably tall, spindly stilt-legged spire towering over the army + ornate hanging lantern-censer bell torso."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Elevated view of the ornate porcelain bell-tower chassis, central obsidian focusing lens flaring warm white-gold inside gilded lancet louvers, clouds/sky behind emphasizing height."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.34,
+    "mass": 3.0,
+    "supply": 3,
+    "loam": 175,
+    "lumen": 125,
+    "maxHp": 240,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.censure_beam"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.68
+  },
+  "rosettaStone": false
+}

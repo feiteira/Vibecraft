@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "anchor",
+  "gameId": "anchor.earthans",
+  "slug": "anchor_earthans",
+  "race": "earthans",
+  "displayName": "Earthans Faction Style Anchor",
+  "role": "Faction Style & Material Anchor Board",
+  "silhouetteClass": "faction_style_anchor_board",
+  "visualDesign": {
+    "coreConcept": "Master style board and material callout sheet for Earthans — Silk-and-Ceramic Futurism (Register: Memory).",
+    "palette": [
+      {
+        "name": "Ceramic Porcelain White-Ivory",
+        "hex": "#EAE4D7",
+        "roughness": 0.32,
+        "metallic": 0.0
+      },
+      {
+        "name": "Imperial Lacquer Vermilion",
+        "hex": "#B83227",
+        "roughness": 0.24,
+        "metallic": 0.0
+      },
+      {
+        "name": "Deep Slate Iron-Ink",
+        "hex": "#242B35",
+        "roughness": 0.55,
+        "metallic": 0.2
+      },
+      {
+        "name": "Carved Celadon Jade",
+        "hex": "#4E8C75",
+        "roughness": 0.28,
+        "metallic": 0.0
+      },
+      {
+        "name": "Circuitry & Filigree Gold",
+        "hex": "#D9A74A",
+        "roughness": 0.28,
+        "metallic": 0.85
+      },
+      {
+        "name": "Emissive Lantern Glow",
+        "hex": "#FFB84D",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "emissive": true
+      }
+    ],
+    "lightingMood": "Warm amber lantern key light from front-left, cool slate-blue twilight rim light from behind; blurred lacquered bulkhead or field-camp backdrop.",
+    "promptPrefix": "Hand-painted stylized PBR mythic sci-fi RTS art, Earthans Silk-and-Ceramic Futurism: precision porcelain-white composite, glossy imperial lacquer vermilion, dark slate iron-ink, carved celadon jade, brushed gold circuitry, warm amber hearthfire lantern glow; swept pagoda cantilevers, octagonal pavilions, lamellar plates, tall Standards. NO generic western space marines, NO blue crystal shards or sci-fi cliches, NO StarCraft/Blizzard shapes, NO text or watermarks."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1"
+  }
+}

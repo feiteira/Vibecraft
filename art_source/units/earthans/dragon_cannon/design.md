@@ -1,0 +1,6 @@
+### 1.5 `earthans.dragon_cannon` — Dragon Cannon *(Siege | Terrestrial | r=0.45 | 2,800 tris)*
+* **Visual Concept:** Monumental tracked-and-legged porcelain siege battery shaped like a stylized coiled ceremonial dragon crouched on heavy folding bronze hydraulic recoil spades. Its massive tapered jade-and-lacquer barrel is ringed with gold accelerator coils and crowned with sculpted porcelain dragon horns; when using **`Brace`**, four armored jade-inlaid stabilization spades slam down into the earth and outer barrel plates flare open.
+* **Silhouette Hook:** Huge long cannon barrel dominating top-down footprint + horned muzzle shroud + heavy folding stabilizer legs.
+* **Turnaround Sheet Panels:** Front / Back (breech loader & ammo drum) / Side (standard vs. Braced stance!) / Dragon-Muzzle Close-Up / 35° Iso.
+* **Selection Portrait:** Stoic artillery commander wearing heavy ceramic acoustic ear-guards inside the cannon's open armored cupola, amber targeting telemetry glowing across the lens visor, massive dragon-barrel silhouette behind.
+* **Ability & Rig Hooks:** `Brace` lowers chassis and opens stabilizer legs + golden defensive ring; `Muzzle` (heavy recoil slide), `Glow` (coil rings).

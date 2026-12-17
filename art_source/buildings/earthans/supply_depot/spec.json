@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.supply_depot",
+  "slug": "supply_depot",
+  "race": "earthans",
+  "displayName": "Supply Depot",
+  "role": "supply",
+  "silhouetteClass": "building_supply_depot",
+  "visualDesign": {
+    "coreConcept": "Sturdy octagonal porcelain-and-teak granary vault with a recessed bronze-banded dome roof, stacked jade Loam amphorae around its base veranda, and a small rotating weather-lantern finial on top.",
+    "silhouetteHooks": [
+      "Sturdy octagonal porcelain-and-teak granary vault with a recessed bronze-banded dome roof, stacked jade Loam amphorae around its base veranda, and a small rotating weather-lantern finial on top."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Cozy close-up of the domed porcelain storehouse surrounded by glowing hearth-clay jars and hanging brass tally lanterns."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "supply",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 450,
+    "buildTicks": 240,
+    "vision": 7,
+    "radius": 0.6,
+    "supplyProvided": 8,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

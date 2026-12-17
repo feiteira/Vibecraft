@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.hearttree",
+  "slug": "hearttree",
+  "race": "choir",
+  "displayName": "Hearttree",
+  "role": "tech",
+  "silhouetteClass": "building_hearttree",
+  "visualDesign": {
+    "coreConcept": "Tall, sculptural **mycelial willow-spire** whose translucent crystal-sap trunk reveals a vivid pulsing neural-root lattice; hanging glowing vine-chimes shift color dramatically whenever the player triggers **Bloom / Mire / Ember Succession**!",
+    "silhouetteHooks": [
+      "Tall, sculptural **mycelial willow-spire** whose translucent crystal-sap trunk reveals a vivid pulsing neural-root lattice; hanging glowing vine-chimes shift color dramatically whenever the player triggers **Bloom / Mire / Ember Succession**!"
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Awe-inspiring upward view of a glowing crystalline heartwood tree laced with emerald Understory filaments and hanging luminous blossoms."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 150,
+    "lumen": 0,
+    "maxHp": 750,
+    "buildTicks": 420,
+    "vision": 8,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 7.0,
+    "requires": "choir.brood_grove",
+    "trains": [
+      "choir.chorister"
+    ],
+    "researches": [
+      "choir.pack_instincts",
+      "choir.brood_pulse",
+      "choir.succession_mastery"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

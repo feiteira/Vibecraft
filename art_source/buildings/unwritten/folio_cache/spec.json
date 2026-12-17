@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.folio_cache",
+  "slug": "folio_cache",
+  "race": "unwritten",
+  "displayName": "Folio Cache",
+  "role": "supply",
+  "silhouetteClass": "building_folio_cache",
+  "visualDesign": {
+    "coreConcept": "Sculptural **vertical stacked monolith of floating folded vellum folios** bound by glowing cyan blueprint corner-brackets that project crisp right-angle drafting lines outward to form the **Palimpsest Frame**!",
+    "silhouetteHooks": [
+      "Sculptural **vertical stacked monolith of floating folded vellum folios** bound by glowing cyan blueprint corner-brackets that project crisp right-angle drafting lines outward to form the **Palimpsest Frame**!"
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Clean graphic close-up of levitating ivory parchment volumes illuminated by crisp cyan blueprint border lines and a vermilion ribbon marker."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "supply",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 450,
+    "buildTicks": 240,
+    "vision": 7,
+    "radius": 0.6,
+    "supplyProvided": 8,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 6.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

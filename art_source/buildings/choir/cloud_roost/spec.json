@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.cloud_roost",
+  "slug": "cloud_roost",
+  "race": "choir",
+  "displayName": "Cloud Roost",
+  "role": "production",
+  "silhouetteClass": "building_cloud_roost",
+  "visualDesign": {
+    "coreConcept": "Towering **spiral cliff-aerie & woven treetop bough-tower** with cantilevered twig-and-coral roosting perches, fluttering woven wind-streamers, and a glowing nesting crown high above the ground.",
+    "silhouetteHooks": [
+      "Towering **spiral cliff-aerie & woven treetop bough-tower** with cantilevered twig-and-coral roosting perches, fluttering woven wind-streamers, and a glowing nesting crown high above the ground."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Sky-high portrait of mossy branching perches and woven coral nests suspended above drifting mist with glowing spore-lanterns."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 150,
+    "lumen": 50,
+    "maxHp": 950,
+    "buildTicks": 480,
+    "vision": 8,
+    "radius": 1.05,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 4.0,
+    "requires": "choir.hearttree",
+    "trains": [
+      "choir.skyherd",
+      "choir.storm_owl",
+      "choir.hornet_cloud"
+    ],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.1,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

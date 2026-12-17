@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.observatory",
+  "slug": "observatory",
+  "race": "unwritten",
+  "displayName": "Observatory",
+  "role": "tech",
+  "silhouetteClass": "building_observatory",
+  "visualDesign": {
+    "coreConcept": "Iconic **unfinished split-dome planetarium** — left hemisphere solid carved ivory stone, right hemisphere glowing open cyan meridian wireframe — housing a giant rotating brass-and-cyan drafting-eye telescope scanning the horizon.",
+    "silhouetteHooks": [
+      "Iconic **unfinished split-dome planetarium** — left hemisphere solid carved ivory stone, right hemisphere glowing open cyan meridian wireframe — housing a giant rotating brass-and-cyan drafting-eye telescope scanning the horizon."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Atmospheric view of the split half-solid/half-blueprint observatory dome framing a glowing cyan surveying lens against a dark Margin sky."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 150,
+    "lumen": 50,
+    "maxHp": 750,
+    "buildTicks": 440,
+    "vision": 9,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 5.0,
+    "requires": "unwritten.drafting_hall",
+    "trains": [],
+    "researches": [
+      "unwritten.insight_architecture",
+      "unwritten.deep_script",
+      "unwritten.frame_anchors"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

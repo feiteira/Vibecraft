@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "biome",
+  "gameId": "biome.glass_flats",
+  "slug": "glass_flats",
+  "race": "curator",
+  "displayName": "Glass Flats",
+  "role": "Map Biome",
+  "silhouetteClass": "biome_glass_flats",
+  "visualDesign": {
+    "coreConcept": "Pale wind-swept salt-slate and subtly reflective vitrified glass dust, faint precursor grid scars; silvery-cyan mirror shallows and deep midnight-indigo basins; fractured obsidian-glass ridges; cool ethereal silver-gold twilight lighting.",
+    "silhouetteHooks": [
+      "Pale wind-swept salt-slate and subtly reflective vitrified glass dust, faint precursor grid scars; silvery-cyan mirror shallows and deep midnight-indigo basins; fractured obsidian-glass ridges; cool ethereal silver-gold twilight lighting."
+    ],
+    "materials": [
+      "terrain/water PBR tiles"
+    ],
+    "teamColorZones": "biome ground textures",
+    "portraitFraming": "Pale wind-swept salt-slate and subtly reflective vitrified glass dust, faint precursor grid scars; silvery-cyan mirror shallows and deep midnight-indigo basins; fractured obsidian-glass ridges; cool ethereal silver-gold twilight lighting."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

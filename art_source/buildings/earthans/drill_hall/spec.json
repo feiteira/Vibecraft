@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.drill_hall",
+  "slug": "drill_hall",
+  "race": "earthans",
+  "displayName": "Drill Hall",
+  "role": "production",
+  "silhouetteClass": "building_drill_hall",
+  "visualDesign": {
+    "coreConcept": "Long fortified barracks pavilion with wide double sliding lacquer gates opening onto a cobbled muster courtyard, rack of ceremonial halberds along the facade, and **4 folding bronze crane-jacks** at the corners (visually telegraphing `Decamp/Encamp` mobility!). Right-side socket cleanly mates with `Conscription Post` or `Drill Yard`.",
+    "silhouetteHooks": [
+      "Long fortified barracks pavilion with wide double sliding lacquer gates opening onto a cobbled muster courtyard, rack of ceremonial halberds along the facade, and **4 folding bronze crane-jacks** at the corners (visually telegraphing `Decamp/Encamp` mobility!). Right-side socket cleanly mates with `Conscription Post` or `Drill Yard`."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Warm courtyard-level view looking through open lacquered barracks gates into glowing armor racks and hanging silk regimental banners."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 150,
+    "lumen": 0,
+    "maxHp": 1000,
+    "buildTicks": 480,
+    "vision": 8,
+    "radius": 1.0,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": true,
+    "trains": [
+      "earthans.banner_guard",
+      "earthans.repeater_crossbow",
+      "earthans.firecart",
+      "earthans.dragon_cannon",
+      "earthans.sky_lantern",
+      "earthans.jade_ox"
+    ],
+    "researches": [
+      "earthans.attack_1",
+      "earthans.armor_1",
+      "earthans.attack_2",
+      "earthans.armor_2"
+    ],
+    "addons": [
+      "earthans.conscription_post",
+      "earthans.drill_yard"
+    ]
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.0,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

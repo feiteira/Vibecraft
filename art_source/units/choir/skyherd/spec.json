@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.skyherd",
+  "slug": "skyherd",
+  "race": "choir",
+  "displayName": "Skyherd",
+  "role": "Supply / Scout / Detector / Transport",
+  "silhouetteClass": "unit_skyherd",
+  "visualDesign": {
+    "coreConcept": "Gentle, awe-inspiring **buoyant sky-jellyfish / flying manta-cetacean** living biosphere ship — a vast translucent ribbed pale-ivory gas-blossom canopy veined with glowing emerald mycelium, gracefully trailing delicate root-cradle hammocks underneath (`transportCapacity: 4`), escorted by tiny symbiotic scouting fireflies/corvids (`detector: true`).",
+    "silhouetteHooks": [
+      "Huge rounded glowing parasol/manta canopy + hanging woven root transport cradle underneath (immediately screams \"Choir Overlord + Sky-Whale transport\")."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: Canopy petal stripes & woven cradle ribbons (`OwnerPrimary`); `WingL`, `WingR` (slow rhythmic manta undulation), `Glow`, `Spin` (orbiting detector fireflies)."
+    ],
+    "teamColorZones": "Canopy petal stripes & woven cradle ribbons (`OwnerPrimary`); `WingL`, `WingR` (slow rhythmic manta undulation), `Glow`, `Spin` (orbiting detector fireflies).",
+    "portraitFraming": "Serene ancient whale-like sky-creature brow bathed in soft turquoise bioluminescence, floating pollen spores and tiny guardian songbirds drifting past its translucent crest."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.5,
+    "mass": 3.0,
+    "supply": 0,
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 150,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Biological"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 1.0
+  },
+  "rosettaStone": false
+}

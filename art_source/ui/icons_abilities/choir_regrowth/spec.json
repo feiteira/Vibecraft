@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.regrowth",
+  "slug": "choir_regrowth",
+  "race": "choir",
+  "displayName": "Regrowth",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Heal a friendly unit for 25 HP.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Regrowth: Heal a friendly unit for 25 HP.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "entity": "choir.wolfpack",
+  "file": "art_source/units/choir/wolfpack/3d/export.glb",
+  "spec": "art_source/units/choir/wolfpack/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1808472,
+    "sha256": "d8d7c10690088016e1c40a1629520fc553fae6106cf1f1b2b7161d7a4592d442",
+    "triangles": 1860,
+    "nodes": 92,
+    "nodeNames": [
+      "wp_chime_bell",
+      "wp_chime_cap",
+      "wp_chime_cord",
+      "wp_chime_dropL",
+      "wp_chime_dropR",
+      "wp_chime_rodL",
+      "wp_chime_rodR",
+      "Glow",
+      "Muzzle",
+      "wp_w_fangL",
+      "wp_w_fangR",
+      "wp_w_jaw",
+      "wp_w_tongue",
+      "wp_w_toothL",
+      "wp_w_toothR",
+      "Weapon",
+      "wp_barrel",
+      "wp_belly",
+      "wp_browL",
+      "wp_browR",
+      "wp_cheekL",
+      "wp_cheekR",
+      "wp_chest",
+      "wp_collar",
+      "wp_collar_beadL",
+      "wp_collar_beadR",
+      "wp_collar_wrap",
+      "wp_earinL",
+      "wp_earinR",
+      "wp_earL",
+      "wp_earR",
+      "wp_emblem",
+      "wp_eyeL",
+      "wp_eyeR",
+      "wp_hackle0",
+      "wp_hackle1",
+      "wp_hackle2",
+      "wp_hackle3",
+      "wp_head",
+      "wp_hips",
+      "wp_mask",
+      "wp_neck",
+      "wp_nose",
+      "wp_saddle",
+      "wp_saddle_flap_tipL",
+      "wp_saddle_flap_tipR",
+      "wp_saddle_flapL",
+      "wp_saddle_flapR",
+      "wp_saddle_trim_b",
+      "wp_saddle_trim_f",
+      "wp_snout",
+      "wp_streak_fL",
+      "wp_streak_fR",
+      "wp_streak_hL",
+      "wp_streak_hR",
+      "wp_tail0",
+      "wp_tail1",
+      "wp_tail2",
+      "wp_tail3",
+      "wp_tailtip",
+      "wp_tuft_shL",
+      "wp_tuft_shR",
+      "Body",
+      "wp_legL_fbracer",
+      "wp_legL_fclaw-1",
+      "wp_legL_fclaw1",
+      "wp_legL_fl",
+      "wp_legL_fpaw",
+      "wp_legL_fshelf",
+      "wp_legL_fu",
+      "wp_legL_hclaw-1",
+      "wp_legL_hclaw1",
+      "wp_legL_hl",
+      "wp_legL_hmeta",
+      "wp_legL_hpaw",
+      "wp_legL_hu",
+      "LegL",
+      "wp_legR_fbracer",
+      "wp_legR_fclaw-1",
+      "wp_legR_fclaw1",
+      "wp_legR_fl",
+      "wp_legR_fpaw",
+      "wp_legR_fshelf",
+      "wp_legR_fu",
+      "wp_legR_hclaw-1",
+      "wp_legR_hclaw1",
+      "wp_legR_hl",
+      "wp_legR_hmeta",
+      "wp_legR_hpaw",
+      "wp_legR_hu",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 85,
+    "primitives": 85,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "EmissiveGlow",
+      "BodyPBR",
+      "OwnerAccent",
+      "EmissiveAccent",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1624876
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -0.395,
+        0.0,
+        -1.3658
+      ],
+      "max": [
+        0.395,
+        1.98,
+        1.0613
+      ],
+      "size": [
+        0.79,
+        1.98,
+        2.4271
+      ],
+      "center": [
+        0.0,
+        0.99,
+        -0.1522
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1808472,
+    "nodes": 92,
+    "meshes": 85,
+    "materials": 6,
+    "triangles": 1860,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.395,
+        0.0,
+        -1.3658
+      ],
+      "max": [
+        0.395,
+        1.98,
+        1.0613
+      ],
+      "size": [
+        0.79,
+        1.98,
+        2.4271
+      ],
+      "center": [
+        0.0,
+        0.99,
+        -0.1522
+      ]
+    },
+    "sha256": "d8d7c10690088016e1c40a1629520fc553fae6106cf1f1b2b7161d7a4592d442"
+  }
+}

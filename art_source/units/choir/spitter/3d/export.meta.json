@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "entity": "choir.spitter",
+  "file": "art_source/units/choir/spitter/3d/export.glb",
+  "spec": "art_source/units/choir/spitter/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1834240,
+    "sha256": "86415643106c59e8cdd6ef755adf9c7069f6291289545e31c2fecaad7ee6b92a",
+    "triangles": 2108,
+    "nodes": 98,
+    "nodeNames": [
+      "sp_sac_bubL",
+      "sp_sac_bubR",
+      "sp_sac_cheekL",
+      "sp_sac_cheekR",
+      "sp_sac_drip0",
+      "sp_sac_drip1",
+      "sp_sac_main",
+      "Glow",
+      "sp_bandolier",
+      "sp_bandolier_trim",
+      "sp_belly0",
+      "sp_belly1",
+      "sp_belly2",
+      "sp_belly3",
+      "sp_belly4",
+      "sp_browL",
+      "sp_browR",
+      "sp_cheek_leafL",
+      "sp_cheek_leafR",
+      "sp_coil",
+      "sp_coil_ridge",
+      "sp_crest0",
+      "sp_crest1",
+      "sp_crest_sideL",
+      "sp_crest_sideR",
+      "sp_dorsal0",
+      "sp_dorsal1",
+      "sp_dorsal2",
+      "sp_emblem",
+      "sp_eyeL",
+      "sp_eyeR",
+      "sp_frill_i0",
+      "sp_frill_i1",
+      "sp_frill_i2",
+      "sp_frill_i3",
+      "sp_frill_i4",
+      "sp_frill_o0",
+      "sp_frill_o1",
+      "sp_frill_o2",
+      "sp_frill_o3",
+      "sp_frill_o4",
+      "sp_frill_o5",
+      "sp_frill_o6",
+      "sp_frill_rib0",
+      "sp_frill_rib1",
+      "sp_frill_rib2",
+      "sp_frill_rib3",
+      "sp_frill_rib4",
+      "sp_head",
+      "sp_joint0",
+      "sp_joint1",
+      "sp_joint2",
+      "sp_joint3",
+      "sp_joint4",
+      "sp_joint5",
+      "sp_joint6",
+      "sp_pouch",
+      "sp_pouch_flap",
+      "sp_pupilL",
+      "sp_pupilR",
+      "sp_shoulder_leafL",
+      "sp_shoulder_leafR",
+      "sp_snout",
+      "sp_snout_stripe",
+      "sp_tail0",
+      "sp_tail1",
+      "sp_tail2",
+      "sp_tailtip",
+      "sp_torso0",
+      "sp_torso1",
+      "sp_torso2",
+      "sp_torso3",
+      "sp_torso4",
+      "sp_torso5",
+      "Muzzle",
+      "sp_w_acid",
+      "sp_w_ductL",
+      "sp_w_ductR",
+      "sp_w_fangL",
+      "sp_w_fangR",
+      "sp_w_jaw",
+      "Weapon",
+      "Body",
+      "sp_legL_foot",
+      "sp_legL_l",
+      "sp_legL_toe-1",
+      "sp_legL_toe0",
+      "sp_legL_toe1",
+      "sp_legL_u",
+      "LegL",
+      "sp_legR_foot",
+      "sp_legR_l",
+      "sp_legR_toe-1",
+      "sp_legR_toe0",
+      "sp_legR_toe1",
+      "sp_legR_u",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 91,
+    "primitives": 91,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "BodyPBR",
+      "EmissiveGlow",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent",
+      "EmissiveAccent"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1624876
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -0.76,
+        -0.0099,
+        -0.5276
+      ],
+      "max": [
+        0.76,
+        2.34,
+        0.815
+      ],
+      "size": [
+        1.52,
+        2.3499,
+        1.3426
+      ],
+      "center": [
+        0.0,
+        1.165,
+        0.1437
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1834240,
+    "nodes": 98,
+    "meshes": 91,
+    "materials": 6,
+    "triangles": 2108,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.76,
+        -0.0099,
+        -0.5276
+      ],
+      "max": [
+        0.76,
+        2.34,
+        0.815
+      ],
+      "size": [
+        1.52,
+        2.3499,
+        1.3426
+      ],
+      "center": [
+        0.0,
+        1.165,
+        0.1437
+      ]
+    },
+    "sha256": "86415643106c59e8cdd6ef755adf9c7069f6291289545e31c2fecaad7ee6b92a"
+  }
+}

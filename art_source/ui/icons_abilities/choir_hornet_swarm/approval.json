@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.hornet_swarm",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:18Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046107,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_hornet_swarm/icon_master/candidate_1.json",
+      "sha256": "0129c5bfd00445e7579e912ca333e0de52742657d577c0bbb58f7e05d35f1d3f"
+    }
+  }
+}

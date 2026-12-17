@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.the_curator",
+  "slug": "the_curator",
+  "race": "curator",
+  "displayName": "the Curator",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_the_curator",
+  "visualDesign": {
+    "coreConcept": "Ancient, sorrowful, archaic guardian AI of the Long Garden — a wound with a job description. A symmetrical weathered-basalt and moonlit-alabaster precursor astrolabe visage surrounded by slowly drifting patinated-bronze orbital rings representing the nine Hearthline worlds, with one cracked segment fading into the dark starless Quiet.",
+    "silhouetteHooks": [
+      "Ancient, sorrowful, archaic guardian AI of the Long Garden — a wound with a job description. A symmetrical weathered-basalt and moonlit-alabaster precursor astrolabe visage surrounded by slowly drifting patinated-bronze orbital rings representing the nine Hearthline worlds, with one cracked segment fading into the dark starless Quiet."
+    ],
+    "materials": [
+      "curator faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Ancient, sorrowful, archaic guardian AI of the Long Garden — a wound with a job description. A symmetrical weathered-basalt and moonlit-alabaster precursor astrolabe visage surrounded by slowly drifting patinated-bronze orbital rings representing the nine Hearthline worlds, with one cracked segment fading into the dark starless Quiet."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "the Curator"
+}

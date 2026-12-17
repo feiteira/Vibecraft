@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.storm_call",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:19Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046136,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_storm_call/icon_master/candidate_1.json",
+      "sha256": "1f6f41ab0d028bfa06d6d8b37d81ddd80c0a712568cb42daba02bd519f20b6a7"
+    }
+  }
+}

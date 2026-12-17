@@ -1,0 +1,77 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sim", "sim", "{A677CB82-3FF3-4FA9-836B-745A1E0461C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Sim", "sim\Vibecraft.Sim\Vibecraft.Sim.csproj", "{39E8E06A-0EE1-4462-895D-1F985B32F324}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F9E0E6B9-A2DD-45F0-BB78-5B5CA83D6595}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Sim.Tests", "tests\Vibecraft.Sim.Tests\Vibecraft.Sim.Tests.csproj", "{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ai", "ai", "{88D73FD0-7A01-4584-888E-1A4909FD47B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Ai", "ai\Vibecraft.Ai\Vibecraft.Ai.csproj", "{2A32763F-7655-420D-B14B-8A3976090924}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Ai.Runner", "ai\Vibecraft.Ai.Runner\Vibecraft.Ai.Runner.csproj", "{12FB38D6-3C47-46C4-A281-5A29542FED27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Ai.Tests", "tests\Vibecraft.Ai.Tests\Vibecraft.Ai.Tests.csproj", "{C183B8E9-C583-4025-91A6-DBAE5337DA46}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "client", "client", "{FFF9AF65-0BEF-4BA2-9ECB-983884A828B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.Client", "client\Vibecraft.Client\Vibecraft.Client.csproj", "{F945E92D-E9BC-4111-8709-16D05C18EDED}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{D3C9DA62-5756-4FEE-B3E4-28B1567F11AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vibecraft.DataValidator", "tools\Vibecraft.DataValidator\Vibecraft.DataValidator.csproj", "{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{39E8E06A-0EE1-4462-895D-1F985B32F324}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39E8E06A-0EE1-4462-895D-1F985B32F324}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39E8E06A-0EE1-4462-895D-1F985B32F324}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39E8E06A-0EE1-4462-895D-1F985B32F324}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A32763F-7655-420D-B14B-8A3976090924}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A32763F-7655-420D-B14B-8A3976090924}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A32763F-7655-420D-B14B-8A3976090924}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A32763F-7655-420D-B14B-8A3976090924}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12FB38D6-3C47-46C4-A281-5A29542FED27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12FB38D6-3C47-46C4-A281-5A29542FED27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12FB38D6-3C47-46C4-A281-5A29542FED27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12FB38D6-3C47-46C4-A281-5A29542FED27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C183B8E9-C583-4025-91A6-DBAE5337DA46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C183B8E9-C583-4025-91A6-DBAE5337DA46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C183B8E9-C583-4025-91A6-DBAE5337DA46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C183B8E9-C583-4025-91A6-DBAE5337DA46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F945E92D-E9BC-4111-8709-16D05C18EDED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F945E92D-E9BC-4111-8709-16D05C18EDED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F945E92D-E9BC-4111-8709-16D05C18EDED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F945E92D-E9BC-4111-8709-16D05C18EDED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{39E8E06A-0EE1-4462-895D-1F985B32F324} = {A677CB82-3FF3-4FA9-836B-745A1E0461C8}
+		{78238647-C01F-4B5A-A3D5-DBE4C4B11F7F} = {F9E0E6B9-A2DD-45F0-BB78-5B5CA83D6595}
+		{2A32763F-7655-420D-B14B-8A3976090924} = {88D73FD0-7A01-4584-888E-1A4909FD47B2}
+		{12FB38D6-3C47-46C4-A281-5A29542FED27} = {88D73FD0-7A01-4584-888E-1A4909FD47B2}
+		{C183B8E9-C583-4025-91A6-DBAE5337DA46} = {F9E0E6B9-A2DD-45F0-BB78-5B5CA83D6595}
+		{F945E92D-E9BC-4111-8709-16D05C18EDED} = {FFF9AF65-0BEF-4BA2-9ECB-983884A828B7}
+		{9003CDBB-88AC-4CFC-9F78-0F7E7EB55B44} = {D3C9DA62-5756-4FEE-B3E4-28B1567F11AF}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.herald",
+  "slug": "herald",
+  "race": "rorgh",
+  "displayName": "Herald",
+  "role": "Area-Denial Orb",
+  "silhouetteClass": "unit_herald",
+  "visualDesign": {
+    "coreConcept": "Sleek floating **choral pendulum-chariot** shaped like an inverted lotus-cup of white porcelain and black glass cradling a large hovering **pulsing stained-glass resonance sphere** (`Herald Orb`). As it glides over land or water, musical standing-wave ripples distort the air around its suspended orb.",
+    "silhouetteHooks": [
+      "Floating open cradle holding a huge bright central luminous pearl-orb — reads instantly as an area-denial energy caster."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Dramatic close-up of the floating porcelain cradle framing a swirling violet-and-gold stained-glass resonance sphere radiating concentric acoustic ripples."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "hover",
+    "radiusTiles": 0.32,
+    "mass": 2.4,
+    "supply": 2,
+    "loam": 125,
+    "lumen": 100,
+    "maxHp": 120,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.herald_orb"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.64
+  },
+  "rosettaStone": false
+}

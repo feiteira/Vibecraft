@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.surveyor",
+  "slug": "surveyor",
+  "race": "unwritten",
+  "displayName": "Surveyor",
+  "role": "Flying Detector / Insight Generator",
+  "silhouetteClass": "unit_surveyor",
+  "visualDesign": {
+    "coreConcept": "Floating **draftsman's polyhedron & hovering drafting-eye** — an articulated ivory-and-graphite icosahedral frame suspended inside a rotating cyan protractor ring, sweeping a subtle conical blueprint scanning grid across the ground below (`detector: true`, generates **Insight**).",
+    "silhouetteHooks": [
+      "Geometric floating polyhedron surrounded by a crisp glowing cyan protractor/compass ring with downward scanning laser cone."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Protractor quadrant accents (`OwnerPrimary`); `Spin`, `SpinInner`, `Glow`."
+    ],
+    "teamColorZones": "Protractor quadrant accents (`OwnerPrimary`); `Spin`, `SpinInner`, `Glow`.",
+    "portraitFraming": "Intricate graphite-and-ivory surveying lens encircled by glowing cyan degree markings and vermilion calibration ticks, crisp analytical light beams scanning outward."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.24,
+    "mass": 1.0,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 75,
+    "maxHp": 80,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.48
+  },
+  "rosettaStone": false
+}

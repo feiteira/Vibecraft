@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "ui.main_menu.bg_hearthline_default",
+  "artifacts": {
+    "key_art": {
+      "path": "key_art.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:01Z",
+      "reviewerNotes": "Approved Phase 1 main menu key art backdrop.",
+      "seed": null,
+      "costUsd": 0.068724,
+      "sourceCandidate": "art_source/_staging/keyart/ui_main_menu_bg_hearthline_default/key_art/candidate_1.json",
+      "sha256": "ed33716d6cb539d1028856c0f746e7fde198bfcc854eb6de9f64d07dbfb5c5a2"
+    }
+  }
+}

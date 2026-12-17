@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.spore_spire",
+  "slug": "spore_spire",
+  "race": "choir",
+  "displayName": "Spore Spire",
+  "role": "tech",
+  "silhouetteClass": "building_spore_spire",
+  "visualDesign": {
+    "coreConcept": "Slender **tiered mushroom-cap & coral-flute broadcast tower** releasing delicate vertical rings of bioluminescent spores into the air to sustain outer Living Canopy fields.",
+    "silhouetteHooks": [
+      "Slender **tiered mushroom-cap & coral-flute broadcast tower** releasing delicate vertical rings of bioluminescent spores into the air to sustain outer Living Canopy fields."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Stylized close-up of layered glowing shelf-fungi spiraling up a fluted coral spire emitting shimmering emerald spore halos."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 100,
+    "lumen": 50,
+    "maxHp": 560,
+    "buildTicks": 380,
+    "vision": 9,
+    "radius": 0.9,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraAttackBonus": 0,
+    "auraArmorBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 5.0,
+    "requires": "choir.hearttree",
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.8,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "keyart",
+  "gameId": "ui.main_menu.bg_earthans",
+  "slug": "bg_earthans",
+  "race": "earthans",
+  "displayName": "Earthans",
+  "role": "Main Menu Key Art (16:9, 1920x1080)",
+  "visualDesign": {
+    "coreConcept": "Sweeping porcelain-and-vermilion Dragon Junk fleet and terraced pagoda sky-docks floating above golden lantern clouds; left third dark/quiet for title/nav negative space.",
+    "silhouetteHooks": [
+      "16:9 panoramic key art with dark quiet left third"
+    ],
+    "portraitFraming": "Sweeping porcelain-and-vermilion Dragon Junk fleet and terraced pagoda sky-docks floating above golden lantern clouds; left third dark/quiet for title/nav negative space."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.attack_2",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:53Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.18124,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/unwritten_attack_2/icon_master/candidate_1.json",
+      "sha256": "120be0ac65336c051e62cbb31db386047ccc36d5ae3af3e795dffa0a04a1e327"
+    }
+  }
+}

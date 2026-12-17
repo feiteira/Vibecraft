@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.reliquary",
+  "slug": "reliquary",
+  "race": "rorgh",
+  "displayName": "Reliquary",
+  "role": "headquarters",
+  "silhouetteClass": "building_reliquary",
+  "visualDesign": {
+    "coreConcept": "Monumental **domed white-porcelain circular sanctuary** encircled by four sweeping curved flying-buttress petals and crowned by a large **floating golden harmonic astrolabe ring** slowly revolving above a black-glass central oculus.",
+    "silhouetteHooks": [
+      "Monumental **domed white-porcelain circular sanctuary** encircled by four sweeping curved flying-buttress petals and crowned by a large **floating golden harmonic astrolabe ring** slowly revolving above a black-glass central oculus."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Majestic architectural portrait of the gleaming white-porcelain dome, mirrored obsidian oculus, and hovering golden halo rings bathed in warm choral light."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "headquarters",
+    "loam": 400,
+    "lumen": 0,
+    "maxHp": 2000,
+    "buildTicks": 900,
+    "vision": 10,
+    "radius": 1.35,
+    "supplyProvided": 15,
+    "dropOff": true,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 8.0,
+    "trains": [
+      "rorgh.pilgrim"
+    ],
+    "researches": [
+      "rorgh.vision_1"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.7,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

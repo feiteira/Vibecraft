@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.the_first_voice",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:06Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.06875,
+      "sourceCandidate": "art_source/_staging/character/character_the_first_voice/portrait_master/candidate_1.json",
+      "sha256": "ff1ce4eddd56738c91309d005c10939633fad92a430ce2c5cabc708aa082dadb"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

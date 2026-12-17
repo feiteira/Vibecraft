@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "gameId": "ui.hud_skins.rorgh",
+  "artifacts": {
+    "chrome_kit": {
+      "path": "chrome_kit.png",
+      "status": "pending",
+      "reviewerNotes": "9-slice frame kit."
+    }
+  }
+}

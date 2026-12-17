@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.chancery",
+  "slug": "chancery",
+  "race": "earthans",
+  "displayName": "Chancery",
+  "role": "headquarters",
+  "silhouetteClass": "building_chancery",
+  "visualDesign": {
+    "coreConcept": "Grand octagonal two-tiered field-court pagoda anchored on a heavy stepped stone-and-jade foundation; central gilded **Edict Mast** flying a prominent color-coded **Great Edict Banner** (Mountain=Slate-Jade, River=Azure-Gold, Hearth=Warm Amber) visible across the map; four corner warm lantern braziers.",
+    "silhouetteHooks": [
+      "Grand octagonal two-tiered field-court pagoda anchored on a heavy stepped stone-and-jade foundation; central gilded **Edict Mast** flying a prominent color-coded **Great Edict Banner** (Mountain=Slate-Jade, River=Azure-Gold, Hearth=Warm Amber) visible across the map; four corner warm lantern braziers."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Dramatic low-angle view of the Chancery's swept vermilion pagoda roof and glowing amber court halls beneath the fluttering golden Edict banner against dusk clouds."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "headquarters",
+    "loam": 400,
+    "lumen": 0,
+    "maxHp": 2000,
+    "buildTicks": 900,
+    "vision": 10,
+    "radius": 1.35,
+    "supplyProvided": 15,
+    "dropOff": true,
+    "armor": 1,
+    "auraRadius": 6.0,
+    "auraArmorBonus": 1,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "Standards Aura",
+    "canDecamp": false,
+    "trains": [
+      "earthans.artisan"
+    ],
+    "researches": [
+      "earthans.vision_1",
+      "earthans.edict_mastery"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.7,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

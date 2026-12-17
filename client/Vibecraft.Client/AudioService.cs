@@ -1,0 +1,475 @@
+using Godot;
+
+namespace Vibecraft.Client;
+
+/// <summary>
+/// Original procedural audio for the POC client. All streams are synthesized at
+/// runtime so the project ships no third-party audio and stays lightweight.
+/// </summary>
+public partial class AudioService : Node
+{
+    private const int MixRate = 22050;
+    private readonly Dictionary<string, AudioStreamWav> _sfx = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, AudioStreamWav> _music = new(StringComparer.Ordinal);
+    private readonly string? _assetRoot;
+    private AudioStreamPlayer? _musicPlayer;
+    private AudioStreamPlayer? _ambientPlayer;
+
+    public AudioService(string? assetRoot = null)
+    {
+        _assetRoot = assetRoot;
+        BuildSfx(assetRoot);
+        var musicRoot = string.IsNullOrWhiteSpace(assetRoot)
+            ? null
+            : Path.Combine(assetRoot, "audio", "music");
+        var tracks = new (string Key, string File, bool Battle)[]
+        {
+            ("menu", "menu_theme", false),
+            ("battle", "battle_theme", true),
+            ("campaign", "campaign_theme", false),
+            ("victory", "victory_theme", false),
+            ("ambient", "ambient_hearthline", false),
+            ("ambient_ember", "ambient_ember", false),
+            ("ambient_margin", "ambient_margin", false)
+        };
+        foreach (var track in tracks)
+        {
+            var imported = musicRoot is null
+                ? null
+                : TryLoadWav(Path.Combine(musicRoot, track.File + ".wav"), loop: true);
+            if (imported is not null)
+            {
+                _music[track.Key] = imported;
+                ImportedMusicCount++;
+            }
+            else
+            {
+                _music[track.Key] = CreateStream(
+                    track.Battle ? SynthBattleLoop(8.0) : SynthMusicLoop(8.0),
+                    loop: true);
+            }
+        }
+    }
+
+    public int ImportedSfxCount { get; private set; }
+
+    public int ImportedMusicCount { get; private set; }
+
+    public override void _ExitTree()
+    {
+        foreach (var child in GetChildren())
+        {
+            if (child is AudioStreamPlayer player)
+            {
+                player.Stop();
+                player.Stream = null;
+            }
+        }
+
+        _musicPlayer = null;
+        _ambientPlayer = null;
+        _sfx.Clear();
+        _music.Clear();
+    }
+
+    public void StartMusic()
+    {
+        if (_musicPlayer is null)
+        {
+            _musicPlayer = new AudioStreamPlayer
+            {
+                Stream = _music["battle"],
+                VolumeDb = -21f,
+                Bus = "Master"
+            };
+            AddChild(_musicPlayer);
+            _musicPlayer.Play();
+        }
+
+        if (_ambientPlayer is null)
+        {
+            _ambientPlayer = new AudioStreamPlayer
+            {
+                Stream = _music["ambient"],
+                VolumeDb = -29f,
+                Bus = "Master"
+            };
+            AddChild(_ambientPlayer);
+            _ambientPlayer.Play();
+        }
+    }
+
+    public void PlayMusic(string mood)
+    {
+        if (_musicPlayer is null || !_music.TryGetValue(mood, out var stream))
+        {
+            return;
+        }
+
+        if (_musicPlayer.Stream == stream && _musicPlayer.Playing)
+        {
+            return;
+        }
+
+        _musicPlayer.Stream = stream;
+        _musicPlayer.Play();
+    }
+
+    public void PlayAmbient(string mood)
+    {
+        if (_ambientPlayer is null)
+        {
+            return;
+        }
+
+        if (!_music.TryGetValue(mood, out var stream))
+        {
+            stream = _music["ambient"];
+        }
+
+        if (_ambientPlayer.Stream == stream && _ambientPlayer.Playing)
+        {
+            return;
+        }
+
+        _ambientPlayer.Stream = stream;
+        _ambientPlayer.Play();
+    }
+
+    public void PlaySfx(string name)
+    {
+        if (!_sfx.TryGetValue(name, out var stream))
+        {
+            return;
+        }
+
+        var player = new AudioStreamPlayer
+        {
+            Stream = stream,
+            VolumeDb = -9f,
+            Bus = "Master"
+        };
+        AddChild(player);
+        player.Finished += player.QueueFree;
+        player.Play();
+    }
+
+    private void BuildSfx(string? assetRoot)
+    {
+        var sfxRoot = string.IsNullOrWhiteSpace(assetRoot)
+            ? null
+            : Path.Combine(assetRoot, "audio", "sfx");
+        void Add(string name, AudioStreamWav fallback)
+        {
+            var imported = sfxRoot is null ? null : TryLoadWav(Path.Combine(sfxRoot, name + ".wav"));
+            if (imported is not null)
+            {
+                _sfx[name] = imported;
+                ImportedSfxCount++;
+            }
+            else
+            {
+                _sfx[name] = fallback;
+            }
+        }
+
+        Add("click", CreateStream(Tone(0.055, 1180f, 880f, 0.34f, decay: 5f)));
+        Add("select", CreateStream(Tone(0.085, 640f, 1080f, 0.3f, decay: 4f)));
+        Add("confirm", CreateStream(Chime(0.18, 520f, 780f, 0.32f)));
+        Add("error", CreateStream(Buzz(0.16, 130f, 0.28f)));
+        Add("build", CreateStream(Thud(0.26, 150f, 65f, 0.42f)));
+        Add("research", CreateStream(Chime(0.28, 880f, 1320f, 0.28f)));
+        Add("trained", CreateStream(Chime(0.16, 620f, 930f, 0.26f)));
+        Add("standard", CreateStream(Horn(0.62, 196f, 294f, 0.36f)));
+        Add("ability", CreateStream(Shimmer(0.42, 420f, 1260f, 0.3f)));
+        Add("victory", CreateStream(Arpeggio(0.95, new[] { 392f, 523.25f, 659.25f, 783.99f }, 0.28f)));
+        Add("defeat", CreateStream(Arpeggio(0.95, new[] { 392f, 329.63f, 261.63f, 196f }, 0.28f)));
+        Add("alert", CreateStream(Tone(0.22, 740f, 560f, 0.34f, decay: 2.2f)));
+        Add("ping", CreateStream(Chime(0.24, 1040f, 1560f, 0.30f)));
+        Add("camera", CreateStream(Tone(0.12, 420f, 620f, 0.22f, decay: 4f)));
+        Add("order_move", CreateStream(Chime(0.10, 480f, 620f, 0.22f)));
+        Add("order_attack", CreateStream(Tone(0.12, 560f, 320f, 0.28f, decay: 3.5f)));
+        Add("gather", CreateStream(Thud(0.16, 110f, 70f, 0.28f)));
+        Add("under_attack", CreateStream(Horn(0.42, 330f, 440f, 0.30f)));
+        Add("upgrade", CreateStream(Arpeggio(0.50, new[] { 523.25f, 659.25f, 783.99f }, 0.24f)));
+        Add("dialog", CreateStream(Chime(0.14, 740f, 980f, 0.20f)));
+        Add("ui_open", CreateStream(Tone(0.10, 420f, 720f, 0.22f, decay: 3f)));
+        Add("ui_close", CreateStream(Tone(0.10, 720f, 420f, 0.22f, decay: 3f)));
+        Add("morph", CreateStream(Shimmer(0.36, 260f, 720f, 0.26f)));
+        Add("warp", CreateStream(Shimmer(0.50, 520f, 1660f, 0.30f)));
+        Add("revision", CreateStream(Shimmer(0.55, 980f, 380f, 0.26f)));
+        Add("emp", CreateStream(NoiseSweep(0.26, 180f, 62f, 0.34f)));
+    }
+
+    private static AudioStreamWav? TryLoadWav(string path, bool loop = false)
+    {
+        if (!File.Exists(path))
+        {
+            return null;
+        }
+
+        try
+        {
+            var stream = AudioStreamWav.LoadFromFile(path, new Godot.Collections.Dictionary());
+            if (stream is null)
+            {
+                return null;
+            }
+
+            if (loop)
+            {
+                stream.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+                stream.LoopBegin = 0;
+                var bytesPerFrame = 2 * (stream.Stereo ? 2 : 1);
+                stream.LoopEnd = Math.Max(1, stream.Data.Length / bytesPerFrame);
+            }
+
+            return stream;
+        }
+        catch (Exception exception)
+        {
+            GD.PushWarning($"Could not load imported audio '{path}': {exception.Message}");
+            return null;
+        }
+    }
+
+    private static float[] Tone(
+        double seconds,
+        float startHz,
+        float endHz,
+        float amplitude,
+        float decay)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var hz = startHz + (endHz - startHz) * (float)progress;
+            var envelope = MathF.Min(1f, (float)t / 0.006f) * MathF.Exp(-decay * (float)progress);
+            samples[i] = MathF.Sin(MathF.Tau * hz * (float)t) * envelope * amplitude;
+        }
+
+        return samples;
+    }
+
+    private static float[] Chime(double seconds, float firstHz, float secondHz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var envelope = MathF.Min(1f, (float)t / 0.005f) * MathF.Exp(-3.8f * (float)progress);
+            var wave = MathF.Sin(MathF.Tau * firstHz * (float)t) * 0.62f +
+                       MathF.Sin(MathF.Tau * secondHz * (float)t) * 0.38f;
+            samples[i] = wave * envelope * amplitude;
+        }
+
+        return samples;
+    }
+
+    private static float[] Buzz(double seconds, float hz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var envelope = MathF.Min(1f, (float)t / 0.004f) * (1f - (float)progress);
+            var square = MathF.Sin(MathF.Tau * hz * (float)t) +
+                         MathF.Sin(MathF.Tau * hz * 1.5f * (float)t) * 0.4f;
+            samples[i] = square * envelope * amplitude * 0.65f;
+        }
+
+        return samples;
+    }
+
+    private static float[] Thud(double seconds, float startHz, float endHz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        var noise = new Random(7331);
+        var filtered = 0f;
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var hz = startHz + (endHz - startHz) * (float)progress;
+            var envelope = MathF.Min(1f, (float)t / 0.004f) * MathF.Exp(-5f * (float)progress);
+            var raw = (float)(noise.NextDouble() * 2.0 - 1.0);
+            filtered += (raw - filtered) * 0.08f;
+            var wave = MathF.Sin(MathF.Tau * hz * (float)t) * 0.68f + filtered * 0.55f;
+            samples[i] = wave * envelope * amplitude;
+        }
+
+        return samples;
+    }
+
+    private static float[] Horn(double seconds, float startHz, float endHz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var hz = progress < 0.3 ? startHz : endHz;
+            var attack = MathF.Min(1f, (float)t / 0.04f);
+            var release = MathF.Min(1f, (float)(seconds - t) / 0.18f);
+            var envelope = attack * release;
+            var wave = MathF.Sin(MathF.Tau * hz * (float)t) * 0.62f +
+                       MathF.Sin(MathF.Tau * hz * 2f * (float)t) * 0.24f +
+                       MathF.Sin(MathF.Tau * hz * 3f * (float)t) * 0.10f;
+            samples[i] = wave * envelope * amplitude;
+        }
+
+        return samples;
+    }
+
+    private static float[] Shimmer(double seconds, float startHz, float endHz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var hz = startHz + (endHz - startHz) * (float)(progress * progress);
+            var wobble = 0.75f + 0.25f * MathF.Sin(MathF.Tau * 9f * (float)t);
+            var envelope = MathF.Min(1f, (float)t / 0.02f) * MathF.Exp(-2.8f * (float)progress);
+            var wave = MathF.Sin(MathF.Tau * hz * (float)t) +
+                       MathF.Sin(MathF.Tau * hz * 1.5f * (float)t) * 0.35f;
+            samples[i] = wave * wobble * envelope * amplitude * 0.6f;
+        }
+
+        return samples;
+    }
+
+    private static float[] NoiseSweep(double seconds, float startHz, float endHz, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        var noise = new Random(9173);
+        var filtered = 0f;
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var progress = t / seconds;
+            var hz = startHz + (endHz - startHz) * (float)progress;
+            var envelope = MathF.Min(1f, (float)t / 0.008f) * MathF.Exp(-3.2f * (float)progress);
+            var raw = (float)(noise.NextDouble() * 2.0 - 1.0);
+            filtered += (raw - filtered) * 0.14f;
+            var wave = MathF.Sin(MathF.Tau * hz * (float)t) * 0.55f +
+                       filtered * 0.38f +
+                       MathF.Sin(MathF.Tau * hz * 2f * (float)t) * 0.14f;
+            samples[i] = wave * envelope * amplitude;
+        }
+
+        return samples;
+    }
+
+    private static float[] Arpeggio(double seconds, float[] notes, float amplitude)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        var noteLength = seconds / notes.Length;
+        for (var n = 0; n < notes.Length; n++)
+        {
+            var start = (int)(n * noteLength * MixRate);
+            var end = Math.Min(count, (int)((n + 1) * noteLength * MixRate + MixRate * 0.18));
+            for (var i = start; i < end; i++)
+            {
+                var t = (i - start) / (double)MixRate;
+                var progress = (i - start) / (double)(end - start);
+                var envelope = MathF.Min(1f, (float)t / 0.012f) * MathF.Exp(-2.6f * (float)progress);
+                samples[i] += (MathF.Sin(MathF.Tau * notes[n] * (float)t) * 0.68f +
+                               MathF.Sin(MathF.Tau * notes[n] * 2f * (float)t) * 0.22f) *
+                              envelope * amplitude;
+            }
+        }
+
+        return samples;
+    }
+
+    private static float[] SynthMusicLoop(double seconds)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        var droneHz = new[] { 110.0, 165.0, 220.0, 275.0, 330.0 };
+        var melodyHz = new[] { 440.0, 550.0, 495.0, 660.0, 495.0, 440.0 };
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var pad = 0.0;
+            for (var d = 0; d < droneHz.Length; d++)
+            {
+                var swell = 0.55 + 0.45 * Math.Sin(Math.Tau * (d + 1) * 0.125 * t + d);
+                pad += Math.Sin(Math.Tau * droneHz[d] * t) * swell * 0.045;
+            }
+
+            var noteIndex = (int)(t / 1.25) % melodyHz.Length;
+            var local = t % 1.25;
+            var melody = Math.Sin(Math.Tau * melodyHz[noteIndex] * t) *
+                         Math.Exp(-2.2 * local) * Math.Min(1.0, local / 0.03) * 0.075;
+            var ripple = Math.Sin(Math.Tau * 0.5 * t) * 0.012;
+            samples[i] = (float)(pad + melody + ripple);
+        }
+
+        return samples;
+    }
+
+    private static float[] SynthBattleLoop(double seconds)
+    {
+        var count = (int)(seconds * MixRate);
+        var samples = new float[count];
+        var pulseHz = new[] { 98.0, 146.83, 196.0, 293.66 };
+        for (var i = 0; i < count; i++)
+        {
+            var t = i / (double)MixRate;
+            var value = 0.0;
+            for (var d = 0; d < pulseHz.Length; d++)
+            {
+                var phase = (t * (0.5 + d * 0.125)) % 1.0;
+                var envelope = Math.Exp(-4.5 * phase) * 0.5 + 0.5;
+                value += Math.Sin(Math.Tau * pulseHz[d] * t) * envelope * 0.04;
+            }
+
+            var beat = Math.Exp(-9.0 * (t % 0.625)) * Math.Sin(Math.Tau * 65.0 * t) * 0.11;
+            samples[i] = (float)(value + beat);
+        }
+
+        return samples;
+    }
+
+    private static AudioStreamWav CreateStream(float[] samples, bool loop = false)
+    {
+        var data = new byte[samples.Length * 2];
+        for (var i = 0; i < samples.Length; i++)
+        {
+            var clamped = Math.Clamp((int)MathF.Round(samples[i] * 32767f), -32768, 32767);
+            var value = (short)clamped;
+            data[i * 2] = (byte)(value & 0xFF);
+            data[i * 2 + 1] = (byte)((value >> 8) & 0xFF);
+        }
+
+        var stream = new AudioStreamWav
+        {
+            Format = AudioStreamWav.FormatEnum.Format16Bits,
+            MixRate = MixRate,
+            Stereo = false,
+            Data = data
+        };
+        if (loop)
+        {
+            stream.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+            stream.LoopBegin = 0;
+            stream.LoopEnd = samples.Length;
+        }
+
+        return stream;
+    }
+}

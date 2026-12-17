@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.sunwell_bloom",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:08Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069087,
+      "sourceCandidate": "art_source/_staging/portrait/choir_sunwell_bloom/portrait_master/candidate_1.json",
+      "sha256": "6becc283ff8d3f09b2ba33aa976633f29d5a6fd572bd19ccb76627a0129ad72c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/choir/sunwell_bloom/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:15Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046008,
+      "sourceCandidate": "art_source/_staging/icon/choir_sunwell_bloom/icon_master/candidate_1.json",
+      "sha256": "493d3c9d49af4da3a85cbf5b8c43dc67a9d0ae2db781bb47fccb9aacd56cc4d4"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 6359,
+      "jobId": "gen-vid-1797526455-Tl1tpTCLZytX0BsTUqJF",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/choir/sunwell_bloom/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:54:51Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_sunwell_bloom/headshot_video/candidate_1.json",
+      "sha256": "f384b7ca92cb1516bd2d48c9f54be252a696caa3d1c885a7f5d2c7e4752e8d59",
+      "atlasSha256": "c105f3baae073d816d744e479967e2b655eb0dc3c8a2597a20e3ed5139e2ea17",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

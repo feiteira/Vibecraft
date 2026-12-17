@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "id": "camera.pan_left",
+      "name": "Pan Camera Left",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Scroll the camera left."
+    },
+    {
+      "id": "camera.pan_right",
+      "name": "Pan Camera Right",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Scroll the camera right."
+    },
+    {
+      "id": "camera.pan_up",
+      "name": "Pan Camera Up",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Scroll the camera up."
+    },
+    {
+      "id": "camera.pan_down",
+      "name": "Pan Camera Down",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Scroll the camera down."
+    },
+    {
+      "id": "camera.zoom_in",
+      "name": "Zoom In",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Zoom the camera in."
+    },
+    {
+      "id": "camera.zoom_out",
+      "name": "Zoom Out",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Zoom the camera out."
+    },
+    {
+      "id": "camera.center_on_selection",
+      "name": "Center on Selection",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Center the camera on the current selection."
+    },
+    {
+      "id": "camera.base_cycle",
+      "name": "Cycle Town Halls",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Jump to the next town-hall structure."
+    },
+    {
+      "id": "camera.base_cycle_reverse",
+      "name": "Cycle Town Halls (Reverse)",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "description": "Jump to the previous town-hall structure."
+    },
+    {
+      "id": "selection.click",
+      "name": "Select (click)",
+      "category": "Selection",
+      "conflictGroup": "global",
+      "description": "Select the clicked unit, structure, or resource."
+    },
+    {
+      "id": "selection.idle_worker",
+      "name": "Select Idle Worker",
+      "category": "Selection",
+      "conflictGroup": "global",
+      "description": "Select the next idle worker."
+    },
+    {
+      "id": "selection.army",
+      "name": "Select All Army",
+      "category": "Selection",
+      "conflictGroup": "global",
+      "description": "Select all owned combat units."
+    },
+    {
+      "id": "selection.next_subgroup",
+      "name": "Next Subgroup",
+      "category": "Selection",
+      "conflictGroup": "global",
+      "description": "Cycle the active unit type within the current selection."
+    },
+    {
+      "id": "selection.previous_subgroup",
+      "name": "Previous Subgroup",
+      "category": "Selection",
+      "conflictGroup": "global",
+      "description": "Cycle the active unit type backwards within the current selection."
+    },
+    {
+      "id": "order.smart_command",
+      "name": "Smart Command (right-click)",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Context-sensitive move, attack, harvest, repair, or enter command."
+    },
+    {
+      "id": "order.move",
+      "name": "Move",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Move to a location, ignoring enemies."
+    },
+    {
+      "id": "order.attack_move",
+      "name": "Attack-Move",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Move toward a location, engaging enemies along the way."
+    },
+    {
+      "id": "order.stop",
+      "name": "Stop",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Cancel current orders."
+    },
+    {
+      "id": "order.hold_position",
+      "name": "Hold Position",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Hold the current position and do not pursue enemies."
+    },
+    {
+      "id": "order.patrol",
+      "name": "Patrol",
+      "category": "Orders",
+      "conflictGroup": "global",
+      "description": "Patrol between the current location and the target."
+    },
+    {
+      "id": "ui.menu",
+      "name": "Open Menu",
+      "category": "UI",
+      "conflictGroup": "global",
+      "description": "Open or close the in-game menu."
+    },
+    {
+      "id": "ui.chat",
+      "name": "Open Chat",
+      "category": "UI",
+      "conflictGroup": "global",
+      "description": "Open the chat input box."
+    }
+  ],
+  "families": [
+    {
+      "idTemplate": "group.recall_{n}",
+      "nameTemplate": "Recall Control Group {n}",
+      "category": "Control Groups",
+      "conflictGroup": "global",
+      "n": [1, 10],
+      "descriptionTemplate": "Select control group {n}. Double-tap to center the camera."
+    },
+    {
+      "idTemplate": "group.create_{n}",
+      "nameTemplate": "Create Control Group {n}",
+      "category": "Control Groups",
+      "conflictGroup": "global",
+      "n": [1, 10],
+      "descriptionTemplate": "Replace control group {n} with the current selection."
+    },
+    {
+      "idTemplate": "group.add_{n}",
+      "nameTemplate": "Add to Control Group {n}",
+      "category": "Control Groups",
+      "conflictGroup": "global",
+      "n": [1, 10],
+      "descriptionTemplate": "Add the current selection to control group {n}."
+    },
+    {
+      "idTemplate": "group.steal_{n}",
+      "nameTemplate": "Steal into Control Group {n}",
+      "category": "Control Groups",
+      "conflictGroup": "global",
+      "n": [1, 10],
+      "descriptionTemplate": "Remove the current selection from all other groups and add it to control group {n}."
+    },
+    {
+      "idTemplate": "group.remove_{n}",
+      "nameTemplate": "Remove from Control Group {n}",
+      "category": "Control Groups",
+      "conflictGroup": "global",
+      "n": [1, 10],
+      "descriptionTemplate": "Remove the current selection from control group {n}."
+    },
+    {
+      "idTemplate": "camera.save_{n}",
+      "nameTemplate": "Save Camera Location {n}",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "n": [1, 8],
+      "descriptionTemplate": "Bind the current camera position to camera location {n}."
+    },
+    {
+      "idTemplate": "camera.goto_{n}",
+      "nameTemplate": "Jump to Camera Location {n}",
+      "category": "Camera",
+      "conflictGroup": "global",
+      "n": [1, 8],
+      "descriptionTemplate": "Center the camera on saved camera location {n}."
+    }
+  ]
+}

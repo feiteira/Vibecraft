@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.forager",
+  "slug": "forager",
+  "race": "choir",
+  "displayName": "Forager",
+  "role": "Worker",
+  "silhouetteClass": "unit_forager",
+  "visualDesign": {
+    "coreConcept": "Clever, nimble **giant badger-pangolin / corvid-tended burrowing marsupial** hybrid (stocky agile quadruped-semi-biped with expressive dark eyes, articulated digging foreclaws, woven root-wicker saddlebags, and a small glowing turquoise lichen-cap symbiont perched cheerfully behind its ears acting as its Understory transceiver).",
+    "silhouetteHooks": [
+      "Compact rounded hunched gatherer body + oversized twin woven seed-pannier baskets + glowing antenna-mushroom crest."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: Woven saddle-cloth & painted gourd baskets (`OwnerPrimary`); `LegL`, `LegR`, `Glow` (symbiont crest)."
+    ],
+    "teamColorZones": "Woven saddle-cloth & painted gourd baskets (`OwnerPrimary`); `LegL`, `LegR`, `Glow` (symbiont crest).",
+    "portraitFraming": "Alert, intelligent whiskered badger-creature face with delicate glowing mint mycelium filaments woven neatly around a wooden ear-cuff, warm dappled forest light and drifting spores."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.22,
+    "mass": 1.0,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 0,
+    "maxHp": 55,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

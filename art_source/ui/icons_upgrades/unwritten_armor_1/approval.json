@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.armor_1",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:53Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046428,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/unwritten_armor_1/icon_master/candidate_1.json",
+      "sha256": "5b03a863071e6c8d3b995dfed9c15384a117aca348c5c78ddb40301d554cb064"
+    }
+  }
+}

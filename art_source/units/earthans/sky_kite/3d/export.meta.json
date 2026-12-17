@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "entity": "earthans.sky_kite",
+  "file": "art_source/units/earthans/sky_kite/3d/export.glb",
+  "spec": "art_source/units/earthans/sky_kite/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1855360,
+    "sha256": "72d2861dfb2c1229d465a04875ab77ef0c3427d7a5cb618ebf5cb70f17bfd40e",
+    "triangles": 1996,
+    "nodes": 110,
+    "nodeNames": [
+      "SkJetCore",
+      "SkJetInner",
+      "SkJetOuter",
+      "Glow",
+      "SkCockpitCoaming",
+      "SkCockpitRecess",
+      "SkDashLight",
+      "SkDashPanel",
+      "SkEngine",
+      "SkEngineRing",
+      "SkEngineRingBack",
+      "SkFuselage",
+      "SkIntakeL",
+      "SkIntakeMouthL",
+      "SkIntakeMouthR",
+      "SkIntakeR",
+      "SkIntakeStudL",
+      "SkIntakeStudR",
+      "SkKeel",
+      "SkNose",
+      "SkNoseTip",
+      "SkNoseWhiskerL",
+      "SkNoseWhiskerR",
+      "SkPilotHelmet",
+      "SkPilotScarf",
+      "SkPilotSeat",
+      "SkPilotTorso",
+      "SkPilotVisor",
+      "SkSpine",
+      "SkSpineGold",
+      "SkStripeL",
+      "SkStripeR",
+      "SkTailBoomL",
+      "SkTailBoomR",
+      "SkTailFinBaseL",
+      "SkTailFinBaseR",
+      "SkTailFinEdgeL",
+      "SkTailFinEdgeR",
+      "SkTailFinJadeL",
+      "SkTailFinJadeR",
+      "SkTailFinL",
+      "SkTailFinR",
+      "SkTailFinTrailL",
+      "SkTailFinTrailR",
+      "SkTailJadeL",
+      "SkTailJadeR",
+      "SkTailStreamerL",
+      "SkTailStreamerR",
+      "SkUnderStrakeL",
+      "SkUnderStrakeR",
+      "Muzzle",
+      "SkChinGunBarrelL",
+      "SkChinGunBarrelR",
+      "SkChinGunClamp",
+      "SkChinGunHousing",
+      "SkChinGunMuzzleL",
+      "SkChinGunMuzzleR",
+      "Weapon",
+      "SkPodBoltL0",
+      "SkPodBoltL1",
+      "SkPodJadeL",
+      "SkPodL",
+      "SkPodNoseL",
+      "SkPodRailL",
+      "SkPodRingBL",
+      "SkPodRingL",
+      "SkWingEmblemBotL",
+      "SkWingEmblemTopL",
+      "SkWingJadeL",
+      "SkWingletEdgeL",
+      "SkWingletL",
+      "SkWingletTipL",
+      "SkWingRibAL",
+      "SkWingRibBL",
+      "SkWingRibCL",
+      "SkWingRootL",
+      "SkWingSailL",
+      "SkWingSparAL",
+      "SkWingSparBL",
+      "SkWingSparCL",
+      "SkWingUnderSparAL",
+      "SkWingUnderSparBL",
+      "WingL",
+      "SkPodBoltR0",
+      "SkPodBoltR1",
+      "SkPodJadeR",
+      "SkPodNoseR",
+      "SkPodR",
+      "SkPodRailR",
+      "SkPodRingBR",
+      "SkPodRingR",
+      "SkWingEmblemBotR",
+      "SkWingEmblemTopR",
+      "SkWingJadeR",
+      "SkWingletEdgeR",
+      "SkWingletR",
+      "SkWingletTipR",
+      "SkWingRibAR",
+      "SkWingRibBR",
+      "SkWingRibCR",
+      "SkWingRootR",
+      "SkWingSailR",
+      "SkWingSparAR",
+      "SkWingSparBR",
+      "SkWingSparCR",
+      "SkWingUnderSparAR",
+      "SkWingUnderSparBR",
+      "WingR",
+      "Body",
+      "Root"
+    ],
+    "meshes": 103,
+    "primitives": 103,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "EmissiveGlow",
+      "EmissiveAccent",
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1629816
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 6,
+      "move": 5,
+      "attack": 6,
+      "cast": 6,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 6,
+      "move": 5,
+      "attack": 6,
+      "cast": 6,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -1.31,
+        0.215,
+        -1.27
+      ],
+      "max": [
+        1.31,
+        0.957,
+        1.156
+      ],
+      "size": [
+        2.62,
+        0.742,
+        2.426
+      ],
+      "center": [
+        0.0,
+        0.586,
+        -0.057
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1855360,
+    "nodes": 110,
+    "meshes": 103,
+    "materials": 6,
+    "triangles": 1996,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -1.31,
+        0.215,
+        -1.27
+      ],
+      "max": [
+        1.31,
+        0.957,
+        1.156
+      ],
+      "size": [
+        2.62,
+        0.742,
+        2.426
+      ],
+      "center": [
+        0.0,
+        0.586,
+        -0.057
+      ]
+    },
+    "sha256": "72d2861dfb2c1229d465a04875ab77ef0c3427d7a5cb618ebf5cb70f17bfd40e"
+  }
+}

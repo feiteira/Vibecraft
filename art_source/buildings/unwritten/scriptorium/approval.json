@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.scriptorium",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:19Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069151,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_scriptorium/portrait_master/candidate_1.json",
+      "sha256": "fa07cbab1a4c4353cb2af10e5090f27b7a064acdc43b45b22c465951f1b72b9e"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/unwritten/scriptorium/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:20Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.04658,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_scriptorium/icon_master/candidate_1.json",
+      "sha256": "fce8ce3d1ea6b2b1bcebe7cf317b2ff18b475fb9f0b00d40ecf90fbc14e66fac"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11867,
+      "jobId": "gen-vid-1797527136-exPbdzPpFRg1h2iHVa8u",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/unwritten/scriptorium/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T17:06:13Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_scriptorium/headshot_video/candidate_1.json",
+      "sha256": "baf9d77d588973d78069f6c1e3ac8f4a688e140a2f6c5315388b68c446d050c5",
+      "atlasSha256": "64c5df676195ad568104b3856a0d9f4e76a63655d8be895d8a859aa9365ce104",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

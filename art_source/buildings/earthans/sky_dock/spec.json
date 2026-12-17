@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.sky_dock",
+  "slug": "sky_dock",
+  "race": "earthans",
+  "displayName": "Sky Dock",
+  "role": "production",
+  "silhouetteClass": "building_sky_dock",
+  "visualDesign": {
+    "coreConcept": "Elevated octagonal timber-and-porcelain **mooring tower & cantilever launch gantry** with two sweeping red-lacquer crane arms, hanging amber approach lanterns, and wind-sock silk ribbons guiding Sky Lanterns, Sky Kites, and Dragon Junks.",
+    "silhouetteHooks": [
+      "Elevated octagonal timber-and-porcelain **mooring tower & cantilever launch gantry** with two sweeping red-lacquer crane arms, hanging amber approach lanterns, and wind-sock silk ribbons guiding Sky Lanterns, Sky Kites, and Dragon Junks."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Heroic upward view of sweeping red pagoda gantry cranes silhouetted against high golden clouds with warm mooring beacons glowing."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 150,
+    "lumen": 50,
+    "maxHp": 950,
+    "buildTicks": 520,
+    "vision": 8,
+    "radius": 1.05,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraAttackBonus": 0,
+    "auraArmorBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": true,
+    "requires": "earthans.drill_hall",
+    "trains": [
+      "earthans.sky_lantern",
+      "earthans.sky_kite",
+      "earthans.augur",
+      "earthans.dragon_junk"
+    ],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.1,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

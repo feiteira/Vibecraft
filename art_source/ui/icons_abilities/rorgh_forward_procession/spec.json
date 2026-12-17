@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "rorgh.forward_procession",
+  "slug": "rorgh_forward_procession",
+  "race": "rorgh",
+  "displayName": "Forward Procession",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Deploy a forward Procession field at the Shepherd's position for 20 seconds (radius 6), enabling Warp-In away from base fields.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Forward Procession: Deploy a forward Procession field at the Shepherd's position for 20 seconds (radius 6), enabling Warp-In away from base fields.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

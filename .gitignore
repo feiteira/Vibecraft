@@ -1,0 +1,37 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Godot
+**/.godot/
+**/.import/
+*.translation
+
+# Builds / exports
+dist/
+build/
+*.pck
+*.zip
+*.tar.gz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+.vscode/
+
+# Local secrets / API keys
+.env
+.env.*
+!.env.example
+.opencode/*.key
+
+# AI art staging scratch
+art_source/_staging/
+
+# Python bytecode
+__pycache__/
+*.pyc

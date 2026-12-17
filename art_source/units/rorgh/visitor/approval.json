@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.visitor",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:35Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069012,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_visitor/portrait_master/candidate_1.json",
+      "sha256": "1e2a705dd0f1addb25c4602cf50f81b84dd8721fc56315f6a153015719a3a5a3"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/visitor/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:26Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046212,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_visitor/icon_master/candidate_1.json",
+      "sha256": "265bb844320dbe45f996e61f5b67ff055f69b7a594c66a82bd7cc9a296de693e"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1752,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Visitor: faceted obsidian reliquary orb with gold constellations and glowing iris, rotating porcelain/gold outer gimbal ring and crossed inner rings, vane fins, golden dust-mote trail; 5k unit budget, 1024 race atlas.",
+      "sha256": "230630f3f97f5ca9ec9a0fc2c055b868272f0dab76f9a954ae52b8dcd62f7184"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5272,
+      "jobId": "gen-vid-1797525941-2QwvauuLxSDQ4MBdoxYB",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/visitor/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:18Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_visitor/headshot_video/candidate_1.json",
+      "sha256": "5d1a4aa20080904988dcc0dbb59bc22e144caf0b2403078c19d09d7006d85587",
+      "atlasSha256": "69dde59553de55ad42809597c40b4626124d0c70c1bc22265c1633c4c09bad9d",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

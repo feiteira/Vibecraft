@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.succession_mastery",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:49Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046315,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/choir_succession_mastery/icon_master/candidate_1.json",
+      "sha256": "400d59ed1a96a59ca1dd2b0cfa01fd58b436201c4cff2f0ec5f12978eebc30eb"
+    }
+  }
+}

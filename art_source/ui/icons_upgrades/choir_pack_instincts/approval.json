@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.pack_instincts",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:49Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046253,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/choir_pack_instincts/icon_master/candidate_1.json",
+      "sha256": "18503ea55fb7ea872e550f61c516b8b486563ca8be1943601e45498d8ebd4584"
+    }
+  }
+}

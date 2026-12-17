@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "entity": "loam_bed",
+  "file": "art_source/resources/loam_bed/3d/export.glb",
+  "spec": "art_source/resources/loam_bed/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 3613656,
+    "sha256": "3596e868954681b63caafc1e39338b9eeefa4724d4ed662938e2b70ce151f521",
+    "triangles": 1140,
+    "nodes": 109,
+    "nodeNames": [
+      "BorderStone0",
+      "BorderStone1",
+      "BorderStone2",
+      "BorderStone3",
+      "BorderStone4",
+      "BorderStone5",
+      "BorderStone6",
+      "BorderStone7",
+      "BorderStone8",
+      "BorderStone9",
+      "CalyxPetal0",
+      "CalyxPetal1",
+      "CalyxPetal2",
+      "CalyxPetal3",
+      "CalyxPetal4",
+      "GlowSeed",
+      "Glow",
+      "MoundBase",
+      "MoundMid",
+      "MoundRim",
+      "MoundTop",
+      "FernLeaf0_0_0_L",
+      "FernLeaf0_0_0_R",
+      "FernLeaf0_0_1_L",
+      "FernLeaf0_0_1_R",
+      "FernLeaf0_0_2_L",
+      "FernLeaf0_0_2_R",
+      "FernLeaf0_1_0_L",
+      "FernLeaf0_1_0_R",
+      "FernLeaf0_1_1_L",
+      "FernLeaf0_1_1_R",
+      "FernLeaf0_1_2_L",
+      "FernLeaf0_1_2_R",
+      "FernLeaf1_0_0_L",
+      "FernLeaf1_0_0_R",
+      "FernLeaf1_0_1_L",
+      "FernLeaf1_0_1_R",
+      "FernLeaf1_0_2_L",
+      "FernLeaf1_0_2_R",
+      "FernLeaf1_1_0_L",
+      "FernLeaf1_1_0_R",
+      "FernLeaf1_1_1_L",
+      "FernLeaf1_1_1_R",
+      "FernLeaf1_1_2_L",
+      "FernLeaf1_1_2_R",
+      "FernLeaf2_0_0_L",
+      "FernLeaf2_0_0_R",
+      "FernLeaf2_0_1_L",
+      "FernLeaf2_0_1_R",
+      "FernLeaf2_0_2_L",
+      "FernLeaf2_0_2_R",
+      "FernLeaf2_1_0_L",
+      "FernLeaf2_1_0_R",
+      "FernLeaf2_1_1_L",
+      "FernLeaf2_1_1_R",
+      "FernLeaf2_1_2_L",
+      "FernLeaf2_1_2_R",
+      "FernStem0_0",
+      "FernStem0_1",
+      "FernStem1_0",
+      "FernStem1_1",
+      "FernStem2_0",
+      "FernStem2_1",
+      "GlowBud",
+      "Leaf0_0",
+      "Leaf0_1",
+      "Leaf0_2",
+      "Leaf1_0",
+      "Leaf1_1",
+      "Leaf2_0",
+      "Leaf2_1",
+      "Leaf3_0",
+      "Leaf3_1",
+      "Leaf4_0",
+      "Leaf4_1",
+      "Leaf5_0",
+      "Leaf5_1",
+      "Leaf6_0",
+      "Leaf7_0",
+      "ShootTip0",
+      "ShootTip1",
+      "ShootTip2",
+      "ShootTip3",
+      "ShootTip4",
+      "ShootTip5",
+      "ShootTip6",
+      "ShootTip7",
+      "Stem0",
+      "Stem1",
+      "Stem2",
+      "Stem3",
+      "Stem4",
+      "Stem5",
+      "Stem6",
+      "Stem7",
+      "Shoots",
+      "SoilClump0",
+      "SoilClump1",
+      "SoilClump2",
+      "SoilClump3",
+      "SoilClump4",
+      "Mote0",
+      "Mote1",
+      "Mote2",
+      "Mote3",
+      "Mote4",
+      "Mote5",
+      "Spin",
+      "Root"
+    ],
+    "meshes": 105,
+    "primitives": 105,
+    "primitivesWithoutUv": 0,
+    "materials": 3,
+    "materialNames": [
+      "LoamPBR",
+      "ShootsPBR",
+      "MoteGlow"
+    ],
+    "texturedMaterialNames": [
+      "LoamPBR",
+      "ShootsPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1751179
+      },
+      {
+        "index": 1,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1711965
+      }
+    ],
+    "textureCount": 2,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "death",
+      "idle",
+      "move",
+      "attack",
+      "cast"
+    ],
+    "animationChannels": {
+      "death": 7,
+      "idle": 3,
+      "move": 3,
+      "attack": 3,
+      "cast": 4
+    },
+    "animationSamplers": {
+      "death": 7,
+      "idle": 3,
+      "move": 3,
+      "attack": 3,
+      "cast": 4
+    },
+    "bounds": {
+      "min": [
+        -0.4413,
+        -0.0323,
+        -0.409
+      ],
+      "max": [
+        0.3955,
+        0.5354,
+        0.4297
+      ],
+      "size": [
+        0.8368,
+        0.5677,
+        0.8388
+      ],
+      "center": [
+        -0.0229,
+        0.2516,
+        0.0103
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 3613656,
+    "nodes": 109,
+    "meshes": 105,
+    "materials": 3,
+    "triangles": 1140,
+    "animations": 5,
+    "animationClips": [
+      "death",
+      "idle",
+      "move",
+      "attack",
+      "cast"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.4413,
+        -0.0323,
+        -0.409
+      ],
+      "max": [
+        0.3955,
+        0.5354,
+        0.4297
+      ],
+      "size": [
+        0.8368,
+        0.5677,
+        0.8388
+      ],
+      "center": [
+        -0.0229,
+        0.2516,
+        0.0103
+      ]
+    },
+    "sha256": "3596e868954681b63caafc1e39338b9eeefa4724d4ed662938e2b70ce151f521"
+  }
+}

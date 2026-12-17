@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "prop",
+  "gameId": "watchtower",
+  "slug": "watchtower",
+  "race": "curator",
+  "displayName": "Precursor Astrolabe Watchtower",
+  "role": "Neutral Map Object",
+  "silhouetteClass": "prop_watchtower",
+  "visualDesign": {
+    "coreConcept": "Precursor neutral map object: slender weathered basalt-and-bronze pillar supporting a suspended floating astrolabe sighting sphere inside concentric bronze rings (Spin). Sphere and capture ring shift from cool alabaster to team color or pulse amber when contested.",
+    "silhouetteHooks": [
+      "Precursor neutral map object: slender weathered basalt-and-bronze pillar supporting a suspended floating astrolabe sighting sphere inside concentric bronze rings (Spin). Sphere and capture ring shift from cool alabaster to team color or pulse amber when contested."
+    ],
+    "materials": [
+      "Basalt",
+      "Patinated bronze",
+      "Weathered timber",
+      "Sandstone"
+    ],
+    "teamColorZones": "team controller color on watchtower rings/optics",
+    "portraitFraming": "Heroic architectural portrait of a weathered basalt-and-bronze precursor watchtower with a luminous floating astrolabe sphere and concentric bronze rings."
+  },
+  "model3d": {
+    "triangleBudget": 1600,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "PropPBR"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

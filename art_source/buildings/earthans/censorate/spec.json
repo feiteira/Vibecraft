@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.censorate",
+  "slug": "censorate",
+  "race": "earthans",
+  "displayName": "Censorate",
+  "role": "production",
+  "silhouetteClass": "building_censorate",
+  "visualDesign": {
+    "coreConcept": "Sleek, shadowed **obsidian-slate & white-porcelain watchtower pavilion** with tall shuttered lattice blinds, a revolving stealth-sensor bronze bell hanging beneath dark upturned eaves, and faint jade-cyan diagnostic slits.",
+    "silhouetteHooks": [
+      "Sleek, shadowed **obsidian-slate & white-porcelain watchtower pavilion** with tall shuttered lattice blinds, a revolving stealth-sensor bronze bell hanging beneath dark upturned eaves, and faint jade-cyan diagnostic slits."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Moody twilight shot of the veiled dark-slate watch-pavilion, warm amber-jade slit lights peering from behind carved porcelain screens."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 200,
+    "lumen": 100,
+    "maxHp": 950,
+    "buildTicks": 540,
+    "vision": 8,
+    "radius": 1.05,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": true,
+    "trains": [
+      "earthans.censor"
+    ],
+    "researches": [
+      "earthans.censor_doctrine"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.1,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.eraser",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:37Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067908,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_eraser/portrait_master/candidate_1.json",
+      "sha256": "5cfe0e4af3f4756e370dd4592bef647043c9d29413123171e28b15f50f190b79"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/eraser/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:27Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_eraser/icon_master/candidate_1.json",
+      "sha256": "34e2d21a0eabee1a16483638042ee8e6fc46bf7b1d59079981c3419930673d2f"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1932,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Eraser: heavy layered vellum/graphite shoulder blocks, dark chest void with cyan rib bars, crossed graphite blades with glowing vermilion edges, diagonal vermilion helm strike-line; 5k unit budget, 1024 race atlas.",
+      "sha256": "72e9b4a8d23ae110c0222035a3eef97e8386631c32277458293dca258d1db2db"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11616,
+      "jobId": "gen-vid-1797525997-cmLybXWFG1XNZjgUES7T",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/eraser/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:13Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_eraser/headshot_video/candidate_1.json",
+      "sha256": "ea1d35e07f61f5cb2806099dcab6e5f7165085af1d61d0d270f1e5d6b5f9cab5",
+      "atlasSha256": "dd077930e2167ed401ed168f7c5278ae35ad2a3f26c5bfcd32fb89c3bdf34b4c",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

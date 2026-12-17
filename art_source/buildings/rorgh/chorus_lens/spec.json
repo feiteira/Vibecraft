@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.chorus_lens",
+  "slug": "chorus_lens",
+  "race": "rorgh",
+  "displayName": "Chorus Lens",
+  "role": "hearthtap",
+  "silhouetteClass": "building_chorus_lens",
+  "visualDesign": {
+    "coreConcept": "Ornate **three-spired porcelain observatory cradle** suspending a multi-faceted **stained-glass & gold focal lens** horizontally over a Hearthwell, refracting liquid starlight into focused golden choral beams.",
+    "silhouetteHooks": [
+      "Ornate **three-spired porcelain observatory cradle** suspending a multi-faceted **stained-glass & gold focal lens** horizontally over a Hearthwell, refracting liquid starlight into focused golden choral beams."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Luminous close-up of gilded cathedral rings focusing white-gold starlight through intricate violet-and-amber stained-glass optics."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "hearthtap",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 500,
+    "buildTicks": 240,
+    "vision": 6,
+    "radius": 0.6,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 4.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

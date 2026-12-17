@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.dragon_cannon",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:28Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06791,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_dragon_cannon/portrait_master/candidate_1.json",
+      "sha256": "aa6fb06a4ef4ae02376f608b790a71a54830798c06b11e1236b0fcd057136f34"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/dragon_cannon/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:23Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046201,
+      "sourceCandidate": "art_source/_staging/icon/earthans_dragon_cannon/icon_master/candidate_1.json",
+      "sha256": "78d45d3e2f8005a814388c6eb4aefec48c477957a31a0da949df4235dfd05b74"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2988,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Dragon Cannon: crouched porcelain/gunmetal siege battery, armored skirts, ammo drum, commander cupola, huge pitched jade/vermilion/porcelain dragon barrel with gold coils and horned muzzle, stabilizer spades, glacis reactor; 5k unit budget, 1024 race atlas.",
+      "sha256": "aa5c48beca24d703cf54f70d45aedc0e2ed39fa7d1a8c084fed73954b8da9c0e"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8077,
+      "jobId": "gen-vid-1797525880-aLuYoK3TGz63YAKI5ftV",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/dragon_cannon/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:16Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_dragon_cannon/headshot_video/candidate_1.json",
+      "sha256": "fa50326de18adf21294c60204055b5707d532a586f06c15432fd7015a99c5278",
+      "atlasSha256": "4c702f5f27ceec97619be4802cca944596bf18b4ead65015ec0166e3320f52f7",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

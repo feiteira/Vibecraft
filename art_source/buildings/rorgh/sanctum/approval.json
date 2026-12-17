@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.sanctum",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:15Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068935,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_sanctum/portrait_master/candidate_1.json",
+      "sha256": "87f1d20dc6c39969100cf62963b059df180687d7ba64b7da2b12973bb54d0b7c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/rorgh/sanctum/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:18Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_sanctum/icon_master/candidate_1.json",
+      "sha256": "ddd995738f5715f268df3e5313398ac8e450613a34dff04645a0fa537c890a3d"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5869,
+      "jobId": "gen-vid-1797526696-yFlWltpWpjrBsQAQI2Tl",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/rorgh/sanctum/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:58:51Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_sanctum/headshot_video/candidate_1.json",
+      "sha256": "3ce8e9cba6ab5b292166874990fa4ab610f8f2b9be7de6c8451158784b9526d4",
+      "atlasSha256": "917204bf1c8c6459b5730be1fee91ae1847a58a7e5afc99d4dda0df54162fa35",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

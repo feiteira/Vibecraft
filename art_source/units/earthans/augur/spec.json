@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.augur",
+  "slug": "augur",
+  "race": "earthans",
+  "displayName": "Augur",
+  "role": "Detection / Caster",
+  "silhouetteClass": "unit_augur",
+  "visualDesign": {
+    "coreConcept": "Scholar-navigator and battlefield sensor specialist in flowing layered ceramic-trimmed ink-and-ivory robes, wearing a tall crown-like **rotating brass-and-jade armillary astrolabe collar** floating behind their head and carrying a tall divination staff topped with spinning concentric sighting rings.",
+    "silhouetteHooks": [
+      "Floating concentric golden armillary ring halo behind shoulders + tall divination staff + flowing asymmetric scholar cloak."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Keen-eyed middle-aged strategist-scholar with gold geometric lenses perched on bridge of nose, glowing jade astrolabe rings rotating softly behind their shoulders, serene analytical gaze."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.24,
+    "mass": 1.1,
+    "supply": 2,
+    "loam": 75,
+    "lumen": 75,
+    "maxHp": 100,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": [
+      "earthans.augur_farsight",
+      "earthans.augur_oathmark"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.48
+  },
+  "rosettaStone": false
+}

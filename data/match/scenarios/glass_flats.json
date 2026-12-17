@@ -1,0 +1,403 @@
+{
+  "id": "glass_flats",
+  "name": "Glass Flats",
+  "mapFile": "maps/glass_flats.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 64,
+    "waterRoutes": 2
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.5,
+        18.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        10.198,
+        7.21
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.802,
+        16.79
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.511,
+        8.486
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.489,
+        15.514
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.486,
+        9.511
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.514,
+        14.489
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.21,
+        10.198
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.79,
+        13.802
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        5.5,
+        10.75
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.5,
+        13.25
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.064,
+        13.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.936,
+        10.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.673,
+        14.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.327,
+        9.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.973,
+        15.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.027,
+        8.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.939,
+        16.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.061,
+        7.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.125,
+        12.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.875,
+        11.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        0.723,
+        17.706
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        39.277,
+        6.294
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        1.519,
+        16.862
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.481,
+        7.138
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        2.523,
+        16.283
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.477,
+        7.717
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        3.651,
+        16.015
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.349,
+        7.985
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        5.1,
+        15.895
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.9,
+        8.105
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.985,
+        5.349
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.015,
+        18.651
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.717,
+        6.477
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.283,
+        17.523
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.138,
+        7.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.862,
+        16.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.294,
+        8.277
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.706,
+        15.723
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        19.105,
+        3.9
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        20.895,
+        20.1
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "center": [
+        34.5,
+        18.5
+      ]
+    },
+    {
+      "center": [
+        10.0,
+        16.0
+      ]
+    },
+    {
+      "center": [
+        30.0,
+        8.0
+      ]
+    },
+    {
+      "center": [
+        4.0,
+        20.0
+      ]
+    },
+    {
+      "center": [
+        36.0,
+        4.0
+      ]
+    },
+    {
+      "center": [
+        15.0,
+        5.0
+      ]
+    },
+    {
+      "center": [
+        25.0,
+        19.0
+      ]
+    }
+  ],
+  "elevationFile": "maps/glass_flats.elev.txt"
+}

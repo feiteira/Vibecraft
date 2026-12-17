@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.draft_golem",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:36Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068626,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_draft_golem/portrait_master/candidate_1.json",
+      "sha256": "85268b77c8264bc799259f97ba9db807393c4dd4004230817110dd3f63328c13"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/draft_golem/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:26Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046008,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_draft_golem/icon_master/candidate_1.json",
+      "sha256": "37e90fcd358a968b64696b046d42ca476a1fe3b16548cd5f89230bfbd5a2aaab"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2520,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:48Z",
+      "reviewerNotes": "Unwritten Draft Golem: hulking half-sculpted architectural mannequin, blocky ivory shoulders/forearms, hollow chest with glowing cyan wireframe, vermilion tension pins, heavy legs; 5k unit budget, 1024 race atlas.",
+      "sha256": "daf6416a185e337bcfec2da75608e797be1aedb9847018350977292bf30d690d"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 9730,
+      "jobId": "gen-vid-1797525995-q3GzpxNjIDSO0oKpl1qU",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/draft_golem/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:13Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_draft_golem/headshot_video/candidate_1.json",
+      "sha256": "e2ad4064ef4c997d6df8e29a4163cc0cb6e7b778f7d271f41713794e34a4f1e2",
+      "atlasSha256": "b65ceabddb784fd0f2d3eb99b945bb37976fa8896eec096b7258a4dd82801de9",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

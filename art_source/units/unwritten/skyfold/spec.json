@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.skyfold",
+  "slug": "skyfold",
+  "race": "unwritten",
+  "displayName": "Skyfold",
+  "role": "Transport",
+  "silhouetteClass": "unit_skyfold",
+  "visualDesign": {
+    "coreConcept": "Elegant flying **origami crane-barge / folded folio airship** (`transportCapacity: 4`). Wide creased ivory-vellum wings fold and unfold gracefully around an open hollow geometric cyan wireframe cargo-frame where transported units visually tuck inside glowing blueprint grid pockets.",
+    "silhouetteHooks": [
+      "Wide folded origami-crane wing silhouette with transparent glowing cyan grid cargo frame visible through its center."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Folded wingtip ribbons & margin seal (`OwnerPrimary`); `WingL`, `WingR` (slow paper-fold flex), `Glow`."
+    ],
+    "teamColorZones": "Folded wingtip ribbons & margin seal (`OwnerPrimary`); `WingL`, `WingR` (slow paper-fold flex), `Glow`.",
+    "portraitFraming": "Sculpted origami-ivory prow crest with folded layered parchment ridges, luminous cyan drafting lines projecting inward into a glowing geometric hold."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.42,
+    "mass": 3.0,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 100,
+    "maxHp": 140,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.84
+  },
+  "rosettaStone": false
+}

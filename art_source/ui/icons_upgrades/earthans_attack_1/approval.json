@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.attack_1",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:50Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046111,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/earthans_attack_1/icon_master/candidate_1.json",
+      "sha256": "012cd672b4fd5395a99f46fcf76ff6beb10088e886e2d14bed1e93eb27dfad99"
+    }
+  }
+}

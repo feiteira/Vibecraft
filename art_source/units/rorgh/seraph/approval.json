@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.seraph",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:34Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068911,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_seraph/portrait_master/candidate_1.json",
+      "sha256": "8fbb5e2bcb9d38dc0bc159e4549530d060d75626fc7d2f95013adf8a1df4a739"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/seraph/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:26Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046565,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_seraph/icon_master/candidate_1.json",
+      "sha256": "e0c94c1241e36e02342260b98fae0daf19043e063341f0188093da86f27f80de"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1860,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Seraph: sleek six-winged porcelain starfighter with gold lance prow, cockpit visor slits, three pairs of swept gilded/stained-glass wings, orbital halo rings and glow orb, ventral skid; 5k unit budget, 1024 race atlas.",
+      "sha256": "cc6b15860895693bb9680afe51aa75d33526bdadecfde331cc2a0b638e15d786"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 7745,
+      "jobId": "gen-vid-1797525941-GXTysVB1BJt10mnE9zhU",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/seraph/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:18Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_seraph/headshot_video/candidate_1.json",
+      "sha256": "13defde7f318cfdfe41f59749931217411e8f697985d5ade6dd8dc671744059a",
+      "atlasSha256": "dd054249c6a8b69612f11fff348a35523fe0c6c348185c4df6a6d697599435f7",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

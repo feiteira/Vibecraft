@@ -1,0 +1,163 @@
+using Vibecraft.Sim.Terrain;
+
+namespace Vibecraft.Sim.Movement;
+
+/// <summary>
+/// Chooses compact, non-overlapping destination slots around a group move target.
+///
+/// When a group approaches from one side, units closest to the target pick slots
+/// first, from the far side of the formation backwards. That lets front units settle
+/// without later units having to push through them. Larger units still get priority
+/// when several units are equally far forward. Candidates follow a golden-angle
+/// spiral and must be passable for each unit's movement class.
+/// </summary>
+public static class DestinationPlanner
+{
+    private const float GoldenAngle = 2.39996323f;
+
+    public static IReadOnlyDictionary<int, Vec2> PlanSlots(
+        IReadOnlyList<UnitBody> units,
+        Vec2 target,
+        TerrainGrid grid,
+        MovementTable table,
+        MovementSettings? settings = null,
+        Func<GridPos, MovementClass, bool>? isBlocked = null)
+    {
+        ArgumentNullException.ThrowIfNull(units);
+        ArgumentNullException.ThrowIfNull(grid);
+        ArgumentNullException.ThrowIfNull(table);
+
+        if (!float.IsFinite(target.X) || !float.IsFinite(target.Y))
+        {
+            throw new ArgumentException("Target must be finite.", nameof(target));
+        }
+
+        settings ??= new MovementSettings();
+        settings.Validate();
+
+        var movable = units.Where(unit => !unit.Immovable).ToArray();
+        var result = new Dictionary<int, Vec2>(movable.Length);
+        if (movable.Length == 0)
+        {
+            return result;
+        }
+
+        var centroid = new Vec2(movable.Average(unit => unit.Position.X), movable.Average(unit => unit.Position.Y));
+        var approach = target - centroid;
+        var approachDirection = approach.Normalized();
+        var preferFarSide = movable.Length > 1 && approach.LengthSquared > 1e-6f;
+
+        UnitBody[] ordered;
+        if (preferFarSide)
+        {
+            ordered = movable
+                .OrderByDescending(unit => Vec2.Dot(unit.Position - centroid, approachDirection))
+                .ThenByDescending(unit => unit.Radius)
+                .ThenBy(unit => unit.Id)
+                .ToArray();
+        }
+        else
+        {
+            ordered = movable
+                .OrderByDescending(unit => unit.Radius)
+                .ThenBy(unit => unit.Id)
+                .ToArray();
+        }
+
+        var averageRadius = movable.Average(unit => unit.Radius);
+        var spacing = 2f * averageRadius + settings.SlotGap;
+        var searchRadius = MathF.Min(
+            settings.SlotSearchMaxRadius,
+            MathF.Max(0.5f, spacing * (MathF.Sqrt(movable.Length) + 0.75f)));
+        var step = settings.SlotSearchStep;
+        var placed = new List<(Vec2 Position, float Radius)>(movable.Length);
+
+        foreach (var unit in ordered)
+        {
+            var attemptSearchRadius = searchRadius;
+            while (true)
+            {
+                var chosen = false;
+                var bestCandidate = Vec2.Zero;
+                var bestProjection = float.NegativeInfinity;
+                var bestDistanceSquared = float.PositiveInfinity;
+                var maxK = (int)MathF.Ceiling((attemptSearchRadius / step) * (attemptSearchRadius / step));
+
+                for (var k = 0; k <= maxK; k++)
+                {
+                    var radius = step * MathF.Sqrt(k);
+                    if (radius > attemptSearchRadius)
+                    {
+                        break;
+                    }
+
+                    var angle = k * GoldenAngle;
+                    var candidate = target + new Vec2(MathF.Cos(angle) * radius, MathF.Sin(angle) * radius);
+
+                    if (!CrowdMover.CanOccupy(candidate, grid, table, unit.MovementClass, unit.Radius))
+                    {
+                        continue;
+                    }
+
+                    if (isBlocked is not null && isBlocked(GridGeometry.CellOf(candidate), unit.MovementClass))
+                    {
+                        continue;
+                    }
+
+                    var overlaps = false;
+                    foreach (var other in placed)
+                    {
+                        var minDistance = unit.Radius + other.Radius + settings.SlotGap;
+                        if (Vec2.DistanceSquared(candidate, other.Position) < minDistance * minDistance)
+                        {
+                            overlaps = true;
+                            break;
+                        }
+                    }
+
+                    if (overlaps)
+                    {
+                        continue;
+                    }
+
+                    if (!preferFarSide)
+                    {
+                        bestCandidate = candidate;
+                        chosen = true;
+                        break;
+                    }
+
+                    var projection = Vec2.Dot(candidate - target, approachDirection);
+                    var distanceSquared = Vec2.DistanceSquared(candidate, target);
+                    if (projection > bestProjection + 1e-5f ||
+                        (MathF.Abs(projection - bestProjection) <= 1e-5f && distanceSquared < bestDistanceSquared))
+                    {
+                        bestProjection = projection;
+                        bestDistanceSquared = distanceSquared;
+                        bestCandidate = candidate;
+                        chosen = true;
+                    }
+                }
+
+                if (chosen)
+                {
+                    placed.Add((bestCandidate, unit.Radius));
+                    result.Add(unit.Id, bestCandidate);
+                    break;
+                }
+
+                if (isBlocked is null || attemptSearchRadius >= settings.SlotSearchMaxRadius - 1e-4f)
+                {
+                    throw new InvalidOperationException(
+                        $"Could not place unit {unit.Id} near {target} within {attemptSearchRadius} tiles.");
+                }
+
+                attemptSearchRadius = MathF.Min(
+                    settings.SlotSearchMaxRadius,
+                    attemptSearchRadius + 1.5f);
+            }
+        }
+
+        return result;
+    }
+}

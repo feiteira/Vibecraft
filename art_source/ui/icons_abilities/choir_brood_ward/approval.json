@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.brood_ward",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:18Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046401,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_brood_ward/icon_master/candidate_1.json",
+      "sha256": "d7c52329dcd264e24e2dd85a967cce83ccf315c1243624ce58c977e9316c3a7b"
+    }
+  }
+}

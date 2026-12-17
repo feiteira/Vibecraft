@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "addon",
+  "gameId": "rorgh.chorus_amplifier",
+  "slug": "rorgh.chorus_amplifier",
+  "race": "rorgh",
+  "displayName": "Chorus Amplifier",
+  "role": "Add-on",
+  "silhouetteClass": "addon_rorgh.chorus_amplifier",
+  "visualDesign": {
+    "coreConcept": "Production add-on: +25% training speed at this Chorus Hall.",
+    "silhouetteHooks": [
+      "Production add-on: +25% training speed at this Chorus Hall."
+    ],
+    "materials": [
+      "Snap-on faction materials matching parent building"
+    ],
+    "teamColorZones": "OwnerPrimary outer trim; OwnerSecondary base band; OwnerAccent glowing core.",
+    "portraitFraming": "Tight architectural close-up of the Chorus Amplifier add-on, matching its parent building's faction materials and glowing accent."
+  },
+  "model3d": {
+    "triangleBudget": 1100,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "AddonPBR",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "attachesTo": "rorgh.chorus_hall",
+    "loam": 50,
+    "lumen": 0,
+    "buildTicks": 160,
+    "maxHp": 300,
+    "productionSpeedBonusPercent": 25
+  }
+}

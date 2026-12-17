@@ -1,0 +1,5203 @@
+{
+  "format": "vibecraft-data-snapshot",
+  "version": 1,
+  "tickRate": 20,
+  "counts": {
+    "races": 4,
+    "units": 46,
+    "buildings": 32,
+    "upgrades": 35,
+    "abilities": 32,
+    "statusEffects": 22,
+    "morphs": 1,
+    "addons": 5,
+    "scenarios": 39,
+    "campaignMissions": 31,
+    "hotkeyActions": 88,
+    "hotkeyProfiles": 1,
+    "maps": 40,
+    "assetModels": 80,
+    "assetAudio": 33,
+    "assetPortraits": 106,
+    "assetIcons": 134,
+    "assetTextures": 5
+  },
+  "races": [
+    {
+      "id": "choir",
+      "name": "Choir",
+      "workerUnitId": "choir.forager",
+      "unitIds": [
+        "choir.blastcap_beetle",
+        "choir.chorister",
+        "choir.forager",
+        "choir.hornet_cloud",
+        "choir.mammoth",
+        "choir.quillback",
+        "choir.rootweaver",
+        "choir.scythe_mantis",
+        "choir.skyherd",
+        "choir.spitter",
+        "choir.storm_owl",
+        "choir.tide_serpent",
+        "choir.wolfpack"
+      ],
+      "buildingIds": [
+        "choir.brood_grove",
+        "choir.cloud_roost",
+        "choir.elder_glade",
+        "choir.hearthroot",
+        "choir.hearttree",
+        "choir.seedpod",
+        "choir.spore_spire",
+        "choir.sunwell_bloom"
+      ]
+    },
+    {
+      "id": "earthans",
+      "name": "Earthans",
+      "workerUnitId": "earthans.artisan",
+      "unitIds": [
+        "earthans.artisan",
+        "earthans.augur",
+        "earthans.banner_guard",
+        "earthans.censor",
+        "earthans.dragon_cannon",
+        "earthans.dragon_junk",
+        "earthans.firecart",
+        "earthans.jade_ox",
+        "earthans.repeater_crossbow",
+        "earthans.sky_kite",
+        "earthans.sky_lantern"
+      ],
+      "buildingIds": [
+        "earthans.censorate",
+        "earthans.chancery",
+        "earthans.drill_hall",
+        "earthans.lantern_kiln",
+        "earthans.signal_bastion",
+        "earthans.sky_dock",
+        "earthans.standards_hall",
+        "earthans.supply_depot"
+      ]
+    },
+    {
+      "id": "rorgh",
+      "name": "Rorgh",
+      "workerUnitId": "rorgh.pilgrim",
+      "unitIds": [
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.chanter",
+        "rorgh.herald",
+        "rorgh.hymn",
+        "rorgh.pilgrim",
+        "rorgh.seraph",
+        "rorgh.shepherd",
+        "rorgh.visitor",
+        "rorgh.weaver",
+        "rorgh.willbearer"
+      ],
+      "buildingIds": [
+        "rorgh.chorus_hall",
+        "rorgh.chorus_lens",
+        "rorgh.nexus_beacon",
+        "rorgh.procession_gate",
+        "rorgh.radiance_spire",
+        "rorgh.relay",
+        "rorgh.reliquary",
+        "rorgh.sanctum"
+      ]
+    },
+    {
+      "id": "unwritten",
+      "name": "Unwritten",
+      "workerUnitId": "unwritten.draughtsman",
+      "unitIds": [
+        "unwritten.draft_golem",
+        "unwritten.draughtsman",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.palewing",
+        "unwritten.redactor",
+        "unwritten.revisionist",
+        "unwritten.skirmisher",
+        "unwritten.skyfold",
+        "unwritten.surveyor",
+        "unwritten.treatise"
+      ],
+      "buildingIds": [
+        "unwritten.cathedral",
+        "unwritten.drafting_hall",
+        "unwritten.folio_cache",
+        "unwritten.margin_siphon",
+        "unwritten.margin_spire",
+        "unwritten.observatory",
+        "unwritten.palimpsest_hall",
+        "unwritten.scriptorium"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "campaign_choir_01",
+      "name": "First Root",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 37,
+        "deepwater": 3,
+        "land": 474,
+        "shallowwater": 26
+      },
+      "gridSha256": "d9d7bdca251178f31736c25ef740378cc9c3b62650662b58a56c3a2f643b1aeb",
+      "hasElevation": true,
+      "elevationSha256": "231c4869cb87f729426491cca3003214b156334040f6e4ee98d00dfcba90854e",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_02",
+      "name": "Bloomhold",
+      "width": 30,
+      "height": 18,
+      "starts": 3,
+      "nodes": 9,
+      "nodeKinds": {
+        "loam": 6,
+        "lumen": 3
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 20,
+        "deepwater": 8,
+        "land": 467,
+        "shallowwater": 43
+      },
+      "gridSha256": "4df5c0e73a84047f195bde7d93561b89dd3fba434e7221b9d11080991e706b40",
+      "hasElevation": true,
+      "elevationSha256": "86d03068ca1b5fe3f0f544ff716ea35f518c7072770ff461c0ee582f9a4dcbb1",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_03",
+      "name": "Culling Grove",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 25,
+        "land": 488,
+        "shallowwater": 19
+      },
+      "gridSha256": "81d6507d3314a1f567ccddf8e169b68dbdbf7308d4dfd4b9b40f5e6229203825",
+      "hasElevation": true,
+      "elevationSha256": "7d338028fd5283e6535f992a4f0c36ae5a743ac0110ff6e350b49030b95c0e04",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_04",
+      "name": "Pruning Thicket",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 7,
+        "deepwater": 12,
+        "land": 496,
+        "shallowwater": 25
+      },
+      "gridSha256": "d7c8d034725caf07bde69d780d272ebd8ca991e10128809afc8d4f9a3616660c",
+      "hasElevation": true,
+      "elevationSha256": "f350b0367c4e682e68de56e68a5ca88cc51ee982d7dda7d2acef9247c4ef072d",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_05a",
+      "name": "Listening Grove",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 15,
+        "land": 463,
+        "shallowwater": 46
+      },
+      "gridSha256": "bd0525f60b17a303d96b630f4da59474248e338249e2321b9870fee65a89b2d7",
+      "hasElevation": true,
+      "elevationSha256": "e3753a1e2ed3a40c94a3835b7735e25a4b7784f9644918c875c92409c46b2a78",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_05b",
+      "name": "Red Harvest Hollow",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 26,
+        "land": 482,
+        "shallowwater": 24
+      },
+      "gridSha256": "823021d335cb469ea6f87813a59419cfbe1f142f033f45009a4605ea9d11e99d",
+      "hasElevation": true,
+      "elevationSha256": "b74cd154572bb2d6372a0aabad37241e661fb25cebc91424e2fdf1cc01a8a02a",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_choir_06",
+      "name": "Great Bloom Basin",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 15,
+        "deepwater": 14,
+        "land": 464,
+        "shallowwater": 47
+      },
+      "gridSha256": "15eebf647de28f41da52facef7afbeb452fd77f1e42e1cdc05e5ca161ca1c394",
+      "hasElevation": true,
+      "elevationSha256": "e943154782dee7a0a86ab8c57f4eca077bbbd8b824780a68a524fefbd198aab8",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_01",
+      "name": "Ashfall Landing",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 32,
+        "deepwater": 10,
+        "land": 434,
+        "shallowwater": 62
+      },
+      "gridSha256": "e3478cb9b63e5bdcea1d37534e7e5009ed2e19730edf2c5578bf92c5899a52d2",
+      "hasElevation": true,
+      "elevationSha256": "da2e8411b47c9cb3ec675fb41eb9b7c201a76c570cb37b616ea9b6c4f37da220",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_02",
+      "name": "Sanctuary Ridge",
+      "width": 30,
+      "height": 18,
+      "starts": 3,
+      "nodes": 9,
+      "nodeKinds": {
+        "loam": 6,
+        "lumen": 3
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 22,
+        "deepwater": 9,
+        "land": 463,
+        "shallowwater": 44
+      },
+      "gridSha256": "3f8b857608237972a317a7da6f2a22b5f38b4c818e4e93e56636d96a7225a07c",
+      "hasElevation": true,
+      "elevationSha256": "aee220a9186cdc55024e6f7f3dc374572475f529c04d6e6b3a75491b579ff965",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_03",
+      "name": "Vault of Years",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 6,
+        "land": 491,
+        "shallowwater": 27
+      },
+      "gridSha256": "dd6d8914896ca42cf7cf2360fb1b29b45c88c28057aaf36dc4ad6f8cb58e6502",
+      "hasElevation": true,
+      "elevationSha256": "7288b6840d4ff8de76ca07ad6c86b9d5908b7a56c507578b4ce560936e03855e",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_04",
+      "name": "Protectorate Line",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 41,
+        "land": 473,
+        "shallowwater": 18
+      },
+      "gridSha256": "3ccc14d7bc923ec65035b6d5aebd9691d642433f61fff91509dfa455ddc93d30",
+      "hasElevation": true,
+      "elevationSha256": "aeba68819c076baf083100ba98141cd4249216d5533f785a6e1c30daf5b6adb4",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_05a",
+      "name": "Open Gate Crossing",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 7,
+        "deepwater": 30,
+        "land": 491,
+        "shallowwater": 12
+      },
+      "gridSha256": "3bbd6f6fb5a2a3703628bace2ea20c4e35b3fbd47f43de9e46855cf7b8e13ba1",
+      "hasElevation": true,
+      "elevationSha256": "45e2c149784a7e6f74633d6b985606331de0c2fe24ab38deeaf5ae2740b238ad",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_05b",
+      "name": "Ashen Protectorate",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 25,
+        "deepwater": 3,
+        "land": 510,
+        "shallowwater": 2
+      },
+      "gridSha256": "f1ac032b4bc46d8b0cb7fbb5a425ae1dd80e5968c8a921cd4b52b8591c6a067a",
+      "hasElevation": true,
+      "elevationSha256": "9d60f972e756fc6593b768399008f4be1ff7cf59f67a39815f2518d72818b30c",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_earthans_06",
+      "name": "Sanctuary Bastion",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 6,
+        "deepwater": 23,
+        "land": 490,
+        "shallowwater": 21
+      },
+      "gridSha256": "7f3cb89fc764371a90aacb5c0b9003e2ebae4cddcb5333aba8160b9d20ea411d",
+      "hasElevation": true,
+      "elevationSha256": "5a149e5f7ca4815eda0fbdedc9e1e74e6329b3e1be7c6a694b26d49e3c6269e3",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_finale_01",
+      "name": "Long Garden Vault",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 26,
+        "land": 484,
+        "shallowwater": 22
+      },
+      "gridSha256": "6f8ba1e203758feb844086242159079b3fe8f631948d0f3375aab13f83be41b2",
+      "hasElevation": true,
+      "elevationSha256": "39e21b2f80eb585e787135c38ecf4b716470f9ec205432b421ce30088c8e0a27",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_finale_02",
+      "name": "Fifth Register Archive",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 42,
+        "land": 470,
+        "shallowwater": 20
+      },
+      "gridSha256": "dda877478c2277b5194ff79935b771b89ea475154fc3b785d6f120252b50d313",
+      "hasElevation": true,
+      "elevationSha256": "2ae90b867918c5c23fa7ffeccc141d2a96d89fd1c1ea8269f8013cd98aa4fcb9",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_finale_03",
+      "name": "Fifth Register Threshold",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 25,
+        "deepwater": 10,
+        "land": 467,
+        "shallowwater": 38
+      },
+      "gridSha256": "6365e098dc2505e731c05a41139f665bf2e51c3793645d0b510b6115c2eb96f8",
+      "hasElevation": true,
+      "elevationSha256": "7d7ab9c16f415746a3dd0ce6c8546cbc10dc42be81c8812fe6d9d55da20097a3",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_01",
+      "name": "Welcome Field",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 27,
+        "deepwater": 9,
+        "land": 444,
+        "shallowwater": 58
+      },
+      "gridSha256": "19a1e994c2c844792b7a011157bc543408fada63d05e2c75e6641ed89dd3f0f5",
+      "hasElevation": true,
+      "elevationSha256": "21a60451e7a39cd016154139d7233efd17bd953101dd77223ec20943ed95b694",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_02",
+      "name": "Reliquary Approach",
+      "width": 30,
+      "height": 18,
+      "starts": 3,
+      "nodes": 9,
+      "nodeKinds": {
+        "loam": 6,
+        "lumen": 3
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 23,
+        "deepwater": 3,
+        "land": 493,
+        "shallowwater": 21
+      },
+      "gridSha256": "3e399d35bd724b8f51b45645f124daf3d5e8c4ff22fd2f7ca118730c93d78398",
+      "hasElevation": true,
+      "elevationSha256": "ab22d8061f67a241775b1a1e6a4891e5d56288024d11fdeb46dc8fca05d82a88",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_03",
+      "name": "Overchorus Terrace",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 28,
+        "land": 492,
+        "shallowwater": 12
+      },
+      "gridSha256": "7bc2eb35a78f49bcd8805b071f6a2f11d5e804c473be4abbca4feacbb5e50d93",
+      "hasElevation": true,
+      "elevationSha256": "58499b06683c427226adfdb74daba52bf27aaa75c2fcf086c13f115b127f3ead",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_04",
+      "name": "First Voice Terrace",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 9,
+        "land": 481,
+        "shallowwater": 34
+      },
+      "gridSha256": "9b832d9cbf2c8fdce911c40774b0bb9d3922a41bbacd5426cd889290ed924245",
+      "hasElevation": true,
+      "elevationSha256": "55c40d32d44ac8bf10921de1940b09b334e5117d1b4c785354967a4ccbc10567",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_05a",
+      "name": "Open Hand Procession",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 8,
+        "deepwater": 42,
+        "land": 472,
+        "shallowwater": 18
+      },
+      "gridSha256": "474e291b7a6b95caa55e7ed9d93c5a9c72ff2b7ea7f23e40448791e5e9ab4b74",
+      "hasElevation": true,
+      "elevationSha256": "c619ee87198dadb7549ada41a7ce3cbfaa2ff29905145758426d7f32feadc57a",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_05b",
+      "name": "Overchorus Spire",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 11,
+        "deepwater": 9,
+        "land": 479,
+        "shallowwater": 41
+      },
+      "gridSha256": "aab289193da37d332fd67ce5d52fa9aedf82cc96250f52aa1de6143975bf042d",
+      "hasElevation": true,
+      "elevationSha256": "622f2493c80cbb8baf8afcc1e8c1e6377ae43936aaee2264e8e7df6706ca2388",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_rorgh_06",
+      "name": "One Choir Sanctum",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 7,
+        "deepwater": 23,
+        "land": 487,
+        "shallowwater": 23
+      },
+      "gridSha256": "bdea518c4137566b00ff4ad3b799886aec86f2f6bdcf5c4fd1185208f294f08e",
+      "hasElevation": true,
+      "elevationSha256": "eac07e81cd3c0cc371b826a8a8136a51b48633ff10a6246736cdea19f49c27e0",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_01",
+      "name": "Margin Breach",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 40,
+        "deepwater": 10,
+        "land": 431,
+        "shallowwater": 57
+      },
+      "gridSha256": "00122da43dcc81cbf4afdaba4b294ebdc6e81d08e151a81f1c0c7e6cf116f5c2",
+      "hasElevation": true,
+      "elevationSha256": "b1adf0fed00863eb3bda228f473419eb9879c6f34f613ecf630b3635271391db",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_02",
+      "name": "Open Sea Hold",
+      "width": 30,
+      "height": 18,
+      "starts": 3,
+      "nodes": 9,
+      "nodeKinds": {
+        "loam": 6,
+        "lumen": 3
+      },
+      "terrainCounts": {
+        "bridge": 2,
+        "cliff": 24,
+        "deepwater": 8,
+        "land": 463,
+        "shallowwater": 43
+      },
+      "gridSha256": "02784e5e45197d33f81ae5daf25834982540e00204f1442a2f649964b292fea6",
+      "hasElevation": true,
+      "elevationSha256": "1a84d2073185fa3fd1a94c6d414cdcae01a4a0f450fd4ea811dd721c2bed39aa",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_03",
+      "name": "Thin Place Breach",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 15,
+        "land": 464,
+        "shallowwater": 45
+      },
+      "gridSha256": "34d062965343e04905b4e18cbd8622e8d49df6ec5d86de070193f20c79542db7",
+      "hasElevation": true,
+      "elevationSha256": "86cc13c5062f5ffae05e08eafcd1539a6d242ce8f5c9f72c6ed1a99716eb4dcd",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_04",
+      "name": "Redactor\u0027s Desk",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 14,
+        "land": 475,
+        "shallowwater": 35
+      },
+      "gridSha256": "b4497737aaffa5cb531cc26751323160e592861675420495cef2539abfb40bd6",
+      "hasElevation": true,
+      "elevationSha256": "4caadabf8ec4a0848ae3b8cce64758cc8ae850353e14b6b85fc2ab753173a907",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_05a",
+      "name": "Quill\u0027s Crossing",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 21,
+        "deepwater": 10,
+        "land": 472,
+        "shallowwater": 37
+      },
+      "gridSha256": "16e8229eacc499749ab7ddce238ab2a015e2de6f14843e80417ce51483ceff1a",
+      "hasElevation": true,
+      "elevationSha256": "8eab4a488868bbb249bcf1c972a0b94876f826b3a02c66b4b5dca6c3a4cc17e1",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_05b",
+      "name": "Redactor\u0027s Cut",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 9,
+        "land": 487,
+        "shallowwater": 28
+      },
+      "gridSha256": "751919896f547a46b9e0b45f0020a3ff49b11d4a171f0d0b4d0447cde1aaa5c1",
+      "hasElevation": true,
+      "elevationSha256": "60925a42d281d99cea6d45f0c86c8f2c0e8a2775a447c67ce669c3cc276ab072",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "campaign_unwritten_06",
+      "name": "Open Sea Verge",
+      "width": 30,
+      "height": 18,
+      "starts": 2,
+      "nodes": 6,
+      "nodeKinds": {
+        "loam": 4,
+        "lumen": 2
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 22,
+        "deepwater": 16,
+        "land": 468,
+        "shallowwater": 34
+      },
+      "gridSha256": "20c1e2223a8eb89ba657c2bd0b00e1d29765cde79ef28c8b2a589d6180488f6a",
+      "hasElevation": true,
+      "elevationSha256": "d7ac5c45cb249117b68300edb400e40218cc4bcdee28ad7409fa3fc522a92efd",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "drowned_terrace",
+      "name": "Drowned Terrace",
+      "width": 40,
+      "height": 24,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 6,
+        "cliff": 10,
+        "deepwater": 34,
+        "land": 832,
+        "shallowwater": 78
+      },
+      "gridSha256": "758c828f259ce03579b2209fd9994c64ab406ebb5693bebb48fb93cfe6bc029b",
+      "hasElevation": true,
+      "elevationSha256": "6db0b9dbff8b5d8ec4b55fabdba517f5aef86734a24993ee1516654a9736cefb",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "ember_basin",
+      "name": "Ember Basin",
+      "width": 40,
+      "height": 24,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 0,
+        "cliff": 16,
+        "deepwater": 8,
+        "land": 900,
+        "shallowwater": 36
+      },
+      "gridSha256": "3c4e97adf1ff9fc19b9d7e1c1507b6477f9d1f4b0c9864c3d232eab2860b515f",
+      "hasElevation": true,
+      "elevationSha256": "20ed7b21cbfac048a58edea8726fdd5d656d53b967ff4abe953ed2a8cea67f53",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "fourfold_verge",
+      "name": "Fourfold Verge",
+      "width": 48,
+      "height": 48,
+      "starts": 4,
+      "nodes": 60,
+      "nodeKinds": {
+        "loam": 48,
+        "lumen": 12
+      },
+      "terrainCounts": {
+        "bridge": 32,
+        "cliff": 48,
+        "deepwater": 28,
+        "land": 2152,
+        "shallowwater": 44
+      },
+      "gridSha256": "46a1d80a322d26231b0ee107f107f4bca98cdd221e84e145d91101ecc9e3d69d",
+      "hasElevation": true,
+      "elevationSha256": "30273de006a3672319802eae0e415345aa643f765852537715bd39eeb6326595",
+      "watchtowers": 4,
+      "destructibles": 4
+    },
+    {
+      "id": "glass_flats",
+      "name": "Glass Flats",
+      "width": 40,
+      "height": 24,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 8,
+        "cliff": 2,
+        "deepwater": 22,
+        "land": 902,
+        "shallowwater": 26
+      },
+      "gridSha256": "ae013a1198e1d1a706c4446446a3b263c66a4813fed70ef30160c324a2a72509",
+      "hasElevation": true,
+      "elevationSha256": "962683449a2c4b0b35f7a6517a4a355e1036209ef5c2f02e83e2aba1654f29e4",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "hearthline_crossing",
+      "name": "Hearthline Crossing",
+      "width": 52,
+      "height": 32,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 24,
+        "cliff": 32,
+        "deepwater": 36,
+        "land": 1516,
+        "shallowwater": 56
+      },
+      "gridSha256": "aae3eca87b027989c1a7dbb06d2e5e2a721165038e4e2b951b94e275da769879",
+      "hasElevation": true,
+      "elevationSha256": "971f9bb21b070a012752b83140570ef01f8630415bff3f9512788bb5e2305cec",
+      "watchtowers": 2,
+      "destructibles": 2
+    },
+    {
+      "id": "highland_canal",
+      "name": "Highland Canal",
+      "width": 40,
+      "height": 24,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 20,
+        "cliff": 6,
+        "deepwater": 72,
+        "land": 814,
+        "shallowwater": 48
+      },
+      "gridSha256": "734d7460a1e38bdeb285c2b99ab8fe73eca69da2e7d33966ecd4f8284382c22d",
+      "hasElevation": true,
+      "elevationSha256": "fce3866685688823ce1565ccb6d1889001c6eca663a39214e8477722af2d5f45",
+      "watchtowers": 2,
+      "destructibles": 2
+    },
+    {
+      "id": "ninefold_basin",
+      "name": "Ninefold Basin",
+      "width": 64,
+      "height": 64,
+      "starts": 9,
+      "nodes": 67,
+      "nodeKinds": {
+        "loam": 56,
+        "lumen": 11
+      },
+      "terrainCounts": {
+        "bridge": 32,
+        "cliff": 0,
+        "deepwater": 44,
+        "land": 3892,
+        "shallowwater": 128
+      },
+      "gridSha256": "9db874acdf9963f8017cbf78325312bda12c7f63d22311ec8305097afef9286a",
+      "hasElevation": true,
+      "elevationSha256": "340c255fca0b86ac0803f79864b7b8b42af5b9e1a5fcd7d56c4c7596ba183043",
+      "watchtowers": 0,
+      "destructibles": 0
+    },
+    {
+      "id": "twin_rivers",
+      "name": "Twin Rivers",
+      "width": 40,
+      "height": 24,
+      "starts": 2,
+      "nodes": 40,
+      "nodeKinds": {
+        "loam": 32,
+        "lumen": 8
+      },
+      "terrainCounts": {
+        "bridge": 20,
+        "cliff": 16,
+        "deepwater": 66,
+        "land": 808,
+        "shallowwater": 50
+      },
+      "gridSha256": "1a47064ee9ed181188ef91cead3396ddac96714511ef6be0d1de3fa319d9a4f4",
+      "hasElevation": true,
+      "elevationSha256": "715e22d3d1d411fe6130bb93476ffbf650d33a3b3d596404310c7a3bac2c7a1c",
+      "watchtowers": 2,
+      "destructibles": 0
+    }
+  ],
+  "campaign": [
+    {
+      "id": "choir.01",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "A Song for the Dying",
+      "scenarioId": "campaign_choir_01",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": false,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 5,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_verdant_heart",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 180,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "defeat_vanguard",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.repeater_crossbow",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "groves_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "groves_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.02",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "Bloomhold Stand",
+      "scenarioId": "campaign_choir_02",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 5000,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 8,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_bloomheart",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 240,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bloom_fortified",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "hold_bloomheart"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "bloom_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "bloom_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 1200,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1600,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 2200,
+          "owner": "player",
+          "unitTypeId": "choir.scythe_mantis",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "wave2",
+          "kind": "SpawnWave",
+          "atTick": 3200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.eraser",
+          "count": 1,
+          "spawn": "center",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.03",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "The Culling Song",
+      "scenarioId": "campaign_choir_03",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "hold_grove",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 180,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "quiet_ferals",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "choir.scythe_mantis",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 6,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.04",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "The Pruning Order",
+      "scenarioId": "campaign_choir_04",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "restraint",
+          "name": "Restraint",
+          "description": "The packs are heard; the Understory learns to ask first.",
+          "requiresObjectives": [
+            "bonus_restraint"
+          ],
+          "nextMissionId": "choir.05a"
+        },
+        {
+          "id": "cull",
+          "name": "The Cull",
+          "description": "The arithmetic holds; something living is lost in the sum.",
+          "requiresObjectives": [],
+          "nextMissionId": "choir.05b"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_restraint",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 150,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 7,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.05a",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "The Listening Grove",
+      "scenarioId": "campaign_choir_05a",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "listening_complete",
+          "name": "The Grove Answers",
+          "description": "The many listen before they choose.",
+          "requiresObjectives": [],
+          "nextMissionId": "choir.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "escort_chorister",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "choir.chorister",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "hold_grove",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 4200,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_bloom",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_chorister"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.05b",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "The Red Harvest",
+      "scenarioId": "campaign_choir_05b",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "harvest_complete",
+          "name": "The Harvest",
+          "description": "The system lives, and the Understory remembers the cost.",
+          "requiresObjectives": [],
+          "nextMissionId": "choir.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "harvest_pruned",
+          "kind": "DestroyAllEnemyBuildings",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_hollow",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 160,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_cannon",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.dragon_cannon",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "choir.06",
+      "raceId": "choir",
+      "groupId": "choir",
+      "name": "The Great Bloom",
+      "scenarioId": "campaign_choir_06",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "great_bloom",
+          "name": "The Great Bloom",
+          "description": "The forest remembered everyone. It did not remember everyone\u0027s name.",
+          "requiresObjectives": [
+            "bonus"
+          ]
+        },
+        {
+          "id": "bloom_cost",
+          "name": "The Bloom\u0027s Price",
+          "description": "The canopy grew, and some names were lost in the many.",
+          "requiresObjectives": []
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_golem",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.draft_golem",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 200,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.01",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "The Summons",
+      "scenarioId": "campaign_earthans_01",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": false,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 5,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_relay",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 200,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_broodguard",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 2,
+          "unitTypeId": "choir.wolfpack",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "relay_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "relay_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 900,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.02",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "Sanctuary Under Fire",
+      "scenarioId": "campaign_earthans_02",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 5000,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 8,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "escort_archivist",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.augur",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "hold_beacon",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_archivist"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "beacon_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "beacon_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 1200,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 2000,
+          "owner": "player",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "spawn": "player_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "wave2",
+          "kind": "SpawnWave",
+          "atTick": 3000,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "spawn": "center",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.03",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "The Memory Vault",
+      "scenarioId": "campaign_earthans_03",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "seize_archive",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 180,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "erase_surveyor",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.surveyor",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 6,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.04",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "The Protectorate Question",
+      "scenarioId": "campaign_earthans_04",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "open_sanctuary",
+          "name": "Open Sanctuary",
+          "description": "Protected passage offered; the Concord keeps its word to the living.",
+          "requiresObjectives": [
+            "bonus_mercy"
+          ],
+          "nextMissionId": "earthans.05a"
+        },
+        {
+          "id": "protectorate_line",
+          "name": "Protectorate Line",
+          "description": "The fleet seals the border first; safety before trust.",
+          "requiresObjectives": [],
+          "nextMissionId": "earthans.05b"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_mercy",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 150,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 7,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.05a",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "The Open Gate",
+      "scenarioId": "campaign_earthans_05a",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "open_gate_complete",
+          "name": "Gate Held Open",
+          "description": "The refugees pass through unbroken.",
+          "requiresObjectives": [],
+          "nextMissionId": "earthans.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "escort_archivist",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.augur",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "hold_gate",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 4200,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_corridor",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_archivist"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.05b",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "Protectorate Line",
+      "scenarioId": "campaign_earthans_05b",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "protectorate_complete",
+          "name": "Protectorate Sealed",
+          "description": "The road is safe; some doors stay closed.",
+          "requiresObjectives": [],
+          "nextMissionId": "earthans.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "clear_protectorate",
+          "kind": "DestroyAllEnemyBuildings",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_crossing",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 160,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_brood",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "choir.mammoth",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "earthans.06",
+      "raceId": "earthans",
+      "groupId": "earthans",
+      "name": "The Sanctuary",
+      "scenarioId": "campaign_earthans_06",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "sanctuary_restored",
+          "name": "The Sanctuary Restored",
+          "description": "We kept our promise to the dead, and every promise we could to the living.",
+          "requiresObjectives": [
+            "bonus"
+          ]
+        },
+        {
+          "id": "sanctuary_cost",
+          "name": "The Sanctuary Cost",
+          "description": "We kept our promise to the dead. We could not keep every promise to the living.",
+          "requiresObjectives": []
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_herald",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.herald",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 200,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "finale.01",
+      "raceId": "earthans",
+      "groupId": "finale",
+      "name": "The Long Garden",
+      "scenarioId": "campaign_finale_01",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [
+        "earthans.06",
+        "choir.06",
+        "rorgh.06",
+        "unwritten.06"
+      ],
+      "outcomes": [
+        {
+          "id": "registers_aligned",
+          "name": "Registers Aligned",
+          "description": "Memory, Succession, Communion, and Possibility begin to answer together.",
+          "requiresObjectives": [
+            "bonus"
+          ],
+          "nextMissionId": "finale.02"
+        },
+        {
+          "id": "registers_fractured",
+          "name": "Registers Fractured",
+          "description": "The registers meet, but old habits pull them apart.",
+          "requiresObjectives": [],
+          "nextMissionId": "finale.02"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "seize_garden",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 240,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_seraph",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.seraph",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 10,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "finale.02",
+      "raceId": "choir",
+      "groupId": "finale",
+      "name": "The Unwritten Page",
+      "scenarioId": "campaign_finale_02",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "page_aligned",
+          "name": "The Page Holds",
+          "description": "All four registers have a line on the page.",
+          "requiresObjectives": [
+            "bonus"
+          ],
+          "nextMissionId": "finale.03"
+        },
+        {
+          "id": "page_frayed",
+          "name": "The Page Frays",
+          "description": "The page holds, though some lines are barely legible.",
+          "requiresObjectives": [],
+          "nextMissionId": "finale.03"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "align_succession",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 220,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_redactor",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.redactor",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 10,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "finale.03",
+      "raceId": "unwritten",
+      "groupId": "finale",
+      "name": "What Shall We Try Next?",
+      "scenarioId": "campaign_finale_03",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "fifth_register",
+          "name": "The Fifth Register",
+          "description": "No one gets a perfect ending; the Hearthline becomes a permanent negotiation.",
+          "requiresObjectives": [
+            "bonus"
+          ]
+        },
+        {
+          "id": "costly_dawn",
+          "name": "A Costly Dawn",
+          "description": "The old Summons are broken; the Quiet remains, and the negotiation has only begun.",
+          "requiresObjectives": []
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "fifth_register",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 220,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 10,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 3
+    },
+    {
+      "id": "rorgh.01",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The Welcome",
+      "scenarioId": "campaign_rorgh_01",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": false,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 5,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "welcome_broodguard",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 2,
+          "unitTypeId": "choir.wolfpack",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "field_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "field_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 700,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.02",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "Reliquary Under Siege",
+      "scenarioId": "campaign_rorgh_02",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 5000,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 8,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_overchorus_champion",
+          "kind": "Boss",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.dragon_cannon",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "reliquary_secured",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "break_overchorus_champion"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "reliquary_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 1100,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 2000,
+          "owner": "player",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "champion_arrives",
+          "kind": "SpawnWave",
+          "atTick": 2000,
+          "owner": "enemy",
+          "unitTypeId": "earthans.dragon_cannon",
+          "count": 1,
+          "spawn": "center",
+          "regionRadius": 0
+        },
+        {
+          "id": "champion_dialogue",
+          "kind": "Dialogue",
+          "atTick": 2000,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave2",
+          "kind": "SpawnWave",
+          "atTick": 3000,
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "spawn": "center",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.03",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The Overchorus",
+      "scenarioId": "campaign_rorgh_03",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_terrace",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 160,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_guard",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 3,
+          "unitTypeId": "earthans.banner_guard",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.04",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The First Voice",
+      "scenarioId": "campaign_rorgh_04",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "tolerate_refusal",
+          "name": "Toleration",
+          "description": "The Communion learns to hear a no.",
+          "requiresObjectives": [
+            "bonus_toleration"
+          ],
+          "nextMissionId": "rorgh.05a"
+        },
+        {
+          "id": "overchorus_line",
+          "name": "The Overchorus Line",
+          "description": "Unity is preserved by force; some voices are folded in.",
+          "requiresObjectives": [],
+          "nextMissionId": "rorgh.05b"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "hold_synod",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 4200,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_toleration",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 150,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 7,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.05a",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The Open Hand",
+      "scenarioId": "campaign_rorgh_05a",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "open_hand_complete",
+          "name": "The Open Hand",
+          "description": "Difference is welcomed without being erased.",
+          "requiresObjectives": [],
+          "nextMissionId": "rorgh.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "escort_cantor",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.cantor",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "hold_terrace",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 4200,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_chorus",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_cantor"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.05b",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The Overchorus Ascendant",
+      "scenarioId": "campaign_rorgh_05b",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "overchorus_complete",
+          "name": "The Chorus Repaired",
+          "description": "Unity survives, though some voices are folded in.",
+          "requiresObjectives": [],
+          "nextMissionId": "rorgh.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "fold_spire",
+          "kind": "DestroyAllEnemyBuildings",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_spire",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 160,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_weaver",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 2,
+          "unitTypeId": "rorgh.weaver",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "rorgh.06",
+      "raceId": "rorgh",
+      "groupId": "rorgh",
+      "name": "The One Choir",
+      "scenarioId": "campaign_rorgh_06",
+      "enemyRace": "unwritten",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "one_choir",
+          "name": "The One Choir",
+          "description": "No one was alone. No one was only themselves.",
+          "requiresObjectives": [
+            "bonus"
+          ]
+        },
+        {
+          "id": "one_choir_cost",
+          "name": "The Chorus\u0027s Cost",
+          "description": "No one was alone, and some possible voices were never sung.",
+          "requiresObjectives": []
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_redactor",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.redactor",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 200,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.01",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The First Atrocity",
+      "scenarioId": "campaign_unwritten_01",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": false,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 5,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "erase_censer",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.chanter",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "margin_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "margin_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1300,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1600,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.02",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "Open Sea Hold",
+      "scenarioId": "campaign_unwritten_02",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 5000,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 8,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "escort_redactor",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.redactor",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "gate_secured",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 100,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_redactor"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "gate_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "gate_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 1200,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 2200,
+          "owner": "player",
+          "unitTypeId": "unwritten.eraser",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "wave2",
+          "kind": "SpawnWave",
+          "atTick": 3200,
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 1,
+          "spawn": "center",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.03",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The Thin Places",
+      "scenarioId": "campaign_unwritten_03",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [],
+      "objectives": [
+        {
+          "id": "seal_breach",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 180,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "erase_visitor",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.visitor",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 6,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.04",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The Redactor\u0027s Draft",
+      "scenarioId": "campaign_unwritten_04",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "quill_path",
+          "name": "Quill\u0027s Margin",
+          "description": "The future stays open without becoming an eraser.",
+          "requiresObjectives": [
+            "bonus_quill"
+          ],
+          "nextMissionId": "unwritten.05a"
+        },
+        {
+          "id": "redactor_path",
+          "name": "The Redactor\u0027s Draft",
+          "description": "Certainties are unwritten; the knife cuts both ways.",
+          "requiresObjectives": [],
+          "nextMissionId": "unwritten.05b"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_quill",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 150,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_kills",
+          "kind": "KillEnemyUnits",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 7,
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.05a",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The Quill\u0027s Argument",
+      "scenarioId": "campaign_unwritten_05a",
+      "enemyRace": "choir",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "quill_complete",
+          "name": "The Margin Held",
+          "description": "The Unwritten commit to actual lives.",
+          "requiresObjectives": [],
+          "nextMissionId": "unwritten.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "escort_surveyor",
+          "kind": "Escort",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "unwritten.surveyor",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5,
+          "failOnLoss": true
+        },
+        {
+          "id": "hold_crossing",
+          "kind": "SurviveTicks",
+          "primary": true,
+          "targetTicks": 4200,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus_margin",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 120,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false,
+          "requiresObjectiveId": "escort_surveyor"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.05b",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The Redactor\u0027s Knife",
+      "scenarioId": "campaign_unwritten_05b",
+      "enemyRace": "earthans",
+      "enemyAiCount": 1,
+      "aiDifficulty": "easy",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "redactor_complete",
+          "name": "The Knife\u0027s Work",
+          "description": "The certainties are cut; the thin places spread.",
+          "requiresObjectives": [],
+          "nextMissionId": "unwritten.06"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "cut_supports",
+          "kind": "DestroyAllEnemyBuildings",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "hold_page",
+          "kind": "Capture",
+          "primary": true,
+          "targetTicks": 160,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_cannon",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "earthans.dragon_cannon",
+          "regionRadius": 0,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    },
+    {
+      "id": "unwritten.06",
+      "raceId": "unwritten",
+      "groupId": "unwritten",
+      "name": "The Open Sea",
+      "scenarioId": "campaign_unwritten_06",
+      "enemyRace": "rorgh",
+      "enemyAiCount": 1,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "requiresMissions": [],
+      "outcomes": [
+        {
+          "id": "open_sea",
+          "name": "The Open Sea",
+          "description": "No one\u0027s tomorrow was decided. Not everyone woke up in the same today.",
+          "requiresObjectives": [
+            "bonus"
+          ]
+        },
+        {
+          "id": "open_sea_cost",
+          "name": "The Open Sea\u0027s Cost",
+          "description": "Many tomorrows survive, and some people are unactual on some days.",
+          "requiresObjectives": []
+        }
+      ],
+      "objectives": [
+        {
+          "id": "primary",
+          "kind": "DestroyEnemyHeadquarters",
+          "primary": true,
+          "targetTicks": 0,
+          "targetCount": 0,
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "break_seraph",
+          "kind": "Boss",
+          "primary": false,
+          "targetTicks": 0,
+          "targetCount": 1,
+          "unitTypeId": "rorgh.seraph",
+          "regionRadius": 0,
+          "failOnLoss": false
+        },
+        {
+          "id": "bonus",
+          "kind": "Capture",
+          "primary": false,
+          "targetTicks": 200,
+          "targetCount": 1,
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 3,
+          "failOnLoss": false
+        }
+      ],
+      "triggers": [
+        {
+          "id": "approach_warning",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "approach_ambush",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "SpawnWave",
+          "regionCenter": {
+            "x": 12,
+            "y": 9,
+            "lengthSquared": 225,
+            "length": 15
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "zone_signal",
+          "kind": "RegionEnter",
+          "atTick": 0,
+          "owner": "player",
+          "count": 0,
+          "actionKind": "Dialogue",
+          "regionCenter": {
+            "x": 15,
+            "y": 9,
+            "lengthSquared": 306,
+            "length": 17.492855
+          },
+          "regionRadius": 2.5
+        },
+        {
+          "id": "radio1",
+          "kind": "Dialogue",
+          "atTick": 800,
+          "count": 0,
+          "regionRadius": 0
+        },
+        {
+          "id": "wave1",
+          "kind": "SpawnWave",
+          "atTick": 1200,
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "spawn": "enemy_base",
+          "regionRadius": 0
+        },
+        {
+          "id": "reinforce1",
+          "kind": "SpawnWave",
+          "atTick": 1500,
+          "owner": "player",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "spawn": "player_base",
+          "regionRadius": 0
+        }
+      ],
+      "dialogueLines": 2
+    }
+  ],
+  "hotkeyProfiles": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "bindings": 88,
+      "issues": 0,
+      "contentSha256": "d4ebecfb9eb82f3304457218842b8560ef7b9f8a3aecb0618c364f011b9a6b92"
+    }
+  ],
+  "movementClasses": [
+    "air",
+    "aquatic",
+    "hover",
+    "terrestrial",
+    "wading"
+  ],
+  "economyResources": [
+    "loam",
+    "lumen"
+  ],
+  "catalogSha256": "d69d1fb2f81ce8197326cf19eca3c6c140314291947e7914467037dbd7274da1",
+  "campaignFileSha256": "adadf7f19a2d28c79ce6530fdd010e22c28d0e7f647dcf679e14709c8fbc1f9e",
+  "hotkeyActionsSha256": "74407daea1fe98657dbe21b07b6080526f80eddb86fc33c2f888030813237e4c",
+  "assetManifestSha256": "bcc76fdaef1820dd299fde5c6438732a01e91118d8711675f4f8612bfe632da5"
+}

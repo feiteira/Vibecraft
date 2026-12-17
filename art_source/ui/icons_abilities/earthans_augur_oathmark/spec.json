@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "earthans.augur_oathmark",
+  "slug": "earthans_augur_oathmark",
+  "race": "earthans",
+  "displayName": "Oathmark",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Mark a visible enemy: -2 armor and -20% speed for 6 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Oathmark: Mark a visible enemy: -2 armor and -20% speed for 6 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

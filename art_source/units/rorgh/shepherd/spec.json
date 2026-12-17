@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.shepherd",
+  "slug": "shepherd",
+  "race": "rorgh",
+  "displayName": "Shepherd",
+  "role": "Transport / Forward Relay",
+  "silhouetteClass": "unit_shepherd",
+  "visualDesign": {
+    "coreConcept": "Majestic floating **processional sanctuary-barge** — twin curved white porcelain cathedral wings arching around a central suspended golden portal-ring (`Forward Procession` emitter!) with an open luminescent underside cradle (`transportCapacity: 4`). When deploying `Forward Procession`, the central ring tilts horizontally and projects a 6-tile cathedral floor mandala of golden warp light!",
+    "silhouetteHooks": [
+      "Distinctive twin-arched crescent cathedral hull enclosing a bright vertical floating golden portal ring."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Graceful porcelain prow-crown framed by glowing golden portal arches and gentle drifting censer smoke, conveying sanctuary and quiet strength."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.42,
+    "mass": 3.5,
+    "supply": 2,
+    "loam": 150,
+    "lumen": 100,
+    "maxHp": 180,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "rorgh.forward_procession"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.84
+  },
+  "rosettaStone": false
+}

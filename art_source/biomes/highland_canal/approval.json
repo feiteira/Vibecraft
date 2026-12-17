@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "gameId": "biome.highland_canal",
+  "artifacts": {
+    "mood_sheet": {
+      "path": "2d/mood_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

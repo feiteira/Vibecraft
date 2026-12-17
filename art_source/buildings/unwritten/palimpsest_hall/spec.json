@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "unwritten.palimpsest_hall",
+  "slug": "palimpsest_hall",
+  "race": "unwritten",
+  "displayName": "Palimpsest Hall",
+  "role": "production",
+  "silhouetteClass": "building_palimpsest_hall",
+  "visualDesign": {
+    "coreConcept": "Grand **layered double-exposed sanctuary** — a solid ivory hall visually overlapped by a slightly rotated translucent cyan-ghosted \"second draft\" of itself, crowned with a glowing **rotating circular timeline-clock astrolabe** (pulsing dramatically when `Revision` rewinds nearby units!).",
+    "silhouetteHooks": [
+      "Grand **layered double-exposed sanctuary** — a solid ivory hall visually overlapped by a slightly rotated translucent cyan-ghosted \"second draft\" of itself, crowned with a glowing **rotating circular timeline-clock astrolabe** (pulsing dramatically when `Revision` rewinds nearby units!)."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Surreal crisp close-up of overlapping solid ivory and cyan ghosted arches surrounding a luminous circular rewind-dial astrolabe."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "production",
+    "loam": 200,
+    "lumen": 100,
+    "maxHp": 1050,
+    "buildTicks": 580,
+    "vision": 8,
+    "radius": 1.1,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "frameRadius": 7.0,
+    "trains": [
+      "unwritten.treatise"
+    ],
+    "researches": [
+      "unwritten.editorial_cycle"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 2.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

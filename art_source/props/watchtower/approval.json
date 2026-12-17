@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "gameId": "watchtower",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:20Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068851,
+      "sourceCandidate": "art_source/_staging/portrait/watchtower/portrait_master/candidate_1.json",
+      "sha256": "b797b934468a151bf000e5fe5719f641edc926ab33e219bb887f94a9f629727f"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/props/watchtower/2d/portrait_master.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    }
+  }
+}

@@ -1,0 +1,4543 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Vibecraft original asset generator (CC-BY-SA-4.0)"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        53
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "KilnBase",
+      "mesh": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "KilnBaseTrim",
+      "mesh": 1,
+      "translation": [
+        0.0,
+        0.18,
+        0.0
+      ]
+    },
+    {
+      "name": "KilnBody",
+      "mesh": 2,
+      "translation": [
+        0.0,
+        0.24,
+        0.0
+      ]
+    },
+    {
+      "name": "KilnBandLow",
+      "mesh": 3,
+      "translation": [
+        0.0,
+        0.40800000000000003,
+        0.0
+      ]
+    },
+    {
+      "name": "KilnBandHigh",
+      "mesh": 4,
+      "translation": [
+        0.0,
+        0.6599999999999999,
+        0.0
+      ]
+    },
+    {
+      "name": "MouthPillarL",
+      "mesh": 5,
+      "translation": [
+        -0.162,
+        0.388,
+        0.276
+      ]
+    },
+    {
+      "name": "MouthPillarR",
+      "mesh": 6,
+      "translation": [
+        0.162,
+        0.388,
+        0.276
+      ]
+    },
+    {
+      "name": "MouthTop",
+      "mesh": 7,
+      "translation": [
+        0.0,
+        0.496,
+        0.276
+      ]
+    },
+    {
+      "name": "MouthDark",
+      "mesh": 8,
+      "translation": [
+        0.0,
+        0.36400000000000005,
+        0.288
+      ]
+    },
+    {
+      "name": "Glow",
+      "mesh": 9,
+      "translation": [
+        0.0,
+        0.39,
+        0.312
+      ],
+      "scale": [
+        0.95,
+        1.1,
+        0.65
+      ]
+    },
+    {
+      "name": "Crown",
+      "mesh": 10,
+      "translation": [
+        0.0,
+        0.876,
+        0.0
+      ]
+    },
+    {
+      "name": "CrownRing",
+      "mesh": 11,
+      "translation": [
+        0.0,
+        1.008,
+        0.0
+      ]
+    },
+    {
+      "name": "CrownCap",
+      "mesh": 12,
+      "translation": [
+        0.0,
+        1.176,
+        0.0
+      ]
+    },
+    {
+      "name": "ChimneySide",
+      "mesh": 13,
+      "translation": [
+        0.168,
+        0.72,
+        -0.084
+      ]
+    },
+    {
+      "name": "ChimneySideCap",
+      "mesh": 14,
+      "translation": [
+        0.168,
+        1.056,
+        -0.084
+      ]
+    },
+    {
+      "name": "RackPostA1",
+      "mesh": 15,
+      "translation": [
+        -0.46799999999999997,
+        0.2,
+        -0.024000000000000007
+      ]
+    },
+    {
+      "name": "RackPostB1",
+      "mesh": 16,
+      "translation": [
+        -0.46799999999999997,
+        0.2,
+        0.24
+      ]
+    },
+    {
+      "name": "RackBar1",
+      "mesh": 17,
+      "translation": [
+        -0.46799999999999997,
+        0.74,
+        0.108
+      ],
+      "rotation": [
+        0.0,
+        0.12467473338522769,
+        0.0,
+        0.992197667229329
+      ]
+    },
+    {
+      "name": "LanternCord11",
+      "mesh": 18,
+      "translation": [
+        -0.4917507800884342,
+        0.6799999999999999,
+        0.014984407515778106
+      ]
+    },
+    {
+      "name": "RackLantern11",
+      "mesh": 19,
+      "translation": [
+        -0.4917507800884342,
+        0.6080000000000001,
+        0.014984407515778106
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "LanternCord12",
+      "mesh": 20,
+      "translation": [
+        -0.46799999999999997,
+        0.6799999999999999,
+        0.108
+      ]
+    },
+    {
+      "name": "RackLantern12",
+      "mesh": 21,
+      "translation": [
+        -0.46799999999999997,
+        0.6080000000000001,
+        0.108
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "LanternCord13",
+      "mesh": 22,
+      "translation": [
+        -0.44424921991156574,
+        0.6799999999999999,
+        0.2010155924842219
+      ]
+    },
+    {
+      "name": "RackLantern13",
+      "mesh": 23,
+      "translation": [
+        -0.44424921991156574,
+        0.6080000000000001,
+        0.2010155924842219
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "RackPostA2",
+      "mesh": 24,
+      "translation": [
+        0.46799999999999997,
+        0.2,
+        -0.168
+      ]
+    },
+    {
+      "name": "RackPostB2",
+      "mesh": 25,
+      "translation": [
+        0.46799999999999997,
+        0.2,
+        0.096
+      ]
+    },
+    {
+      "name": "RackBar2",
+      "mesh": 26,
+      "translation": [
+        0.46799999999999997,
+        0.74,
+        -0.036
+      ],
+      "rotation": [
+        0.0,
+        -0.12467473338522769,
+        0.0,
+        0.992197667229329
+      ]
+    },
+    {
+      "name": "LanternCord21",
+      "mesh": 27,
+      "translation": [
+        0.4917507800884342,
+        0.6799999999999999,
+        -0.1290155924842219
+      ]
+    },
+    {
+      "name": "RackLantern21",
+      "mesh": 28,
+      "translation": [
+        0.4917507800884342,
+        0.6080000000000001,
+        -0.1290155924842219
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "LanternCord22",
+      "mesh": 29,
+      "translation": [
+        0.46799999999999997,
+        0.6799999999999999,
+        -0.036
+      ]
+    },
+    {
+      "name": "RackLantern22",
+      "mesh": 30,
+      "translation": [
+        0.46799999999999997,
+        0.6080000000000001,
+        -0.036
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "LanternCord23",
+      "mesh": 31,
+      "translation": [
+        0.44424921991156574,
+        0.6799999999999999,
+        0.057015592484221896
+      ]
+    },
+    {
+      "name": "RackLantern23",
+      "mesh": 32,
+      "translation": [
+        0.44424921991156574,
+        0.6080000000000001,
+        0.057015592484221896
+      ],
+      "scale": [
+        0.8,
+        1.25,
+        0.8
+      ]
+    },
+    {
+      "name": "ClayPot1",
+      "mesh": 33,
+      "translation": [
+        0.3,
+        0.2,
+        0.3
+      ]
+    },
+    {
+      "name": "ClayPotRim1",
+      "mesh": 34,
+      "translation": [
+        0.3,
+        0.308,
+        0.3
+      ]
+    },
+    {
+      "name": "ClayPot2",
+      "mesh": 35,
+      "translation": [
+        0.384,
+        0.2,
+        0.22799999999999998
+      ]
+    },
+    {
+      "name": "ClayPotRim2",
+      "mesh": 36,
+      "translation": [
+        0.384,
+        0.308,
+        0.22799999999999998
+      ]
+    },
+    {
+      "name": "ClayPot3",
+      "mesh": 37,
+      "translation": [
+        -0.22799999999999998,
+        0.2,
+        0.396
+      ]
+    },
+    {
+      "name": "ClayPotRim3",
+      "mesh": 38,
+      "translation": [
+        -0.22799999999999998,
+        0.308,
+        0.396
+      ]
+    },
+    {
+      "name": "Firewood1",
+      "mesh": 39,
+      "translation": [
+        -0.17400000000000002,
+        0.2,
+        -0.348
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865476
+      ]
+    },
+    {
+      "name": "Firewood2",
+      "mesh": 40,
+      "translation": [
+        -0.10200000000000001,
+        0.2,
+        -0.36
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865476
+      ]
+    },
+    {
+      "name": "Firewood3",
+      "mesh": 41,
+      "translation": [
+        -0.13799999999999998,
+        0.32999999999999996,
+        -0.354
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865476
+      ]
+    },
+    {
+      "name": "KilnBannerPole",
+      "mesh": 42,
+      "translation": [
+        0.372,
+        0.24,
+        -0.372
+      ]
+    },
+    {
+      "name": "KilnBanner",
+      "mesh": 43,
+      "translation": [
+        0.45599999999999996,
+        0.732,
+        -0.372
+      ]
+    },
+    {
+      "name": "Ember1",
+      "mesh": 44,
+      "translation": [
+        0.3,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Ember2",
+      "mesh": 45,
+      "translation": [
+        1.8369701987210297e-17,
+        0.042,
+        0.3
+      ]
+    },
+    {
+      "name": "Ember3",
+      "mesh": 46,
+      "translation": [
+        -0.3,
+        0.0,
+        3.6739403974420595e-17
+      ]
+    },
+    {
+      "name": "Ember4",
+      "mesh": 47,
+      "translation": [
+        -5.510910596163089e-17,
+        0.042,
+        -0.3
+      ]
+    },
+    {
+      "name": "Spin",
+      "translation": [
+        0.0,
+        1.076,
+        0.0
+      ],
+      "children": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "name": "InnerEmber1",
+      "mesh": 48,
+      "translation": [
+        0.14743387039758263,
+        0.0,
+        0.08054349048550612
+      ]
+    },
+    {
+      "name": "InnerEmber2",
+      "mesh": 49,
+      "translation": [
+        -0.1434696440687098,
+        0.03,
+        0.08740973189981606
+      ]
+    },
+    {
+      "name": "InnerEmber3",
+      "mesh": 50,
+      "translation": [
+        -0.003964226328872869,
+        0.0,
+        -0.16795322238532215
+      ]
+    },
+    {
+      "name": "SpinInner",
+      "translation": [
+        0.0,
+        1.076,
+        0.0
+      ],
+      "children": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "name": "VibecraftModel",
+      "children": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        48,
+        52
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 3,
+            "NORMAL": 4
+          },
+          "indices": 5,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7
+          },
+          "indices": 8,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10
+          },
+          "indices": 11,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 12,
+            "NORMAL": 13
+          },
+          "indices": 14,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 15,
+            "NORMAL": 16
+          },
+          "indices": 17,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 18,
+            "NORMAL": 19
+          },
+          "indices": 20,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 21,
+            "NORMAL": 22
+          },
+          "indices": 23,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 24,
+            "NORMAL": 25
+          },
+          "indices": 26,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 27,
+            "NORMAL": 28
+          },
+          "indices": 29,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 30,
+            "NORMAL": 31
+          },
+          "indices": 32,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 33,
+            "NORMAL": 34
+          },
+          "indices": 35,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 36,
+            "NORMAL": 37
+          },
+          "indices": 38,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 39,
+            "NORMAL": 40
+          },
+          "indices": 41,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 42,
+            "NORMAL": 43
+          },
+          "indices": 44,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 45,
+            "NORMAL": 46
+          },
+          "indices": 47,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 48,
+            "NORMAL": 49
+          },
+          "indices": 50,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 51,
+            "NORMAL": 52
+          },
+          "indices": 53,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 54,
+            "NORMAL": 55
+          },
+          "indices": 56,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 57,
+            "NORMAL": 58
+          },
+          "indices": 59,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 60,
+            "NORMAL": 61
+          },
+          "indices": 62,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 63,
+            "NORMAL": 64
+          },
+          "indices": 65,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 66,
+            "NORMAL": 67
+          },
+          "indices": 68,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 69,
+            "NORMAL": 70
+          },
+          "indices": 71,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 72,
+            "NORMAL": 73
+          },
+          "indices": 74,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 75,
+            "NORMAL": 76
+          },
+          "indices": 77,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 78,
+            "NORMAL": 79
+          },
+          "indices": 80,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 81,
+            "NORMAL": 82
+          },
+          "indices": 83,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 84,
+            "NORMAL": 85
+          },
+          "indices": 86,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 87,
+            "NORMAL": 88
+          },
+          "indices": 89,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 90,
+            "NORMAL": 91
+          },
+          "indices": 92,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 93,
+            "NORMAL": 94
+          },
+          "indices": 95,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 96,
+            "NORMAL": 97
+          },
+          "indices": 98,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 99,
+            "NORMAL": 100
+          },
+          "indices": 101,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 102,
+            "NORMAL": 103
+          },
+          "indices": 104,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 105,
+            "NORMAL": 106
+          },
+          "indices": 107,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 108,
+            "NORMAL": 109
+          },
+          "indices": 110,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 111,
+            "NORMAL": 112
+          },
+          "indices": 113,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 114,
+            "NORMAL": 115
+          },
+          "indices": 116,
+          "material": 7,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 117,
+            "NORMAL": 118
+          },
+          "indices": 119,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 120,
+            "NORMAL": 121
+          },
+          "indices": 122,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 123,
+            "NORMAL": 124
+          },
+          "indices": 125,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "cylinder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 126,
+            "NORMAL": 127
+          },
+          "indices": 128,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 129,
+            "NORMAL": 130
+          },
+          "indices": 131,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 132,
+            "NORMAL": 133
+          },
+          "indices": 134,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 135,
+            "NORMAL": 136
+          },
+          "indices": 137,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 138,
+            "NORMAL": 139
+          },
+          "indices": 140,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 141,
+            "NORMAL": 142
+          },
+          "indices": 143,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 144,
+            "NORMAL": 145
+          },
+          "indices": 146,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 147,
+            "NORMAL": 148
+          },
+          "indices": 149,
+          "material": 9,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "octahedron",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 150,
+            "NORMAL": 151
+          },
+          "indices": 152,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "OwnerPrimary",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.78,
+          0.78,
+          0.78,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "OwnerSecondary",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.5,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "OwnerAccent",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.92,
+          0.8,
+          0.42,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Stone",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.37,
+          0.36,
+          0.34,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Porch",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.78,
+          0.72,
+          0.62,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Wood",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.34,
+          0.24,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Jade",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.36,
+          0.63,
+          0.52,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Lacquer",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.64,
+          0.18,
+          0.14,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Metal",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.55,
+          0.58,
+          0.63,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Glow",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          0.86,
+          0.5,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.6,
+        0.42,
+        0.12
+      ]
+    },
+    {
+      "name": "Skin",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.78,
+          0.58,
+          0.44,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "Cloth",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.52,
+          0.54,
+          0.58,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.82
+      },
+      "doubleSided": true
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3",
+      "min": [
+        -0.564,
+        0.0,
+        -0.564
+      ],
+      "max": [
+        0.564,
+        0.2,
+        0.564
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3",
+      "min": [
+        -0.54,
+        0.0,
+        -0.54
+      ],
+      "max": [
+        0.54,
+        0.065,
+        0.54
+      ]
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3",
+      "min": [
+        -0.40800000000000003,
+        0.0,
+        -0.40800000000000003
+      ],
+      "max": [
+        0.40800000000000003,
+        0.636,
+        0.40800000000000003
+      ]
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3",
+      "min": [
+        -0.399,
+        0.0,
+        -0.399
+      ],
+      "max": [
+        0.399,
+        0.075,
+        0.399
+      ]
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 11,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3",
+      "min": [
+        -0.336,
+        0.0,
+        -0.336
+      ],
+      "max": [
+        0.336,
+        0.075,
+        0.336
+      ]
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 50,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.108,
+        -0.036
+      ],
+      "max": [
+        0.03,
+        0.108,
+        0.036
+      ]
+    },
+    {
+      "bufferView": 16,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.108,
+        -0.036
+      ],
+      "max": [
+        0.03,
+        0.108,
+        0.036
+      ]
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 21,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.192,
+        -0.036,
+        -0.036
+      ],
+      "max": [
+        0.192,
+        0.036,
+        0.036
+      ]
+    },
+    {
+      "bufferView": 22,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 23,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 24,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.126,
+        -0.084,
+        -0.025
+      ],
+      "max": [
+        0.126,
+        0.084,
+        0.025
+      ]
+    },
+    {
+      "bufferView": 25,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 26,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 27,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.108,
+        -0.108,
+        -0.108
+      ],
+      "max": [
+        0.108,
+        0.108,
+        0.108
+      ]
+    },
+    {
+      "bufferView": 28,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 29,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 30,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3",
+      "min": [
+        -0.13514533018536287,
+        0.0,
+        -0.14623918682727355
+      ],
+      "max": [
+        0.15,
+        0.3,
+        0.14623918682727355
+      ]
+    },
+    {
+      "bufferView": 31,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 32,
+      "componentType": 5123,
+      "count": 84,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 33,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3",
+      "min": [
+        -0.14865986320389918,
+        0.0,
+        -0.1608631055100009
+      ],
+      "max": [
+        0.165,
+        0.06,
+        0.1608631055100009
+      ]
+    },
+    {
+      "bufferView": 34,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 35,
+      "componentType": 5123,
+      "count": 84,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 36,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3",
+      "min": [
+        -0.07027557169638869,
+        0.0,
+        -0.07604437715018224
+      ],
+      "max": [
+        0.078,
+        0.1,
+        0.07604437715018224
+      ]
+    },
+    {
+      "bufferView": 37,
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 38,
+      "componentType": 5123,
+      "count": 84,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 39,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.026697560814373272,
+        0.0,
+        -0.03138486503774007
+      ],
+      "max": [
+        0.033,
+        0.336,
+        0.031384865037740066
+      ]
+    },
+    {
+      "bufferView": 40,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 41,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 42,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.04125986671312233,
+        0.0,
+        -0.048503882331052836
+      ],
+      "max": [
+        0.051000000000000004,
+        0.07,
+        0.048503882331052836
+      ]
+    },
+    {
+      "bufferView": 43,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 44,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 45,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3",
+      "min": [
+        -0.035,
+        0.0,
+        -0.035
+      ],
+      "max": [
+        0.035,
+        0.552,
+        0.035
+      ]
+    },
+    {
+      "bufferView": 46,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 47,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 48,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3",
+      "min": [
+        -0.035,
+        0.0,
+        -0.035
+      ],
+      "max": [
+        0.035,
+        0.552,
+        0.035
+      ]
+    },
+    {
+      "bufferView": 49,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 50,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 51,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0225,
+        -0.0225,
+        -0.186
+      ],
+      "max": [
+        0.0225,
+        0.0225,
+        0.186
+      ]
+    },
+    {
+      "bufferView": 52,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 53,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 54,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 55,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 56,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 57,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 58,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 59,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 60,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 61,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 62,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 63,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 64,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 65,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 66,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 67,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 68,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 69,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 70,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 71,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 72,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3",
+      "min": [
+        -0.035,
+        0.0,
+        -0.035
+      ],
+      "max": [
+        0.035,
+        0.552,
+        0.035
+      ]
+    },
+    {
+      "bufferView": 73,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 74,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 75,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3",
+      "min": [
+        -0.035,
+        0.0,
+        -0.035
+      ],
+      "max": [
+        0.035,
+        0.552,
+        0.035
+      ]
+    },
+    {
+      "bufferView": 76,
+      "componentType": 5126,
+      "count": 26,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 77,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 78,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0225,
+        -0.0225,
+        -0.186
+      ],
+      "max": [
+        0.0225,
+        0.0225,
+        0.186
+      ]
+    },
+    {
+      "bufferView": 79,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 80,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 81,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 82,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 83,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 84,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 85,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 86,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 87,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 88,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 89,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 90,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 91,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 92,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 93,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0075,
+        -0.042,
+        -0.0075
+      ],
+      "max": [
+        0.0075,
+        0.042,
+        0.0075
+      ]
+    },
+    {
+      "bufferView": 94,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 95,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 96,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.051000000000000004,
+        -0.051000000000000004,
+        -0.051000000000000004
+      ],
+      "max": [
+        0.051000000000000004,
+        0.051000000000000004,
+        0.051000000000000004
+      ]
+    },
+    {
+      "bufferView": 97,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 98,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 99,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.06,
+        0.0,
+        -0.05196152422706631
+      ],
+      "max": [
+        0.06,
+        0.108,
+        0.05196152422706632
+      ]
+    },
+    {
+      "bufferView": 100,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 101,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 102,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.063,
+        0.0,
+        -0.054559600438419634
+      ],
+      "max": [
+        0.063,
+        0.035,
+        0.05455960043841964
+      ]
+    },
+    {
+      "bufferView": 103,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 104,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 105,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.06,
+        0.0,
+        -0.05196152422706631
+      ],
+      "max": [
+        0.06,
+        0.108,
+        0.05196152422706632
+      ]
+    },
+    {
+      "bufferView": 106,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 107,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 108,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.063,
+        0.0,
+        -0.054559600438419634
+      ],
+      "max": [
+        0.063,
+        0.035,
+        0.05455960043841964
+      ]
+    },
+    {
+      "bufferView": 109,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 110,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 111,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.06,
+        0.0,
+        -0.05196152422706631
+      ],
+      "max": [
+        0.06,
+        0.108,
+        0.05196152422706632
+      ]
+    },
+    {
+      "bufferView": 112,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 113,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 114,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3",
+      "min": [
+        -0.063,
+        0.0,
+        -0.054559600438419634
+      ],
+      "max": [
+        0.063,
+        0.035,
+        0.05455960043841964
+      ]
+    },
+    {
+      "bufferView": 115,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 116,
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 117,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.0339787137637478,
+        0.0,
+        -0.039944373684396454
+      ],
+      "max": [
+        0.042,
+        0.20400000000000001,
+        0.03994437368439645
+      ]
+    },
+    {
+      "bufferView": 118,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 119,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 120,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.0339787137637478,
+        0.0,
+        -0.039944373684396454
+      ],
+      "max": [
+        0.042,
+        0.20400000000000001,
+        0.03994437368439645
+      ]
+    },
+    {
+      "bufferView": 121,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 122,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 123,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.0339787137637478,
+        0.0,
+        -0.039944373684396454
+      ],
+      "max": [
+        0.042,
+        0.20400000000000001,
+        0.03994437368439645
+      ]
+    },
+    {
+      "bufferView": 124,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 125,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 126,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.02265247584249853,
+        0.0,
+        -0.026629582456264303
+      ],
+      "max": [
+        0.028,
+        0.612,
+        0.0266295824562643
+      ]
+    },
+    {
+      "bufferView": 127,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 128,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 129,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.084,
+        -0.06,
+        -0.015
+      ],
+      "max": [
+        0.084,
+        0.06,
+        0.015
+      ]
+    },
+    {
+      "bufferView": 130,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 131,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 132,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.03,
+        -0.03
+      ],
+      "max": [
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    {
+      "bufferView": 133,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 134,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 135,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.03,
+        -0.03
+      ],
+      "max": [
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    {
+      "bufferView": 136,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 137,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 138,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.03,
+        -0.03
+      ],
+      "max": [
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    {
+      "bufferView": 139,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 140,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 141,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.03,
+        -0.03,
+        -0.03
+      ],
+      "max": [
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    {
+      "bufferView": 142,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 143,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 144,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.022799999999999997,
+        -0.022799999999999997,
+        -0.022799999999999997
+      ],
+      "max": [
+        0.022799999999999997,
+        0.022799999999999997,
+        0.022799999999999997
+      ]
+    },
+    {
+      "bufferView": 145,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 146,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 147,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.022799999999999997,
+        -0.022799999999999997,
+        -0.022799999999999997
+      ],
+      "max": [
+        0.022799999999999997,
+        0.022799999999999997,
+        0.022799999999999997
+      ]
+    },
+    {
+      "bufferView": 148,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 149,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 150,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.022799999999999997,
+        -0.022799999999999997,
+        -0.022799999999999997
+      ],
+      "max": [
+        0.022799999999999997,
+        0.022799999999999997,
+        0.022799999999999997
+      ]
+    },
+    {
+      "bufferView": 151,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 152,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 153,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        2.0
+      ]
+    },
+    {
+      "bufferView": 154,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 155,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        2.0
+      ]
+    },
+    {
+      "bufferView": 156,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 157,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        2.0
+      ]
+    },
+    {
+      "bufferView": 158,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 159,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.8
+      ]
+    },
+    {
+      "bufferView": 160,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 161,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.8
+      ]
+    },
+    {
+      "bufferView": 162,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 163,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.8
+      ]
+    },
+    {
+      "bufferView": 164,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 165,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 166,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 167,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 168,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 169,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 170,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 171,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.0
+      ]
+    },
+    {
+      "bufferView": 172,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 173,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.0
+      ]
+    },
+    {
+      "bufferView": 174,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 175,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.0
+      ]
+    },
+    {
+      "bufferView": 176,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 177,
+      "componentType": 5126,
+      "count": 5,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.0
+      ]
+    },
+    {
+      "bufferView": 178,
+      "componentType": 5126,
+      "count": 5,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 179,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 180,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 181,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 182,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 183,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR",
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.6
+      ]
+    },
+    {
+      "bufferView": 184,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 600,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1200,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1392,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1992,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2592,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2784,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3384,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3984,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4176,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4776,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5376,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5568,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6168,
+      "byteLength": 600,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6768,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6960,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7248,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7536,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7608,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7896,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8184,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8256,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8544,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8832,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8904,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9192,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9480,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9552,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9840,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10128,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10176,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10704,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11232,
+      "byteLength": 168,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11400,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11928,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12456,
+      "byteLength": 168,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12624,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13152,
+      "byteLength": 528,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13680,
+      "byteLength": 168,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13848,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14232,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14616,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14736,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 15120,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 15504,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 15624,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 15936,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16248,
+      "byteLength": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16344,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16656,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16968,
+      "byteLength": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17064,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17352,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17640,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17712,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18000,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18288,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18360,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18648,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18936,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18984,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19272,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19560,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19632,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19920,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20208,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20256,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20544,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20832,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20904,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21192,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21480,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21528,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21840,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22152,
+      "byteLength": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22248,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22560,
+      "byteLength": 312,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22872,
+      "byteLength": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22968,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23256,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23544,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23616,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23904,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24192,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24264,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24552,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24840,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24888,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25176,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25464,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25536,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25824,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26112,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26160,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26448,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26736,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26808,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27096,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27384,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27432,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27888,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 28344,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 28488,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 28944,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29400,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29544,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 30000,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 30456,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 30600,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31056,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31512,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31656,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 32112,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 32568,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 32712,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 33168,
+      "byteLength": 456,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 33624,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 33768,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 34152,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 34536,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 34656,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 35040,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 35424,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 35544,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 35928,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36312,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36432,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36816,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 37200,
+      "byteLength": 120,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 37320,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 37608,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 37896,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 37968,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38256,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38544,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38592,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38880,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 39168,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 39216,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 39504,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 39792,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 39840,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 40128,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 40416,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 40464,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 40752,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 41040,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 41088,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 41376,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 41664,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 41712,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42000,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42288,
+      "byteLength": 48,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42336,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42356,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42436,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42456,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42536,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42556,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42616,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42636,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42716,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42736,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42816,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42836,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42896,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42916,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42976,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 42996,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43056,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43076,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43156,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43176,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43236,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43256,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43336,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43356,
+      "byteLength": 80
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43436,
+      "byteLength": 20
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43456,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43516,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43528,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43564,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43576,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43612,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43624,
+      "byteLength": 36
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 43660,
+      "uri": "data:application/octet-stream;base64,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j8L1vBsv3b28dBO9j8L1PBsv3b28dBO9j8L1PBsv3b28dBM9j8L1vBsv3b28dBM9AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAj8L1vBsv3b28dBM9j8L1PBsv3b28dBM9j8L1PBsv3T28dBM9j8L1vBsv3T28dBM9j8L1PBsv3b28dBO9j8L1vBsv3b28dBO9j8L1vBsv3T28dBO9j8L1PBsv3T28dBO9j8L1PBsv3b28dBM9j8L1PBsv3b28dBO9j8L1PBsv3T28dBO9j8L1PBsv3T28dBM9j8L1vBsv3b28dBO9j8L1vBsv3b28dBM9j8L1vBsv3T28dBM9j8L1vBsv3T28dBO9j8L1vBsv3T28dBM9j8L1PBsv3T28dBM9j8L1PBsv3T28dBO9j8L1vBsv3T28dBO9j8L1vBsv3b28dBO9j8L1PBsv3b28dBO9j8L1PBsv3b28dBM9j8L1vBsv3b28dBM9AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcApptEvrx0E728dBM9pptEPrx0E728dBM9pptEPrx0Ez28dBM9pptEvrx0Ez28dBM9pptEPrx0E728dBO9pptEvrx0E728dBO9pptEvrx0Ez28dBO9pptEPrx0Ez28dBO9pptEPrx0E728dBM9pptEPrx0E728dBO9pptEPrx0Ez28dBO9pptEPrx0Ez28dBM9pptEvrx0E728dBO9pptEvrx0E728dBM9pptEvrx0Ez28dBM9pptEvrx0Ez28dBO9pptEvrx0Ez28dBM9pptEPrx0Ez28dBM9pptEPrx0Ez28dBO9pptEvrx0Ez28dBO9pptEvrx0E728dBO9pptEPrx0E728dBO9pptEPrx0E728dBM9pptEvrx0E728dBM9AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAJQYBvjEIrL3NzMw8JQYBPjEIrL3NzMw8JQYBPjEIrD3NzMw8JQYBvjEIrD3NzMw8JQYBPjEIrL3NzMy8JQYBvjEIrL3NzMy8JQYBvjEIrD3NzMy8JQYBPjEIrD3NzMy8JQYBPjEIrL3NzMw8JQYBPjEIrL3NzMy8JQYBPjEIrD3NzMy8JQYBPjEIrD3NzMw8JQYBvjEIrL3NzMy8JQYBvjEIrL3NzMw8JQYBvjEIrD3NzMw8JQYBvjEIrD3NzMy8JQYBvjEIrD3NzMw8JQYBPjEIrD3NzMw8JQYBPjEIrD3NzMy8JQYBvjEIrD3NzMy8JQYBvjEIrL3NzMy8JQYBPjEIrL3NzMy8JQYBPjEIrL3NzMw8JQYBvjEIrL3NzMw8AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGy/dPQAAAAAAAAAAAAAAABsv3T0AAAAAAAAAAAAAAAAbL909AAAAAAAAAAAbL909AAAAABsv3T0AAAAAGy/dvQAAAAAAAAAAGy/dvQAAAAAAAAAAAAAAABsv3T0AAAAAAAAAAAAAAAAbL929AAAAAAAAAAAbL929AAAAABsv3T0AAAAAGy/dPQAAAAAAAAAAAAAAAAAAAAAbL909AAAAABsv3b0AAAAAGy/dPQAAAAAAAAAAGy/dvQAAAAAAAAAAAAAAABsv3b0AAAAAAAAAAAAAAAAbL909AAAAAAAAAAAbL929AAAAABsv3b0AAAAAGy/dvQAAAAAAAAAAGy/dPQAAAAAAAAAAAAAAABsv3b0AAAAAAAAAAAAAAAAbL929Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAmpkZPgAAAAAAAAAAPIm/PQAAAAC7LfA9ljoZPZqZmT6VJEA9j8J1PZqZmT4AAAAAPIm/PQAAAAC7LfA9hLcIvQAAAAC6vxU+Or9avJqZmT4pmW89ljoZPZqZmT6VJEA9hLcIvQAAAAC6vxU+imMKvgAAAAABSoU9D2xdvZqZmT42Q9U8Or9avJqZmT4pmW89imMKvgAAAAABSoU9imMKvgAAAAABSoW9D2xdvZqZmT42Q9W8D2xdvZqZmT42Q9U8imMKvgAAAAABSoW9hLcIvQAAAAC6vxW+Or9avJqZmT4pmW+9D2xdvZqZmT42Q9W8hLcIvQAAAAC6vxW+PIm/PQAAAAC7LfC9ljoZPZqZmT6VJEC9Or9avJqZmT4pmW+9PIm/PQAAAAC7LfC9mpkZPgAAAAA8bimkj8J1PZqZmT5ji4ejljoZPZqZmT6VJEC9AAAAAJqZmT4AAAAAj8J1PZqZmT4AAAAAljoZPZqZmT6VJEA9Or9avJqZmT4pmW89D2xdvZqZmT42Q9U8D2xdvZqZmT42Q9W8Or9avJqZmT4pmW+9ljoZPZqZmT6VJEC9AAAAAAAAAAAAAAAAmpkZPgAAAAAAAAAAPIm/PQAAAAC7LfA9hLcIvQAAAAC6vxU+imMKvgAAAAABSoU9imMKvgAAAAABSoW9hLcIvQAAAAC6vxW+PIm/PQAAAAC7LfC9GjR1P0Mfkz4AAAAAxOEYP0Mfkz41tT8/xOEYP0Mfkz41tT8/GjR1P0Mfkz4AAAAAxOEYP0Mfkz41tT8/bkBavkMfkz5HDm8/bkBavkMfkz5HDm8/xOEYP0Mfkz41tT8/bkBavkMfkz5HDm8/tutcv0Mfkz6Xx9Q+tutcv0Mfkz6Xx9Q+bkBavkMfkz5HDm8/tutcv0Mfkz6Xx9Q+tutcv0Mfkz6Xx9S+tutcv0Mfkz6Xx9S+tutcv0Mfkz6Xx9Q+tutcv0Mfkz6Xx9S+bkBavkMfkz5HDm+/bkBavkMfkz5HDm+/tutcv0Mfkz6Xx9S+bkBavkMfkz5HDm+/xOEYP0Mfkz41tT+/xOEYP0Mfkz41tT+/bkBavkMfkz5HDm+/xOEYP0Mfkz41tT+/GjR1P0Mfkz7RPIelGjR1P0Mfkz7RPIelxOEYP0Mfkz41tT+/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AHAAgAB8AHAAhACAAHAAiACEAHAAjACIAHAAdACMAJAAlACYAJAAmACcAJAAnACgAJAAoACkAJAApACoAJAAqACsAJAArACUAw/UoPgAAAAAAAAAAjrDSPQAAAAAnGQQ+OgfLPY/CdT3glv495dAiPo/CdT0AAAAAjrDSPQAAAAAnGQQ+eGMWvQAAAABMuSQ+fesQvY/CdT3eux4+OgfLPY/CdT3glv49eGMWvQAAAABMuSQ+SzoYvgAAAAA1npI9MbESvo/CdT1TSY09fesQvY/CdT3eux4+SzoYvgAAAAA1npI9SzoYvgAAAAA1npK9MbESvo/CdT1TSY29MbESvo/CdT1TSY09SzoYvgAAAAA1npK9eGMWvQAAAABMuSS+fesQvY/CdT3eux6+MbESvo/CdT1TSY29eGMWvQAAAABMuSS+jrDSPQAAAAAnGQS+OgfLPY/CdT3glv69fesQvY/CdT3eux6+jrDSPQAAAAAnGQS+w/UoPgAAAACoXzqk5dAiPo/CdT2wmDOkOgfLPY/CdT3glv69AAAAAI/CdT0AAAAA5dAiPo/CdT0AAAAAOgfLPY/CdT3glv49fesQvY/CdT3eux4+MbESvo/CdT1TSY09MbESvo/CdT1TSY29fesQvY/CdT3eux6+OgfLPY/CdT3glv69AAAAAAAAAAAAAAAAw/UoPgAAAAAAAAAAjrDSPQAAAAAnGQQ+eGMWvQAAAABMuSQ+SzoYvgAAAAA1npI9SzoYvgAAAAA1npK9eGMWvQAAAABMuSS+jrDSPQAAAAAnGQS+wrp+P5vIyz0AAAAAPtIeP5vIyz3TJ0c/PtIeP5vIyz3TJ0c/wrp+P5vIyz0AAAAAPtIeP5vIyz3TJ0c/CbtivpvIyz3KV3g/CbtivpvIyz3KV3g/PtIeP5vIyz3TJ0c/CbtivpvIyz3KV3g/3YBlv5vIyz3GC90+3YBlv5vIyz3GC90+CbtivpvIyz3KV3g/3YBlv5vIyz3GC90+3YBlv5vIyz3GC92+3YBlv5vIyz3GC92+3YBlv5vIyz3GC90+3YBlv5vIyz3GC92+CbtivpvIyz3KV3i/CbtivpvIyz3KV3i/3YBlv5vIyz3GC92+CbtivpvIyz3KV3i/PtIeP5vIyz3TJ0e/PtIeP5vIyz3TJ0e/CbtivpvIyz3KV3i/PtIeP5vIyz3TJ0e/wrp+P5vIyz3QfYylwrp+P5vIyz3QfYylPtIeP5vIyz3TJ0e/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AHAAgAB8AHAAhACAAHAAiACEAHAAjACIAHAAdACMAJAAlACYAJAAmACcAJAAnACgAJAAoACkAJAApACoAJAAqACsAJAArACUAd76fPQAAAAAAAAAAkDJHPQAAAAApyXk9iip1PM3MzD3etpk8ppvEPM3MzD0AAAAAkDJHPQAAAAApyXk9fy+OvAAAAAAovZs9Yv+uu83MzD26rb88iip1PM3MzD3etpk8fy+OvAAAAAAovZs9pOyPvQAAAADjngo9PyOxvM3MzD0rnCo8Yv+uu83MzD26rb88pOyPvQAAAADjngo9pOyPvQAAAADjngq9PyOxvM3MzD0rnCq8PyOxvM3MzD0rnCo8pOyPvQAAAADjngq9fy+OvAAAAAAovZu9Yv+uu83MzD26rb+8PyOxvM3MzD0rnCq8fy+OvAAAAAAovZu9kDJHPQAAAAApyXm9iip1PM3MzD3etpm8Yv+uu83MzD26rb+8kDJHPQAAAAApyXm9d76fPQAAAAA0NbCjppvEPM3MzD0E39iiiip1PM3MzD3etpm8AAAAAM3MzD0AAAAAppvEPM3MzD0AAAAAiip1PM3MzD3etpk8Yv+uu83MzD26rb88PyOxvM3MzD0rnCo8PyOxvM3MzD0rnCq8Yv+uu83MzD26rb+8iip1PM3MzD3etpm8AAAAAAAAAAAAAAAAd76fPQAAAAAAAAAAkDJHPQAAAAApyXk9fy+OvAAAAAAovZs9pOyPvQAAAADjngo9pOyPvQAAAADjngq9fy+OvAAAAAAovZu9kDJHPQAAAAApyXm9e0FhP7hG8z4AAAAA13EMP7hG8z6wHDA/13EMP7hG8z6wHDA/e0FhP7hG8z4AAAAA13EMP7hG8z6wHDA/G39IvrhG8z6wm1s/G39IvrhG8z6wm1s/13EMP7hG8z6wHDA/G39IvrhG8z6wm1s/zfJKv7hG8z46eMM+zfJKv7hG8z46eMM+G39IvrhG8z6wm1s/zfJKv7hG8z46eMM+zfJKv7hG8z46eMO+zfJKv7hG8z46eMO+zfJKv7hG8z46eMM+zfJKv7hG8z46eMO+G39IvrhG8z6wm1u/G39IvrhG8z6wm1u/zfJKv7hG8z46eMO+G39IvrhG8z6wm1u/13EMP7hG8z6wHDC/13EMP7hG8z6wHDC/G39IvrhG8z6wm1u/13EMP7hG8z6wHDC/e0FhP7hG8z60eHile0FhP7hG8z60eHil13EMP7hG8z6wHDC/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AHAAgAB8AHAAhACAAHAAiACEAHAAjACIAHAAdACMAJAAlACYAJAAmACcAJAAnACgAJAAoACkAJAApACoAJAAqACsAJAArACUAAisHPQAAAAAAAAAArBMnPAAAAABrjQA9VwXzOzEIrD4+/Lo8ppvEPDEIrD4AAAAArBMnPAAAAABrjQA92LTavAAAAABH5p48KQ+fvDEIrD5nIGc8VwXzOzEIrD4+/Lo82LTavAAAAABH5p482LTavAAAAABH5p68KQ+fvDEIrD5nIGe8KQ+fvDEIrD5nIGc82LTavAAAAABH5p68rBMnPAAAAABrjQC9VwXzOzEIrD4+/Lq8KQ+fvDEIrD5nIGe8rBMnPAAAAABrjQC9AisHPQAAAABTGRWjppvEPDEIrD4E39iiVwXzOzEIrD4+/Lq8AAAAADEIrD4AAAAAppvEPDEIrD4AAAAAVwXzOzEIrD4+/Lo8KQ+fvDEIrD5nIGc8KQ+fvDEIrD5nIGe8VwXzOzEIrD4+/Lq8AAAAAAAAAAAAAAAAAisHPQAAAAAAAAAArBMnPAAAAABrjQA92LTavAAAAABH5p482LTavAAAAABH5p68rBMnPAAAAABrjQC9geh/P5NZ2zwAAAAA9CiePpNZ2zwYYnM/9CiePpNZ2zwYYnM/geh/P5NZ2zwAAAAA9CiePpNZ2zwYYnM/ughPv5NZ2zxIaxY/ughPv5NZ2zxIaxY/9CiePpNZ2zwYYnM/ughPv5NZ2zxIaxY/ughPv5NZ2zxIaxa/ughPv5NZ2zxIaxa/ughPv5NZ2zxIaxY/ughPv5NZ2zxIaxa/9CiePpNZ2zwYYnO/9CiePpNZ2zwYYnO/ughPv5NZ2zxIaxa/9CiePpNZ2zwYYnO/geh/P5NZ2zw8JI2lgeh/P5NZ2zw8JI2l9CiePpNZ2zwYYnO/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAWABUAFAAXABYAFAAYABcAFAAZABgAFAAVABkAGgAbABwAGgAcAB0AGgAdAB4AGgAeAB8AGgAfABsAYOVQPQAAAAAAAAAA1hqBPAAAAAACrEY9VuMXPClcjz1Nu+k8j8L1PClcjz0AAAAA1hqBPAAAAAACrEY9GwApvQAAAABtkvU889LGvClcjz1AdJA8VuMXPClcjz1Nu+k8GwApvQAAAABtkvU8GwApvQAAAABtkvW889LGvClcjz1AdJC889LGvClcjz1AdJA8GwApvQAAAABtkvW81hqBPAAAAAACrEa9VuMXPClcjz1Nu+m889LGvClcjz1AdJC81hqBPAAAAAACrEa9YOVQPQAAAAD1bGajj8L1PClcjz1jiwejVuMXPClcjz1Nu+m8AAAAAClcjz0AAAAAj8L1PClcjz0AAAAAVuMXPClcjz1Nu+k889LGvClcjz1AdJA889LGvClcjz1AdJC8VuMXPClcjz1Nu+m8AAAAAAAAAAAAAAAAYOVQPQAAAAAAAAAA1hqBPAAAAAACrEY9GwApvQAAAABtkvU8GwApvQAAAABtkvW81hqBPAAAAAACrEa9GjR1P0Mfkz4AAAAAS4uXPkMfkz7RM2k/S4uXPkMfkz7RM2k/GjR1P0Mfkz4AAAAAS4uXPkMfkz7RM2k/s19Gv0Mfkz6EIBA/s19Gv0Mfkz6EIBA/S4uXPkMfkz7RM2k/s19Gv0Mfkz6EIBA/s19Gv0Mfkz6EIBC/s19Gv0Mfkz6EIBC/s19Gv0Mfkz6EIBA/s19Gv0Mfkz6EIBC/S4uXPkMfkz7RM2m/S4uXPkMfkz7RM2m/s19Gv0Mfkz6EIBC/S4uXPkMfkz7RM2m/GjR1P0Mfkz7RPIelGjR1P0Mfkz7RPIelS4uXPkMfkz7RM2m/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAWABUAFAAXABYAFAAYABcAFAAZABgAFAAVABkAGgAbABwAGgAcAB0AGgAdAB4AGgAeAB8AGgAfABsAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8niIeIt9PDT8pXA89KVwPPd9PDT8AAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciKVwPvd9PDT+eIp4iniIeIt9PDT8pXA89j8L1vAAAAABji4ciFFHLogAAAACPwvW87TPtot9PDT8pXA+9KVwPvd9PDT+eIp4iFFHLogAAAACPwvW8j8L1PAAAAABjiwejKVwPPd9PDT+eIh6j7TPtot9PDT8pXA+9AAAAAN9PDT8AAAAAKVwPPd9PDT8AAAAAniIeIt9PDT8pXA89KVwPvd9PDT+eIp4i7TPtot9PDT8pXA+9AAAAAAAAAAAAAAAAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciFFHLogAAAACPwvW8UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/ti+NJFNmFLxQ/X8/UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lUP1/v1NmFLy2Lw0lti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/kcdTpVNmFLxQ/X+/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/UP1/P1NmFLy2L42lUP1/P1NmFLy2L42lkcdTpVNmFLxQ/X+/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAASABEAEAATABIAEAAUABMAEAARABQAFQAWABcAFQAXABgAFQAYABkAFQAZABYAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8niIeIt9PDT8pXA89KVwPPd9PDT8AAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciKVwPvd9PDT+eIp4iniIeIt9PDT8pXA89j8L1vAAAAABji4ciFFHLogAAAACPwvW87TPtot9PDT8pXA+9KVwPvd9PDT+eIp4iFFHLogAAAACPwvW8j8L1PAAAAABjiwejKVwPPd9PDT+eIh6j7TPtot9PDT8pXA+9AAAAAN9PDT8AAAAAKVwPPd9PDT8AAAAAniIeIt9PDT8pXA89KVwPvd9PDT+eIp4i7TPtot9PDT8pXA+9AAAAAAAAAAAAAAAAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciFFHLogAAAACPwvW8UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/ti+NJFNmFLxQ/X8/UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lUP1/v1NmFLy2Lw0lti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/kcdTpVNmFLxQ/X+/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/UP1/P1NmFLy2L42lUP1/P1NmFLy2L42lkcdTpVNmFLxQ/X+/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAASABEAEAATABIAEAAUABMAEAARABQAFQAWABcAFQAXABgAFQAYABkAFQAZABYA7FG4vOxRuLzJdj4+7FG4POxRuLzJdj4+7FG4POxRuDzJdj4+7FG4vOxRuDzJdj4+7FG4POxRuLzJdj6+7FG4vOxRuLzJdj6+7FG4vOxRuDzJdj6+7FG4POxRuDzJdj6+7FG4POxRuLzJdj4+7FG4POxRuLzJdj6+7FG4POxRuDzJdj6+7FG4POxRuDzJdj4+7FG4vOxRuLzJdj6+7FG4vOxRuLzJdj4+7FG4vOxRuDzJdj4+7FG4vOxRuDzJdj6+7FG4vOxRuDzJdj4+7FG4POxRuDzJdj4+7FG4POxRuDzJdj6+7FG4vOxRuDzJdj6+7FG4vOxRuLzJdj6+7FG4POxRuLzJdj6+7FG4POxRuLzJdj4+7FG4vOxRuLzJdj4+AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8niIeIt9PDT8pXA89KVwPPd9PDT8AAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciKVwPvd9PDT+eIp4iniIeIt9PDT8pXA89j8L1vAAAAABji4ciFFHLogAAAACPwvW87TPtot9PDT8pXA+9KVwPvd9PDT+eIp4iFFHLogAAAACPwvW8j8L1PAAAAABjiwejKVwPPd9PDT+eIh6j7TPtot9PDT8pXA+9AAAAAN9PDT8AAAAAKVwPPd9PDT8AAAAAniIeIt9PDT8pXA89KVwPvd9PDT+eIp4i7TPtot9PDT8pXA+9AAAAAAAAAAAAAAAAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciFFHLogAAAACPwvW8UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/ti+NJFNmFLxQ/X8/UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lUP1/v1NmFLy2Lw0lti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/kcdTpVNmFLxQ/X+/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/UP1/P1NmFLy2L42lUP1/P1NmFLy2L42lkcdTpVNmFLxQ/X+/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAASABEAEAATABIAEAAUABMAEAARABQAFQAWABcAFQAXABgAFQAYABkAFQAZABYAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8niIeIt9PDT8pXA89KVwPPd9PDT8AAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciKVwPvd9PDT+eIp4iniIeIt9PDT8pXA89j8L1vAAAAABji4ciFFHLogAAAACPwvW87TPtot9PDT8pXA+9KVwPvd9PDT+eIp4iFFHLogAAAACPwvW8j8L1PAAAAABjiwejKVwPPd9PDT+eIh6j7TPtot9PDT8pXA+9AAAAAN9PDT8AAAAAKVwPPd9PDT8AAAAAniIeIt9PDT8pXA89KVwPvd9PDT+eIp4i7TPtot9PDT8pXA+9AAAAAAAAAAAAAAAAj8L1PAAAAAAAAAAAY4sHIgAAAACPwvU8j8L1vAAAAABji4ciFFHLogAAAACPwvW8UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/ti+NJFNmFLxQ/X8/UP1/P1NmFLwAAAAAti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lUP1/v1NmFLy2Lw0lti+NJFNmFLxQ/X8/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/kcdTpVNmFLxQ/X+/UP1/v1NmFLy2Lw0lkcdTpVNmFLxQ/X+/UP1/P1NmFLy2L42lUP1/P1NmFLy2L42lkcdTpVNmFLxQ/X+/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAASABEAEAATABIAEAAUABMAEAARABQAFQAWABcAFQAXABgAFQAYABkAFQAZABYA7FG4vOxRuLzJdj4+7FG4POxRuLzJdj4+7FG4POxRuDzJdj4+7FG4vOxRuDzJdj4+7FG4POxRuLzJdj6+7FG4vOxRuLzJdj6+7FG4vOxRuDzJdj6+7FG4POxRuDzJdj6+7FG4POxRuLzJdj4+7FG4POxRuLzJdj6+7FG4POxRuDzJdj6+7FG4POxRuDzJdj4+7FG4vOxRuLzJdj6+7FG4vOxRuLzJdj4+7FG4vOxRuDzJdj4+7FG4vOxRuDzJdj6+7FG4vOxRuDzJdj4+7FG4POxRuDzJdj4+7FG4POxRuDzJdj6+7FG4vOxRuDzJdj6+7FG4vOxRuLzJdj6+7FG4POxRuLzJdj6+7FG4POxRuLzJdj4+7FG4vOxRuLzJdj4+AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1uzEILL2PwvU7j8L1OzEILL2PwvU7j8L1OzEILD2PwvU7j8L1uzEILD2PwvU7j8L1OzEILL2PwvW7j8L1uzEILL2PwvW7j8L1uzEILD2PwvW7j8L1OzEILD2PwvW7j8L1OzEILL2PwvU7j8L1OzEILL2PwvW7j8L1OzEILD2PwvW7j8L1OzEILD2PwvU7j8L1uzEILL2PwvW7j8L1uzEILL2PwvU7j8L1uzEILD2PwvU7j8L1uzEILD2PwvW7j8L1uzEILD2PwvU7j8L1OzEILD2PwvU7j8L1OzEILD2PwvW7j8L1uzEILD2PwvW7j8L1uzEILL2PwvW7j8L1OzEILL2PwvW7j8L1OzEILL2PwvU7j8L1uzEILL2PwvU7AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAYOVQPQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VA9AAAAAGDlUD0AAAAAYOVQvQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUD0AAAAAAAAAAAAAAABg5VC9AAAAAAAAAABg5VC9AAAAAGDlUD0AAAAAYOVQPQAAAAAAAAAAAAAAAAAAAABg5VA9AAAAAGDlUL0AAAAAYOVQPQAAAAAAAAAAYOVQvQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VA9AAAAAAAAAABg5VC9AAAAAGDlUL0AAAAAYOVQvQAAAAAAAAAAYOVQPQAAAAAAAAAAAAAAAGDlUL0AAAAAAAAAAAAAAABg5VC9Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ97FG4PBsv3T01oB897FE4PRsv3T0AAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ97FG4vBsv3T01oB897FG4PBsv3T01oB89j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcj7FE4vRsv3T0UUcsi7FG4vBsv3T01oB89j8J1vQAAAABjiwcjj8L1vAAAAACb1VS97FG4vBsv3T01oB+97FE4vRsv3T0UUcsij8L1vAAAAACb1VS9j8L1PAAAAACb1VS97FG4PBsv3T01oB+97FG4vBsv3T01oB+9j8L1PAAAAACb1VS9j8J1PQAAAABji4ej7FE4PRsv3T0UUUuj7FG4PBsv3T01oB+9AAAAABsv3T0AAAAA7FE4PRsv3T0AAAAA7FG4PBsv3T01oB897FG4vBsv3T01oB897FE4vRsv3T0UUcsi7FG4vBsv3T01oB+97FG4PBsv3T01oB+9AAAAAAAAAAAAAAAAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcjj8L1vAAAAACb1VS9j8L1PAAAAACb1VS955B9P7neDD4AAAAA55D9PrneDD45mFs/55D9PrneDD45mFs/55B9P7neDD4AAAAA55D9PrneDD45mFs/55D9vrneDD45mFs/55D9vrneDD45mFs/55D9PrneDD45mFs/55D9vrneDD45mFs/55B9v7neDD6J2Qsl55B9v7neDD6J2Qsl55D9vrneDD45mFs/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9vrneDD45mFu/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9PrneDD45mFu/55D9PrneDD45mFu/55D9vrneDD45mFu/55D9PrneDD45mFu/55B9P7neDD6J2Yul55B9P7neDD6J2Yul55D9PrneDD45mFu/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAaABkAGAAbABoAGAAcABsAGAAdABwAGAAeAB0AGAAZAB4AHwAgACEAHwAhACIAHwAiACMAHwAjACQAHwAkACUAHwAlACAAGy9dPQAAAAAAAAAAGy/dPAAAAAAMjT89JQYBPSlcDz3jeV89JQaBPSlcDz0AAAAAGy/dPAAAAAAMjT89Gy/dvAAAAAAMjT89JQYBvSlcDz3jeV89JQYBPSlcDz3jeV89Gy/dvAAAAAAMjT89Gy9dvQAAAADl+vMiJQaBvSlcDz1bUg4jJQYBvSlcDz3jeV89Gy9dvQAAAADl+vMiGy/dvAAAAAAMjT+9JQYBvSlcDz3jeV+9JQaBvSlcDz1bUg4jGy/dvAAAAAAMjT+9Gy/dPAAAAAAMjT+9JQYBPSlcDz3jeV+9JQYBvSlcDz3jeV+9Gy/dPAAAAAAMjT+9Gy9dPQAAAADl+nOjJQaBPSlcDz1bUo6jJQYBPSlcDz3jeV+9AAAAAClcDz0AAAAAJQaBPSlcDz0AAAAAJQYBPSlcDz3jeV89JQYBvSlcDz3jeV89JQaBvSlcDz1bUg4jJQYBvSlcDz3jeV+9JQYBPSlcDz3jeV+9AAAAAAAAAAAAAAAAGy9dPQAAAAAAAAAAGy/dPAAAAAAMjT89Gy/dvAAAAAAMjT89Gy9dvQAAAADl+vMiGy/dvAAAAAAMjT+9Gy/dPAAAAAAMjT+9J+93P50Ef74AAAAAJ+/3Pp0Ef76ht1Y/J+/3Pp0Ef76ht1Y/J+93P50Ef74AAAAAJ+/3Pp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+/3Pp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+93v50Ef75dvgglJ+93v50Ef75dvgglJ+/3vp0Ef76ht1Y/J+93v50Ef75dvgglJ+/3vp0Ef76ht1a/J+/3vp0Ef76ht1a/J+93v50Ef75dvgglJ+/3vp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+/3vp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+93P50Ef75dvoilJ+93P50Ef75dvoilJ+/3Pp0Ef76ht1a/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAaABkAGAAbABoAGAAcABsAGAAdABwAGAAeAB0AGAAZAB4AHwAgACEAHwAhACIAHwAiACMAHwAjACQAHwAkACUAHwAlACAAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ97FG4PBsv3T01oB897FE4PRsv3T0AAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ97FG4vBsv3T01oB897FG4PBsv3T01oB89j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcj7FE4vRsv3T0UUcsi7FG4vBsv3T01oB89j8J1vQAAAABjiwcjj8L1vAAAAACb1VS97FG4vBsv3T01oB+97FE4vRsv3T0UUcsij8L1vAAAAACb1VS9j8L1PAAAAACb1VS97FG4PBsv3T01oB+97FG4vBsv3T01oB+9j8L1PAAAAACb1VS9j8J1PQAAAABji4ej7FE4PRsv3T0UUUuj7FG4PBsv3T01oB+9AAAAABsv3T0AAAAA7FE4PRsv3T0AAAAA7FG4PBsv3T01oB897FG4vBsv3T01oB897FE4vRsv3T0UUcsi7FG4vBsv3T01oB+97FG4PBsv3T01oB+9AAAAAAAAAAAAAAAAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcjj8L1vAAAAACb1VS9j8L1PAAAAACb1VS955B9P7neDD4AAAAA55D9PrneDD45mFs/55D9PrneDD45mFs/55B9P7neDD4AAAAA55D9PrneDD45mFs/55D9vrneDD45mFs/55D9vrneDD45mFs/55D9PrneDD45mFs/55D9vrneDD45mFs/55B9v7neDD6J2Qsl55B9v7neDD6J2Qsl55D9vrneDD45mFs/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9vrneDD45mFu/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9PrneDD45mFu/55D9PrneDD45mFu/55D9vrneDD45mFu/55D9PrneDD45mFu/55B9P7neDD6J2Yul55B9P7neDD6J2Yul55D9PrneDD45mFu/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAaABkAGAAbABoAGAAcABsAGAAdABwAGAAeAB0AGAAZAB4AHwAgACEAHwAhACIAHwAiACMAHwAjACQAHwAkACUAHwAlACAAGy9dPQAAAAAAAAAAGy/dPAAAAAAMjT89JQYBPSlcDz3jeV89JQaBPSlcDz0AAAAAGy/dPAAAAAAMjT89Gy/dvAAAAAAMjT89JQYBvSlcDz3jeV89JQYBPSlcDz3jeV89Gy/dvAAAAAAMjT89Gy9dvQAAAADl+vMiJQaBvSlcDz1bUg4jJQYBvSlcDz3jeV89Gy9dvQAAAADl+vMiGy/dvAAAAAAMjT+9JQYBvSlcDz3jeV+9JQaBvSlcDz1bUg4jGy/dvAAAAAAMjT+9Gy/dPAAAAAAMjT+9JQYBPSlcDz3jeV+9JQYBvSlcDz3jeV+9Gy/dPAAAAAAMjT+9Gy9dPQAAAADl+nOjJQaBPSlcDz1bUo6jJQYBPSlcDz3jeV+9AAAAAClcDz0AAAAAJQaBPSlcDz0AAAAAJQYBPSlcDz3jeV89JQYBvSlcDz3jeV89JQaBvSlcDz1bUg4jJQYBvSlcDz3jeV+9JQYBPSlcDz3jeV+9AAAAAAAAAAAAAAAAGy9dPQAAAAAAAAAAGy/dPAAAAAAMjT89Gy/dvAAAAAAMjT89Gy9dvQAAAADl+vMiGy/dvAAAAAAMjT+9Gy/dPAAAAAAMjT+9J+93P50Ef74AAAAAJ+/3Pp0Ef76ht1Y/J+/3Pp0Ef76ht1Y/J+93P50Ef74AAAAAJ+/3Pp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+/3Pp0Ef76ht1Y/J+/3vp0Ef76ht1Y/J+93v50Ef75dvgglJ+93v50Ef75dvgglJ+/3vp0Ef76ht1Y/J+93v50Ef75dvgglJ+/3vp0Ef76ht1a/J+/3vp0Ef76ht1a/J+93v50Ef75dvgglJ+/3vp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+/3vp0Ef76ht1a/J+/3Pp0Ef76ht1a/J+93P50Ef75dvoilJ+93P50Ef75dvoilJ+/3Pp0Ef76ht1a/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAaABkAGAAbABoAGAAcABsAGAAdABwAGAAeAB0AGAAZAB4AHwAgACEAHwAhACIAHwAiACMAHwAjACQAHwAkACUAHwAlACAAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ97FG4PBsv3T01oB897FE4PRsv3T0AAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ97FG4vBsv3T01oB897FG4PBsv3T01oB89j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcj7FE4vRsv3T0UUcsi7FG4vBsv3T01oB89j8J1vQAAAABjiwcjj8L1vAAAAACb1VS97FG4vBsv3T01oB+97FE4vRsv3T0UUcsij8L1vAAAAACb1VS9j8L1PAAAAACb1VS97FG4PBsv3T01oB+97FG4vBsv3T01oB+9j8L1PAAAAACb1VS9j8J1PQAAAABji4ej7FE4PRsv3T0UUUuj7FG4PBsv3T01oB+9AAAAABsv3T0AAAAA7FE4PRsv3T0AAAAA7FG4PBsv3T01oB897FG4vBsv3T01oB897FE4vRsv3T0UUcsi7FG4vBsv3T01oB+97FG4PBsv3T01oB+9AAAAAAAAAAAAAAAAj8J1PQAAAAAAAAAAj8L1PAAAAACb1VQ9j8L1vAAAAACb1VQ9j8J1vQAAAABjiwcjj8L1vAAAAACb1VS9j8L1PAAAAACb1VS955B9P7neDD4AAAAA55D9PrneDD45mFs/55D9PrneDD45mFs/55B9P7neDD4AAAAA55D9PrneDD45mFs/55D9vrneDD45mFs/55D9vrneDD45mFs/55D9PrneDD45mFs/55D9vrneDD45mFs/55B9v7neDD6J2Qsl55B9v7neDD6J2Qsl55D9vrneDD45mFs/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9vrneDD45mFu/55B9v7neDD6J2Qsl55D9vrneDD45mFu/55D9PrneDD45mFu/55D9PrneDD45mFu/55D9vrneDD45mFu/55D9PrneDD45mFu/55B9P7neDD6J2Yul55B9P7neDD6J2Yul55D9PrneDD45mFu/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AAAAAAAAAACPwvW8AAAAAI/C9TwAAAAAj8L1PAAAAAAAAAAAAAAAAAAAAACPwvU8AAAAAI/C9bwAAAAAj8L1PAAAAAAAAAAAj8L1vAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvU8AAAAAAAAAACPwvW8AAAAAI/C9bwAAAAAj8L1vAAAAAAAAAAAj8L1PAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvW8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1PAAAAAAAAAAAAAAAAI/C9TwAAAAAAAAAAAAAAACPwvU8AAAAAAAAAACPwvU8AAAAAI/C9TwAAAAAj8L1vAAAAAAAAAAAj8L1vAAAAAAAAAAAAAAAAI/C9TwAAAAAAAAAAAAAAACPwvW8AAAAAAAAAACPwvW8AAAAAI/C9TwAAAAAj8L1PAAAAAAAAAAAAAAAAAAAAACPwvU8AAAAAI/C9bwAAAAAj8L1PAAAAAAAAAAAj8L1vAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvU8AAAAAAAAAACPwvW8AAAAAI/C9bwAAAAAj8L1vAAAAAAAAAAAj8L1PAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvW8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAj8L1PAAAAAAAAAAAAAAAAI/C9TwAAAAAAAAAAAAAAACPwvU8AAAAAAAAAACPwvU8AAAAAI/C9TwAAAAAj8L1vAAAAAAAAAAAj8L1vAAAAAAAAAAAAAAAAI/C9TwAAAAAAAAAAAAAAACPwvW8AAAAAAAAAACPwvW8AAAAAI/C9TwAAAAAj8L1PAAAAAAAAAAAAAAAAAAAAACPwvU8AAAAAI/C9bwAAAAAj8L1PAAAAAAAAAAAj8L1vAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvU8AAAAAAAAAACPwvW8AAAAAI/C9bwAAAAAj8L1vAAAAAAAAAAAj8L1PAAAAAAAAAAAAAAAAI/C9bwAAAAAAAAAAAAAAACPwvW8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAEce6PAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7o8AAAAABHHujwAAAAAEce6vAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7q8AAAAAAAAAAARx7q8AAAAABHHujwAAAAAEce6PAAAAAAAAAAAAAAAAAAAAAARx7o8AAAAABHHurwAAAAAEce6PAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7q8AAAAABHHurwAAAAAEce6vAAAAAAAAAAAEce6PAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7q8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAEce6PAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7o8AAAAABHHujwAAAAAEce6vAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7q8AAAAAAAAAAARx7q8AAAAABHHujwAAAAAEce6PAAAAAAAAAAAAAAAAAAAAAARx7o8AAAAABHHurwAAAAAEce6PAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7q8AAAAABHHurwAAAAAEce6vAAAAAAAAAAAEce6PAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7q8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAEce6PAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7o8AAAAABHHujwAAAAAEce6vAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHujwAAAAAAAAAAAAAAAARx7q8AAAAAAAAAAARx7q8AAAAABHHujwAAAAAEce6PAAAAAAAAAAAAAAAAAAAAAARx7o8AAAAABHHurwAAAAAEce6PAAAAAAAAAAAEce6vAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7o8AAAAAAAAAAARx7q8AAAAABHHurwAAAAAEce6vAAAAAAAAAAAEce6PAAAAAAAAAAAAAAAABHHurwAAAAAAAAAAAAAAAARx7q8Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TPzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRM/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TvzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNEz86zRO/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TPzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRM/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TvzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/Os0TPzrNE786zRO/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAAAAAAAAAAD8AAIA/AADAPwAAAEAAAAAAAAAAAAAAAAAAAIA/AAAAAPMENT8AAAAA8wQ1PwAAAAAAAIA/AAAAADIxjSQAAAAA8wQ1PwAAAADzBDW/AAAAADIxDSUAAAAAAACAvwAAAAAAAAA/AACAPwAAwD8AAABAAAAAAAAAAAAAAAAAAACAPwAAAADzBDW/AAAAAPMENT8AAAAAAACAvwAAAAAyMY0kAAAAAPMENb8AAAAA8wQ1vwAAAAAyMQ2lAAAAAAAAgL8AAAAAAAAAPwAAgD8AAMA/AAAAQDMzcz/NzIw/ZmYmPzMzcz/NzIw/ZmYmPzMzcz/NzIw/ZmYmPzMzcz/NzIw/ZmYmPzMzcz/NzIw/ZmYmPwAAAADNzEw+zczMPpqZGT/NzEw/AAAAAAAAAAAAAAAAAACAPwAAAADzBDU/AAAAAPMENT8AAAAAAACAPwAAAAAyMY0kAAAAAPMENT8AAAAA8wQ1vwAAAAAyMQ0lAAAAAAAAgL8AAAAAzcxMPs3MzD6amRk/zcxMPwAAAAAAAAAAAAAAAAAAgD8AAAAA8wQ1vwAAAADzBDU/AAAAAAAAgL8AAAAAMjGNJAAAAADzBDW/AAAAAPMENb8AAAAAMjENpQAAAAAAAIC/AAAAAM3MTD7NzMw+mpkZP83MTD8zM3M/zcyMP2ZmJj/4U4M/YhCYP0a2Mz8zM3M/zcyMP2ZmJj/4U4M/YhCYP0a2Mz8zM3M/zcyMP2ZmJj8AAAAAmpkZPpqZmT5mZuY+mpkZPwAAAAAAAAAAAAAAAAAAAAAAAAAAzczMPQAAAAAAAAAAT+hhIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamRk+mpmZPmZm5j6amRk/MzNzP83MjD9mZiY/Vg6NP/hToz8lBkE/MzNzP83MjD9mZiY/MzNzP83MjD9mZiY/MzNzP83MjD9mZiY/AAAAAJqZGT6amZk+ZmbmPpqZGT8AAAAAAAAAAAAAAAAAAIA/AAAAAPMENT8AAAAA8wQ1PwAAAAAAAIA/AAAAADIxjSQAAAAA8wQ1PwAAAADzBDW/AAAAADIxDSUAAAAAAACAvwAAAAAAAIA+AAAAPwAAQD8AAIA/AAAAAAAAAAAAAAAAAAAAAN29yjwAAAAAAAAAAClcDz0AAAAAAAAAAN29yjwAAAAAAAAAAJ4iniIAAAAAAAAAAAAAgD4AAAA/AABAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAPMENT8AAAAA8wQ1PwAAAAAAAIA/AAAAADIxjSQAAAAA8wQ1PwAAAADzBDW/AAAAADIxDSUAAAAAAACAvwAAAAAAAIA+AAAAPwAAQD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAAADzBDW/AAAAAPMENT8AAAAAAACAvwAAAAAyMY0kAAAAAPMENb8AAAAA8wQ1vwAAAAAyMQ2lAAAAAAAAgL8AAAAAAACAPgAAAD8AAEA/AACAPzMzcz/NzIw/ZmYmP4/ChT9I4Zo/PQo3P4XrkT/D9ag/FK5HP4/ChT9I4Zo/PQo3PzMzcz/NzIw/ZmYmPwAAAACamZk+mpkZPwAAgD8AAIA/AACAP9ejcD/Xo3A/16NwPwrXozwK16M8CtejPAAAAACamZk+mpkZPwAAAAAAAAAAAAAAAAAAAAAK1yO9AAAAAAAAAAAK1yO+AAAAAAAAAACamZk+mpkZPzMzcz/NzIw/ZmYmP1yPwj6uR+E+uB6FPgAAAAAAAAAAAAAAAA=="
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 48,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 52,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "node": 9,
+            "path": "scale"
+          }
+        }
+      ],
+      "samplers": [
+        {
+          "input": 153,
+          "output": 154,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 155,
+          "output": 156,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 157,
+          "output": 158,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "move",
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 48,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 52,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "node": 9,
+            "path": "scale"
+          }
+        }
+      ],
+      "samplers": [
+        {
+          "input": 159,
+          "output": 160,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 161,
+          "output": 162,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 163,
+          "output": 164,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 53,
+            "path": "translation"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 9,
+            "path": "scale"
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "node": 48,
+            "path": "rotation"
+          }
+        }
+      ],
+      "samplers": [
+        {
+          "input": 165,
+          "output": 166,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 167,
+          "output": 168,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 169,
+          "output": 170,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "cast",
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 53,
+            "path": "translation"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 48,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "node": 52,
+            "path": "rotation"
+          }
+        },
+        {
+          "sampler": 3,
+          "target": {
+            "node": 9,
+            "path": "scale"
+          }
+        }
+      ],
+      "samplers": [
+        {
+          "input": 171,
+          "output": 172,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 173,
+          "output": 174,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 175,
+          "output": 176,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 177,
+          "output": 178,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "death",
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 53,
+            "path": "scale"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 53,
+            "path": "translation"
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "node": 9,
+            "path": "scale"
+          }
+        }
+      ],
+      "samplers": [
+        {
+          "input": 179,
+          "output": 180,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 181,
+          "output": 182,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 183,
+          "output": 184,
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ]
+}

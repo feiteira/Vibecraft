@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.attack_1",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:52Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045445,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/rorgh_attack_1/icon_master/candidate_1.json",
+      "sha256": "544379f2cf37b9c732b7e29659fa6fd148660ea45e646de5691387cf3e0528a3"
+    }
+  }
+}

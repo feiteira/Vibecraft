@@ -1,0 +1,677 @@
+{
+  "id": "fourfold_verge",
+  "name": "Fourfold Verge",
+  "mapFile": "maps/fourfold_verge.txt",
+  "metadata": {
+    "layout": "pve_4p",
+    "symmetry": "rotational_90",
+    "basesPerPlayer": 3,
+    "loamPerPlayer": 10800,
+    "lumenPerPlayer": 3600,
+    "pathingTiles": 41,
+    "waterRoutes": 1
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        8.5,
+        12.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        35.5,
+        8.5
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        39.5,
+        35.5
+      ]
+    },
+    {
+      "slot": 3,
+      "center": [
+        12.5,
+        39.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.481,
+        12.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.064,
+        13.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.519,
+        35.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.936,
+        34.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.147,
+        14.346
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.654,
+        13.147
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.853,
+        33.654
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.346,
+        34.853
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.422,
+        15.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.399,
+        12.422
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.578,
+        32.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.601,
+        35.578
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.368,
+        16.596
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.404,
+        11.368
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.632,
+        31.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.596,
+        36.632
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        9.859,
+        17.571
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        30.429,
+        9.859
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.141,
+        30.429
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        17.571,
+        38.141
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.695,
+        20.939
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.061,
+        18.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.305,
+        27.061
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.939,
+        29.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.536,
+        20.973
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.027,
+        17.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.464,
+        27.027
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.973,
+        30.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.416,
+        20.673
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.327,
+        16.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.584,
+        27.327
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.673,
+        31.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.429,
+        20.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.936,
+        15.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.571,
+        27.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.064,
+        32.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        14.319,
+        19.125
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        28.875,
+        14.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.681,
+        28.875
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        19.125,
+        33.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.625,
+        26.31
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.69,
+        10.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.375,
+        21.69
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.31,
+        37.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.958,
+        27.42
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.58,
+        10.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.042,
+        20.58
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.42,
+        37.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.958,
+        28.58
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        19.42,
+        10.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.042,
+        19.42
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.58,
+        37.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.625,
+        29.69
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.31,
+        10.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.375,
+        18.31
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.69,
+        37.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        10.005,
+        31.005
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        16.995,
+        10.005
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.995,
+        16.995
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.005,
+        37.995
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        12.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        39.5,
+        35.5
+      ]
+    },
+    {
+      "center": [
+        12.5,
+        39.5
+      ]
+    },
+    {
+      "center": [
+        18.0,
+        17.0
+      ]
+    },
+    {
+      "center": [
+        31.0,
+        18.0
+      ]
+    },
+    {
+      "center": [
+        30.0,
+        31.0
+      ]
+    },
+    {
+      "center": [
+        17.0,
+        30.0
+      ]
+    },
+    {
+      "center": [
+        7.0,
+        28.0
+      ]
+    },
+    {
+      "center": [
+        20.0,
+        7.0
+      ]
+    },
+    {
+      "center": [
+        41.0,
+        20.0
+      ]
+    },
+    {
+      "center": [
+        28.0,
+        41.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "verge_watch_0",
+      "position": [
+        23.5,
+        11.5
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "verge_watch_1",
+      "position": [
+        36.5,
+        23.5
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "verge_watch_2",
+      "position": [
+        24.5,
+        36.5
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "verge_watch_3",
+      "position": [
+        11.5,
+        24.5
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "verge_rock_0",
+      "position": [
+        22.5,
+        16.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "verge_rock_1",
+      "position": [
+        31.5,
+        22.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "verge_rock_2",
+      "position": [
+        25.5,
+        31.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "verge_rock_3",
+      "position": [
+        16.5,
+        25.5
+      ],
+      "radius": 0.55,
+      "hp": 240
+    }
+  ],
+  "elevationFile": "maps/fourfold_verge.elev.txt"
+}

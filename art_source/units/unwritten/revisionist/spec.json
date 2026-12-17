@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.revisionist",
+  "slug": "revisionist",
+  "race": "unwritten",
+  "displayName": "Revisionist",
+  "role": "Delayed-Barrage Artillery Pair",
+  "silhouetteClass": "unit_revisionist",
+  "visualDesign": {
+    "coreConcept": "Walking **architectural drafting-table & mortar-compass walker** on four skeletal tripod-caliper legs. Its elevated chassis holds a hovering, rotating **luminous cyan blueprint sphere** framed by hinged ivory parchment baffles and heavy vermilion calibration needles that sketch glowing delayed impact-reticles onto distant ground before collapsing reality onto the target!",
+    "silhouetteHooks": [
+      "Four tall caliper-compass legs + elevated tilting drafting-ring mortar emitting bright cyan targeting beams skyward."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Folding parchment side-panels (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (targeting compass), `SpinInner`, `Muzzle`, `Glow`."
+    ],
+    "teamColorZones": "Folding parchment side-panels (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (targeting compass), `SpinInner`, `Muzzle`, `Glow`.",
+    "portraitFraming": "Precision brass-and-graphite caliper lens assembly encircling a swirling cyan blueprint vortex, crisp vermilion drafting numbers and proof-marks glowing along ivory bevels."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.38,
+    "mass": 4.0,
+    "supply": 3,
+    "loam": 150,
+    "lumen": 125,
+    "maxHp": 280,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.76
+  },
+  "rosettaStone": false
+}

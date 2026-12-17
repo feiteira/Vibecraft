@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "unwritten.attack_2",
+  "slug": "unwritten_attack_2",
+  "race": "unwritten",
+  "displayName": "Bold Strokes",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +2 attack. Requires a completed Revision Desk.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Bold Strokes: Upgrade: +2 attack. Requires a completed Revision Desk.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

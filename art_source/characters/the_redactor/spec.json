@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.the_redactor",
+  "slug": "the_redactor",
+  "race": "unwritten",
+  "displayName": "the Redactor",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_the_redactor",
+  "visualDesign": {
+    "coreConcept": "Cold, surgical hardliner; razor-sharp angular unfinished marble mask bisected cleanly by a vivid vermilion redline strike-bar, stark empty graphite-hatched eyes glowing harsh cyan-white, razor-edged origami collar and floating editorial brackets.",
+    "silhouetteHooks": [
+      "Cold, surgical hardliner; razor-sharp angular unfinished marble mask bisected cleanly by a vivid vermilion redline strike-bar, stark empty graphite-hatched eyes glowing harsh cyan-white, razor-edged origami collar and floating editorial brackets."
+    ],
+    "materials": [
+      "unwritten faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Cold, surgical hardliner; razor-sharp angular unfinished marble mask bisected cleanly by a vivid vermilion redline strike-bar, stark empty graphite-hatched eyes glowing harsh cyan-white, razor-edged origami collar and floating editorial brackets."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "the Redactor"
+}

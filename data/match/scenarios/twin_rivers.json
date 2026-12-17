@@ -1,0 +1,423 @@
+{
+  "id": "twin_rivers",
+  "name": "Twin Rivers",
+  "mapFile": "maps/twin_rivers.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 42,
+    "waterRoutes": 2
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.5,
+        18.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        8.714,
+        9.33
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.286,
+        14.67
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.48,
+        10.091
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.52,
+        13.909
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.08,
+        10.466
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.92,
+        13.534
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.632,
+        10.424
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.368,
+        13.576
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        2.875,
+        10.047
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.125,
+        13.953
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.985,
+        4.349
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.015,
+        19.651
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.717,
+        5.477
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.283,
+        18.523
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.138,
+        6.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.862,
+        17.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.294,
+        7.277
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.706,
+        16.723
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        23.105,
+        2.9
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        16.895,
+        21.1
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.294,
+        17.723
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.706,
+        6.277
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.138,
+        18.519
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.862,
+        5.481
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.717,
+        19.523
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.283,
+        4.477
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.985,
+        20.651
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.015,
+        3.349
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.105,
+        22.1
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.895,
+        1.9
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        1.31,
+        14.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.69,
+        9.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        2.42,
+        14.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.58,
+        9.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        3.58,
+        14.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.42,
+        9.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.69,
+        14.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.31,
+        9.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.005,
+        14.995
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.995,
+        9.005
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "center": [
+        34.5,
+        18.5
+      ]
+    },
+    {
+      "center": [
+        19.0,
+        4.0
+      ]
+    },
+    {
+      "center": [
+        21.0,
+        20.0
+      ]
+    },
+    {
+      "center": [
+        8.0,
+        21.0
+      ]
+    },
+    {
+      "center": [
+        32.0,
+        3.0
+      ]
+    },
+    {
+      "center": [
+        3.0,
+        18.0
+      ]
+    },
+    {
+      "center": [
+        37.0,
+        6.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "twin_watch_0",
+      "position": [
+        18.0,
+        11.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "twin_watch_1",
+      "position": [
+        22.0,
+        13.0
+      ],
+      "vision": 10.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "elevationFile": "maps/twin_rivers.elev.txt"
+}

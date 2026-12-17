@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.jade_ox",
+  "slug": "jade_ox",
+  "race": "earthans",
+  "displayName": "Jade Ox",
+  "role": "Heavy Walker",
+  "silhouetteClass": "unit_jade_ox",
+  "visualDesign": {
+    "coreConcept": "Towering quadruped/heavy bipedal armored siege-mech inspired by carved imperial guardian oxen and heavy field-crane walkers. Massive emerald-jade composite armor plates bolted over dark iron-ink hydraulic pistons, sweeping forward-curved gilded ceramic ox-horns mounted on an armored cockpit brow, and heavy twin seismic ram-fists / short-range shock hammers for close armored brawling.",
+    "silhouetteHooks": [
+      "Broad hunched bull-like shoulders + unmistakable curved golden ox-horns + chunky glowing jade chest core + stomping pillar legs."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: Shoulder heraldic banners & horn-base lacquer collars (`OwnerPrimary`); `LegL`, `LegR`, `Glow` (chest hearth core), `Muzzle` (ram fists)."
+    ],
+    "teamColorZones": "Shoulder heraldic banners & horn-base lacquer collars (`OwnerPrimary`); `LegL`, `LegR`, `Glow` (chest hearth core), `Muzzle` (ram fists).",
+    "portraitFraming": "Veteran mech-pilot framed inside the dimly lit jade-glass cockpit slit, warm gold HUD calligraphy reflecting on face, massive curved ox-horn visible just outside the armored canopy."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.42,
+    "mass": 5.0,
+    "supply": 4,
+    "loam": 200,
+    "lumen": 75,
+    "maxHp": 360,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical",
+      "Massive"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.84
+  },
+  "rosettaStone": false
+}

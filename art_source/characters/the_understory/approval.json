@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.the_understory",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:05Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068807,
+      "sourceCandidate": "art_source/_staging/character/character_the_understory/portrait_master/candidate_1.json",
+      "sha256": "8cbda8763f8e5ee4b3b2114f64f79db52ee0a21bfd1c31e983268c517d043ed3"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

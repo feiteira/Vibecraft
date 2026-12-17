@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.sky_lantern",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:31Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067909,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_sky_lantern/portrait_master/candidate_1.json",
+      "sha256": "eef092631f0e3c08a967e5b3febbee38a42c694194edac300971f49cf5d573e7"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/sky_lantern/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:24Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046291,
+      "sourceCandidate": "art_source/_staging/icon/earthans_sky_lantern/icon_master/candidate_1.json",
+      "sha256": "9a19ea3409f78c3b16c92a255e96a88d00d248d551ea2ba23afa9407fa0f5107"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2432,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Sky Lantern: air lantern with tall octagonal glowing amber drum balloon, pagoda roof, spinning finial, slung teak/porcelain gondola with pilot and passengers, outrigger fins, ribbons, ventral lotus emitter; 5k unit budget, 1024 race atlas.",
+      "sha256": "46ccd30f708aaaa8356e03bcd69278bed25142a74ac6e42bea4e4e6a0199b049"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8323,
+      "jobId": "gen-vid-1797525878-Nurasx4lO8NeyBSB2x8t",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/sky_lantern/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:12Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_sky_lantern/headshot_video/candidate_1.json",
+      "sha256": "114a343b0f68dc94bde52afa37764433a85475f67a6a343c0279c63e5b41d09b",
+      "atlasSha256": "ac98587728ae26d7a83c6e63e80dc5b35666ddbbcd33de716e1e6a9668f309ea",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

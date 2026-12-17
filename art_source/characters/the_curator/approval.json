@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.the_curator",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:08Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068908,
+      "sourceCandidate": "art_source/_staging/character/character_the_curator/portrait_master/candidate_1.json",
+      "sha256": "5c5640d82db09050b86b0329a6073e698dad32838681714d0b1d5b4111179140"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

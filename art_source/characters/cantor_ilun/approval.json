@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.cantor_ilun",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:06Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.06871,
+      "sourceCandidate": "art_source/_staging/character/character_cantor_ilun/portrait_master/candidate_1.json",
+      "sha256": "3fdb4f1f3de93ad3b80ca7e59ef2635cd074b304672ca092a09343e055024d9f"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

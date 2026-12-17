@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "rorgh.relay",
+  "slug": "relay",
+  "race": "rorgh",
+  "displayName": "Relay",
+  "role": "supply",
+  "silhouetteClass": "building_relay",
+  "visualDesign": {
+    "coreConcept": "Iconic graceful **floating split-obelisk chalice** — two slender curved white porcelain crescents cradling a levitating vertical golden diamond-prism that projects the circular **Procession warp-in mandala** onto the terrain.",
+    "silhouetteHooks": [
+      "Iconic graceful **floating split-obelisk chalice** — two slender curved white porcelain crescents cradling a levitating vertical golden diamond-prism that projects the circular **Procession warp-in mandala** onto the terrain."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Crisp radiant close-up of a levitating golden choral prism suspended between smooth curved bone-ceramic prongs."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "supply",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 450,
+    "buildTicks": 240,
+    "vision": 7,
+    "radius": 0.6,
+    "supplyProvided": 8,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "processionRadius": 7.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

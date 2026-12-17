@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.mire_cloak",
+  "slug": "choir_mire_cloak",
+  "race": "choir",
+  "displayName": "Mire Cloak",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Become stealthed for 7 seconds. Detectors can still reveal you.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Mire Cloak: Become stealthed for 7 seconds. Detectors can still reveal you.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

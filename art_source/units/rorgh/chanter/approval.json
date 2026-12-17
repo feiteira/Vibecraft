@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.chanter",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:33Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067913,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_chanter/portrait_master/candidate_1.json",
+      "sha256": "efc9110950bb004bb3de53d2e8d8e034811550fbce6195ea7600ac9e4d61fe1c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/chanter/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:25Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046282,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_chanter/icon_master/candidate_1.json",
+      "sha256": "08d212554dab95d58de27759ea75122520b3114c4c8cb63080c257a5adeab644"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2348,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Chanter: crescent hover dais of white ceramic petals around an obsidian basin, twin gold harmonic bell cannons, horned choir helm with violet optics, spinning gold hover ring and glow halo, dangling tassels; 5k unit budget, 1024 race atlas.",
+      "sha256": "1ebffa461246a7a6a18ae744e4e8188b90f39a1d2c45611ba4802f41321e632d"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4444,
+      "jobId": "gen-vid-1797525942-n2ZcrPiPX2mlctysGuHI",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/chanter/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:18Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_chanter/headshot_video/candidate_1.json",
+      "sha256": "33f6b44cf0ba66752793c1f53630d4d40cd2b9d58d304175db7275bc94f86a46",
+      "atlasSha256": "f7b1191f6fa71a3db2db792df4a759ce452fafc8abd30df9521f3174654e5001",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

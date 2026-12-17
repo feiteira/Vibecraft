@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.storm_owl",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:26Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067913,
+      "sourceCandidate": "art_source/_staging/portrait/choir_storm_owl/portrait_master/candidate_1.json",
+      "sha256": "04c8cdf4f978cf18a7e2513a806169fd92ec90e94e35c33b988416841d322213"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/storm_owl/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046259,
+      "sourceCandidate": "art_source/_staging/icon/choir_storm_owl/icon_master/candidate_1.json",
+      "sha256": "7703e24efa640f0b9ac722e2d611072c24218f4de956849da175a163b2a88655"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2772,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Storm Owl: air owl with sweeping feathered wings, tufted ear crests, chest resonator talisman, dangling talons, long tail feathers, mint tips; 5k unit budget, 1024 race atlas.",
+      "sha256": "3d68092d941e2f2b5112cc0def143a0e3c6b4603342ae69d57b608f4f62a9a94"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11447,
+      "jobId": "gen-vid-1797525810-9tIBldqdIg4djksVHe0d",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/storm_owl/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:05Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_storm_owl/headshot_video/candidate_1.json",
+      "sha256": "e5bb212c8ea637a92257f98ad3bc60d1bc3749613fc0f4d5d6621a0de7afb046",
+      "atlasSha256": "a15214574f95a8d0f4594876cddd4b2784c866884618dd40b1d01ac3acdaefc1",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

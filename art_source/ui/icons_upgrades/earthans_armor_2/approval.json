@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.armor_2",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:49Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046074,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/earthans_armor_2/icon_master/candidate_1.json",
+      "sha256": "2015baacfedf132148cd36c9ceece2252aa269667f5477a57cc9b1fc0a96118a"
+    }
+  }
+}

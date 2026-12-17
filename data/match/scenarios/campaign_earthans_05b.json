@@ -1,0 +1,86 @@
+{
+  "id": "campaign_earthans_05b",
+  "name": "Ashen Protectorate",
+  "mapFile": "maps/campaign_earthans_05b.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        4.5,
+        9.0
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        25.5,
+        9.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        3.206,
+        4.17
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.794,
+        4.17
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        1.489,
+        4.699
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.794,
+        13.83
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.206,
+        13.83
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        28.511,
+        13.301
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        4.5,
+        9.0
+      ]
+    },
+    {
+      "center": [
+        25.5,
+        9.0
+      ]
+    }
+  ],
+  "elevationFile": "maps/campaign_earthans_05b.elev.txt"
+}

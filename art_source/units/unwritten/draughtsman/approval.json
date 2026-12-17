@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.draughtsman",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:36Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06886,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_draughtsman/portrait_master/candidate_1.json",
+      "sha256": "5bc0449cff8b21397459475b5fcde0c34e3c37af6c198c85ee41ef72e2b02c3f"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/draughtsman/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:27Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046407,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_draughtsman/icon_master/candidate_1.json",
+      "sha256": "c4a276ae3d506211b465ca257ac2de9677fb51b97484e8f5a832f00c5d876e8d"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1780,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Draughtsman worker: slender ivory-plaster humanoid with graphite grid lines, cyan eye/chest core, brass-and-cyan floating compass ring, oversized floating nib stylus, parchment apron/scarf; 5k unit budget, 1024 race atlas.",
+      "sha256": "dbc081283e31067790fc5634e7444448d60cde9cf8bf69f74328de8f078ffb8d"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8721,
+      "jobId": "gen-vid-1797525993-Ew34UCb4G4fVMOSym1sq",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/draughtsman/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:08Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_draughtsman/headshot_video/candidate_1.json",
+      "sha256": "0aa88bcc36408a05dc89d7a1cf5e4bd8936f975e6c68808f1f23e07e124d865f",
+      "atlasSha256": "baf79b5c27cfd3b5c760eddfda23c897e8933d820ce15906e1c0facb9a086100",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

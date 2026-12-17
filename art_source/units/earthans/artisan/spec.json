@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.artisan",
+  "slug": "artisan",
+  "race": "earthans",
+  "displayName": "Artisan",
+  "role": "Worker",
+  "silhouetteClass": "unit_artisan",
+  "visualDesign": {
+    "coreConcept": "Agile diaspora field-craftsman in a lacquered bamboo-weave wide conical sun-hat reinforced with gold sensor rims, lightweight porcelain chest vest over indigo-slate utility robes, carrying a multi-tool jade-tipped mattock and a woven collapsible Loam/Lumen背-basket (pannier) that visibly fills with glowing jade soil or amber starlight canisters.",
+    "silhouetteHooks": [
+      "Wide conical hat + backpack pannier basket + angled mattock. *(During **Call the Banners / Militia**, the pannier drops and a folding lacquer buckler + short glaive unfold with an amber battle-seal glow.)*"
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: Hat ribbon & waist sash (`OwnerPrimary`), pannier trim (`OwnerSecondary`); nodes `LegL`, `LegR`, `Muzzle` (tool tip), `Glow` (carry pack)."
+    ],
+    "teamColorZones": "Hat ribbon & waist sash (`OwnerPrimary`), pannier trim (`OwnerSecondary`); nodes `LegL`, `LegR`, `Muzzle` (tool tip), `Glow` (carry pack).",
+    "portraitFraming": "Warm, earnest young technician smiling slightly beneath the wide lacquered conical hat's rim; brass caliper goggles pushed onto forehead; warm amber workshop glow reflecting off porcelain collar."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.22,
+    "mass": 1.0,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 0,
+    "maxHp": 60,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

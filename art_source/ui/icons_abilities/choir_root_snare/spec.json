@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.root_snare",
+  "slug": "choir_root_snare",
+  "race": "choir",
+  "displayName": "Root Snare",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Roots hostile units within 2.4 tiles, slowing them by 75% for 4 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Root Snare: Roots hostile units within 2.4 tiles, slowing them by 75% for 4 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

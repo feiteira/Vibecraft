@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "rorgh.chorus_ward",
+  "slug": "rorgh_chorus_ward",
+  "race": "rorgh",
+  "displayName": "Chorus Ward",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Restore 25 shields to a friendly unit.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Chorus Ward: Restore 25 shields to a friendly unit.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

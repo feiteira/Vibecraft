@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.spore_spire",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:07Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06791,
+      "sourceCandidate": "art_source/_staging/portrait/choir_spore_spire/portrait_master/candidate_1.json",
+      "sha256": "e4875b8f86ebd31c37d732bdda2a5b8341de30183eef8ac82057c1fc1eff9f9b"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/choir/spore_spire/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:14Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046123,
+      "sourceCandidate": "art_source/_staging/icon/choir_spore_spire/icon_master/candidate_1.json",
+      "sha256": "ac3a7bb1de585755225a3fb4d94c499e2b5005bc9843d1caaa49b5f42d978507"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 12759,
+      "jobId": "gen-vid-1797526455-kkb8fsY3nxu4FoljjhH1",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/choir/spore_spire/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:54:51Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_spore_spire/headshot_video/candidate_1.json",
+      "sha256": "d8d4b6569b9262dcacecb4d5a5a7b04ef1a32d8857f320563e15a42616bc58cc",
+      "atlasSha256": "048f79bc765ba1642a4717005bc3f3f4957351fbdc1de01ecbe30f2a3ee5594d",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

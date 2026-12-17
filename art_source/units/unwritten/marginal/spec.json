@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.marginal",
+  "slug": "marginal",
+  "race": "unwritten",
+  "displayName": "Marginal",
+  "role": "Scout / Harasser",
+  "silhouetteClass": "unit_marginal",
+  "visualDesign": {
+    "coreConcept": "Ultra-fast, razor-thin **origami paper-dart skimmer** hovering over land and water (`+2 vision over water`). Folded ivory-vellum twin chevron wings trace crisp cyan glowing contour lines above a graphite keel, leaving fluttering trails of tiny phantom drafting ticks and faint blue grid reflections on water surfaces.",
+    "silhouetteHooks": [
+      "Unmistakable folded paper-airplane / dart chevron gliding swiftly above a glowing cyan blueprint projection line."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Leaves glowing cyan drafting-grid wakes on water; `WingL`, `WingR`, `Glow`, `Muzzle`."
+    ],
+    "teamColorZones": "Leaves glowing cyan drafting-grid wakes on water; `WingL`, `WingR`, `Glow`, `Muzzle`.",
+    "portraitFraming": "Sleek origami-folded ivory nose-cone with razor-sharp cyan blueprint wire-edges and bold vermilion registration marks soaring above blurred gridlines and water reflections."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "hover",
+    "radiusTiles": 0.22,
+    "mass": 1.2,
+    "supply": 2,
+    "loam": 75,
+    "lumen": 25,
+    "maxHp": 100,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

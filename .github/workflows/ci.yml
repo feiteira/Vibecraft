@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    name: Build & test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore Vibecraft.sln
+      - name: Test simulation and AI
+        run: dotnet test Vibecraft.sln -c Release --no-restore --nologo
+      - name: Validate data, maps, and golden snapshot
+        run: dotnet run --project tools/Vibecraft.DataValidator -c Release --no-restore -- --data data
+      - name: Build Godot C# client (Debug)
+        run: dotnet build client/Vibecraft.Client/Vibecraft.Client.csproj --nologo
+      - name: Build Godot C# client (Release)
+        run: dotnet build client/Vibecraft.Client/Vibecraft.Client.csproj -c Release --nologo
+
+  bot-verify:
+    name: Bot match & performance benchmark gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore Vibecraft.sln
+      - name: All-pairing bot matrix (16 ordered pairings)
+        run: bash scripts/run_pairing_matrix.sh --dotnet dotnet --out-dir pairing-results --max-ticks 24000
+      - name: Verify crowd benchmark
+        run: dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- --units 400 --ticks 1200 --warmup 60 --verify
+      - name: Gate 30 Hz 400+ unit full-match benchmark
+        run: |
+          dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
+            --benchmark full-match --units 520 --ticks 240 --warmup 30 --tick-rate 30 \
+            --min-live-units 400 --max-mean-ms 15 --max-p99-ms 75 --max-alloc-bytes 500000000 \
+            --verify --out benchmark-results/full-match.jsonl
+      - name: Gate 30 Hz 400+ unit 9-player FFA benchmark
+        run: |
+          dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
+            --benchmark ffa9 --units 420 --ticks 240 --warmup 30 --tick-rate 30 \
+            --min-live-units 400 --max-mean-ms 20 --max-p99-ms 120 --max-alloc-bytes 2000000000 \
+            --verify --out benchmark-results/ffa9.jsonl
+      - name: Gate full-completion 9-player FFA soak batch
+        run: |
+          dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
+            --soak ffa9 --games 2 --max-ticks 24000 --require-complete --verify \
+            --out soak-results/ffa9.jsonl
+      - name: Gate full-completion 1v8 soak batch
+        run: |
+          dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
+            --soak 1v8 --games 4 --max-ticks 24000 --require-complete --verify \
+            --out soak-results/1v8.jsonl
+      - name: Gate 31-mission campaign playtest
+        run: |
+          dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
+            --campaign-playtest --max-ticks 16000 --require-complete --verify \
+            --out campaign-results/campaign.jsonl
+      - name: Upload benchmark, pairing, soak, and campaign results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            benchmark-results/
+            pairing-results/
+            soak-results/
+            campaign-results/
+
+  headless-smoke:
+    name: Headless Godot client smoke & packaging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore Vibecraft.sln
+      - name: Install Godot 4.7.2 mono (headless)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fsSL -o "$RUNNER_TEMP/godot/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_linux_x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -maxdepth 2 -type f -name 'Godot_v4.7.2-stable_mono_linux.x86_64' | head -n 1)"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+      - name: Headless client smoke suite
+        run: bash scripts/headless_smoke.sh --godot "$GODOT_BIN" --dotnet dotnet
+      - name: Release packaging self-test (staging)
+        run: bash scripts/test_release_packaging.sh
+
+  export-artifacts:
+    name: Export release packages
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore Vibecraft.sln
+      - name: Install Godot 4.7.2 mono and export templates
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot" "$RUNNER_TEMP/templates/unpacked"
+          curl -fsSL -o "$RUNNER_TEMP/godot/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_linux_x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -maxdepth 2 -type f -name 'Godot_v4.7.2-stable_mono_linux.x86_64' | head -n 1)"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          curl -fsSL -o "$RUNNER_TEMP/templates/templates.tpz" \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_export_templates.tpz"
+          unzip -q "$RUNNER_TEMP/templates/templates.tpz" -d "$RUNNER_TEMP/templates/unpacked"
+          TPL_DIR="$RUNNER_TEMP/templates/unpacked/templates"
+          TPL_VERSION="$(cat "$TPL_DIR/version.txt" 2>/dev/null || echo '4.7.2.stable.mono')"
+          mkdir -p "$HOME/.local/share/godot/export_templates/$TPL_VERSION"
+          cp -R "$TPL_DIR/." "$HOME/.local/share/godot/export_templates/$TPL_VERSION/"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable.mono"
+          cp -R "$TPL_DIR/." "$HOME/.local/share/godot/export_templates/4.7.2.stable.mono/"
+          echo "GODOT_TEMPLATE_VERSION_DIR=$TPL_VERSION" >> "$GITHUB_ENV"
+      - name: Export Linux, Windows, and macOS packages
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            VERSION="0.1.0-dev-${GITHUB_RUN_NUMBER}"
+          fi
+          bash scripts/export_release.sh --platform all --version "$VERSION" --output dist --godot "$GODOT_BIN" --dotnet dotnet
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibecraft-release-${{ github.ref_name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
+            dist/release-manifest.json

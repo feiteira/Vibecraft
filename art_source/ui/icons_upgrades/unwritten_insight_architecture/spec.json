@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "unwritten.insight_architecture",
+  "slug": "unwritten_insight_architecture",
+  "race": "unwritten",
+  "displayName": "Insight Architecture",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "First sightings grant +1 Insight and Echoes reform 3s faster.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Insight Architecture: First sightings grant +1 Insight and Echoes reform 3s faster.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.mother_thistle",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:05Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.068541,
+      "sourceCandidate": "art_source/_staging/character/character_mother_thistle/portrait_master/candidate_1.json",
+      "sha256": "d5439712bffc22af84de887876c145263bb35633d1a2fde870f4f48cbe8d2ed0"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

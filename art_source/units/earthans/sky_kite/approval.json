@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.sky_kite",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:31Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068551,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_sky_kite/portrait_master/candidate_1.json",
+      "sha256": "8971694dda055e7373bc5d78878cbed5891ba9ef2ff2c66faac16bd0f9e0df60"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/sky_kite/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:24Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046552,
+      "sourceCandidate": "art_source/_staging/icon/earthans_sky_kite/icon_master/candidate_1.json",
+      "sha256": "d4c98c9d03e79fa78bd64c4ab30bac7e53fdc3bd224988fba905d1f4a4a0340e"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1996,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Sky Kite: swallow-tail crescent delta interceptor with needle nose, cockpit pilot, twin lacquer tail fins, wing panels with gold spars and tip pods, chin repeater barrels, glowing amber jet; 5k unit budget, 1024 race atlas.",
+      "sha256": "72d2861dfb2c1229d465a04875ab77ef0c3427d7a5cb618ebf5cb70f17bfd40e"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 7248,
+      "jobId": "gen-vid-1797525880-xmBVUxQpO6qj66jkBlrj",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/sky_kite/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:17Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_sky_kite/headshot_video/candidate_1.json",
+      "sha256": "1048d8f3a2995f7437aa1a7a4892676e1ae810e9401f25906cecba6f4f069917",
+      "atlasSha256": "9c7dfdded3f1340a7cd8835cf189007e4916ce997e5352902b17814d3026fd48",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

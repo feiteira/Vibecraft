@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "resource",
+  "gameId": "loam_bed",
+  "slug": "loam_bed",
+  "race": "curator",
+  "displayName": "Loam Bed",
+  "role": "Common Resource Node (Loam)",
+  "silhouetteClass": "resource_loam_bed",
+  "visualDesign": {
+    "coreConcept": "Stepped organic dark-peat terraced living soil mound ringed by smooth river-worn basalt border stones, topped with lush celadon-jade shoots, curling miniature ferns and slow upward-drifting emerald-gold nutrient spore motes.",
+    "silhouetteHooks": [
+      "Terraced living soil mound with jade shoots and nutrient motes"
+    ],
+    "materials": [
+      "Dark peat soil",
+      "River-worn basalt",
+      "Celadon jade botanical shoots",
+      "Emerald-gold motes"
+    ],
+    "teamColorZones": "owner_primary: Loam shoots glow; owner_secondary: border stones; owner_accent: nutrient motes.",
+    "portraitFraming": "Rich painterly close-up of dark terraced living Hearthline soil sprouting luminous jade botanical shoots with warm floating golden-green motes."
+  },
+  "model3d": {
+    "triangleBudget": 1400,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "LoamPBR",
+      "ShootsPBR"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle_active",
+      "depleted"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

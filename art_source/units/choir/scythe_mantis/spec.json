@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.scythe_mantis",
+  "slug": "scythe_mantis",
+  "race": "choir",
+  "displayName": "Scythe Mantis",
+  "role": "Wading Ambusher",
+  "silhouetteClass": "unit_scythe_mantis",
+  "visualDesign": {
+    "coreConcept": "Tall, lethal, reed-slender **orchid-and-river praying mantis** hunter standing on long stilt-like wading legs ideal for shallow marshes. Curved translucent jade-chitin raptorial scythe-arms edged with bioluminescent razor serrations, folded leaf-veined wing covers, and an expressive triangular head wearing a coral Understory headband node.",
+    "silhouetteHooks": [
+      "Tall angular predatory posture + massive oversized twin curved scythe-blades projecting forward + slender stilt legs."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Sharp, calculating mantis visage peering through misty river reeds, iridescent emerald compound eyes and glowing coral antennae framed by twin raised ivory-jade scythe edges."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "wading",
+    "radiusTiles": 0.3,
+    "mass": 1.8,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 75,
+    "maxHp": 140,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": [
+      "choir.scythe_whirl",
+      "choir.mire_cloak"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.6
+  },
+  "rosettaStone": false
+}

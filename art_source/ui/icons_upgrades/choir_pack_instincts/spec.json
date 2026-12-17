@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "choir.pack_instincts",
+  "slug": "choir_pack_instincts",
+  "race": "choir",
+  "displayName": "Pack Instincts",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Pack Tactics damage cap increases by 2.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Pack Instincts: Pack Tactics damage cap increases by 2.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

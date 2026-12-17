@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.signal_bastion",
+  "slug": "signal_bastion",
+  "race": "earthans",
+  "displayName": "Signal Bastion",
+  "role": "tech",
+  "silhouetteClass": "building_signal_bastion",
+  "visualDesign": {
+    "coreConcept": "Slender high-altitude **celestial mirror-beacon tower** topped with a rotating brass-and-jade parabolic reflector dish and hanging paper-seal wind chimes that pulse subtle vision rings outward.",
+    "silhouetteHooks": [
+      "Slender high-altitude **celestial mirror-beacon tower** topped with a rotating brass-and-jade parabolic reflector dish and hanging paper-seal wind chimes that pulse subtle vision rings outward."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Crisp architectural portrait of the gleaming jade-and-gold parabolic mirror crowning a slender porcelain watch-spire against starry sky."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 100,
+    "lumen": 50,
+    "maxHp": 620,
+    "buildTicks": 400,
+    "vision": 10,
+    "radius": 0.95,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 7.0,
+    "auraAttackBonus": 0,
+    "auraArmorBonus": 0,
+    "auraVisionBonus": 1.5,
+    "auraName": "Signal Net",
+    "canDecamp": false,
+    "requires": "earthans.standards_hall",
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.9,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

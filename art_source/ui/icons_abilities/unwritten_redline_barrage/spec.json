@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "unwritten.redline_barrage",
+  "slug": "unwritten_redline_barrage",
+  "race": "unwritten",
+  "displayName": "Redline Barrage",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Mark a visible enemy within 8 tiles: -2 armor and -25% speed for 5 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Redline Barrage: Mark a visible enemy within 8 tiles: -2 armor and -25% speed for 5 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

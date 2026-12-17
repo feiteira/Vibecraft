@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "anchor",
+  "gameId": "anchor.rorgh",
+  "slug": "anchor_rorgh",
+  "race": "rorgh",
+  "displayName": "Rorgh Faction Style Anchor",
+  "role": "Faction Style & Material Anchor Board",
+  "silhouetteClass": "faction_style_anchor_board",
+  "visualDesign": {
+    "coreConcept": "Master style board and material callout sheet for Rorgh — Sacred Machine & Porcelain Reliquary (Register: Communion).",
+    "palette": [
+      {
+        "name": "Reliquary Bone-White Ceramic",
+        "hex": "#F2EFE9",
+        "roughness": 0.22,
+        "metallic": 0.0
+      },
+      {
+        "name": "Smoked Obsidian Glass",
+        "hex": "#151821",
+        "roughness": 0.1,
+        "metallic": 0.1
+      },
+      {
+        "name": "Liturgical Burnished Gold",
+        "hex": "#E5B95C",
+        "roughness": 0.24,
+        "metallic": 0.9
+      },
+      {
+        "name": "Velvet Plum-Indigo Trim",
+        "hex": "#3B284D",
+        "roughness": 0.75,
+        "metallic": 0.0
+      },
+      {
+        "name": "Chorus Light Emissive",
+        "hex": "#FFE29A",
+        "roughness": 0.2,
+        "metallic": 0.0,
+        "emissive": true
+      },
+      {
+        "name": "Stained-Glass Violet Sheen",
+        "hex": "#A88CFF",
+        "roughness": 0.2,
+        "metallic": 0.0,
+        "emissive": true
+      }
+    ],
+    "lightingMood": "Soft cathedral-rose halo backlight creating a luminous rim around ceramic cowls, gentle warm golden censer haze from below, obsidian visor reflections.",
+    "promptPrefix": "Hand-painted stylized PBR mythic sci-fi RTS art, Rorgh Sacred Machine & Porcelain Reliquary: compassionate post-biological chorus, eerie yet tender and liturgical; bone-white glazed porcelain, smoked obsidian glass, burnished liturgical gold filigree, velvet plum-indigo cloth, warm starlight gold Chorus light and faint stained-glass violet optics. Concentric floating halo rings, pointed lancet arches, nested spheres and crescents, censers. NO cold Borg green-black cubes, NO text or watermarks, NO StarCraft/Blizzard shapes."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1"
+  }
+}

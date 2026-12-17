@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.attack_2",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:48Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045449,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/choir_attack_2/icon_master/candidate_1.json",
+      "sha256": "2414268a167cb86db32ee9cf6c3f264cbab77a43cdd5a15b366dbf668996bb1e"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.acid_spit",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:17Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046287,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_acid_spit/icon_master/candidate_1.json",
+      "sha256": "7fc195538254764970c20a723272a62e9dc75b95a3949ec9c67717ec98eee2cf"
+    }
+  }
+}

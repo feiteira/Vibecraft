@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.dragon_junk",
+  "slug": "dragon_junk",
+  "race": "earthans",
+  "displayName": "Dragon Junk",
+  "role": "Capital Ship",
+  "silhouetteClass": "unit_dragon_junk",
+  "visualDesign": {
+    "coreConcept": "Majestic flying flagship patterned after an armored celestial treasure-junk — sculpted porcelain-and-vermilion upturned dragon-prow hull, three tiered slatted battened solar-silk sails rigged along cantilevered gold masts, suspended hearthfire levitation braziers beneath the keel, and broadside dragon-cannon turrets gleaming along tiered pagoda upper decks.",
+    "silhouetteHooks": [
+      "Massive elongated ship hull + three dramatic fanned ribbed battened sails + towering ornate dragon figurehead bow."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: Battened sail panels & bow crest banners (`OwnerPrimary`), hull lacquer striping (`OwnerSecondary`); `Spin` (ventral levitation turbines), `Glow` (braziers), `Muzzle` (broadside turrets)."
+    ],
+    "teamColorZones": "Battened sail panels & bow crest banners (`OwnerPrimary`), hull lacquer striping (`OwnerSecondary`); `Spin` (ventral levitation turbines), `Glow` (braziers), `Muzzle` (broadside turrets).",
+    "portraitFraming": "Dignified fleet admiral on an open lacquered sky-bridge, wind catching gold-embroidered collar, glowing ribbed silk sails and golden clouds stretching out behind."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.55,
+    "mass": 8.0,
+    "supply": 6,
+    "loam": 350,
+    "lumen": 250,
+    "maxHp": 600,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical",
+      "Massive"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 1.1
+  },
+  "rosettaStone": false
+}

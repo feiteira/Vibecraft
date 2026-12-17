@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.cantor",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:32Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068867,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_cantor/portrait_master/candidate_1.json",
+      "sha256": "0ef25414f5d5e0e15bd322265b6d0a0def4e793a83a372f4d2b247f36e581e9a"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/cantor/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:24Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046477,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_cantor/icon_master/candidate_1.json",
+      "sha256": "b06921501a1bd8ec343400848113960b54923d5831618e5fdc4d7808647f6c08"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2528,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Cantor: tall flared plum/porcelain vestments hovering, outstretched bell sleeves, ceramic mask, multi-spoked sunburst halo, three orbiting censer orbs, spinning halo crown, Welcome sigil ring; 5k unit budget, 1024 race atlas.",
+      "sha256": "fe0b3ee7c6dcf8a491db376e146d37533692ce82433bea91c020954e2e24364a"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 9315,
+      "jobId": "gen-vid-1797525879-eZW4UsGOWNKruMWABGJV",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/cantor/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:15Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_cantor/headshot_video/candidate_1.json",
+      "sha256": "eedee610ad24df47d5a36d56707338442e7dee4ca16cd24818962ca2296f95db",
+      "atlasSha256": "85c0734006d93b72e1e6127256d1af29e0f603615a57e99ffe589d807e34b9cc",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

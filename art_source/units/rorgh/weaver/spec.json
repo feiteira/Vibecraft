@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.weaver",
+  "slug": "weaver",
+  "race": "rorgh",
+  "displayName": "Weaver",
+  "role": "Heavy Walker",
+  "silhouetteClass": "unit_weaver",
+  "visualDesign": {
+    "coreConcept": "Monumental **four-legged porcelain cathedral-strider** built like an ambulatory gilded reliquary shrine. Arching lancet-ribbed white ceramic chassis suspended atop four articulated double-jointed obsidian-and-gold legs, housing a rotating **nested golden astrolabe neural core** inside its stained-glass thorax that lashes close enemies with resonant golden arc-filaments.",
+    "silhouetteHooks": [
+      "Wide four-legged spider/cathedral-arch stance + huge glowing golden lattice-heart visible inside open porcelain ribs."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: Stained-glass arch panels & leg trim bands (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (outer astrolabe), `SpinInner` (core), `Glow`, `Muzzle`."
+    ],
+    "teamColorZones": "Stained-glass arch panels & leg trim bands (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (outer astrolabe), `SpinInner` (core), `Glow`, `Muzzle`.",
+    "portraitFraming": "Looming cathedral-arched white ceramic prow with triple stained-glass lancet optics glowing softly over a spinning inner core of golden neural filaments."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.48,
+    "mass": 7.0,
+    "supply": 4,
+    "loam": 250,
+    "lumen": 100,
+    "maxHp": 320,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical",
+      "Massive"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.96
+  },
+  "rosettaStone": false
+}

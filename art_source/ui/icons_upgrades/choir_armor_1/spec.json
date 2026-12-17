@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "choir.armor_1",
+  "slug": "choir_armor_1",
+  "race": "choir",
+  "displayName": "Chitin Weave",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +1 armor.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Chitin Weave: Upgrade: +1 armor.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

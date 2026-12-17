@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.armor_1",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:48Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046074,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/choir_armor_1/icon_master/candidate_1.json",
+      "sha256": "0a25be40eb5ab570c9e4a7654a26add9d5efe7edd3d028aacfe37b68eda69d2c"
+    }
+  }
+}

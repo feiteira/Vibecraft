@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.quill",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:07Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.069038,
+      "sourceCandidate": "art_source/_staging/character/character_quill/portrait_master/candidate_1.json",
+      "sha256": "64213f17ccc7ad4b4c342b240bb629909ca87a85e26a4ebf6ae35ad0c7481545"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

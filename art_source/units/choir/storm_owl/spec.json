@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.storm_owl",
+  "slug": "storm_owl",
+  "race": "choir",
+  "displayName": "Storm Owl",
+  "role": "Anti-Armor Air Caster",
+  "silhouetteClass": "unit_storm_owl",
+  "visualDesign": {
+    "coreConcept": "Regal **great horned lightning-owl** clad in layered dark-slate and copper-tipped plumage threaded with crackling bio-electric blue-mint feather filaments. Carries a carved wooden-and-coral acoustic resonator talisman strapped to its chest that channels static storms (`Storm Call`) down onto armored targets.",
+    "silhouetteHooks": [
+      "Wide sweeping feathered owl wingspan + bold tufted ear-crests + electric blue-mint wingtip arcs."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Piercing luminous golden owl eyes framed by sweeping horned feather tufts crackling with subtle blue-emerald bio-lightning arcs against storm-lit twilight clouds."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.34,
+    "mass": 2.2,
+    "supply": 2,
+    "loam": 125,
+    "lumen": 75,
+    "maxHp": 120,
+    "armor": 1,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": [
+      "choir.storm_call"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.68
+  },
+  "rosettaStone": false
+}

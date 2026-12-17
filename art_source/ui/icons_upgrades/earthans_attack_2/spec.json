@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "earthans.attack_2",
+  "slug": "earthans_attack_2",
+  "race": "earthans",
+  "displayName": "Dragonfire Tempering",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +2 attack. Requires a completed Drill Yard.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Dragonfire Tempering: Upgrade: +2 attack. Requires a completed Drill Yard.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

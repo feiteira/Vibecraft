@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.wolfpack",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "approved",
+      "model": "google/gemini-3-pro-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:33:03Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone turnaround sheet.",
+      "costUsd": 0.141704,
+      "sourceCandidate": "art_source/_staging/turnaround/choir_wolfpack/turnaround_sheet/candidate_1.json",
+      "sha256": "69aeaadf0857415818190fd313a3a1c5eb581fbcc617fcbf4b7adb28b1cfc81b"
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/wolfpack/2d/turnaround_sheet.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:34:13Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone selection portrait.",
+      "costUsd": 0.068901,
+      "sourceCandidate": "art_source/_staging/portrait/choir_wolfpack/portrait_master/candidate_1.json",
+      "sha256": "dca2ffa6a44670fe74b3b6b6c3d11480cc86c001f31fdc5793928788aba72337"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/wolfpack/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:35:38Z",
+      "reviewerNotes": "Approved Phase 0 Rosetta Stone command-card icon.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_wolfpack/icon_master/candidate_1.json",
+      "sha256": "6c21897c1aaf4250ddd34633ff25323298eca87e0b2e3e721aeec66b83814cdd"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1860,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Wolfpack: low loping canine with pointed ears, vine collar and glowing throat chime, bushy tail, foreleg bracers; 5k unit budget, 1024 race atlas.",
+      "sha256": "d8d7c10690088016e1c40a1629520fc553fae6106cf1f1b2b7161d7a4592d442"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 12261,
+      "jobId": "gen-vid-1797525809-Fiv72IilrtZbnsan6K0p",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/wolfpack/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:04Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_wolfpack/headshot_video/candidate_1.json",
+      "sha256": "ac31ccf2b4a498046eacf9b19f0450f9933d954d14ee1ef0ef3bbeaeab6cbba4",
+      "atlasSha256": "19d8900585858d5716aca41b5056a1d5015b860c7fb645d3921d6264932a03fd",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.seedpod",
+  "slug": "seedpod",
+  "race": "choir",
+  "displayName": "Seedpod",
+  "role": "supply",
+  "silhouetteClass": "building_seedpod",
+  "visualDesign": {
+    "coreConcept": "Bulbous, sculpted **translucent lotus-lantern pod** cradled in four upward-curling dark heartwood sepals, pulsing gently with golden-green nutrient pollen inside.",
+    "silhouetteHooks": [
+      "Bulbous, sculpted **translucent lotus-lantern pod** cradled in four upward-curling dark heartwood sepals, pulsing gently with golden-green nutrient pollen inside."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Intimate botanical portrait of a glowing ribbed seed-lantern nestled in velvety mossy petals surrounded by drifting pollen motes."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "supply",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 450,
+    "buildTicks": 240,
+    "vision": 7,
+    "radius": 0.6,
+    "supplyProvided": 8,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 3.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

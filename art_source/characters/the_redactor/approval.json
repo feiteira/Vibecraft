@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.the_redactor",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:08Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.067909,
+      "sourceCandidate": "art_source/_staging/character/character_the_redactor/portrait_master/candidate_1.json",
+      "sha256": "e746579be3e45cbd8be8ca3e064e27574e9925765d8da31364862c64e6dcae40"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

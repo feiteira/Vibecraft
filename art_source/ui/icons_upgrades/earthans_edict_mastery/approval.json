@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.edict_mastery",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:50Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046264,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/earthans_edict_mastery/icon_master/candidate_1.json",
+      "sha256": "62893e43b1e2aebc3d16bfbc6a96c795d195216692738a806bbdd172bfc53206"
+    }
+  }
+}

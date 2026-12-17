@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.repeater_crossbow",
+  "slug": "repeater_crossbow",
+  "race": "earthans",
+  "displayName": "Repeater Crossbow",
+  "role": "Ranged Core",
+  "silhouetteClass": "unit_repeater_crossbow",
+  "visualDesign": {
+    "coreConcept": "Compact, crisp disciplined marksman wearing a fitted dark-slate gambeson with sleek ceramic chest-plate, asymmetrical right-shoulder recoil pad, low-profile plumed brimmed helm with single brass rangefinder monocle, wielding a heavy horizontal **Chu-ko-nu magazine-fed repeating crossbow** with top-mounted translucent jade bolt cassette and warm glowing gold string-rails.",
+    "silhouetteHooks": [
+      "Distinct wide **T-shape horizontal crossbow limbs** projecting forward + low hunched firing stance + stacked magazine box on top."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: Shoulder scarf & bolt-cassette stripe (`OwnerPrimary`); `LegL`, `LegR`, `Muzzle` (bow tip)."
+    ],
+    "teamColorZones": "Shoulder scarf & bolt-cassette stripe (`OwnerPrimary`); `LegL`, `LegR`, `Muzzle` (bow tip).",
+    "portraitFraming": "Focused sharpshooter sighting down brass rangefinder monocle, warm amber reflection from bolt-rail illuminating porcelain cheek-guard and determined brow."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.2,
+    "mass": 0.9,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 0,
+    "maxHp": 95,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.4
+  },
+  "rosettaStone": false
+}

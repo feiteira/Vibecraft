@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "choir.sunwell_bloom",
+  "slug": "sunwell_bloom",
+  "race": "choir",
+  "displayName": "Sunwell Bloom",
+  "role": "hearthtap",
+  "silhouetteClass": "building_sunwell_bloom",
+  "visualDesign": {
+    "coreConcept": "Giant **sun-catching botanical lily-chalice** blooming directly over a Hearthwell; five layered translucent ivory-and-coral petals slowly breathe open toward the sky, channeling condensed starlight through glowing golden sap-veins down into root-taps.",
+    "silhouetteHooks": [
+      "Giant **sun-catching botanical lily-chalice** blooming directly over a Hearthwell; five layered translucent ivory-and-coral petals slowly breathe open toward the sky, channeling condensed starlight through glowing golden sap-veins down into root-taps."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Radiant view inside the colossal open lily petals drinking white-gold starlight, luminous sun-sap droplets glistening on coral stamens."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "hearthtap",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 500,
+    "buildTicks": 240,
+    "vision": 6,
+    "radius": 0.6,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "canopyRadius": 4.0,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

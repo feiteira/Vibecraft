@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.eraser",
+  "slug": "eraser",
+  "race": "unwritten",
+  "displayName": "Eraser",
+  "role": "Anti-Armor Pair",
+  "silhouetteClass": "unit_eraser",
+  "visualDesign": {
+    "coreConcept": "Formidable close-quarters **editorial executioner** clad in heavy layered vellum-and-graphite faceted shoulder blocks, bearing two sweeping **vermilion-edged redaction blades** shaped like giant architectural X-acto / nib shears that leave glowing red strikethrough marks (`Erasing Mark`, `Unwrite`) in the air.",
+    "silhouetteHooks": [
+      "Wide crossed twin vermilion blades + stark dark graphite chest void showing blueprint ribs inside."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Intense, stark half-sculpted helm bisected diagonally by a glowing vermilion editorial strike-line, bright cyan blueprint grid pulsing beneath hollow graphite visor cavity."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.22,
+    "mass": 1.4,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 25,
+    "maxHp": 150,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "unwritten.unwrite",
+      "unwritten.erasing_mark"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

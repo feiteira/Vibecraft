@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "entity": "choir.chorister",
+  "file": "art_source/units/choir/chorister/3d/export.glb",
+  "spec": "art_source/units/choir/chorister/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1827096,
+    "sha256": "696eb8734a5fbbfd55be02be380d3c07e749d44d96bb8b42fa7e4b85ba27dd98",
+    "triangles": 2036,
+    "nodes": 98,
+    "nodeNames": [
+      "cho_back",
+      "cho_beak_l",
+      "cho_beak_u",
+      "cho_body",
+      "cho_cheekL",
+      "cho_cheekR",
+      "cho_chime_cord",
+      "cho_crown0",
+      "cho_crown1",
+      "cho_crown2",
+      "cho_crown3",
+      "cho_crown4",
+      "cho_crown_backL",
+      "cho_crown_backR",
+      "cho_crown_patch",
+      "cho_crown_tip0",
+      "cho_crown_tip1",
+      "cho_crown_tip3",
+      "cho_crown_tip4",
+      "cho_emblem",
+      "cho_eyeL",
+      "cho_eyeR",
+      "cho_eyeringL",
+      "cho_eyeringR",
+      "cho_head",
+      "cho_neck0",
+      "cho_neck1",
+      "cho_neck2",
+      "cho_neck3",
+      "cho_neck_ring",
+      "cho_neckj1",
+      "cho_neckj2",
+      "cho_neckj3",
+      "cho_petal_b0",
+      "cho_petal_b1",
+      "cho_petal_b2",
+      "cho_petal_b3",
+      "cho_petal_b4",
+      "cho_petal_i0",
+      "cho_petal_i1",
+      "cho_petal_i2",
+      "cho_petal_side_inL",
+      "cho_petal_side_inR",
+      "cho_petal_sideL",
+      "cho_petal_sideR",
+      "cho_tabard",
+      "cho_tabard_trim",
+      "cho_chime_bead2",
+      "cho_chime_bead4",
+      "cho_chime_bead6",
+      "cho_chime_core",
+      "cho_chime_seg0",
+      "cho_chime_seg1",
+      "cho_chime_seg2",
+      "cho_chime_seg3",
+      "cho_chime_seg4",
+      "cho_chime_seg5",
+      "cho_chime_seg6",
+      "cho_chime_seg7",
+      "cho_drop0",
+      "cho_drop1",
+      "cho_drop2",
+      "cho_drop_cord0",
+      "cho_drop_cord1",
+      "cho_drop_cord2",
+      "Glow",
+      "cho_w_bead",
+      "cho_w_crook0",
+      "cho_w_crook1",
+      "cho_w_crook2",
+      "cho_w_crook3",
+      "cho_w_grip",
+      "cho_w_leaf",
+      "cho_w_shaft",
+      "Muzzle",
+      "Weapon",
+      "Body",
+      "cho_legL_ankle",
+      "cho_legL_backtoe",
+      "cho_legL_cuff",
+      "cho_legL_knee",
+      "cho_legL_shin",
+      "cho_legL_thigh",
+      "cho_legL_toe0",
+      "cho_legL_toe1",
+      "cho_legL_toe2",
+      "LegL",
+      "cho_legR_ankle",
+      "cho_legR_backtoe",
+      "cho_legR_cuff",
+      "cho_legR_knee",
+      "cho_legR_shin",
+      "cho_legR_thigh",
+      "cho_legR_toe0",
+      "cho_legR_toe1",
+      "cho_legR_toe2",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 91,
+    "primitives": 91,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "BodyPBR",
+      "OwnerAccent",
+      "EmissiveAccent",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "EmissiveGlow"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1624876
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 4,
+      "move": 5,
+      "attack": 6,
+      "cast": 4,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -0.5,
+        0.001,
+        -0.41
+      ],
+      "max": [
+        0.5233,
+        2.47,
+        0.7979
+      ],
+      "size": [
+        1.0233,
+        2.469,
+        1.2079
+      ],
+      "center": [
+        0.0117,
+        1.2355,
+        0.1939
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1827096,
+    "nodes": 98,
+    "meshes": 91,
+    "materials": 6,
+    "triangles": 2036,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.5,
+        0.001,
+        -0.41
+      ],
+      "max": [
+        0.5233,
+        2.47,
+        0.7979
+      ],
+      "size": [
+        1.0233,
+        2.469,
+        1.2079
+      ],
+      "center": [
+        0.0117,
+        1.2355,
+        0.1939
+      ]
+    },
+    "sha256": "696eb8734a5fbbfd55be02be380d3c07e749d44d96bb8b42fa7e4b85ba27dd98"
+  }
+}

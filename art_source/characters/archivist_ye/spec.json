@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.archivist_ye",
+  "slug": "archivist_ye",
+  "race": "earthans",
+  "displayName": "Archivist Ye",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_archivist_ye",
+  "visualDesign": {
+    "coreConcept": "Thoughtful 60s scholar-keeper of the Concord Memory archives; gentle luminous eyes behind delicate round gold-wire diagnostic lenses, dark slate robes draped with glowing golden memory-scroll ribbons; soft amber archival holo-glyphs floating in foreground.",
+    "silhouetteHooks": [
+      "Thoughtful 60s scholar-keeper of the Concord Memory archives; gentle luminous eyes behind delicate round gold-wire diagnostic lenses, dark slate robes draped with glowing golden memory-scroll ribbons; soft amber archival holo-glyphs floating in foreground."
+    ],
+    "materials": [
+      "earthans faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Thoughtful 60s scholar-keeper of the Concord Memory archives; gentle luminous eyes behind delicate round gold-wire diagnostic lenses, dark slate robes draped with glowing golden memory-scroll ribbons; soft amber archival holo-glyphs floating in foreground."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "Archivist Ye"
+}

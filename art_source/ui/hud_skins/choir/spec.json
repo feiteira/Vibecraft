@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "hud_skin",
+  "gameId": "ui.hud_skins.choir",
+  "slug": "choir",
+  "race": "choir",
+  "displayName": "Choir HUD Skin",
+  "role": "Faction Battle HUD 9-slice skin",
+  "palette": [
+    {
+      "name": "Deep Heartwood Bark",
+      "hex": "#3B2E26",
+      "roughness": 0.84,
+      "metallic": 0.0
+    },
+    {
+      "name": "Living Moss & Canopy Leaf",
+      "hex": "#3F7347",
+      "roughness": 0.68,
+      "metallic": 0.0
+    },
+    {
+      "name": "Pale Bone / Chitin Ivory",
+      "hex": "#D8CEB8",
+      "roughness": 0.42,
+      "metallic": 0.0
+    },
+    {
+      "name": "Warm Terracotta Coral",
+      "hex": "#C96A4B",
+      "roughness": 0.52,
+      "metallic": 0.0
+    },
+    {
+      "name": "Understory Mycelium Glow",
+      "hex": "#5BE8A8",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissive": true
+    }
+  ]
+}

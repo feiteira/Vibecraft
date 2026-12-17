@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.lantern_mend",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046301,
+      "sourceCandidate": "art_source/_staging/ability_icon/earthans_lantern_mend/icon_master/candidate_1.json",
+      "sha256": "9f3c82a233e1e385edfeae3001eb351f53025f4f618175d8f072275dc6629261"
+    }
+  }
+}

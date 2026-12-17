@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "earthans.firecart",
+  "slug": "firecart",
+  "race": "earthans",
+  "displayName": "Firecart",
+  "role": "Anti-Swarm / Canopy Clearer",
+  "silhouetteClass": "unit_firecart",
+  "visualDesign": {
+    "coreConcept": "Amphibious armored war-chariot / low-slung wheeled gun-carriage driven by a helmeted crew-operator perched behind a sloped lacquer-and-porcelain prow shield. Rides on **four oversized spoked bronze-rimmed amphibious paddle-wheels** built to churn through shallow water, mounting twin ribbed dragon-mouth hearthfire nozzles fed by pressurized amber ceramic fuel spheres at the rear.",
+    "silhouetteHooks": [
+      "Wide wheeled chariot chassis + twin flared dragon-nozzle flamethrowers + glowing amber rear fuel tanks + churning paddle-wheels."
+    ],
+    "materials": [
+      "Satin porcelain/ivory ceramic",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Goggled, soot-smudged Firecart gunner grinning behind a brass heat-visor, fiery amber glare from twin furnace nozzles reflected on red lacquer shield."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "wading",
+    "radiusTiles": 0.34,
+    "mass": 2.5,
+    "supply": 2,
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 160,
+    "armor": 1,
+    "tags": [
+      "Armored",
+      "Mechanical"
+    ],
+    "abilities": [
+      "earthans.fireburst"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.68
+  },
+  "rosettaStone": false
+}

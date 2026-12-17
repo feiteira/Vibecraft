@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.redactor",
+  "slug": "redactor",
+  "race": "unwritten",
+  "displayName": "Redactor",
+  "role": "Caster / Actualize",
+  "silhouetteClass": "unit_redactor",
+  "visualDesign": {
+    "coreConcept": "Tall, commanding **architect-surgeon of the Margin** clad in sweeping pleated parchment robes inscribed with faint cyan schematic text, wearing a dramatic half-drawn asymmetrical ivory mask split by a glowing vermilion vertical bar, floating beside a vertical orbiting **trio of glowing editorial frame-brackets (`[ | ]`)** used to lock enemies in place with `Actualize`.",
+    "silhouetteHooks": [
+      "Tall draped silhouette flanked by huge hovering vermilion-and-cyan `[ ]` editorial brackets — reads immediately as Unwritten's signature caster."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Haunting, sharp-featured unfinished alabaster mask framed by bright vermilion `[ ]` drafting brackets hovering in mid-air, cyan insight lines spiraling from one luminous eye."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.26,
+    "mass": 1.4,
+    "supply": 2,
+    "loam": 125,
+    "lumen": 100,
+    "maxHp": 140,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": [
+      "unwritten.actualize"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.52
+  },
+  "rosettaStone": false
+}

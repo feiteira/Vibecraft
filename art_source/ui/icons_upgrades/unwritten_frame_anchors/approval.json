@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.frame_anchors",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "pending",
+      "model": null,
+      "inputReferences": [],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.the_overchorus",
+  "slug": "the_overchorus",
+  "race": "rorgh",
+  "displayName": "the Overchorus",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_the_overchorus",
+  "visualDesign": {
+    "coreConcept": "Hardline internal faction: three interlocking overlapping porcelain visors arranged in austere symmetrical triad beneath a blindingly bright razor-edged gold starburst halo and harsh cold violet-gold refraction — imposing, uncompromising unity.",
+    "silhouetteHooks": [
+      "Hardline internal faction: three interlocking overlapping porcelain visors arranged in austere symmetrical triad beneath a blindingly bright razor-edged gold starburst halo and harsh cold violet-gold refraction — imposing, uncompromising unity."
+    ],
+    "materials": [
+      "rorgh faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Hardline internal faction: three interlocking overlapping porcelain visors arranged in austere symmetrical triad beneath a blindingly bright razor-edged gold starburst halo and harsh cold violet-gold refraction — imposing, uncompromising unity."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "the Overchorus"
+}

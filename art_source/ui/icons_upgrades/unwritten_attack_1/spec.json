@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "unwritten.attack_1",
+  "slug": "unwritten_attack_1",
+  "race": "unwritten",
+  "displayName": "Sharpened Draft",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +2 attack.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Sharpened Draft: Upgrade: +2 attack.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

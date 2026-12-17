@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "entity": "rorgh.visitor",
+  "file": "art_source/units/rorgh/visitor/3d/export.glb",
+  "spec": "art_source/units/rorgh/visitor/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1801792,
+    "sha256": "230630f3f97f5ca9ec9a0fc2c055b868272f0dab76f9a954ae52b8dcd62f7184",
+    "triangles": 1752,
+    "nodes": 75,
+    "nodeNames": [
+      "ConstellationLine0",
+      "ConstellationLine1",
+      "ConstellationLine2",
+      "ConstellationLine3",
+      "ConstellationLine4",
+      "ConstellationLine5",
+      "ConstellationLine6",
+      "ConstellationStar0",
+      "ConstellationStar1",
+      "ConstellationStar2",
+      "ConstellationStar3",
+      "ConstellationStar4",
+      "ConstellationStar5",
+      "ConstellationStar6",
+      "ConstellationStar7",
+      "DustMote0",
+      "DustMote1",
+      "DustMote10",
+      "DustMote11",
+      "DustMote12",
+      "DustMote13",
+      "DustMote14",
+      "DustMote2",
+      "DustMote3",
+      "DustMote4",
+      "DustMote5",
+      "DustMote6",
+      "DustMote7",
+      "DustMote8",
+      "DustMote9",
+      "EyeBezel",
+      "EyeLens",
+      "IrisAccentRing",
+      "IrisPupil",
+      "IrisTeamRing",
+      "Glow",
+      "ObsidianOrb",
+      "OrbArmillary",
+      "GimbalAccentGem0",
+      "GimbalAccentGem1",
+      "GimbalBead0",
+      "GimbalBead1",
+      "GimbalBead2",
+      "GimbalBead3",
+      "GimbalTeamArc0",
+      "GimbalTeamArc1",
+      "GimbalTeamArc2",
+      "GimbalTeamArc3",
+      "OuterGimbalRing",
+      "OuterGimbalTilt",
+      "Spin",
+      "InnerGimbalGem0",
+      "InnerGimbalGem1",
+      "InnerGimbalGem2",
+      "InnerGimbalGem3",
+      "InnerGimbalXZ",
+      "InnerGimbalYZ",
+      "SpinInner",
+      "Muzzle",
+      "SightGem0",
+      "SightGem1",
+      "SightGem2",
+      "SightGem3",
+      "SightRing",
+      "Weapon",
+      "VaneGoldL",
+      "VaneMainL",
+      "VaneTeamL",
+      "WingL",
+      "VaneGoldR",
+      "VaneMainR",
+      "VaneTeamR",
+      "WingR",
+      "Body",
+      "Root"
+    ],
+    "meshes": 66,
+    "primitives": 66,
+    "primitivesWithoutUv": 0,
+    "materials": 6,
+    "materialNames": [
+      "BodyPBR",
+      "EmissiveGlow",
+      "EmissiveAccent",
+      "OwnerPrimary",
+      "OwnerAccent",
+      "OwnerSecondary"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1631417
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 7,
+      "move": 6,
+      "attack": 6,
+      "cast": 8,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 7,
+      "move": 6,
+      "attack": 6,
+      "cast": 8,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -1.2588,
+        0.24,
+        -0.985
+      ],
+      "max": [
+        1.2588,
+        2.17,
+        0.8031
+      ],
+      "size": [
+        2.5177,
+        1.93,
+        1.7881
+      ],
+      "center": [
+        0.0,
+        1.205,
+        -0.091
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1801792,
+    "nodes": 75,
+    "meshes": 66,
+    "materials": 6,
+    "triangles": 1752,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -1.2588,
+        0.24,
+        -0.985
+      ],
+      "max": [
+        1.2588,
+        2.17,
+        0.8031
+      ],
+      "size": [
+        2.5177,
+        1.93,
+        1.7881
+      ],
+      "center": [
+        0.0,
+        1.205,
+        -0.091
+      ]
+    },
+    "sha256": "230630f3f97f5ca9ec9a0fc2c055b868272f0dab76f9a954ae52b8dcd62f7184"
+  }
+}

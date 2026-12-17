@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "entity": "unwritten.draughtsman",
+  "file": "art_source/units/unwritten/draughtsman/3d/export.glb",
+  "spec": "art_source/units/unwritten/draughtsman/spec.json",
+  "model": {
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "bytes": 1829836,
+    "sha256": "dbc081283e31067790fc5634e7444448d60cde9cf8bf69f74328de8f078ffb8d",
+    "triangles": 1780,
+    "nodes": 104,
+    "nodeNames": [
+      "Dsm_Apron_1",
+      "Dsm_ApronBack_1",
+      "Dsm_ApronGrid_1",
+      "Dsm_ApronHem_1",
+      "Dsm_ApronPleatL_1",
+      "Dsm_ApronPleatR_1",
+      "Dsm_ArmGridL_1",
+      "Dsm_ArmGridR_1",
+      "Dsm_Bookmark_1",
+      "Dsm_Brow_1",
+      "Dsm_Buckle_1",
+      "Dsm_CheekHatch_1",
+      "Dsm_CheekHatch_2",
+      "Dsm_CheekHatch_3",
+      "Dsm_CheekHatch_4",
+      "Dsm_CheekHatchV_1",
+      "Dsm_ChestGridH2_1",
+      "Dsm_ChestGridH_1",
+      "Dsm_ChestGridV_1",
+      "Dsm_ChestSchematics_1",
+      "Dsm_CropBot_1",
+      "Dsm_CropTop_1",
+      "Dsm_CropV_1",
+      "Dsm_CuffL_1",
+      "Dsm_CuffR_1",
+      "Dsm_ElbowL_1",
+      "Dsm_ElbowR_1",
+      "Dsm_Emblem_1",
+      "Dsm_EyeDark_1",
+      "Dsm_EyeGlow_1",
+      "Dsm_ForearmL_1",
+      "Dsm_ForearmR_1",
+      "Dsm_HairChunk_1",
+      "Dsm_HandL_1",
+      "Dsm_HandR_1",
+      "Dsm_Head_1",
+      "Dsm_Neck_1",
+      "Dsm_Nose_1",
+      "Dsm_Pelvis_1",
+      "Dsm_Sash_1",
+      "Dsm_ScarfCollar_1",
+      "Dsm_ScarfStitch_1",
+      "Dsm_ScarfTailA_1",
+      "Dsm_ScarfTailB_1",
+      "Dsm_ShoulderL_1",
+      "Dsm_ShoulderR_1",
+      "Dsm_Torso_1",
+      "Dsm_UpperArmL_1",
+      "Dsm_UpperArmR_1",
+      "Dsm_Core_1",
+      "Dsm_CoreFacet_1",
+      "Dsm_CoreRing_1",
+      "Glow",
+      "Dsm_CompassArc_1",
+      "Dsm_CompassGlow_1",
+      "Dsm_CompassHub_1",
+      "Dsm_CompassNeedleN_1",
+      "Dsm_CompassNeedleS_1",
+      "Dsm_CompassOuter_1",
+      "Dsm_CompassTick_1",
+      "Dsm_CompassTick_2",
+      "Dsm_CompassTick_3",
+      "Dsm_CompassTick_4",
+      "Dsm_CompassTick_5",
+      "Dsm_CompassTick_6",
+      "Dsm_CompassTick_7",
+      "Dsm_CompassTick_8",
+      "Spin",
+      "Dsm_InkDrop_1",
+      "Dsm_NibBlade_1",
+      "Dsm_NibHolder_1",
+      "Dsm_NibSlit_1",
+      "Dsm_StylusBandLow_1",
+      "Dsm_StylusBandTop_1",
+      "Dsm_StylusFinial_1",
+      "Dsm_StylusRibbon_1",
+      "Dsm_StylusRing_1",
+      "Dsm_StylusShaft_1",
+      "Muzzle",
+      "Weapon",
+      "Body",
+      "Dsm_AnkleFold_1",
+      "Dsm_Foot_1",
+      "Dsm_Knee_1",
+      "Dsm_KneePin_1",
+      "Dsm_Shin_1",
+      "Dsm_ShinGrid_1",
+      "Dsm_Thigh_1",
+      "Dsm_ThighGrid_1",
+      "Dsm_ThighRank_1",
+      "Dsm_Toe_1",
+      "LegL",
+      "Dsm_AnkleFold_2",
+      "Dsm_Foot_2",
+      "Dsm_Knee_2",
+      "Dsm_KneePin_2",
+      "Dsm_Shin_2",
+      "Dsm_ShinGrid_2",
+      "Dsm_Thigh_2",
+      "Dsm_ThighGrid_2",
+      "Dsm_ThighRank_2",
+      "Dsm_Toe_2",
+      "LegR",
+      "Root"
+    ],
+    "meshes": 96,
+    "primitives": 96,
+    "primitivesWithoutUv": 0,
+    "materials": 5,
+    "materialNames": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerAccent",
+      "EmissiveGlow",
+      "OwnerSecondary"
+    ],
+    "texturedMaterialNames": [
+      "BodyPBR"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "embedded": true,
+        "width": 1024,
+        "height": 1024,
+        "mimeType": "image/png",
+        "bytes": 1632326
+      }
+    ],
+    "textureCount": 1,
+    "textureResolution": 1024,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "animationChannels": {
+      "idle": 5,
+      "move": 6,
+      "attack": 6,
+      "cast": 5,
+      "death": 7
+    },
+    "animationSamplers": {
+      "idle": 5,
+      "move": 6,
+      "attack": 6,
+      "cast": 5,
+      "death": 7
+    },
+    "bounds": {
+      "min": [
+        -0.455,
+        0.0,
+        -0.281
+      ],
+      "max": [
+        0.4425,
+        1.8886,
+        0.4355
+      ],
+      "size": [
+        0.8975,
+        1.8886,
+        0.7165
+      ],
+      "center": [
+        -0.0063,
+        0.9443,
+        0.0772
+      ]
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "manifestFields": {
+    "gltfVersion": "2.0",
+    "bytes": 1829836,
+    "nodes": 104,
+    "meshes": 96,
+    "materials": 5,
+    "triangles": 1780,
+    "animations": 5,
+    "animationClips": [
+      "idle",
+      "move",
+      "attack",
+      "cast",
+      "death"
+    ],
+    "textureResolution": 1024,
+    "bounds": {
+      "min": [
+        -0.455,
+        0.0,
+        -0.281
+      ],
+      "max": [
+        0.4425,
+        1.8886,
+        0.4355
+      ],
+      "size": [
+        0.8975,
+        1.8886,
+        0.7165
+      ],
+      "center": [
+        -0.0063,
+        0.9443,
+        0.0772
+      ]
+    },
+    "sha256": "dbc081283e31067790fc5634e7444448d60cde9cf8bf69f74328de8f078ffb8d"
+  }
+}

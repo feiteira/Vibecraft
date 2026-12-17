@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.dragon_junk",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:29Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069056,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_dragon_junk/portrait_master/candidate_1.json",
+      "sha256": "47e26ce84352e52fae3229b3abd3d003d5447af5a814aecde950d9fbbd063b87"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/dragon_junk/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:23Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046228,
+      "sourceCandidate": "art_source/_staging/icon/earthans_dragon_junk/icon_master/candidate_1.json",
+      "sha256": "f71ca00c66edea03d45eac55a243ab7bd8e4184756614e368e7e0d694df93f21"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2908,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Dragon Junk: air capital junk with porcelain hull, horned dragon prow, pagoda decks, three ribbed battened sails, side wing-sails, four broadside turrets, bow-chaser cannon, ventral brazier glow; 5k unit budget, 1024 race atlas.",
+      "sha256": "217240af847e0b1cb5b7ffc90f22b7fd33d38a65a95af2b6c653d19bf6f0c1db"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 10081,
+      "jobId": "gen-vid-1797525880-Kr0hoxZ6oncXQSN43wjm",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/dragon_junk/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:17Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_dragon_junk/headshot_video/candidate_1.json",
+      "sha256": "580092c4746922389aa0a8fb157f4f296ff58ce8aff50a5399cad06b96fbcb75",
+      "atlasSha256": "c8edd2219979759034d2128d7b74a1d7b403c2359f6d399221b5d4aa5387c3cb",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

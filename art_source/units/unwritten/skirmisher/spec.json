@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.skirmisher",
+  "slug": "skirmisher",
+  "race": "unwritten",
+  "displayName": "Skirmisher",
+  "role": "Ranged Pair",
+  "silhouetteClass": "unit_skirmisher",
+  "visualDesign": {
+    "coreConcept": "Agile, light-footed **folded-vellum marksman** whose torso and cloak are composed of crisp overlapping origami parchment plates lined with cyan blueprint edges and penciled proportion ticks; carries a slender split-rail **cyan drafting-rule carbine** that fires sharp blue-white calibration darts.",
+    "silhouetteHooks": [
+      "Crisp angular origami-cloak shoulders + long skeletal wireframe rifle + subtle floating cyan ghost-outline behind its head."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Layered ribbon tabs & rifle cord (`OwnerPrimary`); `LegL`, `LegR`, `Muzzle`, `Glow`."
+    ],
+    "teamColorZones": "Layered ribbon tabs & rifle cord (`OwnerPrimary`); `LegL`, `LegR`, `Muzzle`, `Glow`.",
+    "portraitFraming": "Sharp-profiled unfinished ivory scout with half-drawn hooded parchment cowl, glowing cyan crosshairs floating lightly over one eye, vermilion margin tick beside cheekbone."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.2,
+    "mass": 1.0,
+    "supply": 2,
+    "loam": 75,
+    "lumen": 0,
+    "maxHp": 90,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.4
+  },
+  "rosettaStone": true
+}

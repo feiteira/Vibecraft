@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.chorus_ward",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045447,
+      "sourceCandidate": "art_source/_staging/ability_icon/rorgh_chorus_ward/icon_master/candidate_1.json",
+      "sha256": "a64d8d232b8275d18258002d9948405994b07fcdd32d15fe1844a5f6d67a166a"
+    }
+  }
+}

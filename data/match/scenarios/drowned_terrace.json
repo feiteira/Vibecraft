@@ -1,0 +1,403 @@
+{
+  "id": "drowned_terrace",
+  "name": "Drowned Terrace",
+  "mapFile": "maps/drowned_terrace.txt",
+  "metadata": {
+    "layout": "competitive",
+    "symmetry": "rotational_180",
+    "basesPerPlayer": 4,
+    "loamPerPlayer": 14400,
+    "lumenPerPlayer": 4800,
+    "pathingTiles": 46,
+    "waterRoutes": 1
+  },
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        5.5,
+        18.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.5,
+        5.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        8.368,
+        14.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.632,
+        9.596
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.422,
+        15.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.578,
+        8.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.147,
+        16.654
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.853,
+        7.346
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.481,
+        18.064
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.519,
+        5.936
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.859,
+        13.429
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.141,
+        10.571
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.061,
+        9.695
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.939,
+        14.305
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.027,
+        8.536
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.973,
+        15.464
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.327,
+        7.416
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.673,
+        16.584
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.936,
+        6.429
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.064,
+        17.571
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        8.875,
+        5.319
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.125,
+        18.681
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.625,
+        1.31
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.375,
+        22.69
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.958,
+        2.42
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.042,
+        21.58
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.958,
+        3.58
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.042,
+        20.42
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.625,
+        4.69
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.375,
+        19.31
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        16.005,
+        6.005
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        23.995,
+        17.995
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        1.31,
+        3.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.69,
+        20.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        2.42,
+        3.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.58,
+        20.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        3.58,
+        3.042
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.42,
+        20.958
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.69,
+        3.375
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.31,
+        20.625
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.005,
+        3.995
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.995,
+        20.005
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        5.5,
+        18.5
+      ]
+    },
+    {
+      "center": [
+        34.5,
+        5.5
+      ]
+    },
+    {
+      "center": [
+        11.0,
+        9.0
+      ]
+    },
+    {
+      "center": [
+        29.0,
+        15.0
+      ]
+    },
+    {
+      "center": [
+        13.0,
+        3.0
+      ]
+    },
+    {
+      "center": [
+        27.0,
+        21.0
+      ]
+    },
+    {
+      "center": [
+        3.0,
+        7.0
+      ]
+    },
+    {
+      "center": [
+        37.0,
+        17.0
+      ]
+    }
+  ],
+  "elevationFile": "maps/drowned_terrace.elev.txt"
+}

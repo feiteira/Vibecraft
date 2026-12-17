@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.pilgrim",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:34Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069483,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_pilgrim/portrait_master/candidate_1.json",
+      "sha256": "6a2207da77309288987c4f0a58bdfd4f43768739a03284fd539d70a125e02685"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/pilgrim/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:25Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046006,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_pilgrim/icon_master/candidate_1.json",
+      "sha256": "60a2ccb7f18fd6dfa40b2ce80fd8e78c3f04c2f11285e69a52238920fbefa703"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2024,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Pilgrim worker: hovering ceramic acolyte-automaton with white porcelain cowl, obsidian faceplate and glowing choir-eye, plum bell skirt with porcelain panels, hovering ankle pods, offering bowl and spinning censer ring; 5k unit budget, 1024 race atlas.",
+      "sha256": "8f2cd8e1a1e271c964d8512be6d1ae378555e944e70fa9c6cef7e8a69962e079"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 9369,
+      "jobId": "gen-vid-1797525941-uvYfeoWGDYIJv72LIzIh",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/pilgrim/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:46:16Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_pilgrim/headshot_video/candidate_1.json",
+      "sha256": "217b2fdd3472aa36dd06f6f86ae86e3375f8b9237135325c9ca210754ee0e5c5",
+      "atlasSha256": "73460994a24134c57493e8c82434b4c24b86ac99db9aab602f7801c56d192cfb",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

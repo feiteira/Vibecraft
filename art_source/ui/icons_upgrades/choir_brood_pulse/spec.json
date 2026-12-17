@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "choir.brood_pulse",
+  "slug": "choir_brood_pulse",
+  "race": "choir",
+  "displayName": "Brood Pulse",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Seed charge cap +1 and charges regenerate 2s faster.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Brood Pulse: Seed charge cap +1 and charges regenerate 2s faster.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

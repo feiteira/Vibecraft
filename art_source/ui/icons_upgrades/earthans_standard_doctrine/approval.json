@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.standard_doctrine",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:51Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046078,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/earthans_standard_doctrine/icon_master/candidate_1.json",
+      "sha256": "e074978352e59677a771da5125b782fff819578d5f864bc3ff47ecceae0bc0c0"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.spitter",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:26Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069115,
+      "sourceCandidate": "art_source/_staging/portrait/choir_spitter/portrait_master/candidate_1.json",
+      "sha256": "a93441c891969beb70ab695e14304de9806b666618ea110fa5b13ce62a99bbde"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/spitter/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_spitter/icon_master/candidate_1.json",
+      "sha256": "91d9a911a992726c083771e977a868ae8ecc6cafa4703494806c0d60656389a0"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2108,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Spitter: upright coiled cobra-lizard with wide coral/amber botanical frill, glowing acid throat sacs, pouch bandolier, clawed coil legs; 5k unit budget, 1024 race atlas.",
+      "sha256": "86415643106c59e8cdd6ef755adf9c7069f6291289545e31c2fecaad7ee6b92a"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5015,
+      "jobId": "gen-vid-1797525809-pbDRJ7REuMkctCqr5m6g",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/spitter/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:04Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_spitter/headshot_video/candidate_1.json",
+      "sha256": "b3437a683c590e7b7d7c497ea6018a10595f2c20273b07917a0b11f9063f4a82",
+      "atlasSha256": "cea054637de0c2551dfdf7d80a6893bc4a538a0ff08dd6e0a4e89d91827edeb4",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.sable_of_nine_flights",
+  "slug": "sable_of_nine_flights",
+  "race": "choir",
+  "displayName": "Sable-of-Nine-Flights",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_sable_of_nine_flights",
+  "visualDesign": {
+    "coreConcept": "Expressive, sharp-witted raven-corvid speaker in 3/4 portrait; sleek iridescent blue-black feathers accented with mineral-dyed teal tips, delicate braided vine-and-coral acoustic band across the breast, skeptical piercing dark eye; dappled canopy mist light.",
+    "silhouetteHooks": [
+      "Expressive, sharp-witted raven-corvid speaker in 3/4 portrait; sleek iridescent blue-black feathers accented with mineral-dyed teal tips, delicate braided vine-and-coral acoustic band across the breast, skeptical piercing dark eye; dappled canopy mist light."
+    ],
+    "materials": [
+      "choir faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Expressive, sharp-witted raven-corvid speaker in 3/4 portrait; sleek iridescent blue-black feathers accented with mineral-dyed teal tips, delicate braided vine-and-coral acoustic band across the breast, skeptical piercing dark eye; dappled canopy mist light."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "Sable-of-Nine-Flights"
+}

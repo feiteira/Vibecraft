@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "biome",
+  "gameId": "biome.ninefold_sanctum",
+  "slug": "ninefold_sanctum",
+  "race": "curator",
+  "displayName": "Ninefold Sanctum",
+  "role": "Map Biome",
+  "silhouetteClass": "biome_ninefold_sanctum",
+  "visualDesign": {
+    "coreConcept": "Ancient Long Garden mosaic paving half-reclaimed by living moss, concentric bronze astrolabe floor inlays; luminous clear starlight-reflecting canals and deep cosmos-blue central lake; monumental carved precursor stone terraces; dramatic dying-star golden-amber key light with violet Quiet shadows.",
+    "silhouetteHooks": [
+      "Ancient Long Garden mosaic paving half-reclaimed by living moss, concentric bronze astrolabe floor inlays; luminous clear starlight-reflecting canals and deep cosmos-blue central lake; monumental carved precursor stone terraces; dramatic dying-star golden-amber key light with violet Quiet shadows."
+    ],
+    "materials": [
+      "terrain/water PBR tiles"
+    ],
+    "teamColorZones": "biome ground textures",
+    "portraitFraming": "Ancient Long Garden mosaic paving half-reclaimed by living moss, concentric bronze astrolabe floor inlays; luminous clear starlight-reflecting canals and deep cosmos-blue central lake; monumental carved precursor stone terraces; dramatic dying-star golden-amber key light with violet Quiet shadows."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

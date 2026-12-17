@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "keyart",
+  "gameId": "ui.main_menu.bg_hearthline_default",
+  "slug": "bg_hearthline_default",
+  "race": "curator",
+  "displayName": "Hearthline Default",
+  "role": "Main Menu Key Art (16:9, 1920x1080)",
+  "visualDesign": {
+    "coreConcept": "The glowing dying golden star Hearth framed by the ancient bronze precursor orbital ring of the Long Garden over a misty jade-and-water valley; left third intentionally dark/quiet negative space so title and navigation rail remain legible.",
+    "silhouetteHooks": [
+      "16:9 panoramic key art with dark quiet left third"
+    ],
+    "portraitFraming": "The glowing dying golden star Hearth framed by the ancient bronze precursor orbital ring of the Long Garden over a misty jade-and-water valley; left third intentionally dark/quiet negative space so title and navigation rail remain legible."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.standards_hall",
+  "slug": "standards_hall",
+  "race": "earthans",
+  "displayName": "Standards Hall",
+  "role": "tech",
+  "silhouetteClass": "building_standards_hall",
+  "visualDesign": {
+    "coreConcept": "Refined ceremonial **Hall of Memory & Martial Seals** — circular cloister courtyard encircling a towering rotating **giant golden seal-cylinder & braided silk banner shrine**, projecting a crisp amber-gold aura perimeter ring on the ground.",
+    "silhouetteHooks": [
+      "Refined ceremonial **Hall of Memory & Martial Seals** — circular cloister courtyard encircling a towering rotating **giant golden seal-cylinder & braided silk banner shrine**, projecting a crisp amber-gold aura perimeter ring on the ground."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Reverent interior-courtyard view of towering carved jade tablets and crimson-gold silk banners encircling a hovering glowing imperial seal."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "tech",
+    "loam": 120,
+    "lumen": 0,
+    "maxHp": 650,
+    "buildTicks": 360,
+    "vision": 7,
+    "radius": 0.9,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 1,
+    "auraRadius": 3.0,
+    "auraAttackBonus": 1,
+    "auraArmorBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "Drill Standards",
+    "canDecamp": false,
+    "requires": "earthans.drill_hall",
+    "trains": [],
+    "researches": [
+      "earthans.standard_doctrine",
+      "earthans.quartermaster"
+    ],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.8,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

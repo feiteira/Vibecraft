@@ -1,0 +1,132 @@
+# Maps, Terrain, and Water
+
+## Map shape
+
+Maps follow the StarCraft II school of layout, extended with water:
+
+- 2–4 player symmetric rotations; 1v1 maps use rotational (180°) symmetry.
+- Main base on high ground with a ramp and a natural expansion at the choke below it.
+- A third and fourth base; contested center with watchtowers/vision points.
+- Optional destructible rocks or neutral obstacles to shape early routes.
+- Paths: every base and every ground objective must be reachable by a **Terrestrial** worker through a land/bridge route. Water may never be the only route to a required base.
+- Resources: each base has **Loam Beds** arranged in a shallow arc facing the base, and each base or rich contested expansion has at least one land **Hearthwell**. A Hearthwell sits beyond an end of the Loam arc (two-Hearthwell contested bases put one at each end), never between the base and its Loam beds. Resource nodes sit 3.5–5.4 tiles from the base center, at least 1.1 tiles apart, and clear of the buildable pad. See [55-economy.md](55-economy.md).
+- Base pads: every base has a flat, same-elevation, non-ramp, unobstructed buildable disc (radius 2.7 for expansions, radius 4.2 for mains). Main pads leave 2–3× the free build space of expansion pads after subtracting the HQ footprint, and `baseSites` in each scenario records every base center explicitly. See [55-economy.md](55-economy.md).
+- Water adds shortcuts, flanks, islands, and alternative attack routes. Water-capable units get tactical advantages, not mandatory access to basic economy.
+- No random terrain generation for competitive maps; handcrafted layouts, validated by a pathing/layout checker.
+
+## Terrain kinds
+
+| Kind | Glyph | Description |
+|---|---|---|
+| `land` | `.` | Standard ground, any elevation; walkable by land movement classes |
+| `bridge` | `b` | A constructed land span over water; behaves like land for Terrestrial, Wading, Hover, and Air; Aquatic cannot use it |
+| `shallow_water` | `s` | Fords, reefs, flooded flats; passable only to water-capable classes |
+| `deep_water` | `d` | Rivers, bays, basins; passable only to Aquatic, Hover, and Air |
+| `cliff` | `#` | Impassable ground/void; only Air may cross |
+
+Elevation/ramps are an optional second layer on `TerrainGrid` (`elevationFile` in a scenario JSON; glyphs `.`/`0` tier 0, `^`/`1` tier 1, `2` tier 2, `3` tier 3, `r` ramp, same dimensions as the terrain map; a ramp infers its base level from adjacent non-ramp land and bridges tiers exactly one apart). Ground movement classes can cross between elevation levels only via a ramp tile (Air ignores elevation; Hover is blocked by elevation edges like other ground classes); `GridPathfinder`, destination slots, `CrowdMover`, Terrestrial connectivity validation and building footprints honor elevation transitions. Buildings must be on flat, same-elevation, non-ramp land; water/bridge/cliff placement remains forbidden. Ground units also obey the **high-ground sightline rule**: a ground observer at elevation E sees cells up to E only; cells above E stay hidden unless an allied unit occupies that high ground or a connecting ramp, the observer is Air, or a controlling Watchtower / survey scan overlooks the area. The client renders the full continuous multi-tier heightfield, sloped ramps, shadows and terrain-following objects.
+
+## Movement classes
+
+| Class | Land | Bridge | Shallow water | Deep water | Cliff | Notes |
+|---|---|---|---|---|---|---|
+| **Terrestrial** | Yes (1.00) | Yes (1.00) | No | No | No | Cannot enter water at all; blocked by any water without a bridge |
+| **Wading** | Yes (1.00) | Yes (1.00) | Yes (**0.85**) | No | No | Enters shallow water only; 15% slow in shallow water; blocked by deep water |
+| **Aquatic** | No | No | Yes (1.00) | Yes (1.00) | No | Lives in water only; cannot leave water or use bridges |
+| **Hover** | Yes (1.00) | Yes (1.00) | Yes (1.00) | Yes (1.00) | No | Skims over land and all water; still blocked by cliffs/void |
+| **Air** | Yes (1.00) | Yes (1.00) | Yes (1.00) | Yes (1.00) | Yes (1.00) | Flies over everything within map bounds |
+
+The authoritative table lives in `/data/terrain/movement_classes.json`. A multiplier of `0` or `null` means impassable.
+
+**Why five classes:** “some units go over water” maps to Hover/Aquatic/Air; “others not” maps to Terrestrial; “others only shallow water” maps to Wading. The distinction between Aquatic (in the water) and Hover (over the water) gives different races and units distinct map relationships.
+
+## Water rules
+
+- **Shallow water is a real barrier to Terrestrial units.** A shallow river splits a land army unless it has a bridge, an air transport, or a Wading unit. This is what makes the shallow-only class meaningful.
+- **Deep water stops Wading units.** A deep river or bay requires Hover, Air, or a bridge to cross.
+- **Aquatic units cannot walk onto land or bridges.** They can contest water routes, islands, and fords, and must be supported by land/air units to project power.
+- **Bridges count as land for movement.** They are the universal Terrestrial/Wading/Hover crossing. Aquatic units path around them. Bridges may become destructible in a later phase; the POC treats them as static.
+- **Wading units are slowed by 15% in shallow water.** No other class is slowed by terrain in the POC.
+- **Aquatic submerge/stealth** (deep water, when stationary) is a post-POC stretch; it is not in the POC ruleset.
+- **Vision:** water does not block vision in the POC. Deep-water vision and submerged ambush are a later extension.
+- **Buildings and resources:** land only. Loam Beds, Hearthwells, Hearthtaps, and all other structures sit on land; no naval production buildings are required. Water units are produced from existing structures. See [55-economy.md](55-economy.md).
+
+## Map design templates
+
+### 1. Twin Rivers (classic layout, shallow center + deep flanks)
+
+- Main and natural separated from the center by a shallow river with two fords and one bridge.
+- Deep pools/basins on the outer flanks with an island watchtower.
+- Terrestrial armies fight for bridges; Wading units contest fords; Aquatic/Hover units threaten the deep flank.
+
+### 2. Drowned Terrace (coastal map)
+
+- One side is a deep bay with a shallow shelf along the shore and an island expansion with a rich node or vision tower.
+- The land route wraps around the bay; water units get a fast flank and can threaten the island.
+- Bridges connect the main land route; deep water prevents Wading units from cutting straight across the bay.
+
+### 3. Highland Canal (reservoirs and viaducts)
+
+- Mountain reservoirs form shallow channels and deep basins between plateaus.
+- Two bridges control the central crossings; cliff paths are Air-only.
+- Hover and Air units can bypass bridges; Terrestrial armies must hold the viaducts.
+
+## Pathfinding and simulation
+
+- Pathfinding is grid-based over the terrain layer. A navigation domain is chosen per unit from its movement class (Terrestrial, Wading, Aquatic, Hover, Air); units in the same class share a graph/flow field.
+- Terrain entry cost = `1.0 / speedMultiplier` for passable cells, so Wading units prefer land/bridge over shallow water when the route length is close.
+- Path requests for mixed groups are split by movement class: each unit follows the best path for its own class. A group containing Terrestrial and Wading units will not all take the same ford.
+- Start/goal validation: if desired destination is impassable for that unit, the client selects the nearest reachable cell (or refuses the order with cursor feedback). The POC pathfinder returns “no path” when no route exists.
+- Performance: integer grid coordinates, 4-neighbor POC search (8-neighbor with corner checks in the client build), spatial caching of static terrain, dynamic blockers layered on top. Flow fields are the Alpha-scale pathing plan for large groups.
+
+## Race water capabilities (POC roster)
+
+| Race | Terrestrial | Wading | Aquatic | Hover | Air |
+|---|---|---|---|---|---|
+| Earthan Concord | Artisan, Banner Guard, Repeater Crossbow, Dragon Cannon | Firecart | — | — | Sky Lantern |
+| Verdant Choir | Forager, Wolfpack | Quillback, Scythe Mantis | Tide Serpent | — | Skyherd |
+| Rorgh Communion | Pilgrim, Willbearer, Weaver | — | — | Chanter | Visitor, Shepherd |
+| The Unwritten | Draughtsman, Skirmisher, Eraser, Revisionist | — | — | Marginal | Skyfold |
+
+Requirements enforced by tests:
+
+- Every race has at least one unit with shallow-water access (Wading, Aquatic, Hover, or Air).
+- Every race has at least one unit with deep-water access (Aquatic, Hover, or Air).
+- Every worker is Terrestrial, so all economies obey the land-route rule.
+- Each race’s full roster must keep these properties as units are added.
+
+## Readability and art
+
+- Shallow water: teal, translucent, visible sand/stone bed and caustic light; fords are clearly marked with lighter foam edges.
+- Deep water: dark blue/black with stronger wave motion and no visible bed; deep water islands have distinct shoreline foam.
+- Bridges: strongly contrasting warm wood/stone with railings; never visually confusable with a ford.
+- Movement feedback: hover units cast a moving shadow/ripple above deep water; Wading units create waist-high ripples; Aquatic units leave wakes and dive when idle.
+- Cursor/path feedback: invalid destination for selected movement class shows a red “no entry” marker; mixed selections show per-class path hints in the client build.
+
+## Current map pool
+
+POC/skirmish scenarios live in `/data/match/scenarios/` and are loaded/validated by `MatchLibrary`:
+
+- **Competitive 1v1 pool (6 maps, 180° rotational symmetry):**
+  - `Hearthline Crossing` (`/data/maps/hearthline_crossing.txt`): 52×32, 40 nodes (32 Loam, 8 Lumen), 4 expansion clusters per player, S-curved river with two curved bridges and two fords, Tier-2 main plateaus, Tier-1 natural expansions and central bluff, 2 mirrored watchtowers + 2 mirrored destructible rocks (pathing 47, 2 water route components, elevation layer).
+  - `Twin Rivers`: 40×24, 40 nodes, 4 expansion clusters per player, twin diverging curved channels, two bridge pairs, Tier-1 main plateaus and elevated central watchtower causeway, 2 mirrored watchtowers, cliffs (pathing 42, 2 water route components, elevation layer).
+  - `Drowned Terrace`: 40×24, 40 nodes, curved deep bay with shallow reef shelf, crescent island expansion cluster, Tier-2 inland mains + Tier-1 coastal terraces, cliffs (pathing 46, 1 water route component, elevation layer).
+  - `Highland Canal`: 40×24, 40 nodes, curved horizontal canal with deep reservoirs, two wide bridges, cliffs, Tier-0 canal / Tier-1 bridgeheads / Tier-2 fortresses 2 mirrored watchtowers + 2 mirrored destructible rocks (pathing 54, 1 water route component, elevation layer).
+  - `Glass Flats`: 40×24, 40 nodes, mirrored crescent mirror-pools, jagged Tier-1 obsidian shelves, diagonal precursor causeway/bridges, cliffs (pathing 64, 2 water route components, elevation layer).
+  - `Ember Basin`: 40×24, 40 nodes, Tier-2 outer caldera rim bases, Tier-1 ring, Tier-0 crater pools split by curved ridge spines, cliffs (pathing 46, 1 water route, elevation layer).
+- **Dedicated 4-player PvE map:**
+  - `Fourfold Verge` (`/data/maps/fourfold_verge.txt`): 48×48, 4 starts at 90° rotations around a curved central lake with four-way bridge hub and elevated Tier-1 Sanctuary Island, 60 nodes (48 Loam, 12 Lumen) in 3 base clusters per player, Tier-1 corner citadels, 4 rotational watchtowers (vision 10, capture radius 3) and 4 rotational destructible rocks (240 HP). Metadata uses `layout: pve_4p`, `symmetry: rotational_90`, `basesPerPlayer: 3`, `loamPerPlayer: 10800`, `lumenPerPlayer: 3600`, `pathingTiles: 41`, `waterRoutes: 1`, elevation layer. Selectable for 4-player FFA, 1v3/custom 1vN, and AI-only matches.
+- `Ninefold Basin` (`/data/maps/ninefold_basin.txt`): 64×64 9-slot PvE/FFA map with nine radial Tier-1 main-base terraces around the central Long Garden lagoon, an enlarged central Sanctuary base with two Hearthwells, four cardinal bridge routes, and 67 nodes (56 Loam, 11 Lumen); `baseSites` records the nine starts plus the central base site, and the elevation layer is attached.
+- Plus 31 unique 30×18 campaign mission maps (`campaign_*`), each normalized to valid main-base sites and two-Loam/one-Hearthwell base clusters, with a multi-tier elevation layer assigned from five deterministic templates (`highland_siege`, `river_valley_ambush`, `stepped_citadel`, `island_sanctuary`, `canyon_escort`). Scenario library totals 39 scenarios (40 terrain map files + 39 elevation files) validated by `DataValidator`/golden snapshot.
+
+All six competitive 1v1 maps (including Hearthline Crossing), `Fourfold Verge` and `Ninefold Basin` are generated deterministically by `tools/generate_skirmish_maps.py`; each has `metadata` in its scenario JSON (`layout: competitive` / `pve_4p`, `symmetry: rotational_180` / `rotational_90`, `basesPerPlayer`, `loamPerPlayer`, `lumenPerPlayer`, `pathingTiles`, `waterRoutes`). `DataValidator` validates metadata against the actual grid/nodes: 180° or 90° terrain/elevation/start/node/watchtower/destructible symmetry, equal resource and start budgets, expansion clusters per player (each at least 3 Loam + 1 Lumen, main base within 6 tiles of the start), shortest Terrestrial pathing cost, and distinct water/bridge route components. Every scenario (competitive, PvE, Ninefold, campaign) must also provide `baseSites`: `DataValidator` checks each cluster against its base center, flat same-elevation HQ/build pads (2.7 expansion / 4.2 main), resource distances/spacing and same-tier footprints, the compact Loam arc with Hearthwell(s) beyond its ends, main-vs-expansion free build space ratio, and start/site coverage. `MatchLibrary`/validator also enforce land placement, unique start/node slots, and Terrestrial connectivity for every scenario. `/data/maps/test_water_crossing.txt` remains the small pathfinding fixture.
+
+### Map layers and object schema
+
+Scenarios may include optional map layers (all validated by `DataValidator` and covered by tests):
+
+- `elevationFile`: path to an ASCII elevation map matching the terrain dimensions (`.`/`0` tier0, `^`/`1` tier1, `2` tier2, `3` tier3, `r` ramp; comments/blank lines ignored); high/ramp glyphs must be on land, ramp base levels are inferred from adjacent non-ramp land and must touch an adjacent tier exactly one level apart, and competitive maps must mirror terrain/elevation/ramps under 180° rotation. Snapshot includes `hasElevation` and an elevation-layer hash.
+- `watchtowers`: `[{ "id": "...", "position": [x,y], "vision": 10.0, "captureRadius": 3.0 }]`; neutral towers are captured by the sole team with a unit inside the capture radius (allied teams share control, contested when hostile units also enter, previous controller retained when vacated) and reveal vision for the controlling team. Rendered in 3D with a control-colored orb/ring; included in deterministic hash.
+- `destructibles`: `[{ "id": "...", "position": [x,y], "radius": 0.55, "hp": 240 }]`; neutral blocking obstacles on land (not ramps/water) that join the crowd solver as immovable ground bodies and blocked footprint cells. Units can be ordered with `AttackCommand` to destroy them; on destruction the footprint is cleared and pathing opens. Rendered as rock clusters in 3D; right-clicking a visible obstacle orders an attack.
+
+The client renders the terrain as a continuous heightfield with 20-tile horizon skirts, organic coastlines, multi-tier cliffs/ramps, depth-driven water, arched bridges, procedural dressing and 4× topographic lobby/battle minimaps.

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.terrifying_howl",
+  "slug": "choir_terrifying_howl",
+  "race": "choir",
+  "displayName": "Terrifying Howl",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Hostile units within 2.5 tiles lose 2 attack and 40% speed for 6 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Terrifying Howl: Hostile units within 2.5 tiles lose 2 attack and 40% speed for 6 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

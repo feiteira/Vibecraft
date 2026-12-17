@@ -1,0 +1,6 @@
+### 1.4 `earthans.firecart` — Firecart *(Anti-Swarm / Canopy Clearer | Wading | r=0.34 | 2,200 tris)*
+* **Visual Concept:** Amphibious armored war-chariot / low-slung wheeled gun-carriage driven by a helmeted crew-operator perched behind a sloped lacquer-and-porcelain prow shield. Rides on **four oversized spoked bronze-rimmed amphibious paddle-wheels** built to churn through shallow water, mounting twin ribbed dragon-mouth hearthfire nozzles fed by pressurized amber ceramic fuel spheres at the rear.
+* **Silhouette Hook:** Wide wheeled chariot chassis + twin flared dragon-nozzle flamethrowers + glowing amber rear fuel tanks + churning paddle-wheels.
+* **Turnaround Sheet Panels:** Front / Back / Side (showing high water-clearance wheel axle) / Operator+Nozzle Close-Up / 35° Iso + Callout (Paddle-wheel treads & `Fireburst` nozzle flare).
+* **Selection Portrait:** Goggled, soot-smudged Firecart gunner grinning behind a brass heat-visor, fiery amber glare from twin furnace nozzles reflected on red lacquer shield.
+* **Water & Ability Tells:** Wheels kick bright shallow-water spray while wading (`+3` shallow water bonus visually shown via steam vents hissing around superheated nozzles); `Fireburst` emits a circular dragon-breath flame ring. Nodes: `Spin` (wheels), `Muzzle`, `Glow` (fuel spheres).

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.cantor_ilun",
+  "slug": "cantor_ilun",
+  "race": "rorgh",
+  "displayName": "Cantor Ilun",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_cantor_ilun",
+  "visualDesign": {
+    "coreConcept": "Former Earthan volunteer: white Rorgh porcelain cowl and golden Chorus filigree gracefully merged with a visible translucent amber-jade cheek inlay and a faint Earthan lacquer scarf-ribbon tucked beneath her collar; warm compassionate gaze.",
+    "silhouetteHooks": [
+      "Former Earthan volunteer: white Rorgh porcelain cowl and golden Chorus filigree gracefully merged with a visible translucent amber-jade cheek inlay and a faint Earthan lacquer scarf-ribbon tucked beneath her collar; warm compassionate gaze."
+    ],
+    "materials": [
+      "rorgh faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Former Earthan volunteer: white Rorgh porcelain cowl and golden Chorus filigree gracefully merged with a visible translucent amber-jade cheek inlay and a faint Earthan lacquer scarf-ribbon tucked beneath her collar; warm compassionate gaze."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "Cantor Ilun"
+}

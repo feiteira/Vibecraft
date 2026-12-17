@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.root_snare",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:18Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046121,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_root_snare/icon_master/candidate_1.json",
+      "sha256": "5122d7aee299a6c055ee6fdd264d2d6ab4a221a7cf1d555b73bfa59f53e32354"
+    }
+  }
+}

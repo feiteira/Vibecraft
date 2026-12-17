@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.scythe_whirl",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:19Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046151,
+      "sourceCandidate": "art_source/_staging/ability_icon/choir_scythe_whirl/icon_master/candidate_1.json",
+      "sha256": "404ab3abd8d4f4fe1964ead8819f5f634a5409917bd82921801b9fe8cc57b164"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.general_han_rui",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:03Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.067911,
+      "sourceCandidate": "art_source/_staging/character/character_general_han_rui/portrait_master/candidate_1.json",
+      "sha256": "170f57558744c1e7e532475d4ba9ac8acd9240253153e882839fe31d4e978220"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}

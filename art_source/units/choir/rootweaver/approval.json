@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.rootweaver",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:24Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068401,
+      "sourceCandidate": "art_source/_staging/portrait/choir_rootweaver/portrait_master/candidate_1.json",
+      "sha256": "378ca49b2791254bc1a0d1c7793f6f9f67deaceb6aaabfecf46a9c4dea44f404"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/rootweaver/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:21Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_rootweaver/icon_master/candidate_1.json",
+      "sha256": "10716acced7aece3efe2a5c8c1cad365c702b726a0d58878c141fe93222288b1"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2512,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Rootweaver: antlered dryad stag with branching antlers, blossoms, hanging glowing lanterns, orbiting pollen ring, gnarled crook; 5k unit budget, 1024 race atlas.",
+      "sha256": "5cd44ddc14fb500a1892b674f99f2def14b6f66bae6f0a832bbb5e36d3ceb2b5"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4811,
+      "jobId": "gen-vid-1797525750-8E4bf2A2zcLM5AcoGcFY",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/rootweaver/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:05Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_rootweaver/headshot_video/candidate_1.json",
+      "sha256": "e4b8b538d42c75ecfc00a6f3a23fa92249c4c30cd3246ba4faaf16cd1f1b41da",
+      "atlasSha256": "5878f98ef84bb8679b144de55c342a93602a8d708306b9a39169f308ec8b630c",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "prop",
+  "gameId": "bridge_segments",
+  "slug": "bridge_segments",
+  "race": "curator",
+  "displayName": "Modular Hearthline Span Bridges",
+  "role": "Neutral Map Object",
+  "silhouetteClass": "prop_bridge_segments",
+  "visualDesign": {
+    "coreConcept": "Warm weathered timber-and-dressed-sandstone bridge deck segments with low carved side-parapets, bronze bollard lanterns at bridgeheads and stone piers plunging into water; unmistakable from shallow fords.",
+    "silhouetteHooks": [
+      "Warm weathered timber-and-dressed-sandstone bridge deck segments with low carved side-parapets, bronze bollard lanterns at bridgeheads and stone piers plunging into water; unmistakable from shallow fords."
+    ],
+    "materials": [
+      "Basalt",
+      "Patinated bronze",
+      "Weathered timber",
+      "Sandstone"
+    ],
+    "teamColorZones": "team controller color on watchtower rings/optics",
+    "portraitFraming": "Warm golden-hour close-up of a weathered sandstone-and-timber Hearthline bridge with bronze lantern bollards over turquoise water."
+  },
+  "model3d": {
+    "triangleBudget": 1600,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "PropPBR"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

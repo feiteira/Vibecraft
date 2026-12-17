@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.drill_hall",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:09Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067903,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_drill_hall/portrait_master/candidate_1.json",
+      "sha256": "5991deab1e1b008c325bbb840288d143d73796d027e3f68757cc08eebdc9bf4b"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/buildings/earthans/drill_hall/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:15Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.04622,
+      "sourceCandidate": "art_source/_staging/icon/earthans_drill_hall/icon_master/candidate_1.json",
+      "sha256": "10663b0eb0075c2f3ebc3bd8ec8ac0cad8fd57a4968a5f05c5f2cfb49848c1c6"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8552,
+      "jobId": "gen-vid-1797526523-hQARz7tGwYERm3hNawfK",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/buildings/earthans/drill_hall/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:55:58Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_drill_hall/headshot_video/candidate_1.json",
+      "sha256": "543d9dff139f344113d8a6ee0f8bb6ad99380c9bd1ab74c54cfcf7376b29170e",
+      "atlasSha256": "58e8292719ae3a9d300da50e8b9c57b819f64822685984839be55c0be48aea5c",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

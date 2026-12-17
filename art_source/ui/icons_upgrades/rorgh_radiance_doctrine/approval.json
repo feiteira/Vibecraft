@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.radiance_doctrine",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:52Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.045983,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/rorgh_radiance_doctrine/icon_master/candidate_1.json",
+      "sha256": "7da6e0d14515827964f0b932c2ee0ada3934537d438cba6b04f6e8136f679ffc"
+    }
+  }
+}

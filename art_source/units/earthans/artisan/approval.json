@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.artisan",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:27Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067908,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_artisan/portrait_master/candidate_1.json",
+      "sha256": "7ee1d2517d8a3bfa0e2d23fb0d2d74073c0e43fb3e0f5250ecdf060524240305"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/artisan/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046534,
+      "sourceCandidate": "art_source/_staging/icon/earthans_artisan/icon_master/candidate_1.json",
+      "sha256": "2a58ceb4b3a64efe3b7b95dd054ce6c445fad27fa9aee366392d742df3186a54"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 4288,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T14:57:04Z",
+      "reviewerNotes": "Blender-authored Earthans Artisan: reviewed Cycles preview sheet (vermilion conical sun-hat with gold sensor rims/ribbon, brass caliper goggles, porcelain vest with gold phoenix emblem, jade shoulder plates, indigo work robes, mechanical gauntlets, woven back pannier with glowing Loam/Lumen canisters, jade-tipped mattock/calipers); 4288 tris <=5000, 1024 atlas.",
+      "sha256": "400f48de3338e923cdb2acd47b9f6c9eb133cf4ad359bef2d7b733e3abd97b71"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4242,
+      "jobId": "gen-vid-1797525445-zaifZ5S7hbLiD5kzA0i4",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/artisan/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:41:36Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_artisan/headshot_video/candidate_1.json",
+      "sha256": "36b72cee87fbe4a84f497de242de227b1e265f989e656d7bb67b5d2dd6ceb220",
+      "atlasSha256": "1122ac169115f95ae924242bc27a5eb73fde5a247095d47a25c9711778d15b68",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Reviewed 8s Heygen video contact sheet: subtle blinking/smile/head-bob idle animation preserving composition; 16? atlas 24 frames 3fps."
+    }
+  }
+}

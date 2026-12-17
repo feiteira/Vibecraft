@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.quill",
+  "slug": "quill",
+  "race": "unwritten",
+  "displayName": "Quill",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_quill",
+  "visualDesign": {
+    "coreConcept": "Youthful, earnest escaped possibility; agile unfinished ivory-plaster features mostly solid around bright curious cyan-lit eyes, delicate graphite sketch lines trailing off windswept hair and folded parchment scout-collar, small vermilion margin mark on lapel.",
+    "silhouetteHooks": [
+      "Youthful, earnest escaped possibility; agile unfinished ivory-plaster features mostly solid around bright curious cyan-lit eyes, delicate graphite sketch lines trailing off windswept hair and folded parchment scout-collar, small vermilion margin mark on lapel."
+    ],
+    "materials": [
+      "unwritten faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Youthful, earnest escaped possibility; agile unfinished ivory-plaster features mostly solid around bright curious cyan-lit eyes, delicate graphite sketch lines trailing off windswept hair and folded parchment scout-collar, small vermilion margin mark on lapel."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "Quill"
+}

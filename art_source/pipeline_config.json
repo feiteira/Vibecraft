@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "license": "CC-BY-SA-4.0",
+  "apiBaseUrl": "https://openrouter.ai/api/v1",
+  "imagesEndpoint": "/images",
+  "modelsEndpoint": "/images/models",
+  "modelsCacheHours": 24,
+  "budget": {
+    "maxRunCostUsd": 5.0,
+    "maxTotalSpendUsd": 18.0,
+    "estimateUsd": {
+      "google/gemini-3.1-flash-image": {
+        "16:9": 0.09,
+        "1:1": 0.08
+      },
+      "google/gemini-3-pro-image": {
+        "16:9": 0.18,
+        "1:1": 0.16
+      },
+      "google/gemini-3.1-flash-lite-image": {
+        "16:9": 0.05,
+        "1:1": 0.045
+      },
+      "bytedance-seed/seedream-5-0-flash": {
+        "16:9": 0.02,
+        "1:1": 0.02
+      },
+      "meta/muse-image-2": {
+        "16:9": 0.012,
+        "1:1": 0.012
+      }
+    }
+  },
+  "tiers": {
+    "anchor": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "16:9",
+      "candidates": 1
+    },
+    "turnaround": {
+      "model": "google/gemini-3-pro-image",
+      "resolution": "1K",
+      "aspectRatio": "16:9",
+      "candidates": 2
+    },
+    "portrait": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    },
+    "icon": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "512",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    },
+    "orthos": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    },
+    "character": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    },
+    "biome": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "16:9",
+      "candidates": 1
+    },
+    "keyart": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "1K",
+      "aspectRatio": "16:9",
+      "candidates": 2
+    },
+    "ability_icon": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "512",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    },
+    "upgrade_icon": {
+      "model": "google/gemini-3.1-flash-image",
+      "resolution": "512",
+      "aspectRatio": "1:1",
+      "candidates": 1
+    }
+  },
+  "defaults": {
+    "resolution": "1K",
+    "aspectRatio": "16:9",
+    "candidates": 1
+  }
+}

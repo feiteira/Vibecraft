@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.firecart",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:29Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068693,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_firecart/portrait_master/candidate_1.json",
+      "sha256": "46c984f438cff7d2d055703286921ea1d8330fd47d6b0382ba645cccbb66ca5c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/firecart/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:23Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046408,
+      "sourceCandidate": "art_source/_staging/icon/earthans_firecart/icon_master/candidate_1.json",
+      "sha256": "0c9e391129f7b842f41b07f6c125735eed950af4936264d6ea045845a579ea61"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 3172,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Firecart: low armored hull on four spoked bronze-rimmed paddle wheels, sloped lacquer prow shield with emblem, goggled operator, twin glowing dragon-mouth nozzles, amber fuel spheres, flywheel and banner; 5k unit budget, 1024 race atlas.",
+      "sha256": "00af7d203923fa1462f50a14a5bbf272d2d3d8fa1e03400ec86014fd901ddc5e"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 10872,
+      "jobId": "gen-vid-1797525879-ouGpFHbXmLzPNq4QrtUL",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/firecart/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:15Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_firecart/headshot_video/candidate_1.json",
+      "sha256": "1a39d50295549e372d35e512de28f67f98b0838e963c10e904fd8661e7b39bcb",
+      "atlasSha256": "c16485a2777b01ccd488ea8aa72144b734be2ee30c5b8363e62e73ca404f082f",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

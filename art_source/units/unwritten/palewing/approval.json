@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.palewing",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:38Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068825,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_palewing/portrait_master/candidate_1.json",
+      "sha256": "7098a75ba41defbee1498821b7d674e01846c0de8c811953d117f6a878385e7e"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/palewing/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:27Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046557,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_palewing/icon_master/candidate_1.json",
+      "sha256": "b06a7274a78816ee35e7aa59a24d0208c27fb0996575b6ffb112905d8f6ee40c"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2068,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "WingL",
+        "WingR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Palewing: twin offset crescent vellum wing-blades around hollow cyan-lit graphite spine with visible air gap, owner bands, swept tail, anti-grav beams to blueprint halo; 5k unit budget, 1024 race atlas.",
+      "sha256": "81ca16a7c187e73bb7572df737055803db901ae846bbf481bff0cde3e88488dc"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 9798,
+      "jobId": "gen-vid-1797525995-O7Ze0jxJM7eSvd49pfBI",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/palewing/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:11Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_palewing/headshot_video/candidate_1.json",
+      "sha256": "e6b1d0b6b912dd134e04edd051f06504d16ccb9582a5f06f988a3f6257fc9c61",
+      "atlasSha256": "cfdd6c0c86ee292fc167d08c015e5d2f12af7d6d95bb718f7d1008e97438d919",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.hornet_swarm",
+  "slug": "choir_hornet_swarm",
+  "race": "choir",
+  "displayName": "Hornet Swarm",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Envenom hostile units within 2.2 tiles for 4 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Hornet Swarm: Envenom hostile units within 2.2 tiles for 4 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

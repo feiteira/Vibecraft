@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "anchor",
+  "gameId": "anchor.curator",
+  "slug": "anchor_curator",
+  "race": "curator",
+  "displayName": "The Long Garden & The Curator Faction Style Anchor",
+  "role": "Faction Style & Material Anchor Board",
+  "silhouetteClass": "faction_style_anchor_board",
+  "visualDesign": {
+    "coreConcept": "Master style board and material callout sheet for The Long Garden & The Curator — Precursor / Neutral Language — ancient, quiet, astronomical, melancholic.",
+    "palette": [
+      {
+        "name": "Basalt",
+        "hex": "#2A2F36",
+        "roughness": 0.8,
+        "metallic": 0.0
+      },
+      {
+        "name": "Patinated Astrolabe Bronze",
+        "hex": "#9C845B",
+        "roughness": 0.45,
+        "metallic": 0.75
+      },
+      {
+        "name": "Moonlit Alabaster",
+        "hex": "#D6DCE2",
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      {
+        "name": "Starlight Lumen",
+        "hex": "#FFF2C2",
+        "roughness": 0.2,
+        "metallic": 0.0,
+        "emissive": true
+      },
+      {
+        "name": "Quiet Void",
+        "hex": "#090C12",
+        "roughness": 0.9,
+        "metallic": 0.0
+      }
+    ],
+    "lightingMood": "Quiet moonlit starlight framing dark weathered basalt and bronze astrolabe rings; melancholic ancient astronomical atmosphere.",
+    "promptPrefix": "Hand-painted stylized PBR mythic sci-fi RTS art, Long Garden precursor neutral language: weathered dark basalt inlaid with pale patinated bronze astrolabe rings, cool moonlit alabaster, condensed white-gold starlight lumen, quiet void; ancient astronomical, melancholic, weather-worn. Soil and starlight only, NO generic blue crystals or sci-fi gas geysers, NO text or watermarks, NO StarCraft/Blizzard shapes."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1"
+  }
+}

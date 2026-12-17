@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.weaver",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:36Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068895,
+      "sourceCandidate": "art_source/_staging/portrait/rorgh_weaver/portrait_master/candidate_1.json",
+      "sha256": "702c592d7166c8579a010d41948d1c127d6462a0dd7a3cfff7bc0f529d91eb4a"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/rorgh/weaver/2d/portrait_master.png",
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:26Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046216,
+      "sourceCandidate": "art_source/_staging/icon/rorgh_weaver/icon_master/candidate_1.json",
+      "sha256": "52d1edb918e72e70f70da2433e1d2fcf2a82a914a6738dd0486c6ccd69d137e3"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2400,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:36:58Z",
+      "reviewerNotes": "Rorgh Weaver: four double-jointed obsidian/gold legs supporting a wide white cathedral-arch cage body with lancet ribs, open front bay exposing golden astrolabe core and glow orb, stained-glass windows, hanging arc appendages; 5k unit budget, 1024 race atlas.",
+      "sha256": "8013c026721dbbf5eeb22c5780db88010676d078298765c8929b265f608eb0c4"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4170,
+      "jobId": "gen-vid-1797525995-bzGLonCPmpAICRSsrExO",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/rorgh/weaver/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:21Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_weaver/headshot_video/candidate_1.json",
+      "sha256": "22e3384a94892f5c8fa65fe7121bf51a1fd0d20cb3b7ab81b76b1f10cdf467c7",
+      "atlasSha256": "f461d2c5855f6d96bdda92f1ec4479c63a67c3e88dcd4e8b466e715c848f7430",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

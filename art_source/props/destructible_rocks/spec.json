@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "prop",
+  "gameId": "destructible_rocks",
+  "slug": "destructible_rocks",
+  "race": "curator",
+  "displayName": "Shattered Basalt Outcrop",
+  "role": "Neutral Map Object",
+  "silhouetteClass": "prop_destructible_rocks",
+  "visualDesign": {
+    "coreConcept": "Clustered angular dark-slate volcanic/precursor ruin boulders wedged with mossy cracks and bronze surveyor pins; cracks appear below 50% HP and collapse into rubble decals when destroyed.",
+    "silhouetteHooks": [
+      "Clustered angular dark-slate volcanic/precursor ruin boulders wedged with mossy cracks and bronze surveyor pins; cracks appear below 50% HP and collapse into rubble decals when destroyed."
+    ],
+    "materials": [
+      "Basalt",
+      "Patinated bronze",
+      "Weathered timber",
+      "Sandstone"
+    ],
+    "teamColorZones": "team controller color on watchtower rings/optics",
+    "portraitFraming": "Dramatic close-up of clustered angular dark basalt ruin boulders with mossy cracks and bronze precursor survey pins."
+  },
+  "model3d": {
+    "triangleBudget": 1600,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "PropPBR"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

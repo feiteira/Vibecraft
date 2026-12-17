@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "earthans.standard_doctrine",
+  "slug": "earthans_standard_doctrine",
+  "race": "earthans",
+  "displayName": "Banner Doctrine",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Planted Standards gain +150 HP and +2 aura radius.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Banner Doctrine: Planted Standards gain +150 HP and +2 aura radius.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

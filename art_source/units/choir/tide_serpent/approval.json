@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.tide_serpent",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:27Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.067911,
+      "sourceCandidate": "art_source/_staging/portrait/choir_tide_serpent/portrait_master/candidate_1.json",
+      "sha256": "218758aa6f135c52c572f336061da59f20635c596686ed73d54383d25d0b3188"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/tide_serpent/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:22Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.04676,
+      "sourceCandidate": "art_source/_staging/icon/choir_tide_serpent/icon_master/candidate_1.json",
+      "sha256": "9282388f3d0f9a839fca366c6bf20b398a5cf3793ee3cca8a8713c2ff7fc3f7a"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2152,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:17Z",
+      "reviewerNotes": "Choir Tide Serpent: sinuous S-curved sea-dragon with coral crest, glowing lateral studs, fanned fins, pectoral fin pivots, orbiting wake ring; 5k unit budget, 1024 race atlas.",
+      "sha256": "d1660e52ee15390e25b3bc52a96fdf00767a63624399e3de460adb1e50fcd291"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 8564,
+      "jobId": "gen-vid-1797525810-kRn5czDzcwMPn0DgHbin",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/tide_serpent/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:05Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_tide_serpent/headshot_video/candidate_1.json",
+      "sha256": "c2e4d3e8e3dc9b711fdcf0cc63622544bf67929ae2f43dc4849b22d63c601548",
+      "atlasSha256": "20ef8aabb58f413ff3e03f68c1547052c55b3b1f5de2431f8cddfc4ed68ba326",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

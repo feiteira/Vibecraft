@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "building",
+  "gameId": "earthans.lantern_kiln",
+  "slug": "lantern_kiln",
+  "race": "earthans",
+  "displayName": "Lantern Kiln",
+  "role": "hearthtap",
+  "silhouetteClass": "building_lantern_kiln",
+  "visualDesign": {
+    "coreConcept": "Tall ceramic-and-gold conical **porcelain furnace-lantern** straddling a Hearthwell basin on three arched jade legs, drawing white-gold starlight upward through translucent vertical glass louvers with rising golden heat-motes.",
+    "silhouetteHooks": [
+      "Tall ceramic-and-gold conical **porcelain furnace-lantern** straddling a Hearthwell basin on three arched jade legs, drawing white-gold starlight upward through translucent vertical glass louvers with rising golden heat-motes."
+    ],
+    "materials": [
+      "Faction architectural PBR materials",
+      "OwnerPrimary / OwnerSecondary / OwnerAccent zones"
+    ],
+    "teamColorZones": "OwnerPrimary roof eaves/banners; OwnerSecondary trim/fascia; OwnerAccent glowing seal/emblem.",
+    "portraitFraming": "Radiant close-up of the ornate porcelain kiln louvers pulsing with condensed white-gold starlight inside gilded dragon-scroll vents."
+  },
+  "model3d": {
+    "triangleBudget": 3000,
+    "textureResolution": 2048,
+    "requiredMaterials": [
+      "BuildingPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Spin",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "build_scaffold"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "role": "hearthtap",
+    "loam": 100,
+    "lumen": 0,
+    "maxHp": 500,
+    "buildTicks": 240,
+    "vision": 6,
+    "radius": 0.6,
+    "supplyProvided": 0,
+    "dropOff": false,
+    "armor": 0,
+    "auraRadius": 0.0,
+    "auraArmorBonus": 0,
+    "auraAttackBonus": 0,
+    "auraVisionBonus": 0.0,
+    "auraName": "",
+    "canDecamp": false,
+    "trains": [],
+    "researches": [],
+    "addons": []
+  },
+  "scale": {
+    "footprintDiameterTiles": 1.2,
+    "baseSkirtDepthTiles": 0.15
+  }
+}

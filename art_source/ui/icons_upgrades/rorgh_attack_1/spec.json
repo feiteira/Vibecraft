@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "rorgh.attack_1",
+  "slug": "rorgh_attack_1",
+  "race": "rorgh",
+  "displayName": "Resonant Blades",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Upgrade: +2 attack.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Resonant Blades: Upgrade: +2 attack.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

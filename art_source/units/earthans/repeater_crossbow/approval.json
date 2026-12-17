@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.repeater_crossbow",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:30Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068946,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_repeater_crossbow/portrait_master/candidate_1.json",
+      "sha256": "d9ff2125817e620678abc0513d64f126424cf825df26913e42952e5ea36488df"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/repeater_crossbow/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:24Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046422,
+      "sourceCandidate": "art_source/_staging/icon/earthans_repeater_crossbow/icon_master/candidate_1.json",
+      "sha256": "f519653a530d8ee65e17464eee865805152f1897d1b0a96a83f9ecc852478ccb"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2160,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Repeater Crossbow: marksman in quilted slate gambeson and porcelain chest plate, vermilion plume helm, brass monocle, scarf, jade bolt quiver, wide T-shaped repeating crossbow with recurved limbs and glowing bolt rail; 5k unit budget, 1024 race atlas.",
+      "sha256": "173a129fce18f8a4403c05f76b4f6c49af6b33b8846383bf07573cb789755b9f"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 10475,
+      "jobId": "gen-vid-1797525879-AZKhDojwHdU6hbVaSxn8",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/repeater_crossbow/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:45:15Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_repeater_crossbow/headshot_video/candidate_1.json",
+      "sha256": "4ad2f38dd1f55f01f972b500aedab42aa95e3bfed5816431a47d2041ec7e63e9",
+      "atlasSha256": "aa8c1b7919bd78244f397f24fb5f948bfa2dcec55b503428d9320a55a527b860",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

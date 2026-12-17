@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 2,
+  "statsStatus": "placeholder",
+  "note": "POC vertical-slice rosters. Costs are rough Loam/Lumen budget-band placeholders; movementClass, radius, and mass are authoritative for pathing and crowd-movement tests.",
+  "races": [
+    {
+      "id": "earthans",
+      "name": "Earthans",
+      "units": [
+        {
+          "id": "earthans.artisan",
+          "name": "Artisan",
+          "role": "Worker",
+          "movementClass": "terrestrial",
+          "radius": 0.22,
+          "mass": 1.0,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0
+        },
+        {
+          "id": "earthans.banner_guard",
+          "name": "Banner Guard",
+          "role": "Melee / Standard anchor",
+          "movementClass": "terrestrial",
+          "radius": 0.24,
+          "mass": 1.5,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 0
+        },
+        {
+          "id": "earthans.repeater_crossbow",
+          "name": "Repeater Crossbow",
+          "role": "Ranged core",
+          "movementClass": "terrestrial",
+          "radius": 0.2,
+          "mass": 0.9,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0
+        },
+        {
+          "id": "earthans.firecart",
+          "name": "Firecart",
+          "role": "Anti-swarm / Canopy clearer",
+          "movementClass": "wading",
+          "radius": 0.34,
+          "mass": 2.5,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 0
+        },
+        {
+          "id": "earthans.dragon_cannon",
+          "name": "Dragon Cannon",
+          "role": "Siege",
+          "movementClass": "terrestrial",
+          "radius": 0.45,
+          "mass": 6.0,
+          "supply": 3,
+          "loam": 150,
+          "lumen": 125
+        },
+        {
+          "id": "earthans.sky_lantern",
+          "name": "Sky Lantern",
+          "role": "Transport / Heal",
+          "movementClass": "air",
+          "radius": 0.38,
+          "mass": 2.5,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 100
+        },
+        {
+          "id": "earthans.jade_ox",
+          "name": "Jade Ox",
+          "role": "Heavy walker",
+          "movementClass": "terrestrial",
+          "radius": 0.42,
+          "mass": 5.0,
+          "supply": 4,
+          "loam": 200,
+          "lumen": 75
+        },
+        {
+          "id": "earthans.sky_kite",
+          "name": "Sky Kite",
+          "role": "Air control",
+          "movementClass": "air",
+          "radius": 0.34,
+          "mass": 2.2,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 75
+        },
+        {
+          "id": "earthans.augur",
+          "name": "Augur",
+          "role": "Detection / caster",
+          "movementClass": "terrestrial",
+          "radius": 0.24,
+          "mass": 1.1,
+          "supply": 2,
+          "loam": 75,
+          "lumen": 75
+        },
+        {
+          "id": "earthans.dragon_junk",
+          "name": "Dragon Junk",
+          "role": "Capital ship",
+          "movementClass": "air",
+          "radius": 0.55,
+          "mass": 8.0,
+          "supply": 6,
+          "loam": 350,
+          "lumen": 250
+        },
+        {
+          "id": "earthans.censor",
+          "name": "Censor",
+          "role": "Sniper / stealth specialist",
+          "movementClass": "terrestrial",
+          "radius": 0.26,
+          "mass": 1.1,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 75
+        }
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "units": [
+        {
+          "id": "choir.forager",
+          "name": "Forager",
+          "role": "Worker",
+          "movementClass": "terrestrial",
+          "radius": 0.22,
+          "mass": 1.0,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0
+        },
+        {
+          "id": "choir.wolfpack",
+          "name": "Wolfpack",
+          "role": "Melee swarm",
+          "movementClass": "terrestrial",
+          "radius": 0.2,
+          "mass": 0.8,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0,
+          "hatchable": true
+        },
+        {
+          "id": "choir.quillback",
+          "name": "Quillback",
+          "role": "Durable short-range",
+          "movementClass": "wading",
+          "radius": 0.32,
+          "mass": 2.5,
+          "supply": 2,
+          "loam": 75,
+          "lumen": 25
+        },
+        {
+          "id": "choir.scythe_mantis",
+          "name": "Scythe Mantis",
+          "role": "Wading ambusher",
+          "movementClass": "wading",
+          "radius": 0.3,
+          "mass": 1.8,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 75
+        },
+        {
+          "id": "choir.tide_serpent",
+          "name": "Tide Serpent",
+          "role": "Aquatic skirmisher",
+          "movementClass": "aquatic",
+          "radius": 0.3,
+          "mass": 2.0,
+          "supply": 2,
+          "loam": 75,
+          "lumen": 25
+        },
+        {
+          "id": "choir.skyherd",
+          "name": "Skyherd",
+          "role": "Supply / Scout",
+          "movementClass": "air",
+          "radius": 0.5,
+          "mass": 3.0,
+          "supply": 0,
+          "loam": 100,
+          "lumen": 0
+        },
+        {
+          "id": "choir.spitter",
+          "name": "Spitter",
+          "role": "Ranged core",
+          "movementClass": "terrestrial",
+          "radius": 0.24,
+          "mass": 1.2,
+          "supply": 1,
+          "loam": 75,
+          "lumen": 0,
+          "hatchable": true
+        },
+        {
+          "id": "choir.blastcap_beetle",
+          "name": "Blastcap Beetle",
+          "role": "Suicide AoE",
+          "movementClass": "terrestrial",
+          "radius": 0.3,
+          "mass": 1.8,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 25,
+          "hatchable": true
+        },
+        {
+          "id": "choir.rootweaver",
+          "name": "Rootweaver",
+          "role": "Control / support caster",
+          "movementClass": "terrestrial",
+          "radius": 0.28,
+          "mass": 1.6,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 75
+        },
+        {
+          "id": "choir.storm_owl",
+          "name": "Storm Owl",
+          "role": "Anti-armor air caster",
+          "movementClass": "air",
+          "radius": 0.34,
+          "mass": 2.2,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 75
+        },
+        {
+          "id": "choir.chorister",
+          "name": "Chorister",
+          "role": "Brood support (Seed charge cap)",
+          "movementClass": "terrestrial",
+          "radius": 0.26,
+          "mass": 1.5,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 50
+        },
+        {
+          "id": "choir.hornet_cloud",
+          "name": "Hornet Cloud",
+          "role": "Air swarm",
+          "movementClass": "air",
+          "radius": 0.18,
+          "mass": 0.6,
+          "supply": 1,
+          "loam": 40,
+          "lumen": 25
+        },
+        {
+          "id": "choir.mammoth",
+          "name": "Mammoth",
+          "role": "Massive tank",
+          "movementClass": "terrestrial",
+          "radius": 0.55,
+          "mass": 9.0,
+          "supply": 5,
+          "loam": 250,
+          "lumen": 150
+        }
+      ]
+    },
+    {
+      "id": "rorgh",
+      "name": "Rorgh",
+      "units": [
+        {
+          "id": "rorgh.pilgrim",
+          "name": "Pilgrim",
+          "role": "Worker",
+          "movementClass": "terrestrial",
+          "radius": 0.22,
+          "mass": 1.0,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0
+        },
+        {
+          "id": "rorgh.willbearer",
+          "name": "Willbearer",
+          "role": "Melee shield-bearer",
+          "movementClass": "terrestrial",
+          "radius": 0.26,
+          "mass": 1.8,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 0,
+          "warpable": true
+        },
+        {
+          "id": "rorgh.chanter",
+          "name": "Chanter",
+          "role": "Ranged hover-platform",
+          "movementClass": "hover",
+          "radius": 0.32,
+          "mass": 2.5,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 50,
+          "warpable": true
+        },
+        {
+          "id": "rorgh.weaver",
+          "name": "Weaver",
+          "role": "Heavy walker",
+          "movementClass": "terrestrial",
+          "radius": 0.48,
+          "mass": 7.0,
+          "supply": 4,
+          "loam": 250,
+          "lumen": 100
+        },
+        {
+          "id": "rorgh.visitor",
+          "name": "Visitor",
+          "role": "Detector / Scout",
+          "movementClass": "air",
+          "radius": 0.2,
+          "mass": 0.8,
+          "supply": 1,
+          "loam": 25,
+          "lumen": 75
+        },
+        {
+          "id": "rorgh.shepherd",
+          "name": "Shepherd",
+          "role": "Transport / Forward relay",
+          "movementClass": "air",
+          "radius": 0.42,
+          "mass": 3.5,
+          "supply": 2,
+          "loam": 150,
+          "lumen": 100
+        },
+        {
+          "id": "rorgh.cantor",
+          "name": "Cantor",
+          "role": "Caster / Welcome",
+          "movementClass": "terrestrial",
+          "radius": 0.26,
+          "mass": 1.4,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 75,
+          "warpable": true
+        },
+        {
+          "id": "rorgh.censer",
+          "name": "Censer",
+          "role": "Tall beam walker",
+          "movementClass": "terrestrial",
+          "radius": 0.34,
+          "mass": 3.0,
+          "supply": 3,
+          "loam": 175,
+          "lumen": 125
+        },
+        {
+          "id": "rorgh.herald",
+          "name": "Herald",
+          "role": "Area-denial orb",
+          "movementClass": "hover",
+          "radius": 0.32,
+          "mass": 2.4,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 100,
+          "warpable": true
+        },
+        {
+          "id": "rorgh.seraph",
+          "name": "Seraph",
+          "role": "Air superiority",
+          "movementClass": "air",
+          "radius": 0.36,
+          "mass": 2.8,
+          "supply": 3,
+          "loam": 175,
+          "lumen": 125
+        },
+        {
+          "id": "rorgh.hymn",
+          "name": "Hymn",
+          "role": "Long-range artillery",
+          "movementClass": "hover",
+          "radius": 0.4,
+          "mass": 3.2,
+          "supply": 3,
+          "loam": 175,
+          "lumen": 125,
+          "warpable": true
+        }
+      ]
+    },
+    {
+      "id": "unwritten",
+      "name": "Unwritten",
+      "units": [
+        {
+          "id": "unwritten.draughtsman",
+          "name": "Draughtsman",
+          "role": "Worker",
+          "movementClass": "terrestrial",
+          "radius": 0.22,
+          "mass": 1.0,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 0
+        },
+        {
+          "id": "unwritten.skirmisher",
+          "name": "Skirmisher",
+          "role": "Ranged pair",
+          "movementClass": "terrestrial",
+          "radius": 0.2,
+          "mass": 1.0,
+          "supply": 2,
+          "loam": 75,
+          "lumen": 0
+        },
+        {
+          "id": "unwritten.eraser",
+          "name": "Eraser",
+          "role": "Anti-armor pair",
+          "movementClass": "terrestrial",
+          "radius": 0.22,
+          "mass": 1.4,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 25
+        },
+        {
+          "id": "unwritten.marginal",
+          "name": "Marginal",
+          "role": "Scout / Harasser",
+          "movementClass": "hover",
+          "radius": 0.22,
+          "mass": 1.2,
+          "supply": 2,
+          "loam": 75,
+          "lumen": 25
+        },
+        {
+          "id": "unwritten.revisionist",
+          "name": "Revisionist",
+          "role": "Delayed-barrage artillery",
+          "movementClass": "terrestrial",
+          "radius": 0.38,
+          "mass": 4.0,
+          "supply": 3,
+          "loam": 150,
+          "lumen": 125
+        },
+        {
+          "id": "unwritten.skyfold",
+          "name": "Skyfold",
+          "role": "Transport",
+          "movementClass": "air",
+          "radius": 0.42,
+          "mass": 3.0,
+          "supply": 2,
+          "loam": 100,
+          "lumen": 100
+        },
+        {
+          "id": "unwritten.surveyor",
+          "name": "Surveyor",
+          "role": "Flying detector / Insight generator",
+          "movementClass": "air",
+          "radius": 0.24,
+          "mass": 1.0,
+          "supply": 1,
+          "loam": 50,
+          "lumen": 75
+        },
+        {
+          "id": "unwritten.redactor",
+          "name": "Redactor",
+          "role": "Caster / Actualize",
+          "movementClass": "terrestrial",
+          "radius": 0.26,
+          "mass": 1.4,
+          "supply": 2,
+          "loam": 125,
+          "lumen": 100
+        },
+        {
+          "id": "unwritten.draft_golem",
+          "name": "Draft Golem",
+          "role": "Heavy pair",
+          "movementClass": "terrestrial",
+          "radius": 0.48,
+          "mass": 7.0,
+          "supply": 4,
+          "loam": 250,
+          "lumen": 150
+        },
+        {
+          "id": "unwritten.palewing",
+          "name": "Palewing",
+          "role": "Air fighter pair",
+          "movementClass": "air",
+          "radius": 0.32,
+          "mass": 2.2,
+          "supply": 2,
+          "loam": 150,
+          "lumen": 100
+        },
+        {
+          "id": "unwritten.treatise",
+          "name": "Treatise",
+          "role": "Capital ship",
+          "movementClass": "air",
+          "radius": 0.55,
+          "mass": 9.0,
+          "supply": 6,
+          "loam": 350,
+          "lumen": 250
+        }
+      ]
+    }
+  ]
+}

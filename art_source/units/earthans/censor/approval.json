@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.censor",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:28Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.069098,
+      "sourceCandidate": "art_source/_staging/portrait/earthans_censor/portrait_master/candidate_1.json",
+      "sha256": "a54dccb9df8154538100ebf755cd2453bd1f26b27171367f96c68fe3447d9a61"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/earthans/censor/2d/portrait_master.png",
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:23Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046454,
+      "sourceCandidate": "art_source/_staging/icon/earthans_censor/icon_master/candidate_1.json",
+      "sha256": "b1d17d9e7ea465fbbeff07ca2233dc207cd378ba61d307766269adad409b6cef"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2008,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:33:37Z",
+      "reviewerNotes": "Earthans Censor: obsidian hood/cloak with lacquer scales, white porcelain mask with glowing jade slit optic, asymmetric porcelain pauldron, long ceramic rail-longrifle with scope/jade cell/bipod, hip resonance bell; 5k unit budget, 1024 race atlas.",
+      "sha256": "bf3997152018dde67b81a239897bf3c72ebc5608e47983b91d0deb9b5564d915"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 6312,
+      "jobId": "gen-vid-1797525807-Hnm2Rzi9g4ryhgpn7WAg",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/earthans/censor/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:44:04Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_censor/headshot_video/candidate_1.json",
+      "sha256": "81a3b61c7e6a790f0ef248b4fdd0b37ec3f3a8ef41f3681853d9c1bc1847df91",
+      "atlasSha256": "474d63b2f266d729af7e3495aa7017e7f0c2a2a06e5c71cacb344a5b0c77e851",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

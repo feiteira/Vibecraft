@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "choir.storm_call",
+  "slug": "choir_storm_call",
+  "race": "choir",
+  "displayName": "Storm Call",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Strike hostile units within 3.0 tiles: -3 attack and -30% speed for 6 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Storm Call: Strike hostile units within 3.0 tiles: -3 attack and -30% speed for 6 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "anchor",
+  "gameId": "anchor.unwritten",
+  "slug": "anchor_unwritten",
+  "race": "unwritten",
+  "displayName": "Unwritten Faction Style Anchor",
+  "role": "Faction Style & Material Anchor Board",
+  "silhouetteClass": "faction_style_anchor_board",
+  "visualDesign": {
+    "coreConcept": "Master style board and material callout sheet for Unwritten — Living Blueprint & Escaped Draft (Register: Possibility).",
+    "palette": [
+      {
+        "name": "Sculpted Unfinished Ivory / Vellum",
+        "hex": "#EFE7D6",
+        "roughness": 0.72,
+        "metallic": 0.0
+      },
+      {
+        "name": "Drafting Graphite Charcoal",
+        "hex": "#2B303A",
+        "roughness": 0.65,
+        "metallic": 0.1
+      },
+      {
+        "name": "Blueprint Projection Cyan",
+        "hex": "#4FE3FF",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "emissive": true
+      },
+      {
+        "name": "Editor's Redline Vermilion",
+        "hex": "#F04E37",
+        "roughness": 0.45,
+        "metallic": 0.0,
+        "emissive": true
+      },
+      {
+        "name": "Margin Void Ink",
+        "hex": "#101722",
+        "roughness": 0.8,
+        "metallic": 0.0
+      }
+    ],
+    "lightingMood": "High-contrast studio architectural light over a subtle parchment-grid drafting table backdrop, faint cyan construction geometry orbiting, tiny red editorial margin tag.",
+    "promptPrefix": "Hand-painted stylized PBR mythic sci-fi RTS art, Unwritten Living Blueprint & Escaped Draft: half-solid unfinished sculpted ivory-vellum and plaster, half architectural wireframe with graphite construction lines, glowing cyan blueprint projection planes, sharp vermilion editorial proofreader marks, deep margin void ink. Split/echoed doubled geometry, origami-folded parchment planes, floating compass arcs, unfinished exposed cross-sections, hovering ink-nib silhouettes. NO text words or watermarks, NO StarCraft/Blizzard shapes."
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1"
+  }
+}

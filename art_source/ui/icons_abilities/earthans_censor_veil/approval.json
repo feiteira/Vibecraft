@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.censor_veil",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:20Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046035,
+      "sourceCandidate": "art_source/_staging/ability_icon/earthans_censor_veil/icon_master/candidate_1.json",
+      "sha256": "0ade3942892a011af9e9c28a2c52ac713828d2a7ba31e3bf1d2e60499a9148a6"
+    }
+  }
+}

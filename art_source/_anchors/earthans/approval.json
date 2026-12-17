@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "gameId": "anchor.earthans",
+  "artifacts": {
+    "style_anchor": {
+      "path": "style_anchor.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [],
+      "approvedAt": "2026-12-17T09:31:22Z",
+      "reviewerNotes": "Approved Phase 0 faction style anchor board.",
+      "costUsd": 0.067344,
+      "sourceCandidate": "art_source/_staging/anchor/anchor_earthans/style_anchor/candidate_1.json",
+      "sha256": "144d75062570782759efeb4226f5d5f7890b8b2b2525119af1a6866206ccf6e4"
+    }
+  }
+}

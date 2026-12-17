@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "unwritten.redactor",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:38Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06791,
+      "sourceCandidate": "art_source/_staging/portrait/unwritten_redactor/portrait_master/candidate_1.json",
+      "sha256": "c81857ad600722a303ce179888deacd6318aa2ba1299e673d39df2899d56cf0c"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/unwritten/redactor/2d/portrait_master.png",
+        "art_source/_anchors/unwritten/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:27Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.04672,
+      "sourceCandidate": "art_source/_staging/icon/unwritten_redactor/icon_master/candidate_1.json",
+      "sha256": "7d5ccedfc687a57a4a2ca915f4767b42b73b7f30687639490a20feab9595a9b4"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 1900,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:49Z",
+      "reviewerNotes": "Unwritten Redactor: tall pleated parchment-robed architect-surgeon, asymmetric half-mask split by glowing vermilion bar, large hovering vermilion/cyan editorial brackets, long nib pen, floating script slips; 5k unit budget, 1024 race atlas.",
+      "sha256": "9e65c99eef6f372805dfe323f885aac08fb19f0f662ff1b61f2ea3e39264883b"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 5055,
+      "jobId": "gen-vid-1797525995-DKYhNawgYZlXxawpFacY",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/unwritten/redactor/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:47:12Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_redactor/headshot_video/candidate_1.json",
+      "sha256": "ac3759c1060f30a1032ec140a0d44a65e7283f0df547ddb2f365485ebd155d4a",
+      "atlasSha256": "8d6d34f83360bc8ce8ae4c643304f4c308fef3feba10491805a14abfd24e6de5",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

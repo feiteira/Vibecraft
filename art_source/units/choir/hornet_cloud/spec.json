@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "choir.hornet_cloud",
+  "slug": "hornet_cloud",
+  "race": "choir",
+  "displayName": "Hornet Cloud",
+  "role": "Air Swarm",
+  "silhouetteClass": "unit_hornet_cloud",
+  "visualDesign": {
+    "coreConcept": "Compact airborne squad rendered as a tight **trio of jewel-armored giant pollen-wasps / iridescent humming-hornets** flying in dynamic staggered formation (gives true \"cloud\" read within `r=0.18`!). Gold-and-emerald segmented chitin, translucent vibrating gossamer wings, and dripping bioluminescent venom stingers (`Hornet Swarm`).",
+    "silhouetteHooks": [
+      "Three tiny diamond-winged insects orbiting a shared center — visibly buzzing and swarming compared to single flyers."
+    ],
+    "materials": [
+      "Living heartwood, moss, chitin and bioluminescent mycelium",
+      "Team-color zones: Abdomen chevron stripes (`OwnerPrimary`); `WingL`, `WingR` (high-frequency buzz), `Spin` (subtle trio micro-orbit)."
+    ],
+    "teamColorZones": "Abdomen chevron stripes (`OwnerPrimary`); `WingL`, `WingR` (high-frequency buzz), `Spin` (subtle trio micro-orbit).",
+    "portraitFraming": "Dramatic macro close-up of a vibrant jewel-emerald armored hornet sentinel flanked by two blurred wingmates, translucent golden wings mid-blur, emerald venom glinting."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/choir/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.18,
+    "mass": 0.6,
+    "supply": 1,
+    "loam": 40,
+    "lumen": 25,
+    "maxHp": 55,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Biological"
+    ],
+    "abilities": [
+      "choir.hornet_swarm"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 0.36
+  },
+  "rosettaStone": false
+}

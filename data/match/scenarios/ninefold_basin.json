@@ -1,0 +1,671 @@
+{
+  "id": "ninefold_basin",
+  "name": "Ninefold Basin",
+  "mapFile": "maps/ninefold_basin.txt",
+  "elevationFile": "maps/ninefold_basin.elev.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        32.0,
+        10.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        45.82,
+        15.53
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        53.17,
+        28.27
+      ]
+    },
+    {
+      "slot": 3,
+      "center": [
+        50.62,
+        42.75
+      ]
+    },
+    {
+      "slot": 4,
+      "center": [
+        39.35,
+        52.2
+      ]
+    },
+    {
+      "slot": 5,
+      "center": [
+        24.65,
+        52.2
+      ]
+    },
+    {
+      "slot": 6,
+      "center": [
+        13.38,
+        42.75
+      ]
+    },
+    {
+      "slot": 7,
+      "center": [
+        10.83,
+        28.27
+      ]
+    },
+    {
+      "slot": 8,
+      "center": [
+        18.18,
+        15.53
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        35.864,
+        30.965
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.132,
+        6.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.208,
+        5.832
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.391,
+        5.537
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.609,
+        5.537
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.792,
+        5.832
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.868,
+        6.404
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.301,
+        7.489
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        46.688,
+        10.606
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.864,
+        33.035
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        47.854,
+        10.962
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        48.898,
+        11.59
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        49.76,
+        12.452
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        50.388,
+        13.496
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        50.744,
+        14.662
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        44.908,
+        10.36
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        56.384,
+        24.44
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        57.215,
+        25.331
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.377,
+        28.477
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        57.806,
+        26.397
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        58.121,
+        27.574
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        58.143,
+        28.793
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        57.868,
+        29.98
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        57.192,
+        31.645
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        55.601,
+        42.314
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        55.558,
+        43.532
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        55.223,
+        44.704
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.377,
+        35.523
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        54.613,
+        45.759
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        53.767,
+        46.636
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        52.733,
+        47.282
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        55.378,
+        40.531
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        43.18,
+        55.414
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        42.289,
+        56.245
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        41.223,
+        56.836
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.046,
+        57.151
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.827,
+        57.173
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.64,
+        56.898
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.975,
+        56.222
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.36,
+        56.898
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.173,
+        57.173
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.954,
+        57.151
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.777,
+        56.836
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.711,
+        56.245
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.82,
+        55.414
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        28.025,
+        56.222
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.267,
+        47.282
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.233,
+        46.636
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.387,
+        45.759
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.777,
+        44.704
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.442,
+        43.532
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        8.399,
+        42.314
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        8.622,
+        40.531
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.132,
+        29.98
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.857,
+        28.793
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.879,
+        27.574
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.194,
+        26.397
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.785,
+        25.331
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.616,
+        24.44
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        6.808,
+        31.645
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.256,
+        14.662
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.612,
+        13.496
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.24,
+        12.452
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.102,
+        11.59
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        16.146,
+        10.962
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        17.312,
+        10.606
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        19.092,
+        10.36
+      ],
+      "amount": 1200
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        32.0,
+        10.5
+      ]
+    },
+    {
+      "center": [
+        45.82,
+        15.53
+      ]
+    },
+    {
+      "center": [
+        53.17,
+        28.27
+      ]
+    },
+    {
+      "center": [
+        50.62,
+        42.75
+      ]
+    },
+    {
+      "center": [
+        39.35,
+        52.2
+      ]
+    },
+    {
+      "center": [
+        24.65,
+        52.2
+      ]
+    },
+    {
+      "center": [
+        13.38,
+        42.75
+      ]
+    },
+    {
+      "center": [
+        10.83,
+        28.27
+      ]
+    },
+    {
+      "center": [
+        18.18,
+        15.53
+      ]
+    },
+    {
+      "center": [
+        32.0,
+        32.0
+      ]
+    }
+  ]
+}

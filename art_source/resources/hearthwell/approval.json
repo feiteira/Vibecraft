@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "gameId": "hearthwell",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/curator/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:21Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.06791,
+      "sourceCandidate": "art_source/_staging/portrait/hearthwell/portrait_master/candidate_1.json",
+      "sha256": "b3a4a9ccf685c882ae406083025120f2d86b0a6ba900121634a4fbdc516af0f4"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/resources/hearthwell/2d/portrait_master.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "pending",
+      "triangles": null,
+      "textureResolution": null,
+      "validatedHooks": [],
+      "approvedAt": null,
+      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+    },
+    "portrait_depleted": {
+      "path": "2d/portrait_depleted.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [],
+      "approvedAt": null,
+      "reviewerNotes": "Depleted state portrait: dark quiet empty precursor stone well with extinguished bronze rings under cold shadow."
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 11805,
+      "jobId": "gen-vid-1797527215-jqGRkVdjvsXP4pbO1TAm",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/resources/hearthwell/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T17:07:33Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/hearthwell/headshot_video/candidate_1.json",
+      "sha256": "4c8bc73bd9baaa5d57125672c5f74e1d3a60f7d10cfc0ded97f813c0c03a4352",
+      "atlasSha256": "d6660d78b4abdc5e4b9239d2497a2b868bbc8df2d19bad80bdcff4c7f40cbeac",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

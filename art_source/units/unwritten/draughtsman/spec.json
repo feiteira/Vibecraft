@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.draughtsman",
+  "slug": "draughtsman",
+  "race": "unwritten",
+  "displayName": "Draughtsman",
+  "role": "Worker",
+  "silhouetteClass": "unit_draughtsman",
+  "visualDesign": {
+    "coreConcept": "Slender, inquisitive unfinished humanoid artisan sculpted from smooth carved ivory-plaster with exposed graphite anatomical grid lines across its face and limbs, wearing an origami-folded parchment apron and carrying an oversized floating **brass-and-cyan drafting compass & ink-nib stylus** that literally sketches buildings and harvests Draft/Margin Ink into being.",
+    "silhouetteHooks": [
+      "Clean slim humanoid + floating circular cyan compass-arc framing its back + oversized drafting nib stylus."
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: Origami scarf & bookmark ribbon (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (back compass ring), `Muzzle` (nib tip), `Glow`."
+    ],
+    "teamColorZones": "Origami scarf & bookmark ribbon (`OwnerPrimary`); `LegL`, `LegR`, `Spin` (back compass ring), `Muzzle` (nib tip), `Glow`.",
+    "portraitFraming": "Gentle, unfinished plaster-ivory face — left half smoothly sculpted with luminous cyan eye, right cheek still showing delicate graphite crosshatching and a tiny vermilion crop-mark `[` at the temple."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.22,
+    "mass": 1.0,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 0,
+    "maxHp": 60,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

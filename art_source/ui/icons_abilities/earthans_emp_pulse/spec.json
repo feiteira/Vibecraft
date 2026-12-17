@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "earthans.emp_pulse",
+  "slug": "earthans_emp_pulse",
+  "race": "earthans",
+  "displayName": "EMP Pulse",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Disrupt hostile units within 4.5 tiles for 6 seconds: they cannot cast abilities and Rorgh Lattice links are broken.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing EMP Pulse: Disrupt hostile units within 4.5 tiles for 6 seconds: they cannot cast abilities and Rorgh Lattice links are broken.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

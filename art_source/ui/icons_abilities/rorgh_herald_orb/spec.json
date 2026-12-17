@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "ability_icon",
+  "gameId": "rorgh.herald_orb",
+  "slug": "rorgh_herald_orb",
+  "race": "rorgh",
+  "displayName": "Herald Orb",
+  "role": "icons_abilities",
+  "visualDesign": {
+    "coreConcept": "Slow hostile units within 2.5 tiles by 50% for 5 seconds.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Herald Orb: Slow hostile units within 2.5 tiles by 50% for 5 seconds.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

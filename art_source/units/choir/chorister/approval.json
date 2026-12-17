@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "choir.chorister",
+  "artifacts": {
+    "turnaround_sheet": {
+      "path": "2d/turnaround_sheet.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    },
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:11:22Z",
+      "reviewerNotes": "Approved Phase 1 batch portrait_master.",
+      "costUsd": 0.068914,
+      "sourceCandidate": "art_source/_staging/portrait/choir_chorister/portrait_master/candidate_1.json",
+      "sha256": "83f3a33de66bb63a4b2cc5cbde48bd9607e00ec30948ea7b8b3b7f5f3047cf82"
+    },
+    "icon_master": {
+      "path": "2d/icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/units/choir/chorister/2d/portrait_master.png",
+        "art_source/_anchors/choir/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:18:20Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "costUsd": 0.046007,
+      "sourceCandidate": "art_source/_staging/icon/choir_chorister/icon_master/candidate_1.json",
+      "sha256": "17f87129a35ed05e7b04bd7463c13d37d9cd6d64186b154ffeacde2f00f44c0d"
+    },
+    "model_3d": {
+      "path": "3d/export.glb",
+      "status": "approved",
+      "triangles": 2036,
+      "textureResolution": 1024,
+      "validatedHooks": [
+        "Root",
+        "LegL",
+        "LegR",
+        "Muzzle",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-17T15:31:16Z",
+      "reviewerNotes": "Choir Chorister: tall crowned crane on stilt legs, S-neck, petal mantle, glowing spiral chime, crook staff; 5k unit budget, 1024 race atlas.",
+      "sha256": "696eb8734a5fbbfd55be02be380d3c07e749d44d96bb8b42fa7e4b85ba27dd98"
+    },
+    "headshot_video": {
+      "path": "2d/headshot_video.mp4",
+      "atlasPath": "2d/headshot_video_atlas.jpg",
+      "status": "approved",
+      "model": "heygen/heygen-video-1",
+      "seed": 4595,
+      "jobId": "gen-vid-1797525751-TmbTM7EDXn1VnyLpQuf6",
+      "durationSeconds": 8,
+      "fps": 3,
+      "frames": 24,
+      "columns": 6,
+      "rows": 4,
+      "frameSize": 160,
+      "atlasWidth": 960,
+      "atlasHeight": 640,
+      "inputReferences": [
+        "art_source/units/choir/chorister/2d/portrait_master.png"
+      ],
+      "approvedAt": "2026-12-17T16:43:06Z",
+      "costUsd": 0.16,
+      "sourceCandidate": "art_source/_staging/headshot_video/units_choir_chorister/headshot_video/candidate_1.json",
+      "sha256": "b24402a062b51fd62585f9379ec667c403e7bf0ed12c013fc8f6ee87d006a5b5",
+      "atlasSha256": "35950295fbe3a6319d9e8e07b486b8780ff52ce52ef75430ce21411b9202333b",
+      "license": "CC-BY-SA-4.0",
+      "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
+    }
+  }
+}

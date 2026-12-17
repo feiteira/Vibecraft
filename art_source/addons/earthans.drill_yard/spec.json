@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "addon",
+  "gameId": "earthans.drill_yard",
+  "slug": "earthans.drill_yard",
+  "race": "earthans",
+  "displayName": "Drill Yard",
+  "role": "Add-on",
+  "silhouetteClass": "addon_earthans.drill_yard",
+  "visualDesign": {
+    "coreConcept": "Tech add-on: required for advanced Drill Hall research.",
+    "silhouetteHooks": [
+      "Tech add-on: required for advanced Drill Hall research."
+    ],
+    "materials": [
+      "Snap-on faction materials matching parent building"
+    ],
+    "teamColorZones": "OwnerPrimary outer trim; OwnerSecondary base band; OwnerAccent glowing core.",
+    "portraitFraming": "Tight architectural close-up of the Drill Yard add-on, matching its parent building's faction materials and glowing accent."
+  },
+  "model3d": {
+    "triangleBudget": 1100,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "AddonPBR",
+      "OwnerPrimary",
+      "OwnerSecondary"
+    ],
+    "requiredNodes": [
+      "Root",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "attachesTo": "earthans.drill_hall",
+    "loam": 50,
+    "lumen": 50,
+    "buildTicks": 180,
+    "maxHp": 300,
+    "productionSpeedBonusPercent": 0
+  }
+}

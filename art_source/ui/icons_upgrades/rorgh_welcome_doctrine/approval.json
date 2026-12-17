@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rorgh.welcome_doctrine",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/rorgh/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:53Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046025,
+      "sourceCandidate": "art_source/_staging/upgrade_icon/rorgh_welcome_doctrine/icon_master/candidate_1.json",
+      "sha256": "2eee599dcf97cd4326eb9c574fd86f84826e90b2f7fffe087c513f295a81dd43"
+    }
+  }
+}

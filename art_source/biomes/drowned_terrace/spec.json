@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "biome",
+  "gameId": "biome.drowned_terrace",
+  "slug": "drowned_terrace",
+  "race": "curator",
+  "displayName": "Drowned Terrace",
+  "role": "Map Biome",
+  "silhouetteClass": "biome_drowned_terrace",
+  "visualDesign": {
+    "coreConcept": "Pale coastal limestone flagstones, damp mossy beach sand, weathered tidal steps; vivid aquamarine reef shallows with coral/sand caustics and deep sapphire open bay; sea-carved pale limestone cliffs; bright crisp coastal afternoon light.",
+    "silhouetteHooks": [
+      "Pale coastal limestone flagstones, damp mossy beach sand, weathered tidal steps; vivid aquamarine reef shallows with coral/sand caustics and deep sapphire open bay; sea-carved pale limestone cliffs; bright crisp coastal afternoon light."
+    ],
+    "materials": [
+      "terrain/water PBR tiles"
+    ],
+    "teamColorZones": "biome ground textures",
+    "portraitFraming": "Pale coastal limestone flagstones, damp mossy beach sand, weathered tidal steps; vivid aquamarine reef shallows with coral/sand caustics and deep sapphire open bay; sea-carved pale limestone cliffs; bright crisp coastal afternoon light."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/curator/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  }
+}

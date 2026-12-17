@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.the_first_voice",
+  "slug": "the_first_voice",
+  "race": "rorgh",
+  "displayName": "the First Voice",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_the_first_voice",
+  "visualDesign": {
+    "coreConcept": "Deeply tired, profoundly gentle elder reliquary presence; tall smooth bone-white porcelain cowl framed by a subtle fractured-and-repaired kintsugi gold seam, soft warm golden starlight glowing peacefully across a curved smoked-obsidian faceplate, delicate halo arc behind.",
+    "silhouetteHooks": [
+      "Deeply tired, profoundly gentle elder reliquary presence; tall smooth bone-white porcelain cowl framed by a subtle fractured-and-repaired kintsugi gold seam, soft warm golden starlight glowing peacefully across a curved smoked-obsidian faceplate, delicate halo arc behind."
+    ],
+    "materials": [
+      "rorgh faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Deeply tired, profoundly gentle elder reliquary presence; tall smooth bone-white porcelain cowl framed by a subtle fractured-and-repaired kintsugi gold seam, soft warm golden starlight glowing peacefully across a curved smoked-obsidian faceplate, delicate halo arc behind."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "the First Voice"
+}

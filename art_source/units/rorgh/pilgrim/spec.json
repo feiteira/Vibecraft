@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "rorgh.pilgrim",
+  "slug": "pilgrim",
+  "race": "rorgh",
+  "displayName": "Pilgrim",
+  "role": "Worker",
+  "silhouetteClass": "unit_pilgrim",
+  "visualDesign": {
+    "coreConcept": "Humble hovering-ankled ceramic acolyte-automaton with a smooth white porcelain hooded cowl, dark obsidian oval faceplate showing a single warm golden circular choir-eye, modest plum-trimmed robe skirt, carrying a floating golden filigree **gathering censer-ring** that gracefully levitates harvested Loam clay and condensed Lumen light.",
+    "silhouetteHooks": [
+      "Slender hooded porcelain bell-silhouette + orbiting golden ring-censer held forward."
+    ],
+    "materials": [
+      "Glazed porcelain, smoked obsidian and burnished gold",
+      "Team-color zones: Robe stole panel & faceplate iris ring (`OwnerPrimary`); `Spin` (gathering censer), `Glow`."
+    ],
+    "teamColorZones": "Robe stole panel & faceplate iris ring (`OwnerPrimary`); `Spin` (gathering censer), `Glow`.",
+    "portraitFraming": "Gentle white-porcelain hooded head slightly bowed in quiet devotion, single warm starlight ring glowing softly within its mirrored obsidian faceplate, delicate incense wisps rising."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "LegL",
+      "LegR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/rorgh/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "terrestrial",
+    "radiusTiles": 0.22,
+    "mass": 1.0,
+    "supply": 1,
+    "loam": 50,
+    "lumen": 0,
+    "maxHp": 70,
+    "armor": 0,
+    "tags": [
+      "Light",
+      "Mechanical"
+    ],
+    "abilities": []
+  },
+  "scale": {
+    "heightMeters": 2.15,
+    "footprintDiameterTiles": 0.44
+  },
+  "rosettaStone": false
+}

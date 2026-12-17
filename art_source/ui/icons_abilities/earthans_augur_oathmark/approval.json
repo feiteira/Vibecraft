@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "gameId": "earthans.augur_oathmark",
+  "artifacts": {
+    "icon_master": {
+      "path": "icon_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T10:21:20Z",
+      "reviewerNotes": "Approved Phase 1 batch icon_master.",
+      "seed": null,
+      "costUsd": 0.046386,
+      "sourceCandidate": "art_source/_staging/ability_icon/earthans_augur_oathmark/icon_master/candidate_1.json",
+      "sha256": "62c6936bd5b0fca710b7e9ba5b03322da10fb86e38874b43ee2e471ed2fac7e4"
+    }
+  }
+}

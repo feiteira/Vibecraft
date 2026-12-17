@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "unit",
+  "gameId": "unwritten.treatise",
+  "slug": "treatise",
+  "race": "unwritten",
+  "displayName": "Treatise",
+  "role": "Capital Ship",
+  "silhouetteClass": "unit_treatise",
+  "visualDesign": {
+    "coreConcept": "Breath-taking **floating half-drawn cathedral-codex flagship** — vast tiered ivory parchment pages fanning outward like horizontal flying-buttress wings from a monumental vertical architectural spine, surrounded by orbiting concentric cyan blueprint astrolabe rings and vermilion chapter-ribbons, raining devastating `Redline Barrage` strikes from suspended drafting cannons.",
+    "silhouetteHooks": [
+      "Enormous fanned open-codex / winged-cathedral flagship framed by bright cyan rotating architectural rings — completely unforgettable capital ship!"
+    ],
+    "materials": [
+      "Unfinished ivory-vellum, graphite, cyan blueprint and vermilion redline",
+      "Team-color zones: OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem."
+    ],
+    "teamColorZones": "OwnerPrimary banner/trim; OwnerSecondary sash/panel; OwnerAccent glowing emblem.",
+    "portraitFraming": "Grand low-angle close-up of the Treatise's towering half-sketched ivory cathedral spire emerging from glowing cyan structural wireframe scaffolding, bold vermilion editorial seals trailing like banners against a starry margin sky."
+  },
+  "model3d": {
+    "triangleBudget": 5000,
+    "textureResolution": 1024,
+    "requiredMaterials": [
+      "BodyPBR",
+      "OwnerPrimary",
+      "OwnerSecondary",
+      "OwnerAccent"
+    ],
+    "requiredNodes": [
+      "Root",
+      "WingL",
+      "WingR",
+      "Muzzle",
+      "Glow"
+    ],
+    "plannedClips": [
+      "idle",
+      "move",
+      "attack",
+      "death"
+    ]
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/unwritten/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "simReference": {
+    "movementClass": "air",
+    "radiusTiles": 0.55,
+    "mass": 9.0,
+    "supply": 6,
+    "loam": 350,
+    "lumen": 250,
+    "maxHp": 520,
+    "armor": 2,
+    "tags": [
+      "Armored",
+      "Mechanical",
+      "Massive"
+    ],
+    "abilities": [
+      "unwritten.redline_barrage"
+    ]
+  },
+  "scale": {
+    "heightMeters": 2.6,
+    "footprintDiameterTiles": 1.1
+  },
+  "rosettaStone": false
+}

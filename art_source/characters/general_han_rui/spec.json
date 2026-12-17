@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "character",
+  "gameId": "character.general_han_rui",
+  "slug": "general_han_rui",
+  "race": "earthans",
+  "displayName": "General Han Rui",
+  "role": "Campaign Character Portrait",
+  "silhouetteClass": "character_general_han_rui",
+  "visualDesign": {
+    "coreConcept": "Seasoned 50s field commander; sharp weathered features, neat close-cropped hair, worn porcelain-and-slate lamellar commander's gorget with subtle battle scratches, calm honorable gaze; warm field-lantern lighting against blurred war-camp banners.",
+    "silhouetteHooks": [
+      "Seasoned 50s field commander; sharp weathered features, neat close-cropped hair, worn porcelain-and-slate lamellar commander's gorget with subtle battle scratches, calm honorable gaze; warm field-lantern lighting against blurred war-camp banners."
+    ],
+    "materials": [
+      "earthans faction style anchor materials"
+    ],
+    "teamColorZones": "faction portrait accents",
+    "portraitFraming": "Seasoned 50s field commander; sharp weathered features, neat close-cropped hair, worn porcelain-and-slate lamellar commander's gorget with subtle battle scratches, calm honorable gaze; warm field-lantern lighting against blurred war-camp banners."
+  },
+  "model3d": {
+    "triangleBudget": 0,
+    "textureResolution": 1024,
+    "requiredMaterials": [],
+    "requiredNodes": [],
+    "plannedClips": []
+  },
+  "openRouter": {
+    "styleAnchor": "art_source/_anchors/earthans/style_anchor.png",
+    "turnaroundAspectRatio": "16:9",
+    "portraitAspectRatio": "1:1",
+    "iconAspectRatio": "1:1"
+  },
+  "speakerId": "General Han Rui"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "entityKind": "upgrade_icon",
+  "gameId": "unwritten.deep_script",
+  "slug": "unwritten_deep_script",
+  "race": "unwritten",
+  "displayName": "Deep Script",
+  "role": "icons_upgrades",
+  "visualDesign": {
+    "coreConcept": "Max Advance Debt +100 and Advance surcharge reduced by 5% of cost.",
+    "portraitFraming": "Crisp high-contrast stylized RTS command-card icon representing Deep Script: Max Advance Debt +100 and Advance surcharge reduced by 5% of cost.. Centered bold graphic focal subject filling 78% of frame, dark atmospheric radial vignette backdrop, luminous faction accent rim, no text, no borders."
+  }
+}

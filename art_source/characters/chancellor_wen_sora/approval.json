@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "gameId": "character.chancellor_wen_sora",
+  "artifacts": {
+    "portrait_master": {
+      "path": "2d/portrait_master.png",
+      "status": "approved",
+      "model": "google/gemini-3.1-flash-image",
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": "2026-12-17T09:42:03Z",
+      "reviewerNotes": "Approved Phase 1 campaign character portrait.",
+      "costUsd": 0.067915,
+      "sourceCandidate": "art_source/_staging/character/character_chancellor_wen_sora/portrait_master/candidate_1.json",
+      "sha256": "373ef353a5db10cb22eb89c47b7c6d795e867fb7550adcd35ff6fa4ee2f48867"
+    },
+    "bust_study": {
+      "path": "2d/bust_study.png",
+      "status": "pending",
+      "model": null,
+      "seed": null,
+      "inputReferences": [
+        "art_source/_anchors/earthans/style_anchor.png"
+      ],
+      "approvedAt": null,
+      "reviewerNotes": ""
+    }
+  }
+}
