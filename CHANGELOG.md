@@ -8,6 +8,7 @@ All notable changes to Vibecraft are recorded here. Versions follow the release 
 - Fixed Windows CI test checkout: added `.gitattributes` forcing LF line endings for source/data/glTF text files so manifest SHA-256 checks on `data/assets/models/*.gltf` match on Windows (`core.autocrlf` no longer causes false mismatches).
 - Stabilized the 30 Hz full-match benchmark CI gate on shared runners by setting the p99 threshold to 100 ms (local steady-state p99 ≈ 61 ms; mean ≤ 15 ms gate unchanged).
 - Release workflow on `v*` tags now runs after all build/test/benchmark/smoke gates pass and publishes a GitHub Release with the Linux `.tar.gz`, Windows `.zip`, macOS `.zip`, checksum file, and `release-manifest.json`.
+- Raised the headless client performance selftest p99 tolerance from 40 ms to 60 ms (with 90 samples p99 is effectively the max, so a single scheduling spike flaked CI) while keeping the 50 FPS floor and 20 ms average frame/logic gates.
 - Bumped client/replay metadata version to `0.1.0`.
 
 

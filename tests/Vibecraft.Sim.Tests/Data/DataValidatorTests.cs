@@ -619,9 +619,9 @@ public class DataValidatorTests
                 Math.Abs(node["position"]![1]!.GetValue<double>() - (24.0 - lumenY)) < 0.01);
         var directionX = startX - siteX;
         var directionY = startY - siteY;
-        var directionLength = Math.Sqrt(directionX * directionX + directionY * directionY);
-        var targetX = siteX + 6.3 * directionX / directionLength;
-        var targetY = siteY + 6.3 * directionY / directionLength;
+        var targetAngle = Math.Atan2(directionY, directionX) - 5.0 * Math.PI / 180.0;
+        var targetX = siteX + 6.3 * Math.Cos(targetAngle);
+        var targetY = siteY + 6.3 * Math.Sin(targetAngle);
         mainLumen["position"] = new JsonArray(Math.Round(targetX, 3), Math.Round(targetY, 3));
         mirrorLumen["position"] = new JsonArray(Math.Round(40.0 - targetX, 3), Math.Round(24.0 - targetY, 3));
         copy.Write(scenarioRelative, scenarioNode.ToJsonString());
@@ -649,7 +649,7 @@ public class DataValidatorTests
         // A base whose pad is broken by a different elevation tier is rejected.
         var elevationLines = originalElevation.Replace("\r\n", "\n").Split('\n').ToList();
         var firstRow = elevationLines.FindIndex(line => !line.StartsWith(';') && line.Length > 0);
-        foreach (var (x, y) in new[] { (7, 6), (32, 17) })
+        foreach (var (x, y) in new[] { (5, 6), (34, 17) })
         {
             var chars = elevationLines[firstRow + y].ToCharArray();
             chars[x] = '2';
