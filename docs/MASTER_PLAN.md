@@ -394,7 +394,7 @@ For each race, complete in order **Earthans → Choir → Rorgh → Unwritten**:
 
 ### F. Quality, CI, release, community
 
-- [x] Expand CI: multi-OS client build, headless Godot smoke, all-pairing bot matrix, 9-slot FFA/1v2 regressions, benchmark threshold checks, data validator (multi-OS Ubuntu/Windows/macOS build+test+validator+Debug/Release client matrix, headless Godot smoke suite incl. `--verify-performance`, staging packaging self-test, bot-verify job with all-16 ordered-pairing matrix, crowd/full-match/FFA threshold gates, full-completion FFA9/1v8 soak gates with `--require-complete --verify`, uploaded JSON results, and tag/manual export job implemented in `.github/workflows/ci.yml`).
+- [x] Expand CI: multi-OS client build, headless Godot smoke, all-pairing bot matrix, 9-slot FFA/1v2 regressions, benchmark threshold checks, data validator (multi-OS Ubuntu/Windows/macOS build+test+validator+Debug/Release client matrix, headless Godot smoke suite incl. `--verify-performance`, staging packaging self-test, bot-verify job with all-16 ordered-pairing matrix, crowd/full-match/FFA threshold gates, full-completion FFA9/1v8 soak gates with `--require-complete --verify`, uploaded JSON results, and tag/manual export job implemented in `.github/workflows/ci.yml`; scheduled nightly workflow `.github/workflows/nightly.yml` runs tests/validator, exports `<GameVersion>-dev-<run>` packages for all platforms, smoke-tests the packaged Linux build, uploads 14-day artifacts, and refreshes the rolling `nightly` GitHub prerelease).
 - [x] Add data/map validator CLI and golden snapshots; fuzz malformed data/maps (`tools/Vibecraft.DataValidator`, `DataValidator`, `data/validation/golden_snapshot.json`, structured issues, malformed-data/map fuzz tests, plus original-asset manifest/glTF/WAV/PNG hash validation and asset fuzz cases).
 - [x] Replay determinism and save/load tests (codec round-trip for all 35 commands; truncated/tampered command/observation/hash rejection; save/load/verifier/seek/sequential playback; campaign trigger replay; AI-recorded replay save/load/verify; client headless replay smoke).
 - [x] Mid-match game save/restore: `.vcsave` save format v1, deterministic replay-prefix capture/restore with resumed recording, campaign trigger/objective/dialogue restore, pending save-tick command handling, tamper/malformed validation, client Load Game browser + HUD F5/F9/auto-save, CLI `--save`/`--load`/`--saves`/`--verify-saves`, tests (`SaveGameTests`) and headless smoke coverage.
@@ -528,7 +528,7 @@ dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark full-match
 dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark ffa9 --units 420 --ticks 240 --warmup 30 --tick-rate 30 --min-live-units 400 --max-mean-ms 20 --max-p99-ms 120 --max-alloc-bytes 2000000000 --verify
 
 # packaging (needs Godot 4.7.2 mono + export templates; staging self-test needs no templates)
-bash scripts/export_release.sh --platform all --version 0.1.0 --output dist --godot <godot-mono>
+bash scripts/export_release.sh --platform all --version 0.1.1 --output dist --godot <godot-mono>
 bash scripts/test_release_packaging.sh
 bash scripts/headless_smoke.sh --godot <godot-mono>
 

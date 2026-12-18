@@ -179,6 +179,8 @@ All you need is the **.NET 8 SDK** (or newer compatible SDK) and **Godot 4.7.2 .
 
 The launch scripts auto-detect `dotnet` and Godot; set `DOTNET_ROOT`/`DOTNET_BIN` or `GODOT_BIN` if your tools live elsewhere. After the first build, add `--no-build` to skip rebuilding. Full launch flags and manual commands are listed in the [development reference](docs/DEVELOPMENT.md).
 
+Nightly packages for Linux, Windows, and macOS are built automatically from `main` at 03:00 UTC; download the latest from the rolling [`nightly` prerelease](https://github.com/feiteira/Vibecraft/releases/tag/nightly) or the workflow artifacts.
+
 ## Controls
 
 | Action | Input |

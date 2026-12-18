@@ -20,6 +20,7 @@ Included modes
 --------------
 - 1v1, 1v2, custom 1vN team presets (1-8 allied AIs), FFA up to 9 slots.
 - 31-mission campaign (7 per race + 3-mission finale) with region triggers, capture/escort/boss objectives, and local progress saving.
+- Mid-match save/restore (F5/F9, HUD Save/Load, main-menu LOAD GAME, auto-save; campaign missions included).
 - Replays/spectator viewer, hotkey settings/rebinding, control groups, placement previews, command log.
 - Experiment sandbox mode.
 
@@ -29,7 +30,7 @@ LMB select / drag box; double-click selects all owned units of that type.
 RMB smart order; HUD Attack/Stop/Hold/Patrol buttons; A attack-move; H hold; P patrol.
 Ctrl+1-0 create group; Shift+1-0 add; Alt+1-0 steal; Ctrl+Shift+1-0 remove; 1-0 recall (double-tap centers).
 Ctrl+Shift+F1-F8 save camera bookmark; Shift+F1-F8 jump to bookmark.
-F8 toggles the Command Log; M returns to setup; Esc cancels.
+F8 toggles the Command Log; F5 quick-saves; F9 quick-loads; M returns to setup; Esc cancels.
 
 License
 -------

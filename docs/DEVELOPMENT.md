@@ -37,7 +37,7 @@ A playable local PvE skirmish demo is in place: Godot 3D rendering with imported
 | AI difficulty tiers (Easy/Normal/Hard) in setup menu and campaign | Done |
 | Upgrades/tech + active ability framework | Done: 35 upgrades across four races, `ResearchUpgradeCommand`, research queues/effects, add-on/prerequisite gates; 32 active abilities (8/11/7/6) with `CastAbilityCommand`, cooldowns/targeting, HUD buttons/targeting overlays |
 | Performance benchmarks | 30 Hz full-match benchmark with 500+ live units and 30 Hz 9-player FFA benchmark with 400+ live units, deterministic verify, mean/p99/allocation/min-live-unit CI threshold gates; optimized simulation/client hot paths (~58 FPS headless Debug at 400+ units, p99 ≈ 26–33 ms logic); client FPS/logic-time instrumentation with `--performance-overlay`, F3 toggle and `--verify-performance` headless threshold selftest | Done, tested |
-| CI (GitHub Actions) | Multi-OS (Ubuntu/Windows/macOS) build/test/validator/client-build matrix, all-16 ordered-pairing bot matrix, full-completion 9-slot FFA/1v8 soak gates, crowd/full-match/FFA threshold gates + JSON artifacts, headless Godot smoke suite incl. performance selftest, staging packaging self-test, tag/manual export workflow |
+| CI (GitHub Actions) | Multi-OS (Ubuntu/Windows/macOS) build/test/validator/client-build matrix, all-16 ordered-pairing bot matrix, full-completion 9-slot FFA/1v8 soak gates, crowd/full-match/FFA threshold gates + JSON artifacts, headless Godot smoke suite incl. performance selftest, staging packaging self-test, tag/manual export workflow, scheduled nightly build workflow (`nightly.yml`, rolling `nightly` prerelease) |
 | Networking / multiplayer server | Deferred intentionally |
 
 **Licensing:** code is **MIT** (`LICENSE`); original art, data, docs, and lore are **CC BY-SA 4.0** (`LICENSE-ASSETS.md`, `docs/asset-credits.md`).
@@ -229,7 +229,7 @@ dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --campaign-playtest --
 dotnet run --project tools/Vibecraft.DataValidator -c Release -- --data data
 
 # Release packaging (requires Godot 4.7.2 mono export templates) + staging self-test
-bash scripts/export_release.sh --platform all --version 0.1.0 --output dist --godot <godot-mono>
+bash scripts/export_release.sh --platform all --version 0.1.1 --output dist --godot <godot-mono>
 bash scripts/test_release_packaging.sh
 bash scripts/headless_smoke.sh --godot <godot-mono>
 

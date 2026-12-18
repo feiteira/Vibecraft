@@ -103,7 +103,7 @@ No networking, accounts, matchmaking, or hosted server are implemented or planne
 
 ```bash
 # Real export (requires Godot 4.7.2 mono binary + mono export templates):
-bash scripts/export_release.sh --platform all --version 0.1.0 --output dist --godot <godot-mono>
+bash scripts/export_release.sh --platform all --version 0.1.1 --output dist --godot <godot-mono>
 
 # Staging/packaging self-test without templates:
 bash scripts/test_release_packaging.sh

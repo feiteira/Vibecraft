@@ -30,7 +30,7 @@ Run:
 ```bash
 bash scripts/export_release.sh \
   --platform all \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --output dist \
   --godot /path/to/Godot_v4.7.2-stable_mono_linux.x86_64
 ```
@@ -51,7 +51,7 @@ bash scripts/test_release_packaging.sh
 
 ### Local template-backed export verification
 
-Godot 4.7.2 mono export templates (`Godot_v4.7.2-stable_mono_export_templates.tpz`) are installed at `~/.local/share/godot/export_templates/4.7.2.stable.mono/`. Running `scripts/export_release.sh --platform all --version 0.1.0 --output dist --godot <godot-mono> --dotnet <dotnet>` produced all three archives (Linux ~288 MB, Windows ~299 MB, macOS ~352 MB), `Vibecraft-0.1.0-checksums.sha256`, and `release-manifest.json`; `sha256sum -c` passes for all three. The extracted Linux package (`Vibecraft.sh --headless ...`) passes quickstart, `--verify-assets`, `--verify-input`, and showcase replay verification using the packaged `data/` directory. Windows/macOS packages contain the exported executables, `.pck`, and published `Vibecraft.Client.dll` + dependencies; running/signing/notarizing those on native hosts remains a release-owner step (macOS package is unsigned).
+Godot 4.7.2 mono export templates (`Godot_v4.7.2-stable_mono_export_templates.tpz`) are installed at `~/.local/share/godot/export_templates/4.7.2.stable.mono/`. For the 0.1.0 release verification, running `scripts/export_release.sh --platform all --version 0.1.0 --output dist --godot <godot-mono> --dotnet <dotnet>` produced all three archives (Linux ~288 MB, Windows ~299 MB, macOS ~352 MB), `Vibecraft-0.1.0-checksums.sha256`, and `release-manifest.json`; `sha256sum -c` passes for all three. The extracted Linux package (`Vibecraft.sh --headless ...`) passes quickstart, `--verify-assets`, `--verify-input`, and showcase replay verification using the packaged `data/` directory. Windows/macOS packages contain the exported executables, `.pck`, and published `Vibecraft.Client.dll` + dependencies; running/signing/notarizing those on native hosts remains a release-owner step (macOS package is unsigned).
 
 ## Headless smoke suite
 
@@ -68,6 +68,14 @@ bash scripts/headless_smoke.sh --godot /path/to/godot-mono
 - `build-test`: matrix across `ubuntu-latest`, `windows-latest`, `macos-latest` running restore, full `dotnet test`, data/map golden validation, and Debug + Release Godot C# client builds.
 - `bot-verify`: fair 1v1 bot match verify and 400-unit crowd benchmark verify.
 - `headless-smoke`: installs Godot 4.7.2 mono, runs `scripts/headless_smoke.sh`, and runs `scripts/test_release_packaging.sh`.
-- `export-artifacts`: on `v*` tags or `workflow_dispatch`, waits for `build-test`, `bot-verify`, and `headless-smoke`, installs Godot 4.7.2 mono export templates, runs `scripts/export_release.sh --platform all`, uploads archives/checksums/`release-manifest.json` as workflow artifacts, and on `v*` tags publishes them to a GitHub Release.
+- `export-artifacts`: on `v*` tags or `workflow_dispatch`, waits for `build-test`, `bot-verify`, and `headless-smoke`, installs Godot 4.7.2 mono export templates, runs `scripts/export_release.sh --platform all`, uploads archives/checksums/`release-manifest.json` as workflow artifacts, and on `v*` tags publishes them to a GitHub Release. Manual `workflow_dispatch` exports derive their version from the source `ReplayFormat.GameVersion` as `<version>-dev-<run>`.
+
+`.github/workflows/nightly.yml` provides scheduled nightly builds (03:00 UTC daily, plus manual `workflow_dispatch`):
+
+- runs `dotnet test Vibecraft.sln -c Release`, the data/map golden validator, and `scripts/test_release_packaging.sh`;
+- installs Godot 4.7.2 mono and export templates, derives the base version from `ReplayFormat.GameVersion`, and exports packages versioned `<version>-dev-<run>`;
+- smoke-tests the packaged Linux build (`--quickstart --advance=20 --verify-saves`);
+- uploads Linux/Windows/macOS archives, checksums, and `release-manifest.json` as 14-day workflow artifacts;
+- refreshes the rolling `nightly` GitHub prerelease (tag force-moved to the built `main` commit, previous nightly assets replaced).
 
 Signing/notarization for Windows/macOS remains a release-owner step; the exported packages are unsigned.

@@ -5,7 +5,7 @@
 - Release tags use `vMAJOR.MINOR.PATCH` (continuous tagged builds; no single big-launch dependency).
 - Build metadata display version lives in `ReplayFormat.GameVersion` / packaging scripts; the replay **format** carries its own `formatVersion` so old replays remain readable when the gameplay version changes.
 - Save games use their own `SaveFormat.Version` (`vibecraft-save` v1) in `.vcsave` files and embed a replay prefix; bump it for incompatible save-schema changes and document migration alongside replay-format notes.
-- Pre-release builds use `0.x.y-dev-<run>` as produced by `.github/workflows/ci.yml`; tagged builds use the tag without the leading `v`.
+- Pre-release builds use `0.x.y-dev-<run>` as produced by `.github/workflows/ci.yml` and `.github/workflows/nightly.yml`; tagged builds use the tag without the leading `v`. Nightly builds publish under the rolling `nightly` tag as a GitHub prerelease (and as 14-day workflow artifacts) with packages versioned from the source `ReplayFormat.GameVersion`.
 
 ## Balance and content cadence
 

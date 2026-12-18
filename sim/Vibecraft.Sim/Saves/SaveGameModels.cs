@@ -7,7 +7,7 @@ public static class SaveFormat
 {
     public const string FormatName = "vibecraft-save";
     public const int Version = 1;
-    public const string GameVersion = "0.1.0";
+    public const string GameVersion = ReplayFormat.GameVersion;
     public const string FileExtension = ".vcsave";
 }
 

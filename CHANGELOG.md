@@ -2,6 +2,17 @@
 
 All notable changes to Vibecraft are recorded here. Versions follow the release tags in `docs/VERSIONING.md`; the replay format version is independent (`ReplayFormat.Version`).
 
+## 0.1.1 — 2026-12-18
+
+### Game saving and restoring
+- **Mid-match save games (`/sim/Saves`):** added `vibecraft-save` v1 JSON `.vcsave` files (`SaveGameDocument`, `SaveGameFile`, `SaveGameService`). A save embeds the full deterministic replay prefix (commands, hash checkpoints, observation samples) through the saved tick plus player/controller metadata; restoring replays and verifies that prefix to reproduce the exact simulation state and resumes `ReplayRecorder` so replays still cover the whole match across saves. Pending commands recorded at the save tick are requeued exactly once. Works for skirmish, PvE/1vN, FFA, AI-vs-AI, Experiment, and campaign missions (campaign triggers/objectives/dialogue restored through deterministic mission hooks).
+- **Client UI and shortcuts:** main menu **LOAD GAME** browser (`SaveBrowserView`) lists saved games newest-first with mode/scenario, campaign mission, elapsed time/tick, players, replay-prefix stats, hash, validation errors, paging and keyboard load; battle HUD **Save**/**Load** buttons plus **F5** quick save (`user://saves/quicksave.vcsave`) and **F9** quick load; leaving an active battle auto-saves to `user://saves/autosave.vcsave`. CLI flags `--save=<path>`, `--load=<path|latest>`, `--saves`, and `--verify-saves` support headless save/load/self-test; headless smoke adds save selftest and save/load cases.
+- **Tests/docs:** `SaveGameTests` cover mid-match round-trip + deterministic continuation (including pending save-tick commands), campaign mission state/trigger restore, malformed/tampered save rejection, and resumed-replay verification. Docs updated in `README.md`, `docs/DEVELOPMENT.md`, `docs/MASTER_PLAN.md`, `docs/70-tech-architecture.md`, `docs/MODDING.md`, `docs/VERSIONING.md`, and `docs/40-input-and-hotkeys.md`.
+
+### CI and nightly builds
+- Added scheduled nightly builds (`.github/workflows/nightly.yml`): runs the test suite and data validator, exports Linux/Windows/macOS packages versioned from the source `GameVersion` as `0.1.1-dev-<run>`, smoke-tests the packaged Linux build, uploads workflow artifacts (14-day retention), and refreshes the rolling `nightly` GitHub prerelease.
+- Bumped client/replay/save metadata version, export presets, packaging defaults, and menu footer to `0.1.1`; manual CI exports now also derive their dev version from the source `GameVersion`.
+
 ## 0.1.0 — 2026-12-18
 
 ### CI and release
@@ -10,12 +21,6 @@ All notable changes to Vibecraft are recorded here. Versions follow the release 
 - Release workflow on `v*` tags now runs after all build/test/benchmark/smoke gates pass and publishes a GitHub Release with the Linux `.tar.gz`, Windows `.zip`, macOS `.zip`, checksum file, and `release-manifest.json`.
 - Raised the headless client performance selftest p99 tolerance from 40 ms to 60 ms (with 90 samples p99 is effectively the max, so a single scheduling spike flaked CI) while keeping the 50 FPS floor and 20 ms average frame/logic gates.
 - Bumped client/replay metadata version to `0.1.0`.
-
-
-### Game saving and restoring
-- **Mid-match save games (`/sim/Saves`):** added `vibecraft-save` v1 JSON `.vcsave` files (`SaveGameDocument`, `SaveGameFile`, `SaveGameService`). A save embeds the full deterministic replay prefix (commands, hash checkpoints, observation samples) through the saved tick plus player/controller metadata; restoring replays and verifies that prefix to reproduce the exact simulation state and resumes `ReplayRecorder` so replays still cover the whole match across saves. Pending commands recorded at the save tick are requeued exactly once. Works for skirmish, PvE/1vN, FFA, AI-vs-AI, Experiment, and campaign missions (campaign triggers/objectives/dialogue restored through deterministic mission hooks).
-- **Client UI and shortcuts:** main menu **LOAD GAME** browser (`SaveBrowserView`) lists saved games newest-first with mode/scenario, campaign mission, elapsed time/tick, players, replay-prefix stats, hash, validation errors, paging and keyboard load; battle HUD **Save**/**Load** buttons plus **F5** quick save (`user://saves/quicksave.vcsave`) and **F9** quick load; leaving an active battle auto-saves to `user://saves/autosave.vcsave`. CLI flags `--save=<path>`, `--load=<path|latest>`, `--saves`, and `--verify-saves` support headless save/load/self-test; headless smoke adds save selftest and save/load cases.
-- **Tests/docs:** `SaveGameTests` cover mid-match round-trip + deterministic continuation (including pending save-tick commands), campaign mission state/trigger restore, malformed/tampered save rejection, and resumed-replay verification. Docs updated in `README.md`, `docs/DEVELOPMENT.md`, `docs/MASTER_PLAN.md`, `docs/70-tech-architecture.md`, `docs/MODDING.md`, `docs/VERSIONING.md`, and `docs/40-input-and-hotkeys.md`.
 
 ### Map base-layout overhaul: 5× main build area and main building near resources
 - **Main base pads are now 5× the free build space of expansion pads:** main pad radius raised from 4.2 to 5.4 (expansion stays 2.7; HQ footprint 1.35), with main resource rings moved to 6.2/6.3-tile Loam/Hearthwell radii (max main node distance 6.5). Shared rules updated in `tools/base_layout.py` and `DataValidator.cs` (main-vs-expansion free build area ratio 5.0, main-aware node distances, previous-floor ramp flattening/repair in the map builder, cluster-centroid ownership checks, footprint elevation conflict checks).
