@@ -18,7 +18,7 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 ## What you can play
 
 - **Campaign — 31 missions.** Each race has its own seven-mission story with a branching mission pair and an ending; all four converge in the shared three-mission Finale. Objectives include base assault, defense, capture, escort and boss fights, with progress saved locally.
-- **Skirmish — play your way.** Take on one AI, up to eight allied AIs (1vN), or a 9-player free-for-all. Pick Easy, Normal or Hard; watch AI vs AI; or unwind in the Experiment sandbox with free resources and no win condition.
+- **Skirmish — play your way.** Take on one AI, up to eight allied AIs (1vN), or a 9-player free-for-all. Pick Easy, Normal or Hard; watch 2–9 AIs battle with a difficulty for each; or unwind in the Experiment sandbox with free resources and no win condition.
 - **Race-defining warfare.** 46 units, 32 buildings, 35 upgrades and 32 active abilities across four races, with two resources (Loam and Lumen), add-ons, tech trees, capital ships and distinct racial mechanics.
 - **Eight battlefields.** Six competitive 1v1 maps plus the four-player Fourfold Verge and the nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks.
 - **Replays & spectator mode.** Every match is recorded deterministically so you can rewatch with timeline seeking, speed controls and fog-of-war perspectives.
@@ -42,6 +42,126 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 | [![Help & Codex](docs/images/vibecraft-codex.png)](docs/images/vibecraft-codex.png) | [![Replay archive](docs/images/vibecraft-replays.png)](docs/images/vibecraft-replays.png) |
 | *Interactive tech trees, 3D unit previews, lore and field manual* | *Deterministic match archive with seekable spectator playback* |
 
+## Codex
+
+### Factions at a glance
+
+| Faction | Identity | Signature systems | Worker | Headquarters |
+|---|---|---|---|---|
+| **Earthans** | Memory · combined arms | Great Edicts, Banner Standards, Decamp/Encamp, Census & Survey | Artisan | Chancery |
+| **Choir** | Succession · swarm & adaptation | Biomass, Living Canopy (Bloom / Mire / Ember), Succession, Pack Tactics, Seed charges | Forager | Hearthroot |
+| **Rorgh** | Communion · shields & liturgy | Lattice, Welcome / Testimony / Perspectives, Integration, Procession & Warp-In | Pilgrim | Reliquary |
+| **Unwritten** | Possibility · duality & revision | Duality Echoes, Transpose / Consolidate, Advance / Debt, Observation / Insight, Readings & Revision | Draughtsman | Scriptorium |
+
+### Units
+
+Costs are listed as **Loam / Lumen** (`—` means no Lumen cost). Supply is the unit's supply cost.
+
+#### Earthans — 11 units
+
+| Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---:|---|
+| Artisan | Worker | 50 / — | 1 | Builds structures, gathers Loam and can found expansion headquarters |
+| Banner Guard | Melee / Standard anchor | 100 / — | 2 | Rallying Cry; plants Banner Standards that shield nearby infantry |
+| Repeater Crossbow | Ranged core | 50 / — | 1 | Disciplined core ranged infantry |
+| Firecart | Anti-swarm / Canopy clearer | 100 / — | 2 | Wades shallows; Fireburst clears hostile Canopy |
+| Dragon Cannon | Siege | 150 / 125 | 3 | Long-range siege; Brace channels +2 armor |
+| Sky Lantern | Transport / Heal | 100 / 100 | 2 | Flying transport (4); Lantern Mend heals allies |
+| Jade Ox | Heavy walker | 200 / 75 | 4 | Massive frontline walker |
+| Sky Kite | Air control | 125 / 75 | 2 | Air-control fighter |
+| Augur | Detection / caster | 75 / 75 | 2 | Detector; Farsight reveals, Oathmark marks and slows |
+| Dragon Junk | Capital ship | 350 / 250 | 6 | Heavy air capital ship |
+| Censor | Sniper / stealth | 125 / 75 | 2 | Censor Veil stealth; EMP Pulse jams abilities and breaks Lattice |
+
+#### Choir — 13 units
+
+| Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---:|---|
+| Forager | Worker | 50 / — | 1 | Builds, gathers and reclaims battle Remains as Biomass |
+| Wolfpack | Melee swarm | 50 / — | 1 | Pack Tactics; Terrifying Howl; can molt into a Scythe Mantis |
+| Quillback | Durable short-range | 75 / 25 | 2 | Tough bruiser; regenerates in shallow water |
+| Scythe Mantis | Wading ambusher | 100 / 75 | 2 | Scythe Whirl; Mire Cloak stealth |
+| Tide Serpent | Aquatic skirmisher | 75 / 25 | 2 | Deep-water skirmisher with strong water regeneration |
+| Skyherd | Supply / Scout | 100 / — | 0 | Flying supply and scout |
+| Spitter | Ranged core | 75 / — | 1 | Acid Spit shreds armor and deals damage over time |
+| Blastcap Beetle | Suicide AoE | 50 / 25 | 1 | Blastcap Burst area explosion |
+| Rootweaver | Control / support | 100 / 75 | 2 | Root Snare slows enemies; Regrowth heals allies |
+| Storm Owl | Anti-armor air caster | 125 / 75 | 2 | Storm Call reduces enemy attack and speed |
+| Chorister | Brood support | 100 / 50 | 2 | Brood Ward; raises Seed charge cap |
+| Hornet Cloud | Air swarm | 40 / 25 | 1 | Cheap air swarm; Hornet Swarm envenoms |
+| Mammoth | Massive tank | 250 / 150 | 5 | Stampede area damage |
+
+#### Rorgh — 11 units
+
+| Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---:|---|
+| Pilgrim | Worker | 50 / — | 1 | Builds, gathers and expands |
+| Willbearer | Melee shield-bearer | 100 / — | 2 | Warpable frontline shield-bearer |
+| Chanter | Ranged hover-platform | 125 / 50 | 2 | Chorus Ward restores shields; hover platform |
+| Weaver | Heavy walker | 250 / 100 | 4 | Massive heavy walker |
+| Visitor | Detector / Scout | 25 / 75 | 1 | Flying detector and scout |
+| Shepherd | Transport / Forward relay | 150 / 100 | 2 | Flying transport; Forward Procession enables forward Warp-In |
+| Cantor | Caster / Welcome | 100 / 75 | 2 | Welcome marks targets for Testimony; can Integrate weakened Welcomed foes |
+| Censer | Tall beam walker | 175 / 125 | 3 | Censure Beam shreds armor and deals damage over time |
+| Herald | Area-denial orb | 125 / 100 | 2 | Herald Orb slows enemies |
+| Seraph | Air superiority | 175 / 125 | 3 | Seraph Lance bursts a single target |
+| Hymn | Long-range artillery | 175 / 125 | 3 | Hover artillery; Hymn Barrage |
+
+#### Unwritten — 11 units
+
+Every non-worker Unwritten unit spawns an **Echo** duplicate and can **Transpose** or **Consolidate** it.
+
+| Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---:|---|
+| Draughtsman | Worker | 50 / — | 1 | Builds, gathers and expands |
+| Skirmisher | Ranged pair | 75 / — | 2 | Ranged fighter and Echo |
+| Eraser | Anti-armor pair | 100 / 25 | 2 | Unwrite and Erasing Mark |
+| Marginal | Scout / Harasser | 75 / 25 | 2 | Hovering scout and harasser |
+| Revisionist | Delayed-barrage artillery | 150 / 125 | 3 | Long-range artillery pair |
+| Skyfold | Transport | 100 / 100 | 2 | Flying transport (4) |
+| Surveyor | Flying detector | 50 / 75 | 1 | Detector; generates Insight |
+| Redactor | Caster / Actualize | 125 / 100 | 2 | Actualize spends Insight to pin and reveal an enemy |
+| Draft Golem | Heavy pair | 250 / 150 | 4 | Rewrite Slam area damage |
+| Palewing | Air fighter pair | 150 / 100 | 2 | Rewrite Bolt |
+| Treatise | Capital ship | 350 / 250 | 6 | Air capital ship; Redline Barrage debuffs armor and speed |
+
+### Buildings
+
+All structures are worker-built. Headquarters train workers, accept resources and can be rebuilt to expand; each Hearthtap must be placed on a Hearthwell to produce Lumen. Add-ons attach to the first production building, speed training there by 25% where noted, and unlock tier-2 upgrades.
+
+| Faction | Headquarters | Supply | Lumen extractor | Production | Tech & support | Add-ons |
+|---|---|---|---|---|---|---|
+| **Earthans** | Chancery | Supply Depot | Lantern Kiln | Drill Hall, Sky Dock, Censorate | Standards Hall, Signal Bastion | Conscription Post, Drill Yard |
+| **Choir** | Hearthroot | Seedpod | Sunwell Bloom | Brood Grove, Cloud Roost, Elder Glade | Hearttree, Spore Spire | Molt Chamber |
+| **Rorgh** | Reliquary | Relay | Chorus Lens | Chorus Hall, Procession Gate, Radiance Spire | Sanctum, Nexus Beacon | Chorus Amplifier |
+| **Unwritten** | Scriptorium | Folio Cache | Margin Siphon | Drafting Hall, Cathedral, Palimpsest Hall | Observatory, Margin Spire | Revision Desk |
+
+### Technology & abilities
+
+| Faction | Upgrades | Signature research | Active abilities |
+|---|---|---|---|
+| **Earthans** | 9 | Banner Doctrine, Court Mandate, Grand Quartermaster, Censorate Doctrine | Brace, Lantern Mend, Rallying Cry, Farsight, Oathmark, Fireburst, Censor Veil, EMP Pulse |
+| **Choir** | 8 | Pack Instincts, Brood Pulse, Deep Roots | Scythe Whirl, Terrifying Howl, Mire Cloak, Acid Spit, Blastcap Burst, Root Snare, Regrowth, Storm Call, Brood Ward, Hornet Swarm, Stampede |
+| **Rorgh** | 9 | Lattice Communion, Open Welcome, Processional Industry, Radiance Doctrine | Chorus Ward, Welcome, Censure Beam, Herald Orb, Seraph Lance, Hymn Barrage, Forward Procession |
+| **Unwritten** | 9 | Insight Architecture, Deep Script, Frame Anchors, Editorial Cycle | Unwrite, Erasing Mark, Actualize, Rewrite Slam, Rewrite Bolt, Redline Barrage |
+
+Every race also has attack, armor and vision upgrades, plus add-on-gated tier-2 attack and armor upgrades.
+
+### Maps
+
+| Map | Players | Character |
+|---|---|---|
+| Hearthline Crossing | 1v1 | S-curved river, 4 bases per player, 2 watchtowers and 2 destructible rocks |
+| Twin Rivers | 1v1 | Twin diverging channels and 2 watchtowers |
+| Drowned Terrace | 1v1 | Deep bay, shallow shelf and crescent-island expansion |
+| Highland Canal | 1v1 | Multi-tier canal and reservoirs, with watchtowers and destructible rocks |
+| Glass Flats | 1v1 | Mirrored crescent pools and a diagonal causeway |
+| Ember Basin | 1v1 | Caldera rim, crater pools and ridge spines |
+| Fourfold Verge | 4 | Central lake with a four-way bridge hub; 3 bases per player, 4 watchtowers, 4 destructibles |
+| Ninefold Basin | up to 9 | Radial terraces around a central Monument island |
+
+All maps feature multi-tier elevation, ramps and high-ground sightlines. The campaign adds 31 unique mission maps.
+
 ## Get started
 
 All you need is the **.NET 8 SDK** (or newer compatible SDK) and **Godot 4.7.2 .NET/mono**. From the project root:
@@ -49,7 +169,7 @@ All you need is the **.NET 8 SDK** (or newer compatible SDK) and **Godot 4.7.2 .
 ```bash
 ./run.sh                          # build and open the main menu
 ./run.sh --quickstart             # jump straight into 1v1 Earthans vs Choir
-./run.sh --ai-vs-ai --speed=2     # watch two AIs battle
+./run.sh --ai-vs-ai --speed=2     # watch 2-9 AIs battle
 ./run.sh --campaign=earthans.01   # start the Earthans campaign
 ./run.sh --replays                # browse saved replays
 ./run.sh --codex                  # open Help & Codex
