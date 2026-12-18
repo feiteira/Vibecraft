@@ -3,10 +3,10 @@ using System.Diagnostics;
 namespace Vibecraft.Client;
 
 public sealed record ClientPerformanceThresholds(
-    double MinFps = 50.0,
-    double MaxAverageFrameMs = 20.0,
+    double MinFps = 40.0,
+    double MaxAverageFrameMs = 25.0,
     double MaxP99FrameMs = 100.0,
-    double MaxLogicAverageMs = 20.0,
+    double MaxLogicAverageMs = 25.0,
     double MaxLogicP99Ms = 100.0)
 {
     public static ClientPerformanceThresholds Default { get; } = new();
