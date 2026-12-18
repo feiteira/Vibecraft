@@ -101,6 +101,87 @@ public sealed class ReplayRecorder : IReplayRecorder
             Match.MatchOutcome.Draw => "draw",
             _ => "timeout"
         };
+        return BuildDocument(simulation, outcome);
+    }
+
+    /// <summary>
+    /// Captures the command log and state hashes up to the current tick without
+    /// finishing the recording. Used as the replay prefix embedded in save games.
+    /// </summary>
+    public ReplayDocument Snapshot(Match.MatchSimulation simulation)
+    {
+        ArgumentNullException.ThrowIfNull(simulation);
+        RecordSnapshot(simulation, simulation.Tick);
+        var outcome = simulation.Outcome switch
+        {
+            Match.MatchOutcome.Winner => "winner",
+            Match.MatchOutcome.Draw => "draw",
+            _ => "ongoing"
+        };
+        return BuildDocument(simulation, outcome);
+    }
+
+    /// <summary>
+    /// Reattaches a recorder to a simulation restored at the saved tick. Existing
+    /// commands/checkpoints/observations are kept so the final replay covers the
+    /// entire match across saves, and commands recorded at the saved tick before
+    /// the snapshot are requeued without duplicating them in the log.
+    /// </summary>
+    public static ReplayRecorder Resume(
+        ReplayDocument prefix,
+        Match.MatchSimulation simulation,
+        ReplayRecorderOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(prefix);
+        ArgumentNullException.ThrowIfNull(simulation);
+        prefix.Validate();
+        if (prefix.Metadata.FinalTick != simulation.Tick)
+        {
+            throw new FormatException(
+                $"Replay prefix ends at tick {prefix.Metadata.FinalTick} but simulation is at tick {simulation.Tick}.");
+        }
+
+        var hash = simulation.DeterminismHash();
+        if (!string.Equals(hash, prefix.Metadata.FinalHash, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new FormatException(
+                $"Replay prefix hash {prefix.Metadata.FinalHash} does not match simulation hash {hash}.");
+        }
+
+        var setups = prefix.Players
+            .OrderBy(player => player.PlayerId)
+            .Select(player => player.ToPlayerSetup())
+            .ToArray();
+        var recorder = new ReplayRecorder(prefix.Metadata, setups, options);
+        recorder._commands.AddRange(prefix.Commands);
+        recorder._nextSequence = prefix.Commands.Length == 0
+            ? 0
+            : prefix.Commands.Max(entry => entry.Sequence) + 1;
+        recorder._lastCommandTick = prefix.Commands.Length == 0
+            ? -1
+            : prefix.Commands[^1].Tick;
+        recorder._checkpoints.AddRange(prefix.Checkpoints.OrderBy(checkpoint => checkpoint.Tick));
+        foreach (var observation in prefix.Observations)
+        {
+            recorder._observations.Add(observation);
+            recorder._observationTicks.Add(observation.Tick);
+        }
+
+        recorder._attachedSimulation = simulation;
+        simulation.AttachReplayRecorder(recorder);
+        if (simulation.Outcome == Match.MatchOutcome.Ongoing)
+        {
+            foreach (var entry in prefix.Commands.Where(entry => entry.Tick == simulation.Tick))
+            {
+                simulation.EnqueueRestoredCommand(ReplayCommandCodec.Decode(entry.Command));
+            }
+        }
+
+        return recorder;
+    }
+
+    private ReplayDocument BuildDocument(Match.MatchSimulation simulation, string outcome)
+    {
         var scenarioId = string.IsNullOrWhiteSpace(_metadata.ScenarioId)
             ? simulation.Scenario.Id
             : _metadata.ScenarioId;

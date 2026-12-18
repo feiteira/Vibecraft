@@ -4,7 +4,7 @@
 
 ![Vibecraft 3D skirmish battlefield](docs/images/vibecraft-3d.png)
 
-> **Status:** Early playable POC for local PvE — campaign, skirmish, AI matches and replays. No accounts, networking or hosted servers.
+> **Status:** Early playable POC for local PvE — campaign, skirmish, mid-match saves, AI matches and replays. No accounts, networking or hosted servers.
 
 ## Welcome to the Hearthline
 
@@ -22,6 +22,7 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 - **Race-defining warfare.** 46 units, 32 buildings, 35 upgrades and 32 active abilities across four races, with two resources (Loam and Lumen), add-ons, tech trees, capital ships and distinct racial mechanics.
 - **Eight battlefields.** Six competitive 1v1 maps plus the four-player Fourfold Verge and the nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks.
 - **Replays & spectator mode.** Every match is recorded deterministically so you can rewatch with timeline seeking, speed controls and fog-of-war perspectives.
+- **Save & restore.** F5 quick-saves and F9 quick-loads an in-progress battle; the HUD and main-menu **LOAD GAME** browser manage save files (leaving a battle auto-saves). Campaign objectives, AI opponents and the exact deterministic match state resume at the saved tick.
 - **Help & Codex.** Interactive tech trees, guided build paths, browsable units and buildings with live rotating 3D models, lore, and a full field manual.
 - **Comfort and polish.** Remappable hotkeys with two slots per action, UI scaling from 75% to 150%, a high-contrast palette, rich tooltips and an in-game command log. All models, portraits, icons, music and sound are original project assets.
 
@@ -172,6 +173,7 @@ All you need is the **.NET 8 SDK** (or newer compatible SDK) and **Godot 4.7.2 .
 ./run.sh --ai-vs-ai --speed=2     # watch 2-9 AIs battle
 ./run.sh --campaign=earthans.01   # start the Earthans campaign
 ./run.sh --replays                # browse saved replays
+./run.sh --saves                  # load a saved game
 ./run.sh --codex                  # open Help & Codex
 ```
 
@@ -187,7 +189,7 @@ The launch scripts auto-detect `dotnet` and Godot; set `DOTNET_ROOT`/`DOTNET_BIN
 | Stop / Hold / Patrol | `S` / `H` / `P`, then left-click for patrol |
 | Control groups | `Ctrl+1`–`0` assign, `1`–`0` recall, Shift add, Alt steal |
 | Camera | Arrow keys pan, mouse wheel zooms, `Q`/`E` rotate, minimap click/drag |
-| Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `M` menu |
+| Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `F5` quick save, `F9` quick load, `M` menu |
 | Interface | `F8` command log, `F10` hotkey drawer, `F3` performance overlay, `Esc` cancel |
 
 Every hotkey can be rebound in **Settings & Hotkeys**.

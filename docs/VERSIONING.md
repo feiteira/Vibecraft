@@ -4,6 +4,7 @@
 
 - Release tags use `vMAJOR.MINOR.PATCH` (continuous tagged builds; no single big-launch dependency).
 - Build metadata display version lives in `ReplayFormat.GameVersion` / packaging scripts; the replay **format** carries its own `formatVersion` so old replays remain readable when the gameplay version changes.
+- Save games use their own `SaveFormat.Version` (`vibecraft-save` v1) in `.vcsave` files and embed a replay prefix; bump it for incompatible save-schema changes and document migration alongside replay-format notes.
 - Pre-release builds use `0.x.y-dev-<run>` as produced by `.github/workflows/ci.yml`; tagged builds use the tag without the leading `v`.
 
 ## Balance and content cadence
@@ -20,3 +21,4 @@
 3. **Changelog entries** go under `## Unreleased` in `CHANGELOG.md` (grouped: Campaign, Race mechanics, Maps/movement, Audio/client, Docs/fixes). When tagging a release, rename to the version and add the date.
 4. **Balance patches** should be small, data-first changes with a note of affected missions/matchups and the new campaign playtest aggregate/ticks and pairing/soak outcomes. No hidden information or resource cheats are used for difficulty tiers.
 5. **Replay compatibility:** never rewrite existing `.vcreplay` semantics; bump `ReplayFormat.Version` with a migration note if the command/observation schema changes.
+6. **Save compatibility:** mid-match saves (`user://saves/*.vcsave`) embed `.vcreplay` prefixes; bump `SaveFormat.Version` for incompatible save-document changes.

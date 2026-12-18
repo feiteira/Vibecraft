@@ -9,6 +9,7 @@ public partial class MainMenuView : Control
     private Func<string, Texture2D?> _textureLookup = _ => null;
     private Action? _onCampaign;
     private Action? _onSkirmish;
+    private Action? _onLoadGame;
     private Action? _onReplays;
     private Action? _onTutorial;
     private Action? _onSettings;
@@ -38,6 +39,7 @@ public partial class MainMenuView : Control
         Func<string, Texture2D?> textureLookup,
         Action onCampaign,
         Action onSkirmish,
+        Action onLoadGame,
         Action onReplays,
         Action onTutorial,
         Action onSettings,
@@ -49,6 +51,7 @@ public partial class MainMenuView : Control
         _textureLookup = textureLookup;
         _onCampaign = onCampaign;
         _onSkirmish = onSkirmish;
+        _onLoadGame = onLoadGame;
         _onReplays = onReplays;
         _onTutorial = onTutorial;
         _onSettings = onSettings;
@@ -186,21 +189,25 @@ public partial class MainMenuView : Control
         AddChild(HearthlineUi.Rect(new Color(_palette.Gold, 0.65f), 56, 214, 330, 1.5f));
 
         // Navigation rail.
-        AddNavButton("CAMPAIGN", 232, 330, () => _onCampaign?.Invoke(), primary: true);
+        AddNavButton("CAMPAIGN", 228, 330, () => _onCampaign?.Invoke(), primary: true);
         _campaignSubLabel = HearthlineUi.Label(_palette, _fonts, "Hearthline story arc", 11, _palette.Muted);
-        _campaignSubLabel.Position = new Vector2(70, 279);
+        _campaignSubLabel.Position = new Vector2(70, 274);
         AddChild(_campaignSubLabel);
-        AddNavButton("SKIRMISH", 302, 330, () => _onSkirmish?.Invoke());
+        AddNavButton("SKIRMISH", 296, 330, () => _onSkirmish?.Invoke());
         var skirmishSub = HearthlineUi.Label(_palette, _fonts, "1v1 · 1vN · FFA up to 9 slots · AI vs AI · Experiment", 11, _palette.Muted);
-        skirmishSub.Position = new Vector2(70, 349);
+        skirmishSub.Position = new Vector2(70, 342);
         AddChild(skirmishSub);
-        AddNavButton("REPLAYS", 370, 330, () => _onReplays?.Invoke());
-        AddNavButton("HELP & CODEX", 420, 330, () => _onTutorial?.Invoke());
+        AddNavButton("LOAD GAME", 364, 330, () => _onLoadGame?.Invoke());
+        var loadSub = HearthlineUi.Label(_palette, _fonts, "Resume a saved skirmish or campaign battle", 11, _palette.Muted);
+        loadSub.Position = new Vector2(70, 410);
+        AddChild(loadSub);
+        AddNavButton("REPLAYS", 430, 330, () => _onReplays?.Invoke());
+        AddNavButton("HELP & CODEX", 480, 330, () => _onTutorial?.Invoke());
         var codexSub = HearthlineUi.Label(_palette, _fonts, "Guided tech trees · 3D units · Buildings · Upgrades · Lore", 11, _palette.Muted);
-        codexSub.Position = new Vector2(70, 467);
+        codexSub.Position = new Vector2(70, 526);
         AddChild(codexSub);
-        AddNavButton("SETTINGS & HOTKEYS", 488, 330, () => _onSettings?.Invoke());
-        AddNavButton("QUIT", 544, 220, () => _onQuit?.Invoke(), danger: true);
+        AddNavButton("SETTINGS & HOTKEYS", 542, 330, () => _onSettings?.Invoke());
+        AddNavButton("QUIT", 594, 220, () => _onQuit?.Invoke(), danger: true);
 
         // Faction preview strip.
         var stripTitle = HearthlineUi.Label(_palette, _fonts, "PREVIEW FACTION VISTA", 11, _palette.Gold, mono: true);

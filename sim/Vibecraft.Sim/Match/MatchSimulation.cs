@@ -302,6 +302,18 @@ public sealed partial class MatchSimulation : ICommandSink
         _commands.Enqueue(command);
     }
 
+    /// <summary>
+    /// Requeues a command captured in a save snapshot that was recorded at the
+    /// current tick but not yet applied when the snapshot was taken. The command
+    /// is already present in the resumed recorder log, so it must not be recorded
+    /// a second time.
+    /// </summary>
+    internal void EnqueueRestoredCommand(PlayerCommand command)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        _commands.Enqueue(command);
+    }
+
     /// <summary>Attaches (or detaches) a deterministic replay recorder to this match.</summary>
     public void AttachReplayRecorder(Replays.IReplayRecorder? recorder)
     {

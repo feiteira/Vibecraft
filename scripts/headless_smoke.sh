@@ -50,6 +50,10 @@ run_godot_case() {
 }
 
 run_godot_case quickstart "Vibecraft demo:" --quickstart --advance=100
+run_godot_case save_selftest "Vibecraft save selftest: ok" --quickstart --advance=20 --verify-saves
+run_godot_case save_create "Vibecraft save: ok" --quickstart --advance=40 --save="$TMP_DIR/smoke.vcsave"
+run_godot_case save_load "Vibecraft load: ok" "--load=$TMP_DIR/smoke.vcsave" --advance=20
+run_godot_case saves_browser "Vibecraft saves:" --saves
 run_godot_case tutorial "Vibecraft tutorial: ok" --tutorial
 run_godot_case codex_selftest "Vibecraft codex selftest: ok" --verify-codex
 run_godot_case codex_units "Vibecraft codex: ok tab=Units race=choir entry=choir.wolfpack" --codex=choir/units/choir.wolfpack

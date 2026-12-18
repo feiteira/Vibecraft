@@ -107,6 +107,7 @@ Rules:
 |---|---|
 | Open menu | Escape |
 | Open chat | Enter |
+| Quick save / quick load (battle) | F5 / F9 (fixed shortcuts; F5 also writes `user://saves/quicksave.vcsave`) |
 | Score screen (hold) | Ctrl+Shift+Tab (reserved for later; not bound in POC) |
 
 ## Profile storage and editing

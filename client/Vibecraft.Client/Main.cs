@@ -10,6 +10,7 @@ using Vibecraft.Sim.Input;
 using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Movement;
 using Vibecraft.Sim.Replays;
+using Vibecraft.Sim.Saves;
 using Vibecraft.Sim.Terrain;
 using Vibecraft.Client.UI;
 
@@ -43,7 +44,7 @@ public partial class Main : Node2D
             "Left-click a unit or drag a box to select; Shift adds/toggles, Ctrl+LMB selects all of that type, double-click selects all same-type units.",
             "Right-click to move, gather, attack, or set a rally point on a selected building. A + left-click attack-moves. H holds, P patrols, S stops.",
             "Control groups: 1-0 recall (double-tap centers camera), Ctrl+1-0 create, Shift add, Alt steal, Ctrl+Shift remove. Camera bookmarks use Ctrl+Shift+F1-F8 / Shift+F1-F8.",
-            "Q/E rotate the 3D camera, arrows or middle/Ctrl-drag pan, wheel zooms, Space pauses, [ ] sets speed, Tab toggles AI control, R restarts, M returns to setup."
+            "Q/E rotate the 3D camera, arrows or middle/Ctrl-drag pan, wheel zooms, Space pauses, [ ] sets speed, Tab toggles AI control, F5 quick saves, F9 quick loads, R restarts, M returns to setup."
         }, new[]
         {
             new TutorialImageData("earthans.banner_guard", "Banner Guard · selection"),
@@ -200,6 +201,13 @@ public partial class Main : Node2D
     private IReadOnlyList<ReplayEvent> _replayEvents = Array.Empty<ReplayEvent>();
     private ReplayRecorder? _activeRecorder;
     private bool _activeReplaySaved;
+    private string _savesDirectory = string.Empty;
+    private readonly List<SaveBrowserEntry> _saveEntries = new();
+    private int _selectedSaveIndex;
+    private int _savePage;
+    private string _saveError = string.Empty;
+    private SaveBrowserView? _saveBrowserView;
+    private const int SavePageSize = 8;
     private bool _replayPaused;
     private int _replaySpeed = 1;
     private double _replayAccumulator;
@@ -313,13 +321,15 @@ public partial class Main : Node2D
         _campaignProgressPath = ProjectSettings.GlobalizePath("user://campaign_progress.json");
         _replaysDirectory = ProjectSettings.GlobalizePath("user://replays");
         _showcaseReplaysDirectory = Path.Combine(dataRoot, "replays");
+        _savesDirectory = ProjectSettings.GlobalizePath("user://saves");
         try
         {
             Directory.CreateDirectory(_replaysDirectory);
+            Directory.CreateDirectory(_savesDirectory);
         }
         catch
         {
-            // Directory creation is retried when opening the replay browser.
+            // Directory creation is retried when opening the replay/save browsers.
         }
 
         try
@@ -383,6 +393,10 @@ public partial class Main : Node2D
         string? replayArgument = null;
         string? replayPerspectiveArgument = null;
         var replayBrowserStart = false;
+        string? saveArgument = null;
+        string? loadArgument = null;
+        var saveBrowserStart = false;
+        var verifySaves = false;
         foreach (var argument in arguments)
         {
             if (argument is "--autoplay" or "--quickstart")
@@ -538,6 +552,27 @@ public partial class Main : Node2D
                 directStart = true;
                 explicitSetup = true;
             }
+            else if (argument.StartsWith("--save=", StringComparison.Ordinal))
+            {
+                saveArgument = argument["--save=".Length..];
+            }
+            else if (argument.StartsWith("--load=", StringComparison.Ordinal))
+            {
+                loadArgument = argument["--load=".Length..];
+                directStart = true;
+                explicitSetup = true;
+            }
+            else if (argument == "--saves")
+            {
+                saveBrowserStart = true;
+                directStart = true;
+                explicitSetup = true;
+            }
+            else if (argument == "--verify-saves")
+            {
+                verifySaves = true;
+                directStart = true;
+            }
             else if (argument == "--verify-input")
             {
                 verifyInput = true;
@@ -674,6 +709,67 @@ public partial class Main : Node2D
             return;
         }
 
+        if (loadArgument is not null)
+        {
+            var savePath = ResolveSaveArgument(loadArgument);
+            var loadError = string.Empty;
+            if (savePath is not null && TryLoadSaveGame(savePath, out loadError))
+            {
+                var savedTick = _match?.Tick ?? 0;
+                for (var i = 0; i < advanceTicks && !IsBattleDecided(); i++)
+                {
+                    AdvanceOneTick();
+                }
+
+                if (verifySaves)
+                {
+                    RunSaveSelfTest();
+                }
+
+                if (!string.IsNullOrWhiteSpace(saveArgument) && _match is not null)
+                {
+                    if (SaveGameToPath(saveArgument, out var savedDoc, out var saveError))
+                    {
+                        GD.Print(
+                            $"Vibecraft save: ok path={Path.GetFullPath(saveArgument)} title=\"{savedDoc!.Metadata.Title}\" " +
+                            $"tick={savedDoc.Metadata.Tick} hash={savedDoc.Metadata.DeterminismHash} " +
+                            $"commands={savedDoc.Replay.Commands.Length} checkpoints={savedDoc.Replay.Checkpoints.Length} " +
+                            $"observations={savedDoc.Replay.Observations.Length}");
+                    }
+                    else
+                    {
+                        GD.Print($"Vibecraft save: error - {saveError}");
+                    }
+                }
+
+                if (_match is not null)
+                {
+                    GD.Print(
+                        $"Vibecraft load: ok savedTick={savedTick} tick={_match.Tick} " +
+                        $"hash={_match.DeterminismHash()} mode={(string.IsNullOrWhiteSpace(_activeCampaignMission?.Id) ? "skirmish" : "campaign")} " +
+                        $"campaign={_activeCampaignMission?.Id ?? "none"} players={_match.Players.Count} units={_match.Units.Count} " +
+                        $"commands={_activeRecorder?.CommandCount ?? 0}");
+                }
+
+                return;
+            }
+
+            GD.Print("Vibecraft load: error - " + (savePath is null
+                ? $"Save file not found: {loadArgument}"
+                : loadError));
+            return;
+        }
+
+        if (saveBrowserStart)
+        {
+            _overlayReturnToTitle = true;
+            OpenSaveBrowser();
+            GD.Print(_saveError.Length > 0
+                ? "Vibecraft saves: error - " + _saveError
+                : $"Vibecraft saves: {_saveEntries.Count} saved game(s) ready");
+            return;
+        }
+
         if (replayArgument is not null || replayBrowserStart)
         {
             if (replayArgument is not null)
@@ -787,6 +883,27 @@ public partial class Main : Node2D
                     RunUiSelfTest();
                 }
 
+                if (verifySaves)
+                {
+                    RunSaveSelfTest();
+                }
+
+                if (!string.IsNullOrWhiteSpace(saveArgument) && _match is not null)
+                {
+                    if (SaveGameToPath(saveArgument, out var savedDoc, out var saveError))
+                    {
+                        GD.Print(
+                            $"Vibecraft save: ok path={Path.GetFullPath(saveArgument)} title=\"{savedDoc!.Metadata.Title}\" " +
+                            $"tick={savedDoc.Metadata.Tick} hash={savedDoc.Metadata.DeterminismHash} " +
+                            $"commands={savedDoc.Replay.Commands.Length} checkpoints={savedDoc.Replay.Checkpoints.Length} " +
+                            $"observations={savedDoc.Replay.Observations.Length}");
+                    }
+                    else
+                    {
+                        GD.Print($"Vibecraft save: error - {saveError}");
+                    }
+                }
+
                 _lastObservation = _match?.Observe(0);
                 BuildHudButtons();
                 GetWindow().Title = _match?.IsSandbox == true
@@ -821,7 +938,7 @@ public partial class Main : Node2D
             return;
         }
 
-        if (_screen is ScreenMode.Replays or ScreenMode.Settings or ScreenMode.Codex)
+        if (_screen is ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex)
         {
             return;
         }
@@ -1000,6 +1117,48 @@ public partial class Main : Node2D
                     _selectedReplayIndex = 0;
                     _replayError = string.Empty;
                     BuildReplayButtons();
+                }
+
+                GetViewport().SetInputAsHandled();
+            }
+
+            return;
+        }
+
+        if (_screen == ScreenMode.Saves)
+        {
+            if (@event is InputEventMouseButton saveMouse &&
+                saveMouse.Pressed &&
+                saveMouse.ButtonIndex == MouseButton.Left)
+            {
+                ClickButton(saveMouse.Position);
+                GetViewport().SetInputAsHandled();
+            }
+            else if (@event is InputEventKey saveKey && saveKey.Pressed && !saveKey.Echo)
+            {
+                if (saveKey.Keycode == Key.Escape)
+                {
+                    ReturnToSkirmishMenu();
+                }
+                else if (saveKey.Keycode is Key.Enter or Key.KpEnter)
+                {
+                    LoadSelectedSaveGame();
+                }
+                else if (saveKey.Keycode == Key.R)
+                {
+                    RefreshSaveEntries();
+                    _savePage = 0;
+                    _selectedSaveIndex = 0;
+                    _saveError = string.Empty;
+                    BuildSaveButtons();
+                }
+                else if (saveKey.Keycode is Key.Up or Key.Left)
+                {
+                    MoveSaveSelection(-1);
+                }
+                else if (saveKey.Keycode is Key.Down or Key.Right)
+                {
+                    MoveSaveSelection(1);
                 }
 
                 GetViewport().SetInputAsHandled();
@@ -1222,7 +1381,7 @@ public partial class Main : Node2D
 
     public override void _Draw()
     {
-        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Replays or ScreenMode.Settings or ScreenMode.Codex)
+        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex)
         {
             return;
         }
@@ -1649,53 +1808,9 @@ public partial class Main : Node2D
             _settings,
             sandbox);
 
-        _bots.Clear();
-        _beliefs.Clear();
-        _aiPlayerIds.Clear();
-        var aiOnly = setup.Participants.Count > 1 &&
-                     setup.Participants.All(participant => !participant.IsHuman);
-        var wasAiOnly = _aiOnlyMatch;
-        _aiOnlyMatch = aiOnly;
-        if (aiOnly && !wasAiOnly)
-        {
-            _autoPlayBeforeAiOnly = _autoPlayPlayer0;
-            _autoPlayPlayer0 = true;
-        }
-        else if (!aiOnly && wasAiOnly)
-        {
-            _autoPlayPlayer0 = _autoPlayBeforeAiOnly;
-        }
-
-        var primary = setup.Participants.FirstOrDefault(participant => participant.IsHuman) ??
-                      setup.Participants.OrderBy(participant => participant.PlayerId).First();
-        _humanRaceId = primary.RaceId;
+        var primary = InitializeMatchControllers(setup);
+        var aiOnly = _aiOnlyMatch;
         var humanStart = setup.Scenario.GetStart(primary.StartSlot).Center;
-        var firstHostile = setup.Participants
-            .Where(participant => participant.TeamId != primary.TeamId)
-            .OrderBy(participant => participant.PlayerId)
-            .FirstOrDefault();
-
-        foreach (var participant in setup.Participants.Where(participant =>
-                     !participant.IsHuman && participant.PlayerId != primary.PlayerId))
-        {
-            _aiPlayerIds.Add(participant.PlayerId);
-            _bots[participant.PlayerId] = new EconomyBot(
-                _library.Catalog,
-                setup.Scenario.Grid,
-                humanStart,
-                participant.Difficulty ?? _currentBotDifficulty);
-            _beliefs[participant.PlayerId] = new BeliefState();
-        }
-
-        _aiPlayerIds.Sort();
-        _humanBot = new EconomyBot(
-            _library.Catalog,
-            setup.Scenario.Grid,
-            firstHostile is null
-                ? humanStart
-                : setup.Scenario.GetStart(firstHostile.StartSlot).Center,
-            primary.Difficulty ?? _currentBotDifficulty);
-        _humanBelief = new BeliefState();
 
         _accumulator = 0;
         _paused = false;
@@ -1783,6 +1898,63 @@ public partial class Main : Node2D
         QueueRedraw();
     }
 
+    private SkirmishParticipant InitializeMatchControllers(MatchSetupConfig setup)
+    {
+        if (_library is null)
+        {
+            throw new InvalidOperationException("Match library is not loaded.");
+        }
+
+        _bots.Clear();
+        _beliefs.Clear();
+        _aiPlayerIds.Clear();
+        var aiOnly = setup.Participants.Count > 1 &&
+                     setup.Participants.All(participant => !participant.IsHuman);
+        var wasAiOnly = _aiOnlyMatch;
+        _aiOnlyMatch = aiOnly;
+        if (aiOnly && !wasAiOnly)
+        {
+            _autoPlayBeforeAiOnly = _autoPlayPlayer0;
+            _autoPlayPlayer0 = true;
+        }
+        else if (!aiOnly && wasAiOnly)
+        {
+            _autoPlayPlayer0 = _autoPlayBeforeAiOnly;
+        }
+
+        var primary = setup.Participants.FirstOrDefault(participant => participant.IsHuman) ??
+                      setup.Participants.OrderBy(participant => participant.PlayerId).First();
+        _humanRaceId = primary.RaceId;
+        var humanStart = setup.Scenario.GetStart(primary.StartSlot).Center;
+        var firstHostile = setup.Participants
+            .Where(participant => participant.TeamId != primary.TeamId)
+            .OrderBy(participant => participant.PlayerId)
+            .FirstOrDefault();
+
+        foreach (var participant in setup.Participants.Where(participant =>
+                     !participant.IsHuman && participant.PlayerId != primary.PlayerId))
+        {
+            _aiPlayerIds.Add(participant.PlayerId);
+            _bots[participant.PlayerId] = new EconomyBot(
+                _library.Catalog,
+                setup.Scenario.Grid,
+                humanStart,
+                participant.Difficulty ?? _currentBotDifficulty);
+            _beliefs[participant.PlayerId] = new BeliefState();
+        }
+
+        _aiPlayerIds.Sort();
+        _humanBot = new EconomyBot(
+            _library.Catalog,
+            setup.Scenario.Grid,
+            firstHostile is null
+                ? humanStart
+                : setup.Scenario.GetStart(firstHostile.StartSlot).Center,
+            primary.Difficulty ?? _currentBotDifficulty);
+        _humanBelief = new BeliefState();
+        return primary;
+    }
+
     private void AdvanceOneTick()
     {
         if (_match is null)
@@ -1802,7 +1974,6 @@ public partial class Main : Node2D
         }
 
         _match.Step();
-        _campaignState?.Update();
         if (_campaignState?.CurrentDialogue is { } dialogue)
         {
             var dialogueKey = $"{dialogue.Speaker}|{dialogue.Text}|{_campaignState.DialogueStartedTick}";
@@ -1901,7 +2072,7 @@ public partial class Main : Node2D
     {
         _activeRecorder = null;
         _activeReplaySaved = false;
-        if (_library is null || _match is null || _replaysDirectory.Length == 0)
+        if (_library is null || _match is null)
         {
             return;
         }
@@ -2050,6 +2221,658 @@ public partial class Main : Node2D
         return new string(chars).Trim('-');
     }
 
+    private static BotDifficulty? ParseSaveDifficulty(string? difficulty)
+    {
+        if (string.IsNullOrWhiteSpace(difficulty))
+        {
+            return null;
+        }
+
+        return Enum.TryParse<BotDifficulty>(difficulty, ignoreCase: true, out var parsed)
+            ? parsed
+            : BotDifficulty.Normal;
+    }
+
+    private SaveParticipant[] BuildSaveParticipants()
+    {
+        if (_currentSetup is null)
+        {
+            return Array.Empty<SaveParticipant>();
+        }
+
+        return _currentSetup.Participants
+            .OrderBy(participant => participant.PlayerId)
+            .Select(participant => new SaveParticipant(
+                participant.PlayerId,
+                participant.RaceId,
+                participant.StartSlot,
+                participant.TeamId,
+                participant.IsHuman,
+                participant.IsHuman
+                    ? null
+                    : (participant.Difficulty ?? _currentBotDifficulty).ToString(),
+                participant.StartingUnits?.ToArray(),
+                participant.StartingLoam,
+                participant.StartingLumen))
+            .ToArray();
+    }
+
+    private bool SaveGameToPath(string path, out SaveGameDocument? document, out string error)
+    {
+        document = null;
+        error = string.Empty;
+        if (_match is null || _currentSetup is null)
+        {
+            error = "No active match to save.";
+            return false;
+        }
+
+        if (_activeRecorder is null)
+        {
+            error = "Match recorder is not available.";
+            return false;
+        }
+
+        try
+        {
+            var participants = BuildSaveParticipants();
+            var humanPlayerId = _currentSetup.Participants
+                .Where(participant => participant.IsHuman)
+                .Select(participant => (int?)participant.PlayerId)
+                .FirstOrDefault();
+            var saved = SaveGameService.Capture(
+                _activeRecorder,
+                _match,
+                participants,
+                humanPlayerId);
+            SaveGameFile.Save(path, saved);
+            document = saved;
+            return true;
+        }
+        catch (Exception exception) when (
+            exception is FormatException or ArgumentException or InvalidOperationException or IOException)
+        {
+            error = exception.Message;
+            return false;
+        }
+    }
+
+    private void QuickSave()
+    {
+        if (_match is null || _replayPlayer is not null || _currentSetup is null)
+        {
+            ShowErrorStatus("No active match to save.", 2.0);
+            return;
+        }
+
+        var path = Path.Combine(_savesDirectory, "quicksave" + SaveFormat.FileExtension);
+        if (!SaveGameToPath(path, out var document, out var error))
+        {
+            ShowErrorStatus($"Save failed: {error}", 3.0);
+            return;
+        }
+
+        _audio?.PlaySfx("confirm");
+        var time = TimeSpan.FromSeconds(_match.Tick / (float)Math.Max(1, _match.Catalog.TickRate));
+        ShowStatus($"Game saved: {Path.GetFileName(path)} ({time:mm\\:ss}, tick {document!.Metadata.Tick}).", 3.0);
+    }
+
+    private void TryAutoSaveActiveMatch()
+    {
+        if (_savesDirectory.Length == 0 ||
+            _match is null ||
+            _currentSetup is null ||
+            _replayPlayer is not null ||
+            _match.Outcome != MatchOutcome.Ongoing ||
+            _campaignState?.IsDecided == true)
+        {
+            return;
+        }
+
+        var path = Path.Combine(_savesDirectory, "autosave" + SaveFormat.FileExtension);
+        SaveGameToPath(path, out _, out _);
+    }
+
+    private void QuickLoad()
+    {
+        RefreshSaveEntries();
+        var entry = _saveEntries.FirstOrDefault(candidate =>
+                        candidate.Document is not null &&
+                        string.Equals(Path.GetFileName(candidate.Path), "quicksave" + SaveFormat.FileExtension, StringComparison.OrdinalIgnoreCase)) ??
+                    _saveEntries.FirstOrDefault(candidate => candidate.Document is not null);
+        if (entry is null)
+        {
+            ShowErrorStatus("No saved game found.", 2.5);
+            return;
+        }
+
+        if (!TryLoadSaveGame(entry.Path, out var error))
+        {
+            ShowErrorStatus($"Load failed: {error}", 3.0);
+        }
+    }
+
+    private static BotDifficulty ResolveSavedDefaultDifficulty(
+        SaveGameDocument document,
+        IReadOnlyList<SkirmishParticipant> participants)
+    {
+        if (Enum.TryParse<BotDifficulty>(document.Metadata.Difficulty, ignoreCase: true, out var parsed))
+        {
+            return parsed;
+        }
+
+        return participants
+            .Where(participant => !participant.IsHuman)
+            .Select(participant => participant.Difficulty ?? BotDifficulty.Normal)
+            .FirstOrDefault(BotDifficulty.Normal);
+    }
+
+    private bool TryLoadSaveGame(string path, out string error)
+    {
+        error = string.Empty;
+        if (_library is null || _table is null || _settings is null)
+        {
+            error = "Match data is not loaded.";
+            return false;
+        }
+
+        try
+        {
+            var document = SaveGameFile.Load(path);
+            CampaignMissionDefinition? campaignMission = null;
+            if (!string.IsNullOrWhiteSpace(document.Metadata.CampaignMissionId))
+            {
+                if (_campaignCatalog is null)
+                {
+                    throw new FormatException("Campaign catalog is not loaded.");
+                }
+
+                campaignMission = _campaignCatalog.Missions.FirstOrDefault(mission =>
+                                      string.Equals(mission.Id, document.Metadata.CampaignMissionId, StringComparison.Ordinal)) ??
+                                  throw new FormatException(
+                                      $"Save references unknown campaign mission '{document.Metadata.CampaignMissionId}'.");
+            }
+
+            var restored = SaveGameService.Restore(document, _library, _table, _settings, _campaignCatalog);
+            var participants = document.Participants
+                .OrderBy(participant => participant.PlayerId)
+                .Select(participant => new SkirmishParticipant(
+                    participant.PlayerId,
+                    participant.RaceId,
+                    participant.StartSlot,
+                    participant.TeamId,
+                    participant.IsHuman,
+                    participant.StartingUnits,
+                    participant.StartingLoam,
+                    participant.StartingLumen,
+                    ParseSaveDifficulty(participant.Difficulty)))
+                .ToArray();
+            if (participants.Length == 0)
+            {
+                throw new FormatException("Save has no participants.");
+            }
+
+            if (_screen == ScreenMode.Battle && _replayPlayer is null)
+            {
+                FlushActiveReplay();
+            }
+
+            var setup = new MatchSetupConfig(restored.Simulation.Scenario, participants);
+            _currentBotDifficulty = ResolveSavedDefaultDifficulty(document, participants);
+            _currentSetup = setup;
+            _activeCampaignMission = campaignMission ?? restored.CampaignState?.Mission;
+            _content = new MatchContent(_library.Catalog, restored.Simulation.Scenario);
+            _match = restored.Simulation;
+            _campaignState = restored.CampaignState;
+            _activeRecorder = restored.Recorder;
+            var primary = InitializeMatchControllers(setup);
+            if (_activeCampaignMission is not null && _campaignCatalog is not null)
+            {
+                for (var i = 0; i < _campaignCatalog.Missions.Count; i++)
+                {
+                    if (string.Equals(_campaignCatalog.Missions[i].Id, _activeCampaignMission.Id, StringComparison.Ordinal))
+                    {
+                        _selectedCampaignIndex = i;
+                        break;
+                    }
+                }
+
+                _campaignGroupId = _activeCampaignMission.EffectiveGroupId;
+            }
+
+            _accumulator = 0;
+            _paused = false;
+            _dragSelecting = false;
+            _cameraDragging = false;
+            _draggingMinimap = false;
+            _minimapTexture = null;
+            _minimapTextureTick = -1;
+            _attackMovePending = false;
+            _patrolPending = false;
+            _pendingSurvey = false;
+            _pendingWarpUnitTypeId = null;
+            _pendingIntegrateCasterId = null;
+            _pendingDecampBuildingId = null;
+            _pendingAbilityCasterId = null;
+            _pendingAbilityId = null;
+            _pendingBuildTypeId = null;
+            _outcomeSoundPlayed = false;
+            _campaignOutcomeRecorded = false;
+            _lastDialogueKey = null;
+            _replayPlayer = null;
+            _replayDocument = null;
+            _replayVerification = null;
+            _replayEvents = Array.Empty<ReplayEvent>();
+            _activeReplaySaved = false;
+            _replayPaused = false;
+            _replayAccumulator = 0;
+            _draggingReplayTimeline = false;
+            ResetControlGroups();
+            ResetCameraBookmarks();
+            _lastOwnUnitClickTypeId = null;
+            _lastOwnUnitClickMsec = 0;
+            _commandLog.Clear();
+            _showCommandLog = _accessibilitySettings.ShowCommandLog;
+            ClearMatchAlertState();
+            _selectedBuildingId = null;
+            _selectedNodeId = null;
+            _selectedEnemyUnitId = null;
+            _selectedEnemyBuildingId = null;
+            _selectedUnitIds.Clear();
+            _lastRejectedCommands = _match.RejectedCommands;
+            _statusTimer = 0;
+            if (_library is not null)
+            {
+                var workerId = _library.Catalog.GetRace(primary.RaceId).WorkerUnitId;
+                foreach (var unit in _match.Units.Where(unit => unit.OwnerId == 0 && unit.TypeId == workerId))
+                {
+                    _selectedUnitIds.Add(unit.Id);
+                }
+            }
+
+            var grid = _match.Grid;
+            _cellSize = grid.Width <= 44 ? 40f : 22f;
+            _cameraCenter = _aiOnlyMatch
+                ? new Vec2(grid.Width * 0.5f, grid.Height * 0.5f)
+                : restored.Simulation.Scenario.GetStart(primary.StartSlot).Center;
+            ClampCamera();
+            _overlayReturnToTitle = false;
+            _screen = ScreenMode.Battle;
+            _world?.SetWorldVisible(true);
+            _world?.Build(_library!.Catalog, _match, restored.Simulation.Scenario.Grid, spectator: _aiOnlyMatch);
+            _lastObservation = _match.Observe(0);
+            _world?.UpdateView(_match, _lastObservation, _cellSize, _cameraCenter, 0);
+            _audio?.PlayMusic("battle");
+            _audio?.PlayAmbient(primary.RaceId switch
+            {
+                "choir" => "ambient_ember",
+                "unwritten" => "ambient_margin",
+                _ => "ambient"
+            });
+            BuildHudButtons();
+            UpdateScreenViews();
+            UpdateBattleHudView();
+            var time = TimeSpan.FromSeconds(_match.Tick / (float)Math.Max(1, _match.Catalog.TickRate));
+            _statusMessage = $"Game loaded: {Path.GetFileName(path)} ({time:mm\\:ss}, tick {_match.Tick}).";
+            _statusTimer = 3.0;
+            GetWindow().Title = _aiOnlyMatch
+                ? $"Vibecraft - AI vs AI - {_match.Scenario.Name}"
+                : $"Vibecraft - {_match.Scenario.Name} (Loaded save)";
+            QueueRedraw();
+            return true;
+        }
+        catch (Exception exception) when (
+            exception is FormatException or ArgumentException or InvalidOperationException or
+                KeyNotFoundException or IOException)
+        {
+            error = exception.Message;
+            return false;
+        }
+    }
+
+    private string? ResolveSaveArgument(string argument)
+    {
+        if (argument.Equals("latest", StringComparison.OrdinalIgnoreCase))
+        {
+            RefreshSaveEntries();
+            return _saveEntries.FirstOrDefault(entry => entry.Document is not null)?.Path;
+        }
+
+        if (File.Exists(argument))
+        {
+            return Path.GetFullPath(argument);
+        }
+
+        var inSaveDirectory = Path.Combine(_savesDirectory, argument);
+        if (File.Exists(inSaveDirectory))
+        {
+            return inSaveDirectory;
+        }
+
+        if (!argument.EndsWith(SaveFormat.FileExtension, StringComparison.OrdinalIgnoreCase))
+        {
+            var withExtension = inSaveDirectory + SaveFormat.FileExtension;
+            if (File.Exists(withExtension))
+            {
+                return withExtension;
+            }
+        }
+
+        return null;
+    }
+
+    private void OpenSaveBrowser()
+    {
+        if (_screen == ScreenMode.Battle)
+        {
+            FlushActiveReplay();
+        }
+
+        _screen = ScreenMode.Saves;
+        _world?.SetWorldVisible(false);
+        _saveError = string.Empty;
+        _replayPlayer = null;
+        _replayDocument = null;
+        _replayVerification = null;
+        _replayEvents = Array.Empty<ReplayEvent>();
+        _activeRecorder = null;
+        _match = null;
+        _content = null;
+        _activeCampaignMission = null;
+        _campaignState = null;
+        _lastObservation = null;
+        _draggingReplayTimeline = false;
+        _cameraDragging = false;
+        _draggingMinimap = false;
+        _selectedUnitIds.Clear();
+        _selectedBuildingId = null;
+        _selectedNodeId = null;
+        _selectedEnemyUnitId = null;
+        _selectedEnemyBuildingId = null;
+        _pendingBuildTypeId = null;
+        _attackMovePending = false;
+        _patrolPending = false;
+        _pendingSurvey = false;
+        _pendingWarpUnitTypeId = null;
+        _pendingIntegrateCasterId = null;
+        _pendingDecampBuildingId = null;
+        _pendingAbilityCasterId = null;
+        _pendingAbilityId = null;
+        _statusTimer = 0;
+        _commandLog.Clear();
+        _lastOwnUnitClickTypeId = null;
+        ClearMatchAlertState();
+        RefreshSaveEntries();
+        _selectedSaveIndex = 0;
+        _savePage = 0;
+        BuildSaveButtons();
+        UpdateScreenViews();
+        UpdateBattleHudView();
+        GetWindow().Title = "Vibecraft - Load Game";
+        QueueRedraw();
+    }
+
+    private void RefreshSaveEntries()
+    {
+        _saveEntries.Clear();
+        try
+        {
+            if (_savesDirectory.Length > 0)
+            {
+                Directory.CreateDirectory(_savesDirectory);
+            }
+
+            if (_savesDirectory.Length > 0 && Directory.Exists(_savesDirectory))
+            {
+                foreach (var path in Directory.EnumerateFiles(_savesDirectory, "*" + SaveFormat.FileExtension)
+                             .OrderByDescending(File.GetLastWriteTimeUtc)
+                             .ThenBy(path => path, StringComparer.Ordinal))
+                {
+                    try
+                    {
+                        _saveEntries.Add(new SaveBrowserEntry(path, SaveGameFile.Load(path), null));
+                    }
+                    catch (Exception exception)
+                    {
+                        _saveEntries.Add(new SaveBrowserEntry(path, null, exception.Message));
+                    }
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            _saveError = $"Could not read save directory: {exception.Message}";
+        }
+
+        if (_saveEntries.Count == 0)
+        {
+            _selectedSaveIndex = 0;
+            _savePage = 0;
+        }
+        else
+        {
+            _selectedSaveIndex = Math.Clamp(_selectedSaveIndex, 0, _saveEntries.Count - 1);
+            var maxPage = (_saveEntries.Count - 1) / SavePageSize;
+            _savePage = Math.Clamp(_savePage, 0, maxPage);
+        }
+    }
+
+    private void BuildSaveButtons()
+    {
+        _buttons.Clear();
+        if (_library is null || _saveBrowserView is null)
+        {
+            return;
+        }
+
+        var pageCount = Math.Max(1, (_saveEntries.Count + SavePageSize - 1) / SavePageSize);
+        _savePage = Math.Clamp(_savePage, 0, pageCount - 1);
+        _selectedSaveIndex = _saveEntries.Count == 0
+            ? 0
+            : Math.Clamp(_selectedSaveIndex, 0, _saveEntries.Count - 1);
+        _saveBrowserView.Refresh(BuildSaveBrowserViewState());
+    }
+
+    private SaveBrowserViewState BuildSaveBrowserViewState()
+    {
+        var pageCount = Math.Max(1, (_saveEntries.Count + SavePageSize - 1) / SavePageSize);
+        var items = new List<SaveBrowserItem>();
+        var startIndex = _savePage * SavePageSize;
+        for (var row = 0; row < SavePageSize && startIndex + row < _saveEntries.Count; row++)
+        {
+            var index = startIndex + row;
+            var entry = _saveEntries[index];
+            string label;
+            if (entry.Document is null)
+            {
+                label = $"[INVALID] {Path.GetFileName(entry.Path)}";
+            }
+            else
+            {
+                var metadata = entry.Document.Metadata;
+                var elapsed = TimeSpan.FromSeconds(metadata.Tick / (float)Math.Max(1, metadata.TickRate));
+                var title = metadata.Title.Length > 28 ? metadata.Title[..27] + "..." : metadata.Title;
+                label = $"[{metadata.Mode}] {title} - {elapsed:mm\\:ss} - tick {metadata.Tick}";
+            }
+
+            items.Add(new SaveBrowserItem(index, label, entry.Document is not null, index == _selectedSaveIndex));
+        }
+
+        SaveBrowserDetail? detail = null;
+        if (_selectedSaveIndex >= 0 && _selectedSaveIndex < _saveEntries.Count)
+        {
+            var entry = _saveEntries[_selectedSaveIndex];
+            if (entry.Document is null)
+            {
+                detail = new SaveBrowserDetail(
+                    string.Empty, string.Empty, string.Empty, string.Empty, null,
+                    Array.Empty<(string, Color)>(), string.Empty, string.Empty,
+                    Path.GetFileName(entry.Path), false, entry.Error ?? "unknown error");
+            }
+            else
+            {
+                var document = entry.Document;
+                var metadata = document.Metadata;
+                var elapsed = TimeSpan.FromSeconds(metadata.Tick / (float)Math.Max(1, metadata.TickRate));
+                var players = document.Participants
+                    .OrderBy(participant => participant.PlayerId)
+                    .Select(participant =>
+                    {
+                        var race = _library?.Catalog.GetRace(participant.RaceId).Name ?? participant.RaceId;
+                        var role = participant.IsHuman
+                            ? "Human"
+                            : $"AI {participant.Difficulty ?? metadata.Difficulty}";
+                        return ($"P{participant.PlayerId} {race} — Team {participant.TeamId} — {role}", ColorForPlayer(participant.PlayerId));
+                    })
+                    .ToArray();
+                detail = new SaveBrowserDetail(
+                    metadata.Title,
+                    $"{metadata.Mode} — {metadata.ScenarioName} ({metadata.ScenarioId})",
+                    $"Saved at {elapsed:mm\\:ss} ({metadata.Tick} ticks @ {metadata.TickRate} Hz) — difficulty {metadata.Difficulty}",
+                    $"Saved: {metadata.SavedAtUtc}",
+                    metadata.CampaignMissionId is null ? null : $"Campaign mission: {metadata.CampaignMissionId}",
+                    players,
+                    $"Commands {document.Replay.Commands.Length} — Checkpoints {document.Replay.Checkpoints.Length} — Observation samples {document.Replay.Observations.Length}",
+                    $"Saved hash: {metadata.DeterminismHash}",
+                    Path.GetFileName(entry.Path),
+                    true,
+                    null);
+            }
+        }
+
+        var canLoad = _selectedSaveIndex >= 0 &&
+                      _selectedSaveIndex < _saveEntries.Count &&
+                      _saveEntries[_selectedSaveIndex].Document is not null;
+        return new SaveBrowserViewState(
+            items,
+            _savePage,
+            pageCount,
+            _savePage > 0,
+            _savePage < pageCount - 1,
+            canLoad,
+            _saveError,
+            detail);
+    }
+
+    private void MoveSaveSelection(int delta)
+    {
+        if (_saveEntries.Count == 0)
+        {
+            return;
+        }
+
+        _selectedSaveIndex = Math.Clamp(_selectedSaveIndex + delta, 0, _saveEntries.Count - 1);
+        _savePage = _selectedSaveIndex / SavePageSize;
+        BuildSaveButtons();
+    }
+
+    private void LoadSelectedSaveGame()
+    {
+        if (_selectedSaveIndex < 0 || _selectedSaveIndex >= _saveEntries.Count)
+        {
+            _saveError = "No save selected.";
+            BuildSaveButtons();
+            return;
+        }
+
+        var entry = _saveEntries[_selectedSaveIndex];
+        if (entry.Document is null)
+        {
+            _saveError = entry.Error ?? "Save file is invalid.";
+            BuildSaveButtons();
+            return;
+        }
+
+        if (!TryLoadSaveGame(entry.Path, out var error))
+        {
+            _saveError = error;
+            BuildSaveButtons();
+        }
+    }
+
+    private void RunSaveSelfTest()
+    {
+        if (_match is null || _library is null || _table is null || _settings is null)
+        {
+            GD.Print("Vibecraft save selftest: FAILED (no active match)");
+            return;
+        }
+
+        var path = Path.Combine(
+            Path.GetTempPath(),
+            $"vibecraft_save_selftest_{Guid.NewGuid():N}{SaveFormat.FileExtension}");
+        var saved = false;
+        var loaded = false;
+        var hashOk = false;
+        var advanced = false;
+        var replayOk = false;
+        var savedTick = _match.Tick;
+        string? failure = null;
+        try
+        {
+            saved = SaveGameToPath(path, out var document, out var error);
+            if (!saved)
+            {
+                failure = error;
+            }
+            else
+            {
+                var loadedDocument = SaveGameFile.Load(path);
+                loadedDocument.Validate();
+                loaded = document is not null &&
+                         loadedDocument.Metadata.Tick == _match.Tick &&
+                         string.Equals(loadedDocument.Metadata.DeterminismHash, _match.DeterminismHash(), StringComparison.OrdinalIgnoreCase);
+                var restored = SaveGameService.Restore(
+                    loadedDocument,
+                    _library,
+                    _table,
+                    _settings,
+                    _campaignCatalog);
+                hashOk = restored.Simulation.Tick == _match.Tick &&
+                         string.Equals(
+                             restored.Simulation.DeterminismHash(),
+                             _match.DeterminismHash(),
+                             StringComparison.OrdinalIgnoreCase);
+                var before = restored.Simulation.Tick;
+                for (var i = 0; i < 20 && restored.Simulation.Outcome == MatchOutcome.Ongoing; i++)
+                {
+                    restored.Simulation.Step();
+                }
+
+                advanced = restored.Simulation.Tick > before;
+                var replay = restored.Recorder.Finish(restored.Simulation);
+                var verification = ReplayVerifier.Verify(
+                    replay,
+                    _library,
+                    _table,
+                    _settings,
+                    _campaignCatalog);
+                replayOk = verification.Ok;
+                if (!replayOk)
+                {
+                    failure = verification.Message;
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            failure = exception.Message;
+        }
+        finally
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+
+        var ok = saved && loaded && hashOk && advanced && replayOk;
+        GD.Print(
+            $"Vibecraft save selftest: {(ok ? "ok" : "FAILED")} tick={savedTick} saved={saved} " +
+            $"loaded={loaded} hash={hashOk} advanced={advanced} replay={replayOk}" +
+            (string.IsNullOrWhiteSpace(failure) ? string.Empty : $" error={failure}"));
+    }
+
     private string? ResolveReplayArgument(string argument)
     {
         if (argument.Equals("latest", StringComparison.OrdinalIgnoreCase))
@@ -2142,6 +2965,13 @@ public partial class Main : Node2D
             id => id == "__menu_background__" ? GetEnvironmentTexture("keyart_bg_hearthline_default") : GetEnvironmentTexture(id),
             OpenCampaignHub,
             OpenSkirmishLobby,
+            () =>
+            {
+                _overlayReturnToTitle = true;
+                _saveError = string.Empty;
+                _audio?.PlaySfx("ui_open");
+                OpenSaveBrowser();
+            },
             () =>
             {
                 _overlayReturnToTitle = true;
@@ -2340,6 +3170,36 @@ public partial class Main : Node2D
                 _replayPage = 0;
                 _selectedReplayIndex = 0;
                 BuildReplayButtons();
+            },
+            ReturnToSkirmishMenu);
+        _saveBrowserView = AddUiView<SaveBrowserView>("res://UI/SaveBrowserView.tscn");
+        _saveBrowserView.Configure(
+            palette,
+            _gameFonts,
+            index =>
+            {
+                _selectedSaveIndex = index;
+                BuildSaveButtons();
+            },
+            () =>
+            {
+                _savePage = Math.Max(0, _savePage - 1);
+                BuildSaveButtons();
+            },
+            () =>
+            {
+                var pageCount = Math.Max(1, (_saveEntries.Count + SavePageSize - 1) / SavePageSize);
+                _savePage = Math.Min(pageCount - 1, _savePage + 1);
+                BuildSaveButtons();
+            },
+            LoadSelectedSaveGame,
+            () =>
+            {
+                _saveError = string.Empty;
+                RefreshSaveEntries();
+                _savePage = 0;
+                _selectedSaveIndex = 0;
+                BuildSaveButtons();
             },
             ReturnToSkirmishMenu);
         _settingsView = AddUiView<SettingsView>("res://UI/SettingsView.tscn");
@@ -2587,6 +3447,7 @@ public partial class Main : Node2D
         _battleHudView?.ApplyPalette(palette, _gameFonts);
         _codexView?.ApplyPalette(palette, _gameFonts);
         _replayBrowserView?.ApplyPalette(palette, _gameFonts);
+        _saveBrowserView?.ApplyPalette(palette, _gameFonts);
         _settingsView?.ApplyPalette(palette, _gameFonts);
     }
 
@@ -2602,6 +3463,7 @@ public partial class Main : Node2D
         if (_battleHudView is not null) _battleHudView.Visible = showBattleHud;
         if (_codexView is not null) _codexView.Visible = _screen == ScreenMode.Codex;
         if (_replayBrowserView is not null) _replayBrowserView.Visible = _screen == ScreenMode.Replays;
+        if (_saveBrowserView is not null) _saveBrowserView.Visible = _screen == ScreenMode.Saves;
         if (_settingsView is not null) _settingsView.Visible = _screen == ScreenMode.Settings;
     }
 
@@ -3101,6 +3963,7 @@ public partial class Main : Node2D
     {
         if (_screen == ScreenMode.Battle)
         {
+            TryAutoSaveActiveMatch();
             FlushActiveReplay();
         }
 
@@ -3148,6 +4011,7 @@ public partial class Main : Node2D
         _draggingReplayTimeline = false;
         _statusTimer = 0;
         _replayError = string.Empty;
+        _saveError = string.Empty;
         _settingsError = string.Empty;
         _settingsMessage = string.Empty;
         _capturingHotkeyActionId = null;
@@ -7925,6 +8789,12 @@ public partial class Main : Node2D
                 _showPerformanceOverlay = !_showPerformanceOverlay;
                 ShowStatus(_showPerformanceOverlay ? "Performance overlay on." : "Performance overlay off.", 1.5);
                 break;
+            case Key.F5:
+                QuickSave();
+                break;
+            case Key.F9:
+                QuickLoad();
+                break;
             case Key.Bracketleft:
                 _speedMultiplier = _speedMultiplier switch { 4 => 2, 2 => 1, _ => 1 };
                 ShowStatus($"Game speed x{_speedMultiplier}.", 1.5);
@@ -10651,6 +11521,16 @@ public partial class Main : Node2D
             "Menu (M)",
             ReturnToSkirmishMenu,
             tooltip: "Return to the Skirmish Lobby (M).");
+        AddButton(
+            new Rect2(494, 10, 64, 30),
+            "Save",
+            QuickSave,
+            tooltip: "Quick save the current battle to quicksave.vcsave (F5).");
+        AddButton(
+            new Rect2(562, 10, 64, 30),
+            "Load",
+            QuickLoad,
+            tooltip: "Load a saved battle from user://saves (F9).");
 
         if (_match.IsSandbox)
         {
@@ -12274,18 +13154,18 @@ public partial class Main : Node2D
         var controlTag = _aiOnlyMatch ? (_autoPlayPlayer0 ? "AI vs AI" : "MANUAL") : (_autoPlayPlayer0 ? "AUTO" : "HUMAN");
         DrawString(
             ThemeDB.FallbackFont,
-            new Vector2(502, 25),
+            new Vector2(634, 25),
             $"{raceName}  ·  {time:mm\\:ss} {speedLabel} {controlTag} {aliveCount}/{_match.Players.Count}{(_match.IsSandbox ? " EXP" : "")}  ·  F10 Help",
             HorizontalAlignment.Left,
-            386,
+            258,
             11,
             _paused ? FriendlyAccent : MutedText);
         DrawString(
             ThemeDB.FallbackFont,
-            new Vector2(502, 45),
+            new Vector2(634, 45),
             _statusMessage,
             HorizontalAlignment.Left,
-            386,
+            258,
             10,
             _statusTimer > 0 ? FriendlyAccent : MutedText);
 
@@ -12449,7 +13329,7 @@ public partial class Main : Node2D
 
     private void DrawHelpDrawer()
     {
-        var panel = new Rect2(12, BottomConsoleRect.Position.Y - 212f, 440, 202f);
+        var panel = new Rect2(12, BottomConsoleRect.Position.Y - 236f, 440, 226f);
         DrawRect(panel, new Color(0.025f, 0.038f, 0.055f, 0.95f));
         DrawRect(panel, new Color(FriendlyAccent, 0.65f), false, 1.2f);
         DrawString(
@@ -12467,7 +13347,8 @@ public partial class Main : Node2D
             "1–0 groups (Ctrl create, Shift add, Alt steal, Ctrl+Shift remove; double-tap centers)",
             "Ctrl+Shift+F1–F8 save camera  ·  Shift+F1–F8 jump  ·  Q/E rotate  ·  Wheel zoom",
             "Space pause  ·  [ ] speed  ·  Tab AI  ·  R restart  ·  M lobby  ·  Esc cancel",
-            "F1 idle worker  ·  F2 army  ·  F8 command log  ·  F3 performance  ·  L/U cargo"
+            "F5 quick save  ·  F9 quick load  ·  F1 idle worker  ·  F2 army",
+            "F8 command log  ·  F3 performance overlay  ·  L/U cargo"
         };
         var y = panel.Position.Y + 46f;
         foreach (var line in lines)
@@ -13017,6 +13898,7 @@ public partial class Main : Node2D
         Menu,
         Campaign,
         Replays,
+        Saves,
         Settings,
         Codex,
         Battle
@@ -13039,6 +13921,11 @@ public partial class Main : Node2D
     private sealed record ReplayBrowserEntry(
         string Path,
         ReplayDocument? Document,
+        string? Error);
+
+    private sealed record SaveBrowserEntry(
+        string Path,
+        SaveGameDocument? Document,
         string? Error);
 
     private sealed record CameraBookmark(Vec2 Center, float CellSize);

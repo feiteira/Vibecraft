@@ -52,10 +52,12 @@ dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --play-replay /tmp/tes
 
 Scenarios placed under `data/match/scenarios/` (with maps under `data/maps/`) appear in the setup map selector when their start count fits the selected mode. They are validated on load by `MatchLibrary` (Terrestrial connectivity, elevation traversal, land/layer placement) and by `DataValidator` when running the validator CLI. Replays are plain JSON `.vcreplay` files; copy them into the user replay directory (`user://replays`) or pass `--replay=<path>` on the client command line.
 
+Mid-match saves are plain JSON `.vcsave` files (`vibecraft-save` v1) stored in `user://saves/` or passed with `--save=<path>` / `--load=<path>`; each embeds save/participant metadata plus the deterministic `.vcreplay`-style command/checkpoint/observation prefix through the saved tick. Copy saves between machines with the same game version/data, or inspect/validate them with `SaveGameFile`/`SaveGameService`.
+
 ## Compatibility notes
 
 - Keep deterministic systems free of wall-clock/random state; simulation uses fixed ticks and deterministic ordering.
-- Bump `ReplayFormat.Version` only for incompatible replay-schema changes and document the migration in `CHANGELOG.md`.
+- Bump `ReplayFormat.Version` only for incompatible replay-schema changes and document the migration in `CHANGELOG.md`; bump `SaveFormat.Version` for incompatible save-document changes (saves embed replay prefixes, so replay changes also require migration notes).
 - Do not add third-party assets without an entry in `docs/asset-credits.md` and a CC BY-SA-compatible license.
 
 
