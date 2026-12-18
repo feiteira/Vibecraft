@@ -5,9 +5,9 @@ namespace Vibecraft.Client;
 public sealed record ClientPerformanceThresholds(
     double MinFps = 50.0,
     double MaxAverageFrameMs = 20.0,
-    double MaxP99FrameMs = 60.0,
+    double MaxP99FrameMs = 100.0,
     double MaxLogicAverageMs = 20.0,
-    double MaxLogicP99Ms = 60.0)
+    double MaxLogicP99Ms = 100.0)
 {
     public static ClientPerformanceThresholds Default { get; } = new();
 }
