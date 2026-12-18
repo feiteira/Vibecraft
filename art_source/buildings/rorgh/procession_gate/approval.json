@@ -59,13 +59,13 @@
       "seed": 8779,
       "jobId": "gen-vid-1797526654-GuOlBZDxfk3L9eJeQhr8",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/procession_gate/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_procession_gate/headshot_video/candidate_1.json",
       "sha256": "4b2876d9d9fcec81d4a2126fe80a4bc6b9d9752f99b3d04b9f6dc7c3bb7ddc82",
-      "atlasSha256": "67344eb3dee85747454f62c0a84de6487288a6b5fead006095934ccd68dd2adb",
+      "atlasSha256": "e050d84c0dafb89da8cb900a1601cbb194538d077692b4fc00c46d5520dd1f30",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

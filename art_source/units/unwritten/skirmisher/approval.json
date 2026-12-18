@@ -70,13 +70,13 @@
       "seed": 8058,
       "jobId": "gen-vid-1797526065-hZO7L9qRDc6bbRgqPS4b",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/unwritten/skirmisher/2d/portrait_master.png"
       ],
@@ -84,7 +84,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_skirmisher/headshot_video/candidate_1.json",
       "sha256": "e6a9d3a962ac83a81df5909151c66c237e43ac0dc8c40e5fb19628061890c374",
-      "atlasSha256": "f8c84dcd17370a4d21d6133221be04eb92f15681e95d8ea7ece76a257d988f73",
+      "atlasSha256": "ac06e39d39c3b6e74ca4f6614f1a09582675f9d4ea4b47fe77cb2cbc90b6d9b8",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

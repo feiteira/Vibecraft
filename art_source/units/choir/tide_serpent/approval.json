@@ -66,13 +66,13 @@
       "seed": 8564,
       "jobId": "gen-vid-1797525810-kRn5czDzcwMPn0DgHbin",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/tide_serpent/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_tide_serpent/headshot_video/candidate_1.json",
       "sha256": "c2e4d3e8e3dc9b711fdcf0cc63622544bf67929ae2f43dc4849b22d63c601548",
-      "atlasSha256": "20ef8aabb58f413ff3e03f68c1547052c55b3b1f5de2431f8cddfc4ed68ba326",
+      "atlasSha256": "7b15334f2c3b0b2d5d3bb12c4b48bf293b59bebad83b948d3879946202cc3483",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

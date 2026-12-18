@@ -27,7 +27,7 @@ Usage: scripts/export_release.sh [options]
 
 Options:
   --platform <linux|windows|macos|all>  Target platform(s) (default: all)
-  --version <version>                   Release version label (default: VIBECRAFT_VERSION or git describe/0.1.0-poc)
+  --version <version>                   Release version label (default: VIBECRAFT_VERSION or git describe/0.1.0)
   --output <dir>                        Output directory for archives/manifest (default: dist)
   --godot <path>                        Godot 4.7.2 mono binary (default: GODOT_BIN or godot/godot4)
   --dotnet <path>                       dotnet binary (default: DOTNET_BIN or dotnet)
@@ -84,10 +84,10 @@ fi
 
 if [[ -z "$VERSION" ]]; then
   if command -v git >/dev/null 2>&1 && git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    VERSION="$(git -C "$ROOT" describe --tags --always --dirty 2>/dev/null || echo '0.1.0-poc')"
+    VERSION="$(git -C "$ROOT" describe --tags --always --dirty 2>/dev/null || echo '0.1.0')"
     VERSION="${VERSION#v}"
   else
-    VERSION="0.1.0-poc"
+    VERSION="0.1.0"
   fi
 fi
 if [[ ! "$VERSION" =~ ^[A-Za-z0-9._-]+$ ]]; then

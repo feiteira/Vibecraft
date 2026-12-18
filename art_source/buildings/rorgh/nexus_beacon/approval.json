@@ -59,13 +59,13 @@
       "seed": 7109,
       "jobId": "gen-vid-1797526614-SnyMzofkJDcSiqqePCz5",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/nexus_beacon/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_nexus_beacon/headshot_video/candidate_1.json",
       "sha256": "f79e89efa172ee15123c4fc9739e534f5c1ec4c1dae13f6f7ffd5c20ec100740",
-      "atlasSha256": "715e2b20ae6d9974bc6994f73da37422aca8d1e9e2982fbea764580dfcc3e70f",
+      "atlasSha256": "0cb5af7f5adb073f32a63e2005313a45dd821e9fe3ac750831c05fe2c08386e9",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

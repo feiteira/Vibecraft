@@ -66,13 +66,13 @@
       "seed": 4599,
       "jobId": "gen-vid-1797525880-hKfoA03Rv0gMH7tKogZk",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/earthans/jade_ox/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_jade_ox/headshot_video/candidate_1.json",
       "sha256": "caabd126a9c9b01edce36f8847ac2c62639d28304ed4031b107c10e24e0a4439",
-      "atlasSha256": "db58f51d398e0ea1d1279965be7b80cd2892a233d37382ccae978a07e77e1168",
+      "atlasSha256": "d2e9dcc9647ac84daa469be6d762af6fe2286e0db5c4be0c5dc91fdfea707783",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

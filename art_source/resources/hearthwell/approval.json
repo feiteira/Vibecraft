@@ -64,13 +64,13 @@
       "seed": 11805,
       "jobId": "gen-vid-1797527215-jqGRkVdjvsXP4pbO1TAm",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/resources/hearthwell/2d/portrait_master.png"
       ],
@@ -78,7 +78,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/hearthwell/headshot_video/candidate_1.json",
       "sha256": "4c8bc73bd9baaa5d57125672c5f74e1d3a60f7d10cfc0ded97f813c0c03a4352",
-      "atlasSha256": "d6660d78b4abdc5e4b9239d2497a2b868bbc8df2d19bad80bdcff4c7f40cbeac",
+      "atlasSha256": "c2c049705f6ebb6b3a9cd6176d213e068f0a359c111e9e01e9293b55484b75b6",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

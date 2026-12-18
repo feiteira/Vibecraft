@@ -19,6 +19,9 @@ public partial class CodexView : Control
     private GameFonts _fonts = new();
     private Func<string, Texture2D?> _portraitLookup = _ => null;
     private Func<string, Texture2D?> _iconLookup = _ => null;
+    private Func<string, Texture2D?> _artLookup = _ => null;
+    private int _renderedLinkImageCount;
+    private int _renderedManualImageCount;
     private Action<CodexTab> _onTab = _ => { };
     private Action<string> _onRace = _ => { };
     private Action<string> _onEntry = _ => { };
@@ -46,6 +49,8 @@ public partial class CodexView : Control
     public bool PreviewedModelIsBuilding => _modelPreview?.CurrentModelIsBuilding == true;
     public int VisibleTabCount => _lastState?.Tabs.Count ?? 0;
     public int VisibleRaceCount => _lastState?.Races.Count ?? 0;
+    public int RenderedLinkImageCount => _renderedLinkImageCount;
+    public int RenderedManualImageCount => _renderedManualImageCount;
 
     public void GetModelPreviewTextureMipmapStats(out int textureCount, out int mipmappedCount)
     {
@@ -65,6 +70,7 @@ public partial class CodexView : Control
         string assetsRoot,
         Func<string, Texture2D?> portraitLookup,
         Func<string, Texture2D?> iconLookup,
+        Func<string, Texture2D?> artLookup,
         Action<CodexTab> onTab,
         Action<string> onRace,
         Action<string> onEntry,
@@ -79,6 +85,7 @@ public partial class CodexView : Control
         _fonts = fonts;
         _portraitLookup = portraitLookup;
         _iconLookup = iconLookup;
+        _artLookup = artLookup;
         _onTab = onTab;
         _onRace = onRace;
         _onEntry = onEntry;
@@ -124,6 +131,8 @@ public partial class CodexView : Control
         }
 
         _lastState = state;
+        _renderedLinkImageCount = 0;
+        _renderedManualImageCount = 0;
         if (_modelPreview is not null)
         {
             _modelPreview.Visible = false;
@@ -817,6 +826,12 @@ public partial class CodexView : Control
         var body = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         body.AddThemeConstantOverride("separation", 12);
         scroll.AddChild(body);
+        if (page.Images is { Count: > 0 } images)
+        {
+            body.AddChild(HearthlineUi.Label(_palette, _fonts, "ILLUSTRATIONS", 9, _palette.Gold, mono: true));
+            AddManualGallery(body, images);
+        }
+
         foreach (var line in page.Lines)
         {
             var row = new HBoxContainer();
@@ -878,24 +893,70 @@ public partial class CodexView : Control
             {
                 var id = item.TargetId;
                 var openDetails = preferDetails || item.OpenDetails;
-                var label = string.IsNullOrWhiteSpace(item.SubLabel) ? item.Label : $"{item.Label}  ·  {item.SubLabel}";
-                var button = HearthlineUi.Button(_palette, _fonts, label,
-                    () =>
+                var visualId = string.IsNullOrWhiteSpace(item.ImageGameId) ? id : item.ImageGameId!;
+                var texture = ResolveEntryVisual(visualId);
+                if (texture is not null)
+                {
+                    _renderedLinkImageCount++;
+                }
+
+                var accent = RaceAccent(visualId);
+                var button = new Button
+                {
+                    FocusMode = FocusModeEnum.None,
+                    MouseDefaultCursorShape = CursorShape.PointingHand,
+                    ClipContents = true,
+                    CustomMinimumSize = new Vector2(0, 46),
+                    SizeFlagsHorizontal = SizeFlags.ExpandFill
+                };
+                button.Pressed += () =>
+                {
+                    if (openDetails)
                     {
-                        if (openDetails)
-                        {
-                            _onOpenDetails(id);
-                        }
-                        else
-                        {
-                            _onEntry(id);
-                        }
-                    },
-                    primary: item.Primary, fontSize: 10);
-                button.Alignment = HorizontalAlignment.Left;
-                button.CustomMinimumSize = new Vector2(0, 25);
-                button.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                        _onOpenDetails(id);
+                    }
+                    else
+                    {
+                        _onEntry(id);
+                    }
+                };
+                HearthlineUi.StyleButton(button, _palette, _fonts, primary: item.Primary, fontSize: 10);
                 button.TooltipText = openDetails ? "Open full details" : "Inspect in the tech tree";
+
+                var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+                row.AddThemeConstantOverride("separation", 9);
+                button.AddChild(row);
+                row.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+                row.OffsetLeft = 7;
+                row.OffsetTop = 4;
+                row.OffsetRight = -7;
+                row.OffsetBottom = -4;
+
+                AddFramedTextureFixed(row, 36, 36, texture, new Color(accent, 0.65f), Initials(item.Label), accent, cover: true);
+                var textBox = new VBoxContainer
+                {
+                    SizeFlagsHorizontal = SizeFlags.ExpandFill,
+                    SizeFlagsVertical = SizeFlags.ExpandFill,
+                    MouseFilter = MouseFilterEnum.Ignore,
+                    Alignment = BoxContainer.AlignmentMode.Center
+                };
+                textBox.AddThemeConstantOverride("separation", 0);
+                row.AddChild(textBox);
+
+                var title = HearthlineUi.Label(_palette, _fonts, item.Label, 11, _palette.Text);
+                title.ClipText = true;
+                title.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+                title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                textBox.AddChild(title);
+                if (!string.IsNullOrWhiteSpace(item.SubLabel))
+                {
+                    var subtitle = HearthlineUi.Label(_palette, _fonts, item.SubLabel, 9, _palette.Muted, mono: true);
+                    subtitle.ClipText = true;
+                    subtitle.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+                    subtitle.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                    textBox.AddChild(subtitle);
+                }
+
                 body.AddChild(button);
             }
             else
@@ -903,6 +964,104 @@ public partial class CodexView : Control
                 var label = string.IsNullOrWhiteSpace(item.SubLabel) ? item.Label : $"{item.Label}  ·  {item.SubLabel}";
                 AddWrapLabel(body, $"• {label}", 10, _palette.Muted);
             }
+        }
+    }
+
+    private Texture2D? ResolveEntryVisual(string? gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId))
+        {
+            return null;
+        }
+
+        return _portraitLookup(gameId) ?? _iconLookup(gameId);
+    }
+
+    private Texture2D? ResolveTutorialImage(TutorialImageData image)
+    {
+        return image.Kind switch
+        {
+            TutorialImageKind.Art => _artLookup(image.Id),
+            TutorialImageKind.Icon => _iconLookup(image.Id),
+            _ => _portraitLookup(image.Id)
+        };
+    }
+
+    private void AddManualGallery(VBoxContainer body, IReadOnlyList<TutorialImageData> images)
+    {
+        var gallery = new HFlowContainer
+        {
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        gallery.AddThemeConstantOverride("h_separation", 10);
+        gallery.AddThemeConstantOverride("v_separation", 10);
+        body.AddChild(gallery);
+
+        foreach (var image in images)
+        {
+            var texture = ResolveTutorialImage(image);
+            if (texture is not null)
+            {
+                _renderedManualImageCount++;
+            }
+
+            var isArt = image.Kind == TutorialImageKind.Art;
+            var width = isArt ? 230f : 140f;
+            var imageHeight = isArt ? 129f : 140f;
+            var accent = RaceAccent(image.AccentId ?? image.Id);
+            var card = new PanelContainer
+            {
+                MouseFilter = MouseFilterEnum.Ignore,
+                CustomMinimumSize = new Vector2(width, imageHeight + 24f)
+            };
+            var cardStyle = HearthlineUi.PanelStyle(_palette, new Color("0A111A"), new Color(accent, 0.45f), 1, 6);
+            cardStyle.ContentMarginLeft = 4f;
+            cardStyle.ContentMarginRight = 4f;
+            cardStyle.ContentMarginTop = 4f;
+            cardStyle.ContentMarginBottom = 4f;
+            card.AddThemeStyleboxOverride("panel", cardStyle);
+            gallery.AddChild(card);
+
+            var content = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+            content.AddThemeConstantOverride("separation", 4);
+            card.AddChild(content);
+
+            var frame = new PanelContainer
+            {
+                MouseFilter = MouseFilterEnum.Ignore,
+                CustomMinimumSize = new Vector2(width - 10f, imageHeight)
+            };
+            var frameStyle = HearthlineUi.PanelStyle(_palette, new Color("070D14"), new Color(accent, 0.55f), 1, 4);
+            frameStyle.ContentMarginLeft = 2f;
+            frameStyle.ContentMarginRight = 2f;
+            frameStyle.ContentMarginTop = 2f;
+            frameStyle.ContentMarginBottom = 2f;
+            frame.AddThemeStyleboxOverride("panel", frameStyle);
+            content.AddChild(frame);
+
+            if (texture is not null)
+            {
+                frame.AddChild(new TextureRect
+                {
+                    Texture = texture,
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
+                    MouseFilter = MouseFilterEnum.Ignore
+                });
+            }
+            else
+            {
+                var fallback = HearthlineUi.Label(_palette, _fonts, Initials(image.Caption), 18, new Color(accent, 0.9f), display: true);
+                fallback.HorizontalAlignment = HorizontalAlignment.Center;
+                fallback.VerticalAlignment = VerticalAlignment.Center;
+                frame.AddChild(fallback);
+            }
+
+            var caption = HearthlineUi.Label(_palette, _fonts, image.Caption, 10, _palette.Text, wrap: true);
+            caption.HorizontalAlignment = HorizontalAlignment.Center;
+            caption.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            content.AddChild(caption);
         }
     }
 

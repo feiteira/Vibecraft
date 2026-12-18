@@ -66,13 +66,13 @@
       "seed": 8658,
       "jobId": "gen-vid-1797526067-KTyJ1MWOvOFerkEw1CiX",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/unwritten/skyfold/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_skyfold/headshot_video/candidate_1.json",
       "sha256": "5b730916f76520156f50ed3e589f900cce7a4520e58d29e65694b9162ab4c866",
-      "atlasSha256": "bd8a208ded2a0537cc02d78a092be431aa100a2986e010c380f2a13998768f22",
+      "atlasSha256": "0ad72df07000ac99cd945b9e436f9fa1678e159b630e1d2d862740e1c16d55ae",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

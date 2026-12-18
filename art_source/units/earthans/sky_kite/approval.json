@@ -66,13 +66,13 @@
       "seed": 7248,
       "jobId": "gen-vid-1797525880-xmBVUxQpO6qj66jkBlrj",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/earthans/sky_kite/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_sky_kite/headshot_video/candidate_1.json",
       "sha256": "1048d8f3a2995f7437aa1a7a4892676e1ae810e9401f25906cecba6f4f069917",
-      "atlasSha256": "9c7dfdded3f1340a7cd8835cf189007e4916ce997e5352902b17814d3026fd48",
+      "atlasSha256": "873d4b5f095bf28e2ce06922c360b6038072064210569ba97dc84d0f8cfa5512",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

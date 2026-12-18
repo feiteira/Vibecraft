@@ -242,7 +242,7 @@ public partial class MainMenuView : Control
             _factionButtons[id] = button;
         }
 
-        var footer = HearthlineUi.Label(_palette, _fonts, "v0.1.0-poc  ·  Local PvE Build  ·  4 Races  ·  31 Missions  ·  No networking", 11, _palette.Muted, mono: true);
+        var footer = HearthlineUi.Label(_palette, _fonts, "v0.1.0  ·  Local PvE Build  ·  4 Races  ·  31 Missions  ·  No networking", 11, _palette.Muted, mono: true);
         footer.Position = new Vector2(56, 686);
         AddChild(footer);
         var audio = HearthlineUi.Label(_palette, _fonts, "AUDIO ON", 11, _palette.Jade, mono: true);

@@ -59,13 +59,13 @@
       "seed": 8552,
       "jobId": "gen-vid-1797526523-hQARz7tGwYERm3hNawfK",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/earthans/drill_hall/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_drill_hall/headshot_video/candidate_1.json",
       "sha256": "543d9dff139f344113d8a6ee0f8bb6ad99380c9bd1ab74c54cfcf7376b29170e",
-      "atlasSha256": "58e8292719ae3a9d300da50e8b9c57b819f64822685984839be55c0be48aea5c",
+      "atlasSha256": "b9704df4477b561ee58104482b9971da72995478212a30385fbc7240614ac68c",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

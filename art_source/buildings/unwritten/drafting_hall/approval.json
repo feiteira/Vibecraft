@@ -59,13 +59,13 @@
       "seed": 12498,
       "jobId": "gen-vid-1797526737-7rAwFT2FbEYeL6ozKwJQ",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/unwritten/drafting_hall/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_drafting_hall/headshot_video/candidate_1.json",
       "sha256": "fcfc544dc18baccf2f442f745bf3ea6ab4e52f6e5a3d12c7fe9fda77b9a2dfb1",
-      "atlasSha256": "593a9fdb6eccb5ec7a04da291a22a03154bd80f0047c17ae9f68fb6f72fb23aa",
+      "atlasSha256": "dc6c9e01985790de2262e16a4e448251c82ca5532b783537e68bfd90c0fb94cd",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

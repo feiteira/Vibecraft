@@ -66,13 +66,13 @@
       "seed": 8721,
       "jobId": "gen-vid-1797525993-Ew34UCb4G4fVMOSym1sq",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/unwritten/draughtsman/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_draughtsman/headshot_video/candidate_1.json",
       "sha256": "0aa88bcc36408a05dc89d7a1cf5e4bd8936f975e6c68808f1f23e07e124d865f",
-      "atlasSha256": "baf79b5c27cfd3b5c760eddfda23c897e8933d820ce15906e1c0facb9a086100",
+      "atlasSha256": "d876f8e4e2c8bc2aa64dc1c032bcf4879919ff0e99a183383ffbff7ec577ee24",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

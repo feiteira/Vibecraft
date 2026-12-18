@@ -59,13 +59,13 @@
       "seed": 12759,
       "jobId": "gen-vid-1797526455-kkb8fsY3nxu4FoljjhH1",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/choir/spore_spire/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_spore_spire/headshot_video/candidate_1.json",
       "sha256": "d8d4b6569b9262dcacecb4d5a5a7b04ef1a32d8857f320563e15a42616bc58cc",
-      "atlasSha256": "048f79bc765ba1642a4717005bc3f3f4957351fbdc1de01ecbe30f2a3ee5594d",
+      "atlasSha256": "cd1734df8d894983abfd18166c5014749088eae6bae9c7967ec60574b9df0c33",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

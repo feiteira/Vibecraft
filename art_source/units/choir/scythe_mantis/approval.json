@@ -66,13 +66,13 @@
       "seed": 11094,
       "jobId": "gen-vid-1797525751-x45l2z0cXc02XlV50JRt",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/scythe_mantis/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_scythe_mantis/headshot_video/candidate_1.json",
       "sha256": "22613fe073964626768e69585f05b5b7fda7bd2f3b7f7127bd8e4d74c6e5d845",
-      "atlasSha256": "317af4a3d2483ea7b853d841ca288c8cc246cd3c0d2406f17ff40e07ea5400de",
+      "atlasSha256": "925e4b00b11b3d7d32fde7d64885ec4f544913dbae3ee78d1773975f52ecb309",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -68,13 +68,13 @@
       "seed": 5563,
       "jobId": "gen-vid-1797525655-uV8DMZ6RIlz8HOfKB2D9",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/resources/loam_bed/2d/portrait_master.png"
       ],
@@ -82,7 +82,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/loam_bed/headshot_video/candidate_1.json",
       "sha256": "87ccd87b1f3b9c810585e0db4b59d59065b38ebe3eb6793698056f51f02e9a72",
-      "atlasSha256": "c329df51d27efc0a9826e5e8b747862b21af1016a5ebe7afb2a20d462518fcb3",
+      "atlasSha256": "e68f6061c68c4bb4baf62998ba9a2b96751550ff6bfea695373507f11326d01e",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

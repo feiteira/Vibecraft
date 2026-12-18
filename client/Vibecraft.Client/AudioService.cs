@@ -3,17 +3,30 @@ using Godot;
 namespace Vibecraft.Client;
 
 /// <summary>
-/// Original procedural audio for the POC client. All streams are synthesized at
-/// runtime so the project ships no third-party audio and stays lightweight.
+/// Original CC BY-SA 4.0 audio service for the Vibecraft client. Loads the
+/// studio-synthesized stereo orchestral soundtrack and SFX from data/assets/audio/
+/// with smooth crossfading and deterministic runtime fallbacks.
 /// </summary>
 public partial class AudioService : Node
 {
     private const int MixRate = 22050;
+    private const float MusicVolumeDb = -16.5f;
+    private const float AmbientVolumeDb = -25.0f;
+    private const float SfxVolumeDb = -4.5f;
+    private const float SilenceDb = -52.0f;
+    private const double MusicCrossfadeSeconds = 0.85;
+    private const double AmbientCrossfadeSeconds = 1.25;
     private readonly Dictionary<string, AudioStreamWav> _sfx = new(StringComparer.Ordinal);
     private readonly Dictionary<string, AudioStreamWav> _music = new(StringComparer.Ordinal);
     private readonly string? _assetRoot;
-    private AudioStreamPlayer? _musicPlayer;
-    private AudioStreamPlayer? _ambientPlayer;
+    private AudioStreamPlayer? _musicDeckA;
+    private AudioStreamPlayer? _musicDeckB;
+    private AudioStreamPlayer? _activeMusicPlayer;
+    private AudioStreamPlayer? _ambientDeckA;
+    private AudioStreamPlayer? _ambientDeckB;
+    private AudioStreamPlayer? _activeAmbientPlayer;
+    private Tween? _musicTween;
+    private Tween? _ambientTween;
 
     public AudioService(string? assetRoot = null)
     {
@@ -57,6 +70,9 @@ public partial class AudioService : Node
 
     public override void _ExitTree()
     {
+        KillTween(ref _musicTween);
+        KillTween(ref _ambientTween);
+
         foreach (var child in GetChildren())
         {
             if (child is AudioStreamPlayer player)
@@ -66,58 +82,61 @@ public partial class AudioService : Node
             }
         }
 
-        _musicPlayer = null;
-        _ambientPlayer = null;
+        _musicDeckA = null;
+        _musicDeckB = null;
+        _activeMusicPlayer = null;
+        _ambientDeckA = null;
+        _ambientDeckB = null;
+        _activeAmbientPlayer = null;
         _sfx.Clear();
         _music.Clear();
     }
 
     public void StartMusic()
     {
-        if (_musicPlayer is null)
+        if (_musicDeckA is null)
         {
-            _musicPlayer = new AudioStreamPlayer
-            {
-                Stream = _music["battle"],
-                VolumeDb = -21f,
-                Bus = "Master"
-            };
-            AddChild(_musicPlayer);
-            _musicPlayer.Play();
+            _musicDeckA = CreateDeck(MusicVolumeDb);
+            _musicDeckB = CreateDeck(SilenceDb);
+            AddChild(_musicDeckA);
+            AddChild(_musicDeckB);
+            _musicDeckA.Stream = _music["menu"];
+            _musicDeckA.Play();
+            _activeMusicPlayer = _musicDeckA;
         }
 
-        if (_ambientPlayer is null)
+        if (_ambientDeckA is null)
         {
-            _ambientPlayer = new AudioStreamPlayer
-            {
-                Stream = _music["ambient"],
-                VolumeDb = -29f,
-                Bus = "Master"
-            };
-            AddChild(_ambientPlayer);
-            _ambientPlayer.Play();
+            _ambientDeckA = CreateDeck(AmbientVolumeDb);
+            _ambientDeckB = CreateDeck(SilenceDb);
+            AddChild(_ambientDeckA);
+            AddChild(_ambientDeckB);
+            _ambientDeckA.Stream = _music["ambient"];
+            _ambientDeckA.Play();
+            _activeAmbientPlayer = _ambientDeckA;
         }
     }
 
     public void PlayMusic(string mood)
     {
-        if (_musicPlayer is null || !_music.TryGetValue(mood, out var stream))
+        if (_musicDeckA is null || _musicDeckB is null || !_music.TryGetValue(mood, out var stream))
         {
             return;
         }
 
-        if (_musicPlayer.Stream == stream && _musicPlayer.Playing)
-        {
-            return;
-        }
-
-        _musicPlayer.Stream = stream;
-        _musicPlayer.Play();
+        CrossfadeTo(
+            _musicDeckA,
+            _musicDeckB,
+            ref _activeMusicPlayer,
+            ref _musicTween,
+            stream,
+            MusicVolumeDb,
+            MusicCrossfadeSeconds);
     }
 
     public void PlayAmbient(string mood)
     {
-        if (_ambientPlayer is null)
+        if (_ambientDeckA is null || _ambientDeckB is null)
         {
             return;
         }
@@ -127,13 +146,90 @@ public partial class AudioService : Node
             stream = _music["ambient"];
         }
 
-        if (_ambientPlayer.Stream == stream && _ambientPlayer.Playing)
+        CrossfadeTo(
+            _ambientDeckA,
+            _ambientDeckB,
+            ref _activeAmbientPlayer,
+            ref _ambientTween,
+            stream,
+            AmbientVolumeDb,
+            AmbientCrossfadeSeconds);
+    }
+
+    private static AudioStreamPlayer CreateDeck(float volumeDb)
+    {
+        return new AudioStreamPlayer
+        {
+            VolumeDb = volumeDb,
+            Bus = "Master"
+        };
+    }
+
+    private static void KillTween(ref Tween? tween)
+    {
+        if (tween is not null && GodotObject.IsInstanceValid(tween))
+        {
+            tween.Kill();
+        }
+
+        tween = null;
+    }
+
+    private void CrossfadeTo(
+        AudioStreamPlayer deckA,
+        AudioStreamPlayer deckB,
+        ref AudioStreamPlayer? activeDeck,
+        ref Tween? activeTween,
+        AudioStreamWav nextStream,
+        float targetVolumeDb,
+        double fadeSeconds)
+    {
+        if (activeDeck is not null && activeDeck.Stream == nextStream && activeDeck.Playing)
         {
             return;
         }
 
-        _ambientPlayer.Stream = stream;
-        _ambientPlayer.Play();
+        KillTween(ref activeTween);
+
+        var outgoing = activeDeck;
+        var incoming = outgoing == deckA ? deckB : deckA;
+        activeDeck = incoming;
+
+        if (!IsInsideTree() || outgoing is null || !outgoing.Playing)
+        {
+            if (outgoing is not null)
+            {
+                outgoing.Stop();
+                outgoing.VolumeDb = SilenceDb;
+            }
+
+            incoming.Stream = nextStream;
+            incoming.VolumeDb = targetVolumeDb;
+            incoming.Play();
+            return;
+        }
+
+        incoming.Stop();
+        incoming.Stream = nextStream;
+        incoming.VolumeDb = SilenceDb;
+        incoming.Play();
+
+        var tween = CreateTween().SetParallel(true);
+        tween.TweenProperty(incoming, "volume_db", targetVolumeDb, fadeSeconds)
+            .SetTrans(Tween.TransitionType.Cubic)
+            .SetEase(Tween.EaseType.Out);
+        tween.TweenProperty(outgoing, "volume_db", SilenceDb, fadeSeconds)
+            .SetTrans(Tween.TransitionType.Cubic)
+            .SetEase(Tween.EaseType.In);
+        tween.Chain().TweenCallback(Callable.From(() =>
+        {
+            if (GodotObject.IsInstanceValid(outgoing) && outgoing != incoming)
+            {
+                outgoing.Stop();
+                outgoing.VolumeDb = SilenceDb;
+            }
+        }));
+        activeTween = tween;
     }
 
     public void PlaySfx(string name)
@@ -146,7 +242,7 @@ public partial class AudioService : Node
         var player = new AudioStreamPlayer
         {
             Stream = stream,
-            VolumeDb = -9f,
+            VolumeDb = SfxVolumeDb,
             Bus = "Master"
         };
         AddChild(player);

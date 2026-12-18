@@ -59,13 +59,13 @@
       "seed": 11595,
       "jobId": "gen-vid-1797526068-OzEKv1b9z73tmpSk9JwG",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/choir/elder_glade/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_elder_glade/headshot_video/candidate_1.json",
       "sha256": "e7cd464e7fea5ff94964471b9e8ab904a5f1b7c5e65d94fc9de5145e9bc0d947",
-      "atlasSha256": "8893bdd50a9511b0cb3fa1119ee30323f897b19737c43054955f722a47e03da4",
+      "atlasSha256": "da6b0bc2b4648de42e39ab9b389d44db4c6c4057a986952827a5c6b4d9cd7146",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

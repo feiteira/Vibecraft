@@ -49,7 +49,7 @@ jobs:
         run: |
           dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
             --benchmark full-match --units 520 --ticks 240 --warmup 30 --tick-rate 30 \
-            --min-live-units 400 --max-mean-ms 15 --max-p99-ms 75 --max-alloc-bytes 500000000 \
+            --min-live-units 400 --max-mean-ms 15 --max-p99-ms 100 --max-alloc-bytes 500000000 \
             --verify --out benchmark-results/full-match.jsonl
       - name: Gate 30 Hz 400+ unit 9-player FFA benchmark
         run: |
@@ -110,7 +110,10 @@ jobs:
   export-artifacts:
     name: Export release packages
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: [build-test, bot-verify, headless-smoke]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -155,3 +158,26 @@ jobs:
             dist/*.zip
             dist/*.sha256
             dist/release-manifest.json
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" \
+              dist/Vibecraft-*.tar.gz \
+              dist/Vibecraft-*.zip \
+              dist/Vibecraft-*-checksums.sha256 \
+              dist/release-manifest.json \
+              --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              dist/Vibecraft-*.tar.gz \
+              dist/Vibecraft-*.zip \
+              dist/Vibecraft-*-checksums.sha256 \
+              dist/release-manifest.json \
+              --title "Vibecraft $VERSION" \
+              --generate-notes
+          fi

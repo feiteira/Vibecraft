@@ -427,6 +427,7 @@ public partial class BattleHudView : Control
         if (!snapshot.Visible)
         {
             VisibleUnitChipCount = 0;
+            ClearActivePortraitVideo();
             return;
         }
 
@@ -454,6 +455,7 @@ public partial class BattleHudView : Control
         if (!snapshot.ShowSelection)
         {
             VisibleUnitChipCount = 0;
+            ClearActivePortraitVideo();
             return;
         }
 
@@ -559,7 +561,7 @@ public partial class BattleHudView : Control
                     _activePortraitVideo = portraitVideo;
                     _portraitVideoFrame = -1;
                     _portraitVideoStartMs = Time.GetTicksMsec();
-                    _portraitAtlas ??= new AtlasTexture();
+                    _portraitAtlas ??= new AtlasTexture { FilterClip = true };
                     _portraitAtlas.Atlas = portraitVideo.Atlas;
                     _portraitRect.Texture = _portraitAtlas;
                 }
@@ -568,13 +570,7 @@ public partial class BattleHudView : Control
             }
             else
             {
-                _activePortraitVideo = null;
-                _portraitVideoFrame = -1;
-                if (_portraitAtlas is not null)
-                {
-                    _portraitAtlas.Atlas = null;
-                }
-
+                ClearActivePortraitVideo();
                 _portraitRect.Texture = snapshot.Portrait;
             }
         }
@@ -592,9 +588,19 @@ public partial class BattleHudView : Control
         }
     }
 
+    private void ClearActivePortraitVideo()
+    {
+        _activePortraitVideo = null;
+        _portraitVideoFrame = -1;
+        if (_portraitAtlas is not null)
+        {
+            _portraitAtlas.Atlas = null;
+        }
+    }
+
     public override void _Process(double delta)
     {
-        if (_activePortraitVideo is not null)
+        if (Visible && _activePortraitVideo is not null)
         {
             UpdatePortraitVideoFrame();
         }

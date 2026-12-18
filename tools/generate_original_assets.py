@@ -23,6 +23,7 @@ import zlib
 from pathlib import Path
 
 from gltf_animations import CLIP_NAMES, apply_animations_to_gltf_text
+from music_synth import build_music_assets
 
 LICENSE = "CC-BY-SA-4.0"
 GENERATOR = "tools/generate_original_assets.py"
@@ -4634,40 +4635,6 @@ def arpeggio(seconds, notes, amp):
     return out
 
 
-def music_loop(seconds, battle):
-    count = int(seconds * RATE)
-    out = [0.0] * count
-    # All frequencies are integer Hz, so every partial completes an integer number
-    # of cycles across the loop and the join is click-free.
-    drones = (110, 165, 220, 275, 330) if not battle else (98, 147, 196, 247, 294)
-    notes = (220, 277, 330, 440, 392, 330) if not battle else (147, 196, 247, 294, 392, 294)
-    for i in range(count):
-        t = i / RATE
-        u = t / seconds
-        swell = 0.55 + 0.25 * math.sin(2 * math.pi * t / seconds)
-        if battle:
-            pulse = 0.65 + 0.35 * (0.5 + 0.5 * math.sin(2 * math.pi * 2.0 * t))
-        else:
-            pulse = 0.7 + 0.15 * math.sin(2 * math.pi * t / seconds)
-        value = 0.0
-        for d, hz in enumerate(drones):
-            value += math.sin(2 * math.pi * hz * t + d * 0.7) * (0.11 if d else 0.16)
-        value *= swell * pulse
-        # Soft arpeggio every two seconds
-        note_index = int(t // 2.0) % len(notes)
-        note_t = t % 2.0
-        env = min(1.0, note_t / 0.04) * math.exp(-1.8 * note_t)
-        hz = notes[note_index]
-        value += (math.sin(2 * math.pi * hz * t) * 0.5 + math.sin(2 * math.pi * hz * 2 * t) * 0.16) * env * (0.14 if not battle else 0.18)
-        if battle:
-            # gentle deterministic percussion pulse on half-second boundaries
-            beat = t % 0.5
-            env_b = min(1.0, beat / 0.005) * math.exp(-14.0 * beat)
-            value += math.sin(2 * math.pi * 62 * t) * env_b * 0.14
-        out[i] = value
-    return out
-
-
 def noise_sweep(seconds, start_hz, end_hz, amp, seed=9173):
     count = int(seconds * RATE)
     state = seed
@@ -4683,50 +4650,6 @@ def noise_sweep(seconds, start_hz, end_hz, amp, seed=9173):
         env = min(1.0, t / 0.008) * math.exp(-3.2 * u)
         wavev = math.sin(2 * math.pi * hz * t) * 0.55 + filtered * 0.38 + math.sin(2 * math.pi * hz * 2.0 * t) * 0.14
         out.append(wavev * env * amp)
-    return out
-
-
-def theme_loop(seconds, drones, notes, style):
-    count = int(seconds * RATE)
-    out = [0.0] * count
-    note_len = float(seconds) / len(notes)
-    for i in range(count):
-        t = i / RATE
-        swell = 0.55 + 0.25 * math.sin(2 * math.pi * t / seconds)
-        if style == "battle":
-            pulse = 0.65 + 0.35 * (0.5 + 0.5 * math.sin(2 * math.pi * 2.0 * t))
-        elif style == "bright":
-            pulse = 0.72 + 0.22 * math.sin(2 * math.pi * 3.0 * t)
-        elif style == "ambient":
-            pulse = 0.78 + 0.12 * math.sin(2 * math.pi * 0.5 * t)
-        else:
-            pulse = 0.7 + 0.18 * math.sin(2 * math.pi * t / seconds)
-        value = 0.0
-        for d, hz in enumerate(drones):
-            value += math.sin(2 * math.pi * hz * t + d * 0.7) * (0.11 if d else 0.16)
-        value *= swell * pulse
-        note_index = int(t // note_len) % len(notes)
-        note_t = t % note_len
-        env = min(1.0, note_t / 0.04) * math.exp(-1.8 * note_t)
-        hz = notes[note_index]
-        melody_gain = 0.12 if style == "ambient" else 0.17
-        value += (math.sin(2 * math.pi * hz * t) * 0.5 + math.sin(2 * math.pi * hz * 2 * t) * 0.16) * env * melody_gain
-        if style == "battle":
-            beat = t % 0.5
-            env_b = min(1.0, beat / 0.005) * math.exp(-14.0 * beat)
-            value += math.sin(2 * math.pi * 62 * t) * env_b * 0.14
-        elif style == "bright":
-            beat = t % 1.0
-            env_b = min(1.0, beat / 0.004) * math.exp(-8.0 * beat)
-            value += math.sin(2 * math.pi * 1046 * t) * env_b * 0.04
-        elif style == "ambient":
-            swell2 = 0.72 + 0.28 * math.sin(2 * math.pi * 0.25 * t)
-            value *= swell2
-        else:
-            beat = t % 2.0
-            env_b = min(1.0, beat / 0.08) * math.exp(-3.5 * beat)
-            value += math.sin(2 * math.pi * 82 * t) * env_b * 0.07
-        out[i] = value
     return out
 
 
@@ -4776,31 +4699,7 @@ def build_audio(data_root: Path):
             "loop": False,
             "sha256": sha256_bytes(raw),
         })
-    music = {
-        "menu_theme": music_loop(6.0, battle=False),
-        "battle_theme": music_loop(6.0, battle=True),
-        "ambient_hearthline": music_loop(8.0, battle=False),
-        "campaign_theme": theme_loop(8.0, (82, 123, 164, 246, 328), (196, 247, 294, 392), "campaign"),
-        "victory_theme": theme_loop(6.0, (131, 196, 262, 330, 392), (262, 330, 392, 523, 392, 330), "bright"),
-        "ambient_ember": theme_loop(8.0, (73, 110, 147, 220, 294), (147, 220, 196, 147), "ambient"),
-        "ambient_margin": theme_loop(8.0, (98, 147, 196, 294, 392), (392, 494, 587, 494), "ambient"),
-    }
-    for name in sorted(music):
-        samples = music[name]
-        path = data_root / "assets" / "audio" / "music" / f"{name}.wav"
-        write_wav(path, samples)
-        raw = path.read_bytes()
-        entries.append({
-            "id": name,
-            "kind": "music",
-            "file": f"audio/music/{name}.wav",
-            "durationSeconds": round(len(samples) / RATE, 4),
-            "sampleRate": RATE,
-            "channels": 1,
-            "bits": 16,
-            "loop": True,
-            "sha256": sha256_bytes(raw),
-        })
+    entries.extend(build_music_assets(data_root))
     return entries
 
 

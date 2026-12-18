@@ -369,6 +369,8 @@ public class DataValidatorTests
         var scenarioRelative = "match/scenarios/twin_rivers.json";
         var mapRelative = "maps/twin_rivers.txt";
         var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
+        var originalPathingTiles =
+            System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject()["metadata"]!["pathingTiles"]!.GetValue<int>();
 
         // Wrong pathing cost metadata is rejected.
         var scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
@@ -382,7 +384,7 @@ public class DataValidatorTests
 
         // Mismatched resource budgets against metadata are rejected.
         scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
-        scenarioNode["metadata"]!["pathingTiles"] = 42;
+        scenarioNode["metadata"]!["pathingTiles"] = originalPathingTiles;
         var nodes = scenarioNode["nodes"]!.AsArray();
         var firstLoam = nodes.First(node => node!["kind"]!.GetValue<string>() == "loam")!.AsObject();
         var mirroredX = 40.0 - firstLoam["position"]![0]!.GetValue<double>();
@@ -575,11 +577,29 @@ public class DataValidatorTests
             issue.Message.Contains("baseSites", StringComparison.OrdinalIgnoreCase));
         copy.Write(scenarioRelative, originalScenario);
 
+        // Main buildings must stay within 3.5-5.4 tiles of their main-base resources.
+        scenarioNode = JsonNode.Parse(originalScenario)!.AsObject();
+        var baseSiteCenter = scenarioNode["baseSites"]![0]!["center"]!;
+        var siteX = baseSiteCenter[0]!.GetValue<double>();
+        var siteY = baseSiteCenter[1]!.GetValue<double>();
+        scenarioNode["starts"]![0]!["center"] = new JsonArray(siteX, siteY);
+        scenarioNode["starts"]![1]!["center"] = new JsonArray(40.0 - siteX, 24.0 - siteY);
+        scenarioNode["metadata"]!["pathingTiles"] = 56;
+        copy.Write(scenarioRelative, scenarioNode.ToJsonString());
+        var mainBuildingDistanceReport = DataValidator.ValidateDataRoot(copy.Root);
+        Assert.False(mainBuildingDistanceReport.Ok);
+        Assert.Contains(mainBuildingDistanceReport.Issues, issue =>
+            issue.Code == "scenario:twin_rivers" &&
+            issue.Message.Contains("main building", StringComparison.OrdinalIgnoreCase) &&
+            issue.Message.Contains("3.5-5.4", StringComparison.OrdinalIgnoreCase));
+        copy.Write(scenarioRelative, originalScenario);
+
         // Moving the symmetric Lumen pair between the base and its Loam arc is rejected.
         scenarioNode = JsonNode.Parse(originalScenario)!.AsObject();
         var nodes = scenarioNode["nodes"]!.AsArray();
-        const double startX = 5.5;
-        const double startY = 5.5;
+        var startCenter = scenarioNode["starts"]![0]!["center"]!;
+        var startX = startCenter[0]!.GetValue<double>();
+        var startY = startCenter[1]!.GetValue<double>();
         double DistanceToMain(JsonNode? node) =>
             Math.Sqrt(
                 Math.Pow(node!["position"]![0]!.GetValue<double>() - startX, 2) +
@@ -597,16 +617,11 @@ public class DataValidatorTests
                 node["kind"]!.GetValue<string>() == "lumen" &&
                 Math.Abs(node["position"]![0]!.GetValue<double>() - (40.0 - lumenX)) < 0.01 &&
                 Math.Abs(node["position"]![1]!.GetValue<double>() - (24.0 - lumenY)) < 0.01);
-        var mainLoams = nodes
-            .OfType<JsonObject>()
-            .Where(node => node["kind"]!.GetValue<string>() == "loam" && DistanceToMain(node) < 6.0)
-            .ToArray();
-        Assert.NotEmpty(mainLoams);
-        var directionX = mainLoams.Sum(node => node["position"]![0]!.GetValue<double>() - startX);
-        var directionY = mainLoams.Sum(node => node["position"]![1]!.GetValue<double>() - startY);
+        var directionX = startX - siteX;
+        var directionY = startY - siteY;
         var directionLength = Math.Sqrt(directionX * directionX + directionY * directionY);
-        var targetX = startX + 3.6 * directionX / directionLength;
-        var targetY = startY + 3.6 * directionY / directionLength;
+        var targetX = siteX + 6.3 * directionX / directionLength;
+        var targetY = siteY + 6.3 * directionY / directionLength;
         mainLumen["position"] = new JsonArray(Math.Round(targetX, 3), Math.Round(targetY, 3));
         mirrorLumen["position"] = new JsonArray(Math.Round(40.0 - targetX, 3), Math.Round(24.0 - targetY, 3));
         copy.Write(scenarioRelative, scenarioNode.ToJsonString());

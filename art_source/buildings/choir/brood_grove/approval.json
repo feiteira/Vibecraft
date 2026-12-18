@@ -59,13 +59,13 @@
       "seed": 7726,
       "jobId": "gen-vid-1797526066-qVaX867qpNowfFdupiwQ",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/choir/brood_grove/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_brood_grove/headshot_video/candidate_1.json",
       "sha256": "eb4b50f1338d89691f740d7848a8a56addc34df02de0f36c9db804f0238c97ff",
-      "atlasSha256": "a85d7983c0e0a3c149c3a1d1e8e5aa9b6ec23e7a91150534951923c4c0e69eb8",
+      "atlasSha256": "d0df27fa925ecb3e040330e214e0b3a7295e4fd731f6fd6c9118a794f754966c",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

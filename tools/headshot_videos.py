@@ -4,7 +4,7 @@
 Each selectable portrait (units, buildings, resources) gets a short 8-second
 image-to-video clip generated from its approved portrait master. Raw outputs stay
 in art_source/_staging/headshot_video/ until explicitly approved; approval copies
-the MP4 + a 4x4 runtime flipbook atlas into the entity's 2d/ folder and records
+the MP4 + a 16x12 (24 fps) runtime flipbook atlas into the entity's 2d/ folder and records
 provenance/cost in approval.json. tools/bake_assets.py publishes the atlases into
 data/assets/portraits/videos/ and links them from the portrait manifest entries.
 """
@@ -40,11 +40,13 @@ DEFAULT_MODEL = "heygen/heygen-video-1"
 DEFAULT_DURATION = 8
 DEFAULT_RESOLUTION = "480p"
 DEFAULT_ASPECT = "1:1"
-ATLAS_FPS = 3
-ATLAS_FRAMES = 24
-ATLAS_COLUMNS = 6
-ATLAS_ROWS = 4
-ATLAS_FRAME_SIZE = 160
+ATLAS_FPS = 24
+ATLAS_FRAMES = 192
+ATLAS_COLUMNS = 16
+ATLAS_ROWS = 12
+ATLAS_FRAME_SIZE = 128
+ATLAS_JPEG_QUALITY = 82
+ATLAS_JPEG_SUBSAMPLING = 2
 MIN_HEADROOM_USD = 0.02
 _STATE_LOCK = threading.Lock()
 
@@ -240,16 +242,27 @@ def extract_video_atlas(video_path: Path, atlas_path: Path) -> tuple[int, int]:
     atlas_path.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
-            "ffmpeg", "-y", "-loglevel", "error", "-t", str(DEFAULT_DURATION), "-i", str(video_path),
+            "ffmpeg", "-y", "-loglevel", "error", "-i", str(video_path),
             "-vf", f"fps={ATLAS_FPS},scale={ATLAS_FRAME_SIZE}:{ATLAS_FRAME_SIZE}:flags=lanczos,"
                    f"tile={ATLAS_COLUMNS}x{ATLAS_ROWS}",
             "-frames:v", "1", "-update", "1", str(tmp_png),
         ],
         check=True,
     )
+    expected_size = (ATLAS_COLUMNS * ATLAS_FRAME_SIZE, ATLAS_ROWS * ATLAS_FRAME_SIZE)
     with Image.open(tmp_png) as image:
         rgb = image.convert("RGB")
-        rgb.save(atlas_path, format="JPEG", quality=86, optimize=True, subsampling=1)
+        if rgb.size != expected_size:
+            raise RuntimeError(
+                f"unexpected atlas size {rgb.size} for {video_path} (expected {expected_size})"
+            )
+        rgb.save(
+            atlas_path,
+            format="JPEG",
+            quality=ATLAS_JPEG_QUALITY,
+            optimize=True,
+            subsampling=ATLAS_JPEG_SUBSAMPLING,
+        )
         size = rgb.size
     tmp_png.unlink(missing_ok=True)
     return size
@@ -589,6 +602,55 @@ def cmd_approve(args) -> int:
     return 0
 
 
+def rebuild_one_atlas(target: dict[str, Any]) -> tuple[str, tuple[int, int], int] | None:
+    approval_path = target["approval_path"]
+    approval = load_json(approval_path, {})
+    entry = (approval.get("artifacts") or {}).get("headshot_video")
+    if not isinstance(entry, dict) or entry.get("status") != "approved":
+        return None
+    video_rel = entry.get("path") or "2d/headshot_video.mp4"
+    atlas_rel = entry.get("atlasPath") or "2d/headshot_video_atlas.jpg"
+    video_path = target["entity_dir"] / video_rel
+    atlas_path = target["entity_dir"] / atlas_rel
+    if not video_path.exists():
+        raise SystemExit(f"error: approved video missing for {target['portrait_id']}: {video_path}")
+    atlas_w, atlas_h = extract_video_atlas(video_path, atlas_path)
+    entry["fps"] = ATLAS_FPS
+    entry["frames"] = ATLAS_FRAMES
+    entry["columns"] = ATLAS_COLUMNS
+    entry["rows"] = ATLAS_ROWS
+    entry["frameSize"] = ATLAS_FRAME_SIZE
+    entry["atlasWidth"] = atlas_w
+    entry["atlasHeight"] = atlas_h
+    entry["atlasSha256"] = sha256_file(atlas_path)
+    write_json(approval_path, approval)
+    return target["portrait_id"], (atlas_w, atlas_h), atlas_path.stat().st_size
+
+
+def cmd_rebuild_atlases(args) -> int:
+    targets = load_targets()
+    selected = [find_target(targets, query) for query in args.target] if args.target else targets
+    rebuilt = 0
+    total_bytes = 0
+    workers = max(1, args.jobs)
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(rebuild_one_atlas, target): target for target in selected}
+        for future in as_completed(futures):
+            result = future.result()
+            if result is None:
+                continue
+            portrait_id, (w, h), size_bytes = result
+            rebuilt += 1
+            total_bytes += size_bytes
+            if args.verbose:
+                print(f"rebuilt {portrait_id}: {w}x{h} {size_bytes / 1024:.0f}KB")
+    print(
+        f"rebuilt {rebuilt} headshot video atlases: {ATLAS_COLUMNS}x{ATLAS_ROWS} "
+        f"{ATLAS_FRAMES}f @ {ATLAS_FPS}fps ({ATLAS_FRAME_SIZE}px) total={total_bytes / (1024 * 1024):.1f}MB"
+    )
+    return 0
+
+
 def cmd_status(args) -> int:
     targets = load_targets()
     counts = {"pending": 0, "candidate": 0, "approved": 0}
@@ -639,6 +701,12 @@ def main(argv=None) -> int:
     p_app.add_argument("--pick", type=int, default=1)
     p_app.add_argument("--note", default=None)
     p_app.set_defaults(func=cmd_approve)
+
+    p_reb = sub.add_parser("rebuild-atlases", help="Rebuild runtime flipbook atlases from approved MP4 clips")
+    p_reb.add_argument("--target", action="append", default=[], help="Portrait id or gameId (repeatable)")
+    p_reb.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) // 2))
+    p_reb.add_argument("--verbose", action="store_true")
+    p_reb.set_defaults(func=cmd_rebuild_atlases)
 
     p_status = sub.add_parser("status", help="Summarize generation/approval progress")
     p_status.add_argument("--budget", action="store_true")

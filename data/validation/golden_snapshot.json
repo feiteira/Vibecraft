@@ -142,7 +142,7 @@
     {
       "id": "campaign_choir_01",
       "name": "First Root",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -152,45 +152,45 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 37,
-        "deepwater": 3,
-        "land": 474,
-        "shallowwater": 26
+        "cliff": 19,
+        "deepwater": 2,
+        "land": 576,
+        "shallowwater": 15
       },
-      "gridSha256": "d9d7bdca251178f31736c25ef740378cc9c3b62650662b58a56c3a2f643b1aeb",
+      "gridSha256": "63923abf9dd798f0ef2a424570a9fbdd2718c6b20e6a8a1222ef0f83b4e995f7",
       "hasElevation": true,
-      "elevationSha256": "231c4869cb87f729426491cca3003214b156334040f6e4ee98d00dfcba90854e",
+      "elevationSha256": "e4fffa9036a78ed8974fceea859f1e5f92b08529f4b2d005bcaa437c7b634e17",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_02",
       "name": "Bloomhold",
-      "width": 30,
+      "width": 34,
       "height": 18,
-      "starts": 3,
-      "nodes": 9,
+      "starts": 2,
+      "nodes": 6,
       "nodeKinds": {
-        "loam": 6,
-        "lumen": 3
+        "loam": 4,
+        "lumen": 2
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 20,
+        "cliff": 14,
         "deepwater": 8,
-        "land": 467,
-        "shallowwater": 43
+        "land": 560,
+        "shallowwater": 28
       },
-      "gridSha256": "4df5c0e73a84047f195bde7d93561b89dd3fba434e7221b9d11080991e706b40",
+      "gridSha256": "1c917d8a994c9dde43639feb05141c823708d9630de9f1042c053d15fe7f1a6c",
       "hasElevation": true,
-      "elevationSha256": "86d03068ca1b5fe3f0f544ff716ea35f518c7072770ff461c0ee582f9a4dcbb1",
+      "elevationSha256": "bf85d1c506fe6fe6be50daad11e8d4e6f58a33bd6365146e6900664fb1c75b00",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_03",
       "name": "Culling Grove",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -202,19 +202,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 25,
-        "land": 488,
+        "land": 560,
         "shallowwater": 19
       },
-      "gridSha256": "81d6507d3314a1f567ccddf8e169b68dbdbf7308d4dfd4b9b40f5e6229203825",
+      "gridSha256": "1ada2c96cefa24e351320bf041600cc91de20736a8318a5737448b742a38fbd9",
       "hasElevation": true,
-      "elevationSha256": "7d338028fd5283e6535f992a4f0c36ae5a743ac0110ff6e350b49030b95c0e04",
+      "elevationSha256": "4ddc78b3a6ff88953d1d865aebb7be5735d63c530fc33930046309ddf752ed3d",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_04",
       "name": "Pruning Thicket",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -224,21 +224,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 7,
+        "cliff": 4,
         "deepwater": 12,
-        "land": 496,
+        "land": 571,
         "shallowwater": 25
       },
-      "gridSha256": "d7c8d034725caf07bde69d780d272ebd8ca991e10128809afc8d4f9a3616660c",
+      "gridSha256": "790688b3c6521a8133cc7cb3b91c624e449214a5f160658f6e979446d8230275",
       "hasElevation": true,
-      "elevationSha256": "f350b0367c4e682e68de56e68a5ca88cc51ee982d7dda7d2acef9247c4ef072d",
+      "elevationSha256": "225a55c274ac26b02bff822f5129318c5c112e3c70a993d2122ccf1657abc2ef",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_05a",
       "name": "Listening Grove",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -248,21 +248,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
+        "cliff": 15,
         "deepwater": 15,
-        "land": 463,
-        "shallowwater": 46
+        "land": 538,
+        "shallowwater": 44
       },
-      "gridSha256": "bd0525f60b17a303d96b630f4da59474248e338249e2321b9870fee65a89b2d7",
+      "gridSha256": "f0a389bd52cf7a9b448c75443c247cfae6e87a24367458e2c1efa7e2d6dcab10",
       "hasElevation": true,
-      "elevationSha256": "e3753a1e2ed3a40c94a3835b7735e25a4b7784f9644918c875c92409c46b2a78",
+      "elevationSha256": "fd773695bb9595249071a6fd33353e680f53198edd1d9f97f2be28c952bf05f9",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_05b",
       "name": "Red Harvest Hollow",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -272,21 +272,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 8,
+        "cliff": 4,
         "deepwater": 26,
-        "land": 482,
+        "land": 558,
         "shallowwater": 24
       },
-      "gridSha256": "823021d335cb469ea6f87813a59419cfbe1f142f033f45009a4605ea9d11e99d",
+      "gridSha256": "5edb65ddc4f76321bcf86da299705c5141d868c2ea641be6ec80eb145157163e",
       "hasElevation": true,
-      "elevationSha256": "b74cd154572bb2d6372a0aabad37241e661fb25cebc91424e2fdf1cc01a8a02a",
+      "elevationSha256": "0099651cdde7524cad39e87d196a027560850187e8275ca3e5c78678f4d6952a",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_choir_06",
       "name": "Great Bloom Basin",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -298,19 +298,19 @@
         "bridge": 0,
         "cliff": 15,
         "deepwater": 14,
-        "land": 464,
-        "shallowwater": 47
+        "land": 538,
+        "shallowwater": 45
       },
-      "gridSha256": "15eebf647de28f41da52facef7afbeb452fd77f1e42e1cdc05e5ca161ca1c394",
+      "gridSha256": "4790da35e1b29656ab061a96676888c048b47c958e0ce64c4b5dd7b7ed6112c7",
       "hasElevation": true,
-      "elevationSha256": "e943154782dee7a0a86ab8c57f4eca077bbbd8b824780a68a524fefbd198aab8",
+      "elevationSha256": "b6a6c7998374ee0e7f8534690e8c65eac4d4af15db43c614e16fc79e3d990d95",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_01",
       "name": "Ashfall Landing",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -320,45 +320,45 @@
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 32,
-        "deepwater": 10,
-        "land": 434,
-        "shallowwater": 62
+        "cliff": 16,
+        "deepwater": 9,
+        "land": 534,
+        "shallowwater": 51
       },
-      "gridSha256": "e3478cb9b63e5bdcea1d37534e7e5009ed2e19730edf2c5578bf92c5899a52d2",
+      "gridSha256": "1d5f0094fc0dfaa59c4590e54c361b146d4981434f74af2293fb62fa6f290d32",
       "hasElevation": true,
-      "elevationSha256": "da2e8411b47c9cb3ec675fb41eb9b7c201a76c570cb37b616ea9b6c4f37da220",
+      "elevationSha256": "b06a327f573acbb83e64dc3ea6c65cdf969399513f103d38b2679df09f1bcaaf",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_02",
       "name": "Sanctuary Ridge",
-      "width": 30,
+      "width": 34,
       "height": 18,
-      "starts": 3,
-      "nodes": 9,
+      "starts": 2,
+      "nodes": 6,
       "nodeKinds": {
-        "loam": 6,
-        "lumen": 3
+        "loam": 4,
+        "lumen": 2
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 22,
-        "deepwater": 9,
-        "land": 463,
-        "shallowwater": 44
+        "cliff": 12,
+        "deepwater": 8,
+        "land": 555,
+        "shallowwater": 35
       },
-      "gridSha256": "3f8b857608237972a317a7da6f2a22b5f38b4c818e4e93e56636d96a7225a07c",
+      "gridSha256": "e765dd8381dba721d14518a5826beb0e9103485f3907aff2c215587c101499fc",
       "hasElevation": true,
-      "elevationSha256": "aee220a9186cdc55024e6f7f3dc374572475f529c04d6e6b3a75491b579ff965",
+      "elevationSha256": "153d9254957698dae31fce3045d5cdbe23d30064b223a52bf3cd34eddf51bb4c",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_03",
       "name": "Vault of Years",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -368,21 +368,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
+        "cliff": 15,
         "deepwater": 6,
-        "land": 491,
+        "land": 564,
         "shallowwater": 27
       },
-      "gridSha256": "dd6d8914896ca42cf7cf2360fb1b29b45c88c28057aaf36dc4ad6f8cb58e6502",
+      "gridSha256": "824ee22f0ec189d0f9369afef9b89d5036f5bd4cceed17264d651409365d3d99",
       "hasElevation": true,
-      "elevationSha256": "7288b6840d4ff8de76ca07ad6c86b9d5908b7a56c507578b4ce560936e03855e",
+      "elevationSha256": "0e5398ba55b3eadee4f7a650b5c447f2d7b83ea8ee8732de95d125e0f71f8633",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_04",
       "name": "Protectorate Line",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -394,19 +394,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 41,
-        "land": 473,
+        "land": 545,
         "shallowwater": 18
       },
-      "gridSha256": "3ccc14d7bc923ec65035b6d5aebd9691d642433f61fff91509dfa455ddc93d30",
+      "gridSha256": "a3874fc0a6d0781ba4b04a7046e9bc68ee280f49bbc915e38ff29b2b51904684",
       "hasElevation": true,
-      "elevationSha256": "aeba68819c076baf083100ba98141cd4249216d5533f785a6e1c30daf5b6adb4",
+      "elevationSha256": "b8797ee32cca8dc22d7363740f6b241ad37acb217b626fbd49bb5c983d87ab55",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_05a",
       "name": "Open Gate Crossing",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -416,21 +416,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 7,
+        "cliff": 8,
         "deepwater": 30,
-        "land": 491,
+        "land": 562,
         "shallowwater": 12
       },
-      "gridSha256": "3bbd6f6fb5a2a3703628bace2ea20c4e35b3fbd47f43de9e46855cf7b8e13ba1",
+      "gridSha256": "0cac6c9735d1b622f42ecfba14bc033b57afd47477874e2c8a48b06463976f82",
       "hasElevation": true,
-      "elevationSha256": "45e2c149784a7e6f74633d6b985606331de0c2fe24ab38deeaf5ae2740b238ad",
+      "elevationSha256": "2ea8d03fe8c1b101e311804686584ce34d98999c77359c4ea9c53afa8479f57f",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_05b",
       "name": "Ashen Protectorate",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -440,21 +440,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 25,
+        "cliff": 21,
         "deepwater": 3,
-        "land": 510,
+        "land": 586,
         "shallowwater": 2
       },
-      "gridSha256": "f1ac032b4bc46d8b0cb7fbb5a425ae1dd80e5968c8a921cd4b52b8591c6a067a",
+      "gridSha256": "6609ff431c86a55f9e8d69c5797471d1b37e823104744a02e91c88ca81c3ae83",
       "hasElevation": true,
-      "elevationSha256": "9d60f972e756fc6593b768399008f4be1ff7cf59f67a39815f2518d72818b30c",
+      "elevationSha256": "1d43fd30d61335eaffe813dc216574bd78772c0b908fcf9ad0ca6deb44dc3dfa",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_earthans_06",
       "name": "Sanctuary Bastion",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -466,19 +466,19 @@
         "bridge": 0,
         "cliff": 6,
         "deepwater": 23,
-        "land": 490,
+        "land": 562,
         "shallowwater": 21
       },
-      "gridSha256": "7f3cb89fc764371a90aacb5c0b9003e2ebae4cddcb5333aba8160b9d20ea411d",
+      "gridSha256": "f33d08b0ad3c5898f5e0529b20bbc3ddcba5ae6ecd7afa5da6c5fa363598de13",
       "hasElevation": true,
-      "elevationSha256": "5a149e5f7ca4815eda0fbdedc9e1e74e6329b3e1be7c6a694b26d49e3c6269e3",
+      "elevationSha256": "a71c50016e2546470a6a3f9c78eaab243280ba684a31a7ab1cc584141e047a18",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_finale_01",
       "name": "Long Garden Vault",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -490,19 +490,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 26,
-        "land": 484,
+        "land": 556,
         "shallowwater": 22
       },
-      "gridSha256": "6f8ba1e203758feb844086242159079b3fe8f631948d0f3375aab13f83be41b2",
+      "gridSha256": "79da8cc177163b03b1e4f1f0ae810d371a593215acf9f0701af9c58d957dbe38",
       "hasElevation": true,
-      "elevationSha256": "39e21b2f80eb585e787135c38ecf4b716470f9ec205432b421ce30088c8e0a27",
+      "elevationSha256": "a459d92bbf1e0032258140fe63730d7cd6d4a8aec9980e0889146aa23465f83a",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_finale_02",
       "name": "Fifth Register Archive",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -514,19 +514,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 42,
-        "land": 470,
+        "land": 542,
         "shallowwater": 20
       },
-      "gridSha256": "dda877478c2277b5194ff79935b771b89ea475154fc3b785d6f120252b50d313",
+      "gridSha256": "b46bfcfb5f1c37b3652d00b5f199d8bf08d622788ac82825df823b5a7dc912ca",
       "hasElevation": true,
-      "elevationSha256": "2ae90b867918c5c23fa7ffeccc141d2a96d89fd1c1ea8269f8013cd98aa4fcb9",
+      "elevationSha256": "293af25a8c6be9bf0e09dfd21cc4a045b9705dbf8595a88dc359f140a9f973fa",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_finale_03",
       "name": "Fifth Register Threshold",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -536,21 +536,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 25,
-        "deepwater": 10,
-        "land": 467,
+        "cliff": 24,
+        "deepwater": 9,
+        "land": 541,
         "shallowwater": 38
       },
-      "gridSha256": "6365e098dc2505e731c05a41139f665bf2e51c3793645d0b510b6115c2eb96f8",
+      "gridSha256": "9e335a916ca4317de7c89657b7866878e9437a36bdee7d51065652991db2526b",
       "hasElevation": true,
-      "elevationSha256": "7d7ab9c16f415746a3dd0ce6c8546cbc10dc42be81c8812fe6d9d55da20097a3",
+      "elevationSha256": "7d3c1340f36123dea39d0765dcde2838e7628ce06b40e339c09555f43ac19065",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_01",
       "name": "Welcome Field",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -560,45 +560,45 @@
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 27,
+        "cliff": 15,
         "deepwater": 9,
-        "land": 444,
-        "shallowwater": 58
+        "land": 543,
+        "shallowwater": 43
       },
-      "gridSha256": "19a1e994c2c844792b7a011157bc543408fada63d05e2c75e6641ed89dd3f0f5",
+      "gridSha256": "3556fe55d844efcee653bbee183b9fdc916fe131eb0b607fcdd35a32c84e8e49",
       "hasElevation": true,
-      "elevationSha256": "21a60451e7a39cd016154139d7233efd17bd953101dd77223ec20943ed95b694",
+      "elevationSha256": "fa7fb8599e3c4a4e63c6ffde590b9232fcee66053fb9eb145af5808401693990",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_02",
       "name": "Reliquary Approach",
-      "width": 30,
+      "width": 34,
       "height": 18,
-      "starts": 3,
-      "nodes": 9,
+      "starts": 2,
+      "nodes": 6,
       "nodeKinds": {
-        "loam": 6,
-        "lumen": 3
+        "loam": 4,
+        "lumen": 2
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 23,
-        "deepwater": 3,
-        "land": 493,
-        "shallowwater": 21
+        "cliff": 19,
+        "deepwater": 2,
+        "land": 585,
+        "shallowwater": 6
       },
-      "gridSha256": "3e399d35bd724b8f51b45645f124daf3d5e8c4ff22fd2f7ca118730c93d78398",
+      "gridSha256": "940212fa82e5ce99c35dfbde8b47341f44c88d92691e5e52055efd76f197a67d",
       "hasElevation": true,
-      "elevationSha256": "ab22d8061f67a241775b1a1e6a4891e5d56288024d11fdeb46dc8fca05d82a88",
+      "elevationSha256": "5ca1165170a5c131b14f81a7bf7798f2a22c3f15c55dbcdfd52a88092cdbebdc",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_03",
       "name": "Overchorus Terrace",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -610,19 +610,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 28,
-        "land": 492,
+        "land": 564,
         "shallowwater": 12
       },
-      "gridSha256": "7bc2eb35a78f49bcd8805b071f6a2f11d5e804c473be4abbca4feacbb5e50d93",
+      "gridSha256": "7bc7cd510a7fb9186b8e734aee4fcf64c9a8f1c4853e521517b7689141e58a7b",
       "hasElevation": true,
-      "elevationSha256": "58499b06683c427226adfdb74daba52bf27aaa75c2fcf086c13f115b127f3ead",
+      "elevationSha256": "6ad916e8ceed74f2e46ebb41569b8e35f619bceb2cc388c6478d1c441d148adc",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_04",
       "name": "First Voice Terrace",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -632,21 +632,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
-        "deepwater": 9,
-        "land": 481,
-        "shallowwater": 34
+        "cliff": 13,
+        "deepwater": 8,
+        "land": 558,
+        "shallowwater": 33
       },
-      "gridSha256": "9b832d9cbf2c8fdce911c40774b0bb9d3922a41bbacd5426cd889290ed924245",
+      "gridSha256": "109d502fc0735deffc4860c5686c385e3e45584fb49ff0ba79ff081312755b1f",
       "hasElevation": true,
-      "elevationSha256": "55c40d32d44ac8bf10921de1940b09b334e5117d1b4c785354967a4ccbc10567",
+      "elevationSha256": "839df71492590d38ff43b68f7c260aacf4dfe9f1fb922c90190c6f81299dd593",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_05a",
       "name": "Open Hand Procession",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -658,19 +658,19 @@
         "bridge": 0,
         "cliff": 8,
         "deepwater": 42,
-        "land": 472,
+        "land": 544,
         "shallowwater": 18
       },
-      "gridSha256": "474e291b7a6b95caa55e7ed9d93c5a9c72ff2b7ea7f23e40448791e5e9ab4b74",
+      "gridSha256": "c42252581edca5e7b989aa7b7bc4b0040ac5fe92221fd9e2553735fb7a74da8d",
       "hasElevation": true,
-      "elevationSha256": "c619ee87198dadb7549ada41a7ce3cbfaa2ff29905145758426d7f32feadc57a",
+      "elevationSha256": "bb0f4bdd64bf566c3d4044988d7ccd776cd869ddb3d9792012224103e0d4412f",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_05b",
       "name": "Overchorus Spire",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -680,21 +680,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 11,
-        "deepwater": 9,
-        "land": 479,
-        "shallowwater": 41
+        "cliff": 9,
+        "deepwater": 8,
+        "land": 557,
+        "shallowwater": 38
       },
-      "gridSha256": "aab289193da37d332fd67ce5d52fa9aedf82cc96250f52aa1de6143975bf042d",
+      "gridSha256": "985e28bf9c539a479ca97a3817e7122d49151c51be0b15b1ea0214482fef74f2",
       "hasElevation": true,
-      "elevationSha256": "622f2493c80cbb8baf8afcc1e8c1e6377ae43936aaee2264e8e7df6706ca2388",
+      "elevationSha256": "7504ca003e94af7060d895eebbca751a76dad8c9647b77268a08d6f401c234fa",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_rorgh_06",
       "name": "One Choir Sanctum",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -704,21 +704,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 7,
+        "cliff": 4,
         "deepwater": 23,
-        "land": 487,
+        "land": 562,
         "shallowwater": 23
       },
-      "gridSha256": "bdea518c4137566b00ff4ad3b799886aec86f2f6bdcf5c4fd1185208f294f08e",
+      "gridSha256": "ddc213bffc800dc1cdd82782ca6a291e6a63241f0b3c21e1a2d2eef7ed2ba0d3",
       "hasElevation": true,
-      "elevationSha256": "eac07e81cd3c0cc371b826a8a8136a51b48633ff10a6246736cdea19f49c27e0",
+      "elevationSha256": "47b3f29ede3b004a28dc20a596067062c0677d266c717b8f43da1076f3a4d922",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_01",
       "name": "Margin Breach",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -728,45 +728,45 @@
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 40,
-        "deepwater": 10,
-        "land": 431,
-        "shallowwater": 57
+        "cliff": 24,
+        "deepwater": 8,
+        "land": 532,
+        "shallowwater": 46
       },
-      "gridSha256": "00122da43dcc81cbf4afdaba4b294ebdc6e81d08e151a81f1c0c7e6cf116f5c2",
+      "gridSha256": "85f5a0e1d278565fb1fe2b5c28ee2fb5abdd205ced2541a203b7869ed3247061",
       "hasElevation": true,
-      "elevationSha256": "b1adf0fed00863eb3bda228f473419eb9879c6f34f613ecf630b3635271391db",
+      "elevationSha256": "2f3b5216525a1245bb538bbdde37776bfb3f22e979b1f00ab64ff6fb36ce46f5",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_02",
       "name": "Open Sea Hold",
-      "width": 30,
+      "width": 34,
       "height": 18,
-      "starts": 3,
-      "nodes": 9,
+      "starts": 2,
+      "nodes": 6,
       "nodeKinds": {
-        "loam": 6,
-        "lumen": 3
+        "loam": 4,
+        "lumen": 2
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 24,
+        "cliff": 12,
         "deepwater": 8,
-        "land": 463,
-        "shallowwater": 43
+        "land": 557,
+        "shallowwater": 33
       },
-      "gridSha256": "02784e5e45197d33f81ae5daf25834982540e00204f1442a2f649964b292fea6",
+      "gridSha256": "7dbb88a92ebf24bea5802c653f77634f2f95cfe489ecf4a57d3f29e8948def93",
       "hasElevation": true,
-      "elevationSha256": "1a84d2073185fa3fd1a94c6d414cdcae01a4a0f450fd4ea811dd721c2bed39aa",
+      "elevationSha256": "a719fdc516da0dc9583812b90129d7275f38e9b9a12fee49e8531f0955b7509f",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_03",
       "name": "Thin Place Breach",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -776,21 +776,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
+        "cliff": 13,
         "deepwater": 15,
-        "land": 464,
-        "shallowwater": 45
+        "land": 541,
+        "shallowwater": 43
       },
-      "gridSha256": "34d062965343e04905b4e18cbd8622e8d49df6ec5d86de070193f20c79542db7",
+      "gridSha256": "a22fd454844a42a6af793cfa619b70fdbfe2c76068a03ca464c1a04e345ed291",
       "hasElevation": true,
-      "elevationSha256": "86cc13c5062f5ffae05e08eafcd1539a6d242ce8f5c9f72c6ed1a99716eb4dcd",
+      "elevationSha256": "41f57b531e8e19f1dbf841a45c20cf3aeef627c2eae38bed5ea29c5e0099f32d",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_04",
       "name": "Redactor\u0027s Desk",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -800,21 +800,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
-        "deepwater": 14,
-        "land": 475,
-        "shallowwater": 35
+        "cliff": 18,
+        "deepwater": 10,
+        "land": 552,
+        "shallowwater": 32
       },
-      "gridSha256": "b4497737aaffa5cb531cc26751323160e592861675420495cef2539abfb40bd6",
+      "gridSha256": "9275e09e48cb906f17693f18423a2f527bea26aa5c9da660a718e149e40f3db1",
       "hasElevation": true,
-      "elevationSha256": "4caadabf8ec4a0848ae3b8cce64758cc8ae850353e14b6b85fc2ab753173a907",
+      "elevationSha256": "6b9e041e12748fe42e9aaeac69869dca88047020099cf91761078ee0f256da92",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_05a",
       "name": "Quill\u0027s Crossing",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -824,21 +824,21 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 21,
-        "deepwater": 10,
-        "land": 472,
-        "shallowwater": 37
+        "cliff": 19,
+        "deepwater": 7,
+        "land": 552,
+        "shallowwater": 34
       },
-      "gridSha256": "16e8229eacc499749ab7ddce238ab2a015e2de6f14843e80417ce51483ceff1a",
+      "gridSha256": "ad09bc13833fce7a33c8f6ea9d9bdd615a3b9e0d82d58e11f63a074275123e69",
       "hasElevation": true,
-      "elevationSha256": "8eab4a488868bbb249bcf1c972a0b94876f826b3a02c66b4b5dca6c3a4cc17e1",
+      "elevationSha256": "1c1846bcc9af9cf92684f76998baba43d0efe5c22f69e13f8f38c5f9ef5b987a",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_05b",
       "name": "Redactor\u0027s Cut",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -849,20 +849,20 @@
       "terrainCounts": {
         "bridge": 0,
         "cliff": 16,
-        "deepwater": 9,
-        "land": 487,
-        "shallowwater": 28
+        "deepwater": 7,
+        "land": 567,
+        "shallowwater": 22
       },
-      "gridSha256": "751919896f547a46b9e0b45f0020a3ff49b11d4a171f0d0b4d0447cde1aaa5c1",
+      "gridSha256": "f6e491bd2cbee9c7770a91a99bfce49d736780694bd56acbaf39aec603acc09f",
       "hasElevation": true,
-      "elevationSha256": "60925a42d281d99cea6d45f0c86c8f2c0e8a2775a447c67ce669c3cc276ab072",
+      "elevationSha256": "b7a6277f7fe6b00c5a1ea1c6dcf1fad82c96525df127e6479c9abe397350f871",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "campaign_unwritten_06",
       "name": "Open Sea Verge",
-      "width": 30,
+      "width": 34,
       "height": 18,
       "starts": 2,
       "nodes": 6,
@@ -872,14 +872,14 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 22,
-        "deepwater": 16,
-        "land": 468,
-        "shallowwater": 34
+        "cliff": 19,
+        "deepwater": 17,
+        "land": 546,
+        "shallowwater": 30
       },
-      "gridSha256": "20c1e2223a8eb89ba657c2bd0b00e1d29765cde79ef28c8b2a589d6180488f6a",
+      "gridSha256": "cd710319a6a4d272f1e28af77d95105f4ca951f8a8d542ef357a6c3fe0fae97c",
       "hasElevation": true,
-      "elevationSha256": "d7ac5c45cb249117b68300edb400e40218cc4bcdee28ad7409fa3fc522a92efd",
+      "elevationSha256": "c6f4dbbddd130c66bfe2f56a3c7eed0a52224448f6e746a3dad951858564de66",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -896,14 +896,14 @@
       },
       "terrainCounts": {
         "bridge": 6,
-        "cliff": 10,
-        "deepwater": 34,
-        "land": 832,
-        "shallowwater": 78
+        "cliff": 8,
+        "deepwater": 26,
+        "land": 848,
+        "shallowwater": 72
       },
-      "gridSha256": "758c828f259ce03579b2209fd9994c64ab406ebb5693bebb48fb93cfe6bc029b",
+      "gridSha256": "3e7167055beb4ab92c00d251b0f2b8bb86dd3de38ee738503d71978fff0e2a03",
       "hasElevation": true,
-      "elevationSha256": "6db0b9dbff8b5d8ec4b55fabdba517f5aef86734a24993ee1516654a9736cefb",
+      "elevationSha256": "b772932799a7df0d21b5c35a35cfa46121add7658f81d5337513c698f0224aff",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -920,14 +920,14 @@
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 16,
+        "cliff": 18,
         "deepwater": 8,
         "land": 900,
-        "shallowwater": 36
+        "shallowwater": 34
       },
-      "gridSha256": "3c4e97adf1ff9fc19b9d7e1c1507b6477f9d1f4b0c9864c3d232eab2860b515f",
+      "gridSha256": "6c0724cd69579bb314326142af631d0adcfbee73ee61454521a7fc795afdfa90",
       "hasElevation": true,
-      "elevationSha256": "20ed7b21cbfac048a58edea8726fdd5d656d53b967ff4abe953ed2a8cea67f53",
+      "elevationSha256": "321beee6a0b251ce78567b62d519737a6a1e8386af592a70ed99804154a79b10",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -951,7 +951,7 @@
       },
       "gridSha256": "46a1d80a322d26231b0ee107f107f4bca98cdd221e84e145d91101ecc9e3d69d",
       "hasElevation": true,
-      "elevationSha256": "30273de006a3672319802eae0e415345aa643f765852537715bd39eeb6326595",
+      "elevationSha256": "bdf3feb3eab90bf8f3fc12f32517461d5edd949e2342a7079c60ec03ad2b30fe",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -975,7 +975,7 @@
       },
       "gridSha256": "ae013a1198e1d1a706c4446446a3b263c66a4813fed70ef30160c324a2a72509",
       "hasElevation": true,
-      "elevationSha256": "962683449a2c4b0b35f7a6517a4a355e1036209ef5c2f02e83e2aba1654f29e4",
+      "elevationSha256": "82b3868160a9fd81672a0392faeba6c51b11cf3edef073d76bec9c089b0a8ed3",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -994,12 +994,12 @@
         "bridge": 24,
         "cliff": 32,
         "deepwater": 36,
-        "land": 1516,
-        "shallowwater": 56
+        "land": 1518,
+        "shallowwater": 54
       },
-      "gridSha256": "aae3eca87b027989c1a7dbb06d2e5e2a721165038e4e2b951b94e275da769879",
+      "gridSha256": "fae8222e3f4693f0746deafaf8c282cdb01ae8b9d558044818737cbd979c5ec2",
       "hasElevation": true,
-      "elevationSha256": "971f9bb21b070a012752b83140570ef01f8630415bff3f9512788bb5e2305cec",
+      "elevationSha256": "8f02b798b1d5ba9458c5810026e89f981dbd47d7597899173f1c4067a967e954",
       "watchtowers": 2,
       "destructibles": 2
     },
@@ -1023,7 +1023,7 @@
       },
       "gridSha256": "734d7460a1e38bdeb285c2b99ab8fe73eca69da2e7d33966ecd4f8284382c22d",
       "hasElevation": true,
-      "elevationSha256": "fce3866685688823ce1565ccb6d1889001c6eca663a39214e8477722af2d5f45",
+      "elevationSha256": "2269dd2f2f0eb640f78f576bd842f1dbe5ae2586bbb12b926b83194fe080ad4e",
       "watchtowers": 2,
       "destructibles": 2
     },
@@ -1047,7 +1047,7 @@
       },
       "gridSha256": "9db874acdf9963f8017cbf78325312bda12c7f63d22311ec8305097afef9286a",
       "hasElevation": true,
-      "elevationSha256": "340c255fca0b86ac0803f79864b7b8b42af5b9e1a5fcd7d56c4c7596ba183043",
+      "elevationSha256": "5f21e2261398978be5f453eb54b3d7c40a643bd8804940431c8664a78bad2288",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -1065,13 +1065,13 @@
       "terrainCounts": {
         "bridge": 20,
         "cliff": 16,
-        "deepwater": 66,
-        "land": 808,
-        "shallowwater": 50
+        "deepwater": 60,
+        "land": 820,
+        "shallowwater": 44
       },
-      "gridSha256": "1a47064ee9ed181188ef91cead3396ddac96714511ef6be0d1de3fa319d9a4f4",
+      "gridSha256": "bea8be3ef9227252a900a943624d65ef19a6aa342b3ad2b93591b6cec75cc4ca",
       "hasElevation": true,
-      "elevationSha256": "715e22d3d1d411fe6130bb93476ffbf650d33a3b3d596404310c7a3bac2c7a1c",
+      "elevationSha256": "023d18fee036a8dce517d33ec767a773af4ce9a76eedae1707a8d8a3d288057f",
       "watchtowers": 2,
       "destructibles": 0
     }
@@ -3597,7 +3597,7 @@
       "scenarioId": "campaign_rorgh_03",
       "enemyRace": "earthans",
       "enemyAiCount": 1,
-      "aiDifficulty": "normal",
+      "aiDifficulty": "easy",
       "failOnHeadquartersLoss": true,
       "requiresMissions": [],
       "outcomes": [],
@@ -5197,7 +5197,7 @@
     "lumen"
   ],
   "catalogSha256": "d69d1fb2f81ce8197326cf19eca3c6c140314291947e7914467037dbd7274da1",
-  "campaignFileSha256": "adadf7f19a2d28c79ce6530fdd010e22c28d0e7f647dcf679e14709c8fbc1f9e",
+  "campaignFileSha256": "eb90af1519b486bcf98caa5b70fc48b8039d3d9fbc36e9c12f12ac38e787ae6d",
   "hotkeyActionsSha256": "74407daea1fe98657dbe21b07b6080526f80eddb86fc33c2f888030813237e4c",
-  "assetManifestSha256": "bcc76fdaef1820dd299fde5c6438732a01e91118d8711675f4f8612bfe632da5"
+  "assetManifestSha256": "1334af7c29ab3db02093d48ad7cd837e0941f02bf74114067cf8f27c155297d8"
 }

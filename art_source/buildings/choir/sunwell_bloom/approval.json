@@ -59,13 +59,13 @@
       "seed": 6359,
       "jobId": "gen-vid-1797526455-Tl1tpTCLZytX0BsTUqJF",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/choir/sunwell_bloom/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_sunwell_bloom/headshot_video/candidate_1.json",
       "sha256": "f384b7ca92cb1516bd2d48c9f54be252a696caa3d1c885a7f5d2c7e4752e8d59",
-      "atlasSha256": "c105f3baae073d816d744e479967e2b655eb0dc3c8a2597a20e3ed5139e2ea17",
+      "atlasSha256": "4b9c701c9b4cac83f139c13a2864acd344d3b37a76dd852da41dc7a619646c0c",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

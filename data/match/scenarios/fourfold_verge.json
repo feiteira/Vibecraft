@@ -8,7 +8,7 @@
     "basesPerPlayer": 3,
     "loamPerPlayer": 10800,
     "lumenPerPlayer": 3600,
-    "pathingTiles": 41,
+    "pathingTiles": 45,
     "waterRoutes": 1
   },
   "starts": [
@@ -16,13 +16,13 @@
       "slot": 0,
       "center": [
         8.5,
-        12.5
+        14.578
       ]
     },
     {
       "slot": 1,
       "center": [
-        35.5,
+        33.422,
         8.5
       ]
     },
@@ -30,178 +30,18 @@
       "slot": 2,
       "center": [
         39.5,
-        35.5
+        33.422
       ]
     },
     {
       "slot": 3,
       "center": [
-        12.5,
+        14.578,
         39.5
       ]
     }
   ],
   "nodes": [
-    {
-      "kind": "loam",
-      "position": [
-        13.481,
-        12.936
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        35.064,
-        13.481
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        34.519,
-        35.064
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        12.936,
-        34.519
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        13.147,
-        14.346
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.654,
-        13.147
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        34.853,
-        33.654
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        14.346,
-        34.853
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        12.422,
-        15.601
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.399,
-        12.422
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        35.578,
-        32.399
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        15.601,
-        35.578
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        11.368,
-        16.596
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.404,
-        11.368
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        36.632,
-        31.404
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        16.596,
-        36.632
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.859,
-        17.571
-      ],
-      "amount": 1200
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        30.429,
-        9.859
-      ],
-      "amount": 1200
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        38.141,
-        30.429
-      ],
-      "amount": 1200
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        17.571,
-        38.141
-      ],
-      "amount": 1200
-    },
     {
       "kind": "loam",
       "position": [
@@ -521,33 +361,169 @@
         37.995
       ],
       "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.12,
+        18.119
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.881,
+        11.12
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.88,
+        29.881
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.119,
+        36.88
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.399,
+        18.635
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.365,
+        9.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.601,
+        29.365
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.635,
+        38.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.601,
+        18.635
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.365,
+        7.601
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.399,
+        29.365
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.635,
+        40.399
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.88,
+        18.119
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.881,
+        5.88
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        42.12,
+        29.881
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        18.119,
+        42.12
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.045,
+        16.955
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.045,
+        4.045
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        43.955,
+        31.045
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        16.955,
+        43.955
+      ],
+      "amount": 1200
     }
   ],
   "baseSites": [
-    {
-      "center": [
-        8.5,
-        12.5
-      ]
-    },
-    {
-      "center": [
-        35.5,
-        8.5
-      ]
-    },
-    {
-      "center": [
-        39.5,
-        35.5
-      ]
-    },
-    {
-      "center": [
-        12.5,
-        39.5
-      ]
-    },
     {
       "center": [
         18.0,
@@ -594,6 +570,30 @@
       "center": [
         28.0,
         41.0
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        12.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        39.5,
+        35.5
+      ]
+    },
+    {
+      "center": [
+        12.5,
+        39.5
       ]
     }
   ],

@@ -59,13 +59,13 @@
       "seed": 11561,
       "jobId": "gen-vid-1797526614-oABzbQonX13gjIc5jxYU",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/chorus_hall/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_chorus_hall/headshot_video/candidate_1.json",
       "sha256": "707c671d0ed3bcd0ca5103f3b9678e144ce085abea9deeb8bbef6236655598f4",
-      "atlasSha256": "de21f818efcf8bd14ab972da342b05b8b697aa370bff86f39ab0f5908f93d2b1",
+      "atlasSha256": "0a02dcff6bf079c99c0fd1a5c05955a984d754c6177ef61dce1b69ceed765c25",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

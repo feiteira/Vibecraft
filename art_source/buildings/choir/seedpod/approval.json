@@ -59,13 +59,13 @@
       "seed": 11601,
       "jobId": "gen-vid-1797526381-yOK3TcIe5ynyGtwoHWG5",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/choir/seedpod/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_choir_seedpod/headshot_video/candidate_1.json",
       "sha256": "4ec4a6252ba3b942d5848f9019302a20008633875344446e865c0c0b260da9a2",
-      "atlasSha256": "7cfe0ec11b339929da0ae2c74182dc02f1de82d7bd77fa246dbd43f54c2dc543",
+      "atlasSha256": "67e34341029c989e22c9aa1dfbf2d779ed39e4f27f4893e5b26710e6d0ba5ab7",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

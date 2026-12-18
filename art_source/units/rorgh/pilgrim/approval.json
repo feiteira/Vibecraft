@@ -66,13 +66,13 @@
       "seed": 9369,
       "jobId": "gen-vid-1797525941-uvYfeoWGDYIJv72LIzIh",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/rorgh/pilgrim/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_pilgrim/headshot_video/candidate_1.json",
       "sha256": "217b2fdd3472aa36dd06f6f86ae86e3375f8b9237135325c9ca210754ee0e5c5",
-      "atlasSha256": "73460994a24134c57493e8c82434b4c24b86ac99db9aab602f7801c56d192cfb",
+      "atlasSha256": "cee1da1cf80d7450fcc753c48c72a67d9dd97b026e37186a42289aafe5b9e3a8",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

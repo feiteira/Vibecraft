@@ -59,13 +59,13 @@
       "seed": 9768,
       "jobId": "gen-vid-1797526569-WeYQj9BrfD4OPH3YUDOJ",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/earthans/supply_depot/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_supply_depot/headshot_video/candidate_1.json",
       "sha256": "3254d538f561afbbd48d09f96527b0f66f2bc0f163007b94f13764595c2c149c",
-      "atlasSha256": "1247fb3236efec44c4123e1a1712511e18df3ef05bdb35e502f2537fb893ceb1",
+      "atlasSha256": "52f32be24c85c134414bc1df9f39251cd278a77853d6f1df4bb4fb5301fec497",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -59,13 +59,13 @@
       "seed": 10505,
       "jobId": "gen-vid-1797526498-TjLE0ZsPdjVU0LUJN79Q",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/earthans/signal_bastion/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_signal_bastion/headshot_video/candidate_1.json",
       "sha256": "f3bcc8ab10307013a2506e9a5b1b80ae80ecb166f230c5645741a9cb3b51e45e",
-      "atlasSha256": "94fe1c2289b72c581a44e1d1d037d195fdeb246a12934028e8d4fdcaec42768b",
+      "atlasSha256": "6e3a8a6674d8394b50ab2471471b1cb7c85e328f3cf3108a05572831c45cda07",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

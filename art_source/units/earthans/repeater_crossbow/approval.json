@@ -66,13 +66,13 @@
       "seed": 10475,
       "jobId": "gen-vid-1797525879-AZKhDojwHdU6hbVaSxn8",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/earthans/repeater_crossbow/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_repeater_crossbow/headshot_video/candidate_1.json",
       "sha256": "4ad2f38dd1f55f01f972b500aedab42aa95e3bfed5816431a47d2041ec7e63e9",
-      "atlasSha256": "aa8c1b7919bd78244f397f24fb5f948bfa2dcec55b503428d9320a55a527b860",
+      "atlasSha256": "71276b83179682a5b12c052fb5f808616cfed9e8b859851ac06950a826f0f8e1",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

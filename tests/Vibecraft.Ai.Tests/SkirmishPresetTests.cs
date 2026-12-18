@@ -1,3 +1,4 @@
+using Vibecraft.Ai.Bot;
 using Vibecraft.Ai.Matches;
 using Vibecraft.Sim.Match;
 
@@ -85,6 +86,136 @@ public class SkirmishPresetTests
             crossing.Starts.OrderBy(start => start.Slot).Take(2).Select(start => start.Slot).ToArray(),
             aiVsAi.Select(participant => participant.StartSlot).ToArray());
         Assert.Throws<ArgumentException>(() => SkirmishPresets.AiVsAi(crossing, "earthans", " "));
+    }
+
+    [Fact]
+    public void SkirmishPresets_AiVsAiSupportsMultipleIndependentAisAndPerAiDifficulty()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(AiTestData.DataRoot);
+        var ninefold = library.GetScenario("ninefold_basin");
+        var crossing = library.GetScenario("hearthline_crossing");
+        var races = library.Catalog.Races.Keys.OrderBy(id => id).ToArray();
+        var starts = ninefold.Starts.OrderBy(start => start.Slot).ToArray();
+        var expectedDifficulties = new[]
+        {
+            BotDifficulty.Easy,
+            BotDifficulty.Hard,
+            BotDifficulty.Normal,
+            BotDifficulty.Hard,
+            BotDifficulty.Easy,
+            BotDifficulty.Normal
+        };
+
+        var participants = SkirmishPresets.AiVsAi(
+            ninefold,
+            expectedDifficulties.Length,
+            index => races[index % races.Length],
+            index => expectedDifficulties[index]);
+
+        Assert.Equal(expectedDifficulties.Length, participants.Length);
+        Assert.All(participants, participant => Assert.False(participant.IsHuman));
+        Assert.Equal(Enumerable.Range(0, expectedDifficulties.Length), participants.Select(participant => participant.PlayerId));
+        Assert.Equal(Enumerable.Range(0, expectedDifficulties.Length), participants.Select(participant => participant.TeamId));
+        Assert.Equal(expectedDifficulties, participants.Select(participant => participant.Difficulty.GetValueOrDefault()));
+        Assert.Equal(
+            starts.Take(expectedDifficulties.Length).Select(start => start.Slot),
+            participants.Select(participant => participant.StartSlot));
+        Assert.Equal(
+            Enumerable.Range(0, expectedDifficulties.Length).Select(index => races[index % races.Length]),
+            participants.Select(participant => participant.RaceId));
+
+        Assert.All(
+            SkirmishPresets.AiVsAi(ninefold, 2, _ => "earthans"),
+            participant => Assert.Equal(BotDifficulty.Normal, participant.Difficulty.GetValueOrDefault()));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SkirmishPresets.AiVsAi(ninefold, SkirmishPresets.MinAiVsAiCount - 1, _ => "earthans"));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SkirmishPresets.AiVsAi(ninefold, SkirmishPresets.MaxAiVsAiCount + 1, _ => "earthans"));
+        Assert.Throws<ArgumentException>(() =>
+            SkirmishPresets.AiVsAi(crossing, 3, _ => "earthans"));
+        Assert.Throws<ArgumentException>(() =>
+            SkirmishPresets.AiVsAi(ninefold, 2, index => index == 0 ? "earthans" : " "));
+        Assert.Throws<ArgumentException>(() =>
+            SkirmishPresets.AiVsAi(ninefold, 2, _ => "earthans", _ => (BotDifficulty)99));
+    }
+
+    [Fact]
+    public void SkirmishPresets_RandomizesStartSlotPlacement()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(AiTestData.DataRoot);
+        var ninefold = library.GetScenario("ninefold_basin");
+        var crossing = library.GetScenario("hearthline_crossing");
+        var allSlots = ninefold.Starts
+            .OrderBy(start => start.Slot)
+            .Select(start => start.Slot)
+            .ToArray();
+        var ordered = SkirmishPresets.PickStartSlots(ninefold, 4);
+        Assert.Equal(allSlots.Take(4), ordered);
+
+        var seededFirst = SkirmishPresets.PickStartSlots(ninefold, 4, new Random(12345));
+        var seededSecond = SkirmishPresets.PickStartSlots(ninefold, 4, new Random(12345));
+        Assert.Equal(seededFirst, seededSecond);
+        Assert.Equal(4, seededFirst.Length);
+        Assert.Equal(4, seededFirst.Distinct().Count());
+        Assert.All(seededFirst, slot => Assert.Contains(slot, allSlots));
+
+        var anyShuffled = Enumerable.Range(1, 20)
+            .Select(seed => SkirmishPresets.PickStartSlots(ninefold, 4, new Random(seed)))
+            .Any(slots => !slots.SequenceEqual(ordered));
+        Assert.True(anyShuffled);
+
+        var allSlotsRandomized = SkirmishPresets.PickStartSlots(ninefold, allSlots.Length, new Random(7));
+        Assert.Equal(allSlots.OrderBy(slot => slot), allSlotsRandomized.OrderBy(slot => slot));
+
+        var aiParticipants = SkirmishPresets.AiVsAi(
+            ninefold,
+            4,
+            _ => "earthans",
+            random: new Random(99));
+        Assert.Equal(4, aiParticipants.Select(participant => participant.StartSlot).Distinct().Count());
+        Assert.All(aiParticipants, participant => Assert.Contains(participant.StartSlot, allSlots));
+
+        var teamParticipants = SkirmishPresets.OneVsMany(
+            ninefold,
+            3,
+            "earthans",
+            "choir",
+            random: new Random(99));
+        Assert.Equal(4, teamParticipants.Select(participant => participant.StartSlot).Distinct().Count());
+        Assert.All(teamParticipants, participant => Assert.Contains(participant.StartSlot, allSlots));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => SkirmishPresets.PickStartSlots(ninefold, -1));
+        Assert.Throws<ArgumentException>(() => SkirmishPresets.PickStartSlots(crossing, 3));
+    }
+
+    [Fact]
+    public void SkirmishRunner_AiVsAiMixedDifficultyPresetRunsWithZeroInvalidCommands()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(AiTestData.DataRoot);
+        var scenario = library.GetScenario("ninefold_basin");
+        var races = library.Catalog.Races.Keys.OrderBy(id => id).ToArray();
+        var participants = SkirmishPresets.AiVsAi(
+            scenario,
+            4,
+            index => races[index % races.Length],
+            index => (BotDifficulty)(index % 3));
+
+        var result = SkirmishRunner.RunAiOnly(
+            library.Catalog,
+            scenario,
+            AiTestData.LoadMovementTable(),
+            AiTestData.LoadMovementSettings(),
+            participants,
+            800,
+            aiFocusHuman: false);
+
+        Assert.Equal(4, result.Players.Count);
+        Assert.Equal(0, result.InvalidCommands);
+        Assert.True(result.AcceptedCommands > 0);
+        Assert.InRange(result.Ticks, 1, 800);
+        Assert.All(result.Players, player => Assert.True(player.Buildings >= 1));
+        Assert.Equal(4, result.Players.Select(player => player.TeamId).Distinct().Count());
     }
 
     [Theory]

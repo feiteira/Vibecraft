@@ -36,7 +36,7 @@ public partial class Main : Node2D
     private static Color MutedText = new("93a4b8");
     private static Color FriendlyAccent = new("ffd166");
     private static readonly string[] RaceOrder = { "earthans", "choir", "rorgh", "unwritten" };
-    private static readonly (string Title, string[] Lines)[] TutorialPages =
+    private static readonly (string Title, string[] Lines, TutorialImageData[] Images)[] TutorialPages =
     {
         ("Controls and Camera", new[]
         {
@@ -44,6 +44,12 @@ public partial class Main : Node2D
             "Right-click to move, gather, attack, or set a rally point on a selected building. A + left-click attack-moves. H holds, P patrols, S stops.",
             "Control groups: 1-0 recall (double-tap centers camera), Ctrl+1-0 create, Shift add, Alt steal, Ctrl+Shift remove. Camera bookmarks use Ctrl+Shift+F1-F8 / Shift+F1-F8.",
             "Q/E rotate the 3D camera, arrows or middle/Ctrl-drag pan, wheel zooms, Space pauses, [ ] sets speed, Tab toggles AI control, R restarts, M returns to setup."
+        }, new[]
+        {
+            new TutorialImageData("earthans.banner_guard", "Banner Guard · selection"),
+            new TutorialImageData("choir.wolfpack", "Wolfpack · control groups"),
+            new TutorialImageData("rorgh.willbearer", "Willbearer · patrol & hold"),
+            new TutorialImageData("unwritten.skirmisher", "Skirmisher · attack-move")
         }),
         ("Economy and Building", new[]
         {
@@ -51,6 +57,12 @@ public partial class Main : Node2D
             "Keep supply headroom: each supply building adds +8 supply up to the shared 200 cap. Supply, production, tech, and expansion buildings are placed with the green/red footprint preview and blocker reasons.",
             "Selected buildings show their training/research queue; use Cancel Training/Research to refund the last queued item. Building placement also validates flat same-elevation land, water, cliffs, nodes, and existing buildings.",
             "Experiment mode is a solo sandbox with full-map vision, resource grant buttons, and no win/lose condition. Difficulty tiers only change AI decision cadence and budgets, never resources or hidden information."
+        }, new[]
+        {
+            new TutorialImageData("loam_bed", "Loam Bed"),
+            new TutorialImageData("hearthwell", "Hearthwell"),
+            new TutorialImageData("earthans.artisan", "Artisan · worker"),
+            new TutorialImageData("earthans.chancery", "Chancery · headquarters")
         }),
         ("Combat, Abilities, and Races", new[]
         {
@@ -58,6 +70,12 @@ public partial class Main : Node2D
             "Choir: Living Canopy with Bloom/Mire/Ember Succession, Biomass and Remains, Pack Tactics, Seed charges + HatchBrood, Choristers, and morphs (Wolfpack to Scythe Mantis).",
             "Rorgh: Lattice links/shields, Welcome/Testimony/Perspectives, Procession fields + WarpIn, Integration conversion, Shepherd Forward Procession, and Hymn/Radiance Spire artillery.",
             "Unwritten: Duality Actual/Echo, Transpose/Consolidate, Advance debt/Correction, Observation/Insight/Actualize, Palimpsest Frames, Readings A/B, and Palimpsest Hall Revision rewind."
+        }, new[]
+        {
+            new TutorialImageData("keyart_bg_earthans", "Earthans · Memory", TutorialImageKind.Art, "earthans"),
+            new TutorialImageData("keyart_bg_choir", "Choir · Succession", TutorialImageKind.Art, "choir"),
+            new TutorialImageData("keyart_bg_rorgh", "Rorgh · Communion", TutorialImageKind.Art, "rorgh"),
+            new TutorialImageData("keyart_bg_unwritten", "Unwritten · Possibility", TutorialImageKind.Art, "unwritten")
         }),
         ("Maps, Campaign, and Replays", new[]
         {
@@ -65,6 +83,12 @@ public partial class Main : Node2D
             "Campaign: 31 missions across Earthans, Choir, Rorgh, Unwritten, and the 3-mission Fifth Register finale. Branches at mission 04 unlock 05a/05b and endings; progress and branch outcomes save automatically.",
             "Replays: every match records a deterministic .vcreplay command/observation log. The Replay browser loads saved and showcase replays; timeline supports click/drag seek, pause, 1x/2x/4x speed, restart, event markers/cues, and per-player perspective fog (P key).",
             "Accessibility: Setup cycles UI scale (75-150%) and High Contrast; Hotkey Settings rebinds actions to two keys/slots and saves locally. CLI flags --ui-scale, --high-contrast, --no-command-log, --tutorial, --codex, and --replay-perspective are available."
+        }, new[]
+        {
+            new TutorialImageData("keyart_bg_hearthline_default", "The Hearthline", TutorialImageKind.Art),
+            new TutorialImageData("bridge_segments", "Bridges & fords"),
+            new TutorialImageData("watchtower", "Capturable watchtowers"),
+            new TutorialImageData("destructible_rocks", "Destructible rocks")
         }),
         ("The Hearthline and Four Registers", new[]
         {
@@ -72,6 +96,13 @@ public partial class Main : Node2D
             "The Curator, caretaker of the Garden, believes the spreading Quiet — places where the future stops branching — can be survived only by pruning all but one civilization. Its Summons is simple: 'One may pass. The rest will be remembered.'",
             "Earthans carry Memory and the ark-fleet River of Stars. Choir carry Succession and the Understory, a consensus AI that tends a multispecies biosphere. Rorgh carry Communion and the Welcome, a chorus of merged minds. Unwritten carry Possibility: escaped drafts from the Margin who learned to edit themselves into reality.",
             "Each people's good and shadow are mirrors: sanctuary can become a walled state, care can override consent, unity can erase difference, and keeping every option open can mean never committing to save anyone. The true ending — the Fifth Register — rewrites the Curator instead of destroying it."
+        }, new[]
+        {
+            new TutorialImageData("the_curator", "The Curator"),
+            new TutorialImageData("chancellor_wen_sora", "Chancellor Wen Sora · Earthans", TutorialImageKind.Portrait, "earthans"),
+            new TutorialImageData("mother_thistle", "Mother Thistle · Choir", TutorialImageKind.Portrait, "choir"),
+            new TutorialImageData("the_first_voice", "The First Voice · Rorgh", TutorialImageKind.Portrait, "rorgh"),
+            new TutorialImageData("quill", "Quill · Unwritten", TutorialImageKind.Portrait, "unwritten")
         })
     };
     private static readonly Color[] PlayerPalette =
@@ -190,6 +221,9 @@ public partial class Main : Node2D
     private SkirmishMode _menuMode = SkirmishMode.OneVsOne;
     private int _menuFfaAiCount = 3;
     private int _menuTeamAiCount = 3;
+    private int _menuAiVsAiCount = SkirmishPresets.MinAiVsAiCount;
+    private readonly BotDifficulty[] _menuAiDifficulties =
+        Enumerable.Repeat(BotDifficulty.Normal, SkirmishPresets.MaxAiVsAiCount).ToArray();
     private string _dataRoot = string.Empty;
     private string _assetsRoot = string.Empty;
     private readonly Dictionary<string, Texture2D?> _portraitTextures = new(StringComparer.OrdinalIgnoreCase);
@@ -392,6 +426,15 @@ public partial class Main : Node2D
                 directStart = true;
                 explicitSetup = true;
             }
+            else if (argument.StartsWith("--ai-vs-ai=", StringComparison.Ordinal) &&
+                     int.TryParse(argument["--ai-vs-ai=".Length..], out var aiVsAiCount) &&
+                     aiVsAiCount is >= SkirmishPresets.MinAiVsAiCount and <= SkirmishPresets.MaxAiVsAiCount)
+            {
+                _menuMode = SkirmishMode.AiVsAi;
+                _menuAiVsAiCount = aiVsAiCount;
+                directStart = true;
+                explicitSetup = true;
+            }
             else if (argument is "--experiment" or "--sandbox")
             {
                 _menuMode = SkirmishMode.Experiment;
@@ -463,12 +506,8 @@ public partial class Main : Node2D
             }
             else if (argument.StartsWith("--difficulty=", StringComparison.Ordinal))
             {
-                _menuDifficulty = argument["--difficulty=".Length..].ToLowerInvariant() switch
-                {
-                    "easy" => BotDifficulty.Easy,
-                    "hard" => BotDifficulty.Hard,
-                    _ => BotDifficulty.Normal
-                };
+                _menuDifficulty = ParseMenuDifficulty(argument["--difficulty=".Length..]);
+                Array.Fill(_menuAiDifficulties, _menuDifficulty);
                 explicitSetup = true;
                 directStart = true;
             }
@@ -711,7 +750,7 @@ public partial class Main : Node2D
 
                 if (_aiOnlyMatch && _match is not null)
                 {
-                    ShowStatus("AI vs AI: both commanders are bots. Tab takes manual control.", 4.0);
+                    ShowStatus("AI vs AI: all commanders are bots. Tab takes manual control.", 4.0);
                 }
                 else if (_autoPlayPlayer0 && _match is not null)
                 {
@@ -1567,11 +1606,11 @@ public partial class Main : Node2D
         }
 
         var scenario = _library.DefaultScenario;
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(2).ToArray();
+        var startSlots = SkirmishPresets.PickStartSlots(scenario, 2, Random.Shared);
         var participants = new List<SkirmishParticipant>
         {
-            new(0, "earthans", starts[0].Slot, 0, IsHuman: true),
-            new(1, "choir", starts[1].Slot, 1)
+            new(0, "earthans", startSlots[0], 0, IsHuman: true),
+            new(1, "choir", startSlots[1], 1)
         };
         StartSkirmish(new MatchSetupConfig(scenario, participants));
     }
@@ -1644,7 +1683,7 @@ public partial class Main : Node2D
                 _library.Catalog,
                 setup.Scenario.Grid,
                 humanStart,
-                _currentBotDifficulty);
+                participant.Difficulty ?? _currentBotDifficulty);
             _beliefs[participant.PlayerId] = new BeliefState();
         }
 
@@ -1655,7 +1694,7 @@ public partial class Main : Node2D
             firstHostile is null
                 ? humanStart
                 : setup.Scenario.GetStart(firstHostile.StartSlot).Center,
-            _currentBotDifficulty);
+            primary.Difficulty ?? _currentBotDifficulty);
         _humanBelief = new BeliefState();
 
         _accumulator = 0;
@@ -1701,7 +1740,7 @@ public partial class Main : Node2D
         _statusMessage = sandbox
             ? "Experiment mode: no opponent, full map vision, sandbox resource buttons available."
             : aiOnly
-                ? "AI vs AI: both commanders are bots — full map vision. Space pauses; M returns to lobby."
+                ? "AI vs AI: all commanders are bots — full map vision. Space pauses; M returns to lobby."
                 : "Left-click units to select. Right-click to move/gather/attack.";
 
         var workerId = _library.Catalog.GetRace(primary.RaceId).WorkerUnitId;
@@ -1843,6 +1882,13 @@ public partial class Main : Node2D
             return true;
         }
 
+        // AI-only spectator matches keep running until the simulation resolves a
+        // winner or draw; player 0 is just another bot and may be eliminated early.
+        if (_aiOnlyMatch)
+        {
+            return false;
+        }
+
         var human = _match.Players.FirstOrDefault(player => player.Id == 0);
         return human is null || human.IsEliminated;
     }
@@ -1871,7 +1917,7 @@ public partial class Main : Node2D
             ScenarioId = setup.Scenario.Id,
             ScenarioName = setup.Scenario.Name,
             Sandbox = sandbox,
-            Difficulty = _currentBotDifficulty.ToString().ToLowerInvariant(),
+            Difficulty = ReplayDifficulty(setup),
             CampaignMissionId = campaignMission?.Id
         };
         var recorder = new ReplayRecorder(
@@ -1894,9 +1940,7 @@ public partial class Main : Node2D
             return "experiment";
         }
 
-        if (setup.Participants.Count == 2 &&
-            setup.Participants.All(participant => !participant.IsHuman) &&
-            setup.Participants.Select(participant => participant.TeamId).Distinct().Count() == 2)
+        if (setup.Participants.All(participant => !participant.IsHuman))
         {
             return "ai-vs-ai";
         }
@@ -1908,6 +1952,21 @@ public partial class Main : Node2D
         }
 
         return $"1v{setup.Participants.Count - 1}";
+    }
+
+    private string ReplayDifficulty(MatchSetupConfig setup)
+    {
+        var difficulties = setup.Participants
+            .Where(participant => !participant.IsHuman)
+            .Select(participant => participant.Difficulty ?? _currentBotDifficulty)
+            .Distinct()
+            .ToArray();
+        return difficulties.Length switch
+        {
+            0 => _currentBotDifficulty.ToString().ToLowerInvariant(),
+            1 => difficulties[0].ToString().ToLowerInvariant(),
+            _ => "mixed"
+        };
     }
 
     private void FlushActiveReplay()
@@ -2161,12 +2220,12 @@ public partial class Main : Node2D
             },
             difficulty =>
             {
-                _menuDifficulty = difficulty.ToLowerInvariant() switch
-                {
-                    "easy" => BotDifficulty.Easy,
-                    "hard" => BotDifficulty.Hard,
-                    _ => BotDifficulty.Normal
-                };
+                _menuDifficulty = ParseMenuDifficulty(difficulty);
+                RefreshLobbyView();
+            },
+            (aiIndex, difficulty) =>
+            {
+                SetMenuAiDifficulty(aiIndex, ParseMenuDifficulty(difficulty));
                 RefreshLobbyView();
             },
             StartSelectedSkirmish,
@@ -2243,6 +2302,7 @@ public partial class Main : Node2D
             _assetsRoot,
             TryGetCodexPortrait,
             GetEntityIconTexture,
+            GetEnvironmentTexture,
             SelectCodexTab,
             SelectCodexRace,
             SelectCodexEntry,
@@ -2413,9 +2473,16 @@ public partial class Main : Node2D
                 {
                     SkirmishMode.FreeForAll => "Free-for-all",
                     SkirmishMode.Experiment => "Experiment",
-                    SkirmishMode.AiVsAi => participant.TeamId == 0 ? "AI side 1" : "AI side 2",
+                    SkirmishMode.AiVsAi => _menuAiVsAiCount <= 2
+                        ? participant.TeamId == 0 ? "AI side 1" : "AI side 2"
+                        : "Free-for-all",
                     _ => $"Team {participant.TeamId}"
                 };
+                var difficultyLabel = participant.IsHuman
+                    ? string.Empty
+                    : (_menuMode == SkirmishMode.AiVsAi
+                        ? _menuAiDifficulties[Math.Clamp(participant.PlayerId, 0, _menuAiDifficulties.Length - 1)]
+                        : _menuDifficulty).ToString();
                 participants.Add(new LobbyParticipant(
                     participant.PlayerId,
                     participant.IsHuman
@@ -2427,7 +2494,8 @@ public partial class Main : Node2D
                     raceName,
                     participant.TeamId,
                     ColorForPlayer(participant.PlayerId),
-                    teamLabel));
+                    teamLabel,
+                    difficultyLabel));
             }
         }
 
@@ -2450,6 +2518,7 @@ public partial class Main : Node2D
             MenuUsesAiCount,
             MenuAiCount,
             MenuAiCountMin,
+            MenuAiCountMax,
             TotalMenuSlots,
             humanRaceId,
             _library?.Catalog.GetRace(humanRaceId).Name ?? humanRaceId,
@@ -4156,6 +4225,12 @@ public partial class Main : Node2D
         var openDetailsOk = 0;
         var upgradeRowsOk = 0;
         var crossLinksOk = 0;
+        var unitLinkVisualsOk = 0;
+        var buildingLinkVisualsOk = 0;
+        var upgradeLinkVisualsOk = 0;
+        var trainedAtPortraitRows = 0;
+        var trainsPortraitRows = 0;
+        var researchedAtPortraitRows = 0;
 
         OpenCodexScreen(CodexTab.TechTrees, "earthans", null, false, 0);
         var initialOk = _screen == ScreenMode.Codex && _codexView.Visible &&
@@ -4270,6 +4345,27 @@ public partial class Main : Node2D
                 {
                     failures.Add($"preview {unitEntry.Id}");
                 }
+
+                var trainedAtGroup = state?.Detail?.LinkGroups.FirstOrDefault(group => group.Title == "Trained at");
+                var trainedAtOk = trainedAtGroup is null || (trainedAtGroup.Items.Count > 0 &&
+                                  trainedAtGroup.Items.All(item =>
+                                      !string.IsNullOrWhiteSpace(item.ImageGameId) &&
+                                      TryGetCodexPortrait(item.ImageGameId) is not null));
+                if (trainedAtGroup is { Items.Count: > 0 })
+                {
+                    trainedAtPortraitRows += trainedAtGroup.Items.Count;
+                }
+
+                if (trainedAtOk && state?.Detail is { } unitDetail &&
+                    (!unitDetail.LinkGroups.Any(group => group.Items.Any(item => item.TargetId is not null)) ||
+                     _codexView.RenderedLinkImageCount > 0))
+                {
+                    unitLinkVisualsOk++;
+                }
+                else
+                {
+                    failures.Add($"unit link visuals {unitEntry.Id}");
+                }
             }
 
             if (unitEntries.Count > 0)
@@ -4328,6 +4424,30 @@ public partial class Main : Node2D
                     {
                         failures.Add($"building preview {buildingEntry.Id}");
                     }
+
+                    var trainsGroup = state?.Detail?.LinkGroups.FirstOrDefault(group => group.Title == "Trains");
+                    var trainsOk = trainsGroup is null || (trainsGroup.Items.Count > 0 &&
+                                  trainsGroup.Items.All(item =>
+                                      !string.IsNullOrWhiteSpace(item.ImageGameId) &&
+                                      TryGetCodexPortrait(item.ImageGameId) is not null));
+                    if (trainsGroup is { Items.Count: > 0 })
+                    {
+                        trainsPortraitRows += trainsGroup.Items.Count;
+                    }
+
+                    var researchesGroup = state?.Detail?.LinkGroups.FirstOrDefault(group => group.Title == "Researches");
+                    var researchesOk = researchesGroup is null ||
+                                       researchesGroup.Items.All(item => !string.IsNullOrWhiteSpace(item.ImageGameId));
+                    if (trainsOk && researchesOk &&
+                        (!state?.Detail?.LinkGroups.Any(group => group.Items.Any(item => item.TargetId is not null)) == true ||
+                         _codexView.RenderedLinkImageCount > 0))
+                    {
+                        buildingLinkVisualsOk++;
+                    }
+                    else
+                    {
+                        failures.Add($"building link visuals {buildingEntry.Id}");
+                    }
                 }
 
                 if (rowsOk)
@@ -4358,6 +4478,31 @@ public partial class Main : Node2D
                         failures.Add($"upgrade detail {upgradeEntry.Id}");
                         break;
                     }
+
+                    var researchedAtGroup = state.Detail.LinkGroups.FirstOrDefault(group => group.Title == "Researched at");
+                    var researchedAtOk = researchedAtGroup is null || (researchedAtGroup.Items.Count > 0 &&
+                                         researchedAtGroup.Items.All(item =>
+                                             !string.IsNullOrWhiteSpace(item.ImageGameId) &&
+                                             TryGetCodexPortrait(item.ImageGameId) is not null));
+                    if (researchedAtGroup is { Items.Count: > 0 })
+                    {
+                        researchedAtPortraitRows += researchedAtGroup.Items.Count;
+                    }
+
+                    var unlocksUnitsGroup = state.Detail.LinkGroups.FirstOrDefault(group => group.Title == "Unlocks units");
+                    var unlocksUnitsOk = unlocksUnitsGroup is null || unlocksUnitsGroup.Items.All(item =>
+                        !string.IsNullOrWhiteSpace(item.ImageGameId) &&
+                        TryGetCodexPortrait(item.ImageGameId) is not null);
+                    if (researchedAtOk && unlocksUnitsOk)
+                    {
+                        upgradeLinkVisualsOk++;
+                    }
+                    else
+                    {
+                        rowsOk = false;
+                        failures.Add($"upgrade link visuals {upgradeEntry.Id}");
+                        break;
+                    }
                 }
 
                 if (rowsOk)
@@ -4376,8 +4521,22 @@ public partial class Main : Node2D
         var manualOk = manualPages is { Count: 5 } &&
                        manualPages[0].Title == "Controls and Camera" &&
                        manualPages[^1].Title == "The Hearthline and Four Registers";
-        if (manualOk)
+        var manualImagesOk = manualPages is not null && manualPages.All(page =>
+            page.Images is { Count: > 0 } &&
+            page.Images.All(image => ResolveTutorialImageAsset(image) is not null));
+        if (manualOk && manualImagesOk && manualPages is not null)
         {
+            for (var pageIndex = 0; pageIndex < manualPages.Count; pageIndex++)
+            {
+                SetCodexManualPage(pageIndex);
+                if (_codexView.LastState is not { } pageState || pageState.ManualPage != pageIndex ||
+                    _codexView.RenderedManualImageCount < pageState.ManualPages![pageIndex].Images!.Count)
+                {
+                    manualImagesOk = false;
+                    failures.Add($"manual images {pageIndex}");
+                }
+            }
+
             SetCodexManualPage(4);
             manualOk = _codexView.LastState is { ManualPage: 4, Detail: null };
         }
@@ -4385,6 +4544,11 @@ public partial class Main : Node2D
         if (!manualOk)
         {
             failures.Add("manual pages");
+        }
+
+        if (!manualImagesOk)
+        {
+            failures.Add("manual images");
         }
 
         var loreOk = model.Races.Values.All(race =>
@@ -4422,8 +4586,12 @@ public partial class Main : Node2D
             failures.Add($"preview mipmaps {previewMipmapped}/{previewTextures}");
         }
 
-        var ok = failures.Count == 0 && initialOk && manualOk && loreOk && previewCacheOk &&
-                 previewStageOk && previewMipmapsOk &&
+        var linkVisualsOk = unitLinkVisualsOk == catalog.Units.Count &&
+                            buildingLinkVisualsOk == catalog.Buildings.Count &&
+                            upgradeLinkVisualsOk > 0 &&
+                            trainedAtPortraitRows > 0 && trainsPortraitRows > 0 && researchedAtPortraitRows > 0;
+        var ok = failures.Count == 0 && initialOk && manualOk && manualImagesOk && loreOk && previewCacheOk &&
+                 previewStageOk && previewMipmapsOk && linkVisualsOk &&
                  treesOk == 4 && guidesOk == 4 && previewsOk == catalog.Units.Count &&
                  headshotsOk == catalog.Units.Count && buildingRowsOk == 4 && upgradeRowsOk == 4 &&
                  buildingPreviewsOk == catalog.Buildings.Count && buildingHeadshotsOk == catalog.Buildings.Count &&
@@ -4433,6 +4601,8 @@ public partial class Main : Node2D
             $"units={catalog.Units.Count} previews={previewsOk} headshots={headshotsOk} " +
             $"buildings={catalog.Buildings.Count} building_previews={buildingPreviewsOk} building_portraits={buildingHeadshotsOk} " +
             $"open_details={openDetailsOk}/4 upgrade_rows={upgradeRowsOk}/4 manual={manualOk} lore={loreOk} " +
+            $"link_portraits={linkVisualsOk} trained_at={trainedAtPortraitRows} trains={trainsPortraitRows} " +
+            $"researched_at={researchedAtPortraitRows} manual_images={manualImagesOk} " +
             $"stage={previewStageOk} stage_size={previewStagePixel.X}x{previewStagePixel.Y} msaa={_codexView.ModelPreviewRenderStageMsaa} " +
             $"mipmaps={previewMipmapped}/{previewTextures}");
         foreach (var failure in failures.Take(8))
@@ -4483,16 +4653,59 @@ public partial class Main : Node2D
                       _skirmishLobbyView.LastState is { } lobbyState &&
                       lobbyState.Mode == LobbyMode.OneVsOne && lobbyState.Participants.Count == 2 &&
                       lobbyState.HasPreviewTexture && _skirmishLobbyView.FactionArtCount == 4 &&
+                      _skirmishLobbyView.FactionEmblemStageCount == 4 &&
+                      _skirmishLobbyView.FactionEmblemsUseMsaa &&
                       lobbyPrevOk && _skirmishLobbyView.ActionButtonCount >= 20;
         _menuMode = SkirmishMode.AiVsAi;
+        _menuAiVsAiCount = SkirmishPresets.MinAiVsAiCount;
+        Array.Fill(_menuAiDifficulties, BotDifficulty.Normal);
         RefreshLobbyView();
-        var aiVsAiOk = _skirmishLobbyView.LastState is { } aiLobbyState &&
-                       aiLobbyState.Mode == LobbyMode.AiVsAi &&
-                       aiLobbyState.Participants.Count == 2 &&
-                       aiLobbyState.Participants.All(participant =>
-                           participant.Role.StartsWith("AI", StringComparison.Ordinal)) &&
-                       aiLobbyState.TotalSlots == 2;
+        var aiVsAiDefaultOk = _skirmishLobbyView.LastState is { } aiLobbyState &&
+                              aiLobbyState.Mode == LobbyMode.AiVsAi &&
+                              aiLobbyState.Participants.Count == 2 &&
+                              aiLobbyState.Participants.All(participant =>
+                                  participant.Role.StartsWith("AI", StringComparison.Ordinal)) &&
+                              aiLobbyState.TotalSlots == 2 &&
+                              aiLobbyState.AiCountMax == SkirmishPresets.MaxAiVsAiCount;
+        _menuAiVsAiCount = 4;
+        EnsureMenuScenario();
+        RefreshLobbyView();
+        var aiVsAiMultiOk = _skirmishLobbyView.LastState is { } multiAiLobbyState &&
+                            multiAiLobbyState.Mode == LobbyMode.AiVsAi &&
+                            multiAiLobbyState.Participants.Count == 4 &&
+                            multiAiLobbyState.Participants.All(participant =>
+                                participant.Role.StartsWith("AI", StringComparison.Ordinal)) &&
+                            multiAiLobbyState.Participants.Select(participant => participant.TeamId).Distinct().Count() == 4 &&
+                            multiAiLobbyState.TotalSlots == 4 &&
+                            multiAiLobbyState.Participants.All(participant => participant.Difficulty == "Normal");
+        SetMenuAiDifficulty(0, BotDifficulty.Easy);
+        SetMenuAiDifficulty(1, BotDifficulty.Hard);
+        SetMenuAiDifficulty(3, BotDifficulty.Easy);
+        RefreshLobbyView();
+        var perAiDifficultyOk = _skirmishLobbyView.LastState is { } difficultyLobbyState &&
+                                difficultyLobbyState.Participants.Select(participant => participant.Difficulty)
+                                    .SequenceEqual(new[] { "Easy", "Hard", "Normal", "Easy" });
+        var aiScenario = _library?.Scenarios.FirstOrDefault(candidate => candidate.Id == _menuScenarioId);
+        var aiPresetDifficultyOk = false;
+        if (aiScenario is not null)
+        {
+            var builtAiParticipants = BuildMenuParticipants(aiScenario, out var builtAiError);
+            aiPresetDifficultyOk = builtAiError.Length == 0 &&
+                                   builtAiParticipants.Length == 4 &&
+                                   builtAiParticipants.Select(participant => participant.Difficulty)
+                                       .SequenceEqual(new BotDifficulty?[]
+                                       {
+                                           BotDifficulty.Easy,
+                                           BotDifficulty.Hard,
+                                           BotDifficulty.Normal,
+                                           BotDifficulty.Easy
+                                       });
+        }
+        var aiVsAiOk = aiVsAiDefaultOk && aiVsAiMultiOk && perAiDifficultyOk && aiPresetDifficultyOk;
+        _menuAiVsAiCount = SkirmishPresets.MinAiVsAiCount;
+        Array.Fill(_menuAiDifficulties, BotDifficulty.Normal);
         _menuMode = SkirmishMode.OneVsOne;
+        EnsureMenuScenario();
         RefreshLobbyView();
 
         OpenCampaignHub();
@@ -4510,7 +4723,8 @@ public partial class Main : Node2D
                  campaignOk && returnTitleOk;
         GD.Print(
             $"Vibecraft ui selftest: {(ok ? "ok" : "FAILED")} title={titleOk} faction_preview={factionPreviewOk} " +
-            $"lobby={lobbyOk} ai_vs_ai={aiVsAiOk} campaign={campaignOk} " +
+            $"lobby={lobbyOk} faction_3d={_skirmishLobbyView.FactionEmblemStageCount}/4 " +
+            $"faction_msaa={_skirmishLobbyView.FactionEmblemsUseMsaa} ai_vs_ai={aiVsAiOk} campaign={campaignOk} " +
             $"battle_hud={battleHudOk} return={returnTitleOk}");
         GC.Collect();
         GC.WaitForPendingFinalizers();
@@ -4838,16 +5052,16 @@ public partial class Main : Node2D
                         {
                             var columns = videoElement.TryGetProperty("columns", out var columnsElement) && columnsElement.TryGetInt32(out var columnsValue)
                                 ? Math.Max(1, columnsValue)
-                                : 6;
+                                : 16;
                             var rows = videoElement.TryGetProperty("rows", out var rowsElement) && rowsElement.TryGetInt32(out var rowsValue)
                                 ? Math.Max(1, rowsValue)
-                                : 4;
+                                : 12;
                             var frames = videoElement.TryGetProperty("frames", out var framesElement) && framesElement.TryGetInt32(out var framesValue)
                                 ? Math.Max(1, framesValue)
                                 : columns * rows;
                             var fps = videoElement.TryGetProperty("fps", out var fpsElement) && fpsElement.TryGetDouble(out var fpsValue)
                                 ? (float)Math.Max(0.1, fpsValue)
-                                : 3f;
+                                : 24f;
                             _portraitVideoById[id] = new PortraitVideoMetadata(
                                 videoFileElement.GetString()!,
                                 columns,
@@ -5187,8 +5401,9 @@ public partial class Main : Node2D
         foreach (var portraitVideoId in portraitVideoIds)
         {
             var video = _portraitVideoById[portraitVideoId];
+            using var atlasTexture = LoadTextureFile(video.File);
             if (video.Columns <= 0 || video.Rows <= 0 || video.Frames <= 0 || video.Frames > video.Columns * video.Rows ||
-                video.Fps <= 0f || LoadTextureFile(video.File) is null)
+                video.Fps <= 0f || atlasTexture is null)
             {
                 portraitVideosOk = false;
                 continue;
@@ -6126,7 +6341,7 @@ public partial class Main : Node2D
         IReadOnlyList<TutorialPageData>? manualPages = null;
         if (_codexTab == CodexTab.Manual)
         {
-            manualPages = TutorialPages.Select(page => new TutorialPageData(page.Title, page.Lines)).ToArray();
+            manualPages = TutorialPages.Select(page => new TutorialPageData(page.Title, page.Lines, page.Images)).ToArray();
             _codexManualPage = Math.Clamp(_codexManualPage, 0, manualPages.Count - 1);
         }
 
@@ -6276,7 +6491,8 @@ public partial class Main : Node2D
             .Select(id =>
             {
                 _codexCatalog!.TryGetEntry(id, out var entry);
-                return new CodexLinkItem(entry?.Name ?? id, id, entry is null ? string.Empty : KindShort(entry.Kind));
+                return new CodexLinkItem(entry?.Name ?? id, id, entry is null ? string.Empty : KindShort(entry.Kind),
+                    ImageGameId: id);
             })
             .ToArray();
         return new CodexGuideState(
@@ -6318,7 +6534,7 @@ public partial class Main : Node2D
             {
                 var targetId = incoming ? edge.FromId : edge.ToId;
                 var target = model.TryGetEntry(targetId, out var targetEntry) ? targetEntry : null;
-                return new CodexLinkItem(target?.Name ?? targetId, targetId, subLabel);
+                return new CodexLinkItem(target?.Name ?? targetId, targetId, subLabel, ImageGameId: targetId);
             }).ToArray();
         }
 
@@ -6393,7 +6609,8 @@ public partial class Main : Node2D
                     .Select(edge =>
                     {
                         var ability = catalog.GetAbility(edge.ToId);
-                        return new CodexLinkItem(ability.Name, ability.Id, $"{FormatSeconds(ability.CooldownTicks, tickRate)} cooldown");
+                        return new CodexLinkItem(ability.Name, ability.Id, $"{FormatSeconds(ability.CooldownTicks, tickRate)} cooldown",
+                            ImageGameId: ability.Id);
                     })
                     .ToArray()));
                 linkGroups.Add(new CodexLinkGroup("Morphs into", Links(model.Outgoing(unit.Id).Where(edge => edge.Kind == TechTreeEdgeKind.MorphsInto), incoming: false)));
@@ -6493,7 +6710,7 @@ public partial class Main : Node2D
                     .Select(edge =>
                     {
                         var unit = catalog.GetUnit(edge.ToId);
-                        return new CodexLinkItem(unit.Name, unit.Id, unit.Role);
+                        return new CodexLinkItem(unit.Name, unit.Id, unit.Role, ImageGameId: unit.Id);
                     })
                     .ToArray()));
                 linkGroups.Add(new CodexLinkGroup("Researches", model.Outgoing(building.Id)
@@ -6501,7 +6718,8 @@ public partial class Main : Node2D
                     .Select(edge =>
                     {
                         var upgrade = catalog.GetUpgrade(edge.ToId);
-                        return new CodexLinkItem(upgrade.Name, upgrade.Id, FormatCost(upgrade.Loam, upgrade.Lumen));
+                        return new CodexLinkItem(upgrade.Name, upgrade.Id, FormatCost(upgrade.Loam, upgrade.Lumen),
+                            ImageGameId: upgrade.Id);
                     })
                     .ToArray()));
                 linkGroups.Add(new CodexLinkGroup("Add-ons", Links(model.Outgoing(building.Id).Where(edge => edge.Kind == TechTreeEdgeKind.AttachesAddon), incoming: false)));
@@ -6540,7 +6758,7 @@ public partial class Main : Node2D
                     .Select(edge =>
                     {
                         var unit = catalog.GetUnit(edge.ToId);
-                        return new CodexLinkItem(unit.Name, unit.Id, unit.Role);
+                        return new CodexLinkItem(unit.Name, unit.Id, unit.Role, ImageGameId: unit.Id);
                     })
                     .ToArray()));
                 linkGroups.Add(new CodexLinkGroup("Required for", Links(model.Outgoing(upgrade.Id).Where(edge => edge.Kind == TechTreeEdgeKind.UpgradePrerequisite), incoming: false)));
@@ -6622,14 +6840,28 @@ public partial class Main : Node2D
     private string EntryName(string id) =>
         _codexCatalog is not null && _codexCatalog.TryGetEntry(id, out var entry) ? entry.Name : id;
 
+    private Texture2D? ResolveTutorialImageAsset(TutorialImageData image) => image.Kind switch
+    {
+        TutorialImageKind.Art => GetEnvironmentTexture(image.Id),
+        TutorialImageKind.Icon => GetEntityIconTexture(image.Id),
+        _ => TryGetCodexPortrait(image.Id)
+    };
+
     private Texture2D? TryGetCodexPortrait(string gameId)
     {
-        if (string.IsNullOrWhiteSpace(gameId) || !_portraitByGameId.TryGetValue(gameId, out var portraitId))
+        if (string.IsNullOrWhiteSpace(gameId))
         {
             return null;
         }
 
-        return GetPortraitTexture(portraitId);
+        if (_portraitByGameId.TryGetValue(gameId, out var portraitId))
+        {
+            return GetPortraitTexture(portraitId);
+        }
+
+        // Also allow direct portrait IDs (race, character and legacy portraits) for
+        // Field Manual illustrations and any non-entity codex references.
+        return GetPortraitTexture(gameId);
     }
 
     private static string KindShort(TechTreeEntryKind kind) => kind switch
@@ -7766,7 +7998,7 @@ public partial class Main : Node2D
                 ShowStatus(
                     _autoPlayPlayer0
                         ? _aiOnlyMatch
-                            ? "AI vs AI: both commanders are bots."
+                            ? "AI vs AI: all commanders are bots."
                             : "Auto-play ON: AI controls all slots."
                         : $"Auto-play OFF: you control {raceName}.",
                     2.5);
@@ -7808,23 +8040,35 @@ public partial class Main : Node2D
     private int TotalMenuSlots => _menuMode switch
     {
         SkirmishMode.OneVsOne => 2,
-        SkirmishMode.AiVsAi => 2,
+        SkirmishMode.AiVsAi => Math.Clamp(_menuAiVsAiCount, SkirmishPresets.MinAiVsAiCount, SkirmishPresets.MaxAiVsAiCount),
         SkirmishMode.OneVsTwo => 3,
         SkirmishMode.OneVsMany => 1 + Math.Clamp(_menuTeamAiCount, 1, 8),
         SkirmishMode.Experiment => 1,
         _ => 1 + Math.Clamp(_menuFfaAiCount, 2, 8)
     };
 
-    private bool MenuUsesAiCount => _menuMode is SkirmishMode.FreeForAll or SkirmishMode.OneVsMany;
+    private bool MenuUsesAiCount => _menuMode is SkirmishMode.FreeForAll or SkirmishMode.OneVsMany or SkirmishMode.AiVsAi;
 
     private int MenuAiCount
     {
-        get => _menuMode == SkirmishMode.FreeForAll ? _menuFfaAiCount : _menuTeamAiCount;
+        get => _menuMode switch
+        {
+            SkirmishMode.FreeForAll => _menuFfaAiCount,
+            SkirmishMode.AiVsAi => _menuAiVsAiCount,
+            _ => _menuTeamAiCount
+        };
         set
         {
             if (_menuMode == SkirmishMode.FreeForAll)
             {
                 _menuFfaAiCount = Math.Clamp(value, 2, 8);
+            }
+            else if (_menuMode == SkirmishMode.AiVsAi)
+            {
+                _menuAiVsAiCount = Math.Clamp(
+                    value,
+                    SkirmishPresets.MinAiVsAiCount,
+                    SkirmishPresets.MaxAiVsAiCount);
             }
             else if (_menuMode == SkirmishMode.OneVsMany)
             {
@@ -7833,7 +8077,29 @@ public partial class Main : Node2D
         }
     }
 
-    private int MenuAiCountMin => _menuMode == SkirmishMode.FreeForAll ? 2 : 1;
+    private int MenuAiCountMin => _menuMode is SkirmishMode.FreeForAll or SkirmishMode.AiVsAi ? 2 : 1;
+
+    private int MenuAiCountMax => _menuMode == SkirmishMode.AiVsAi
+        ? SkirmishPresets.MaxAiVsAiCount
+        : SkirmishPresets.MaxAlliedAiCount;
+
+    private static BotDifficulty ParseMenuDifficulty(string? difficulty)
+    {
+        return difficulty?.Trim().ToLowerInvariant() switch
+        {
+            "easy" => BotDifficulty.Easy,
+            "hard" => BotDifficulty.Hard,
+            _ => BotDifficulty.Normal
+        };
+    }
+
+    private void SetMenuAiDifficulty(int aiIndex, BotDifficulty difficulty)
+    {
+        if (aiIndex >= 0 && aiIndex < _menuAiDifficulties.Length)
+        {
+            _menuAiDifficulties[aiIndex] = difficulty;
+        }
+    }
 
     private void EnsureMenuScenario()
     {
@@ -7870,12 +8136,19 @@ public partial class Main : Node2D
     {
         if (_menuMode == SkirmishMode.AiVsAi)
         {
-            var firstAiRace = RaceOrder[_menuHumanRaceIndex % RaceOrder.Length];
-            var secondAiRace = RaceOrder[_menuFirstAiRaceIndex % RaceOrder.Length];
+            var firstAiRaceIndex = _menuHumanRaceIndex;
+            var nextAiRaceIndex = _menuFirstAiRaceIndex;
             try
             {
                 error = string.Empty;
-                return SkirmishPresets.AiVsAi(scenario, firstAiRace, secondAiRace);
+                return SkirmishPresets.AiVsAi(
+                    scenario,
+                    _menuAiVsAiCount,
+                    index => index == 0
+                        ? RaceOrder[firstAiRaceIndex % RaceOrder.Length]
+                        : RaceOrder[(nextAiRaceIndex + index - 1 + RaceOrder.Length * 4) % RaceOrder.Length],
+                    index => _menuAiDifficulties[Math.Clamp(index, 0, _menuAiDifficulties.Length - 1)],
+                    Random.Shared);
             }
             catch (ArgumentException exception)
             {
@@ -7896,7 +8169,8 @@ public partial class Main : Node2D
                     _menuTeamAiCount,
                     humanRace,
                     RaceOrder[firstAiRaceIndex % RaceOrder.Length],
-                    slot => RaceOrder[(firstAiRaceIndex + slot - 1 + RaceOrder.Length * 4) % RaceOrder.Length]);
+                    slot => RaceOrder[(firstAiRaceIndex + slot - 1 + RaceOrder.Length * 4) % RaceOrder.Length],
+                    random: Random.Shared);
             }
             catch (ArgumentException exception)
             {
@@ -7906,19 +8180,20 @@ public partial class Main : Node2D
         }
 
         var total = TotalMenuSlots;
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
-        if (starts.Length < total)
+        var availableStarts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
+        if (availableStarts.Length < total)
         {
-            error = $"{scenario.Name} only has {starts.Length} start slots; {total} are needed.";
+            error = $"{scenario.Name} only has {availableStarts.Length} start slots; {total} are needed.";
             return Array.Empty<SkirmishParticipant>();
         }
 
+        var startSlots = SkirmishPresets.PickStartSlots(scenario, total, Random.Shared);
         var participants = new List<SkirmishParticipant>(total)
         {
             new(
                 0,
                 RaceOrder[_menuHumanRaceIndex % RaceOrder.Length],
-                starts[0].Slot,
+                startSlots[0],
                 0,
                 IsHuman: true)
         };
@@ -7926,7 +8201,7 @@ public partial class Main : Node2D
         {
             var race = RaceOrder[(_menuFirstAiRaceIndex + slot - 1 + RaceOrder.Length * 4) % RaceOrder.Length];
             var team = _menuMode == SkirmishMode.FreeForAll ? slot : 1;
-            participants.Add(new SkirmishParticipant(slot, race, starts[slot].Slot, team));
+            participants.Add(new SkirmishParticipant(slot, race, startSlots[slot], team));
         }
 
         error = string.Empty;
@@ -10365,7 +10640,7 @@ public partial class Main : Node2D
                 ShowStatus(
                     _autoPlayPlayer0
                         ? _aiOnlyMatch
-                            ? "AI vs AI: both commanders are bots."
+                            ? "AI vs AI: all commanders are bots."
                             : "Auto-play ON: AI controls all slots."
                         : $"Auto-play OFF: you control {raceName}.",
                     2.0);

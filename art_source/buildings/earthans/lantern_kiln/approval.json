@@ -59,13 +59,13 @@
       "seed": 11111,
       "jobId": "gen-vid-1797526499-MyaqpveuLAAfaYJkHpi6",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/earthans/lantern_kiln/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_lantern_kiln/headshot_video/candidate_1.json",
       "sha256": "100685abe2325316a50548409fbe46aae41a114e00def633bb350b2c393fb7ba",
-      "atlasSha256": "724780f0c716af010b9aad3f8616f9c810e1077ebaf80af5e8c17f70cbea4f62",
+      "atlasSha256": "33c2124986a1c0aa9d1094157fc2d8725c8824a3174431db23672eb2d8094c92",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -182,12 +182,12 @@ public class MatchCatalogMapTests
 
         var starts = scenario.Starts.OrderBy(start => start.Slot).ToArray();
         Assert.Equal(8.5, starts[0].Center.X, 3);
-        Assert.Equal(12.5, starts[0].Center.Y, 3);
-        Assert.Equal(35.5, starts[1].Center.X, 3);
+        Assert.Equal(14.578, starts[0].Center.Y, 3);
+        Assert.Equal(33.422, starts[1].Center.X, 3);
         Assert.Equal(8.5, starts[1].Center.Y, 3);
         Assert.Equal(39.5, starts[2].Center.X, 3);
-        Assert.Equal(35.5, starts[2].Center.Y, 3);
-        Assert.Equal(12.5, starts[3].Center.X, 3);
+        Assert.Equal(33.422, starts[2].Center.Y, 3);
+        Assert.Equal(14.578, starts[3].Center.X, 3);
         Assert.Equal(39.5, starts[3].Center.Y, 3);
         Assert.Contains(scenario.Watchtowers, tower => tower.CaptureRadius >= 3f && tower.Vision >= 10.0);
         Assert.Contains(scenario.Destructibles, rock => rock.MaxHp == 240);

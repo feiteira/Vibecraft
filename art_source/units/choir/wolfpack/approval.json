@@ -70,13 +70,13 @@
       "seed": 12261,
       "jobId": "gen-vid-1797525809-Fiv72IilrtZbnsan6K0p",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/wolfpack/2d/portrait_master.png"
       ],
@@ -84,7 +84,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_wolfpack/headshot_video/candidate_1.json",
       "sha256": "ac31ccf2b4a498046eacf9b19f0450f9933d954d14ee1ef0ef3bbeaeab6cbba4",
-      "atlasSha256": "19d8900585858d5716aca41b5056a1d5015b860c7fb645d3921d6264932a03fd",
+      "atlasSha256": "5722da05acb61193a9f38f4e9cba2fd03dda6151887545381d55a1871cdcc877",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

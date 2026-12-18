@@ -67,6 +67,7 @@ run_godot_case campaign_selftest "Vibecraft campaign selftest: ok" --quickstart 
 run_godot_case performance_selftest "Vibecraft performance selftest: ok" --quickstart --verify-performance --advance=5
 run_godot_case team_1v3 "Vibecraft demo:" --1v3 --autoplay --advance=100
 run_godot_case ai_vs_ai "Vibecraft demo:" --ai-vs-ai --advance=100
+run_godot_case ai_vs_ai_multi "4 players" --ai-vs-ai=4 --advance=100
 run_godot_case ffa_9slot "Vibecraft demo:" --ffa=8 --map=ninefold_basin --autoplay --advance=100
 
 echo "==> Generating a replay for the spectator viewer smoke"

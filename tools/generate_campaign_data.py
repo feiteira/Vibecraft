@@ -18,6 +18,7 @@ import base_layout
 from base_layout import (
     MAIN_BASE_PAD_RADIUS,
     base_node_layout,
+    main_building_position,
     node_footprint_radius,
 )
 from generate_skirmish_maps import MapBuilder
@@ -41,11 +42,19 @@ BASE_NAME_OVERRIDES = {
 
 RACES = ["earthans", "choir", "rorgh", "unwritten"]
 
+# Campaign maps keep their 18-tile-tall corridor but widen to 34 tiles so two
+# radius-5.4 main-base pads and their resource rings fit without compressing
+# the contested center.
+CAMPAIGN_WIDTH = 34
+CAMPAIGN_HEIGHT = 18
+CAMPAIGN_START_LEFT = 5.5
+CAMPAIGN_START_RIGHT = 28.5
+
 # Campaign balance pass (headless playtest tuning): every generated mission is a
 # 1v1 scripted mission with a stronger starting expedition force, added economy,
 # and enemy cadence tuned for a fair normal-bot playtest experience.
 BALANCE_OVERRIDES = {
-    "earthans.01": {"units": ["earthans.banner_guard"]},
+    "earthans.01": {"loam": 150, "units": ["earthans.banner_guard", "earthans.banner_guard", "earthans.firecart"]},
     "earthans.03": {"aiCount": 1, "difficulty": "easy", "loam": 350, "lumen": 150,
                     "units": ["earthans.banner_guard", "earthans.repeater_crossbow", "earthans.firecart",
                               "earthans.banner_guard", "earthans.firecart", "earthans.jade_ox",
@@ -73,12 +82,15 @@ BALANCE_OVERRIDES = {
     "choir.05a": {"aiCount": 1, "difficulty": "easy", "loam": 350, "lumen": 150,
                   "units": ["choir.wolfpack", "choir.spitter", "choir.rootweaver",
                             "choir.forager", "choir.forager", "choir.mammoth"]},
-    "choir.05b": {"aiCount": 1, "difficulty": "easy", "loam": 450, "lumen": 150,
+    "choir.05b": {"aiCount": 1, "difficulty": "easy", "loam": 600, "lumen": 200,
                   "units": ["choir.wolfpack", "choir.spitter", "choir.quillback",
                             "choir.mammoth", "choir.rootweaver", "choir.chorister",
-                            "choir.forager", "choir.forager"]},
+                            "choir.forager", "choir.forager", "choir.mammoth",
+                            "choir.scythe_mantis", "choir.rootweaver", "choir.spitter"]},
     "choir.06": {"aiCount": 1, "difficulty": "normal", "loam": 200, "lumen": 75,
                  "units": ["choir.rootweaver", "choir.scythe_mantis", "choir.mammoth"]},
+    "rorgh.03": {"aiCount": 1, "difficulty": "easy", "loam": 200, "lumen": 75,
+                 "units": ["rorgh.willbearer", "rorgh.chanter", "rorgh.cantor"]},
     "rorgh.04": {"aiCount": 1, "difficulty": "easy", "loam": 200, "lumen": 75,
                  "units": ["rorgh.willbearer", "rorgh.chanter", "rorgh.cantor"]},
     "rorgh.05a": {"aiCount": 1, "difficulty": "easy", "loam": 200, "lumen": 75,
@@ -103,9 +115,10 @@ BALANCE_OVERRIDES = {
     "unwritten.06": {"aiCount": 1, "difficulty": "normal", "loam": 200, "lumen": 75,
                      "units": ["unwritten.draft_golem", "unwritten.palewing",
                                "unwritten.draft_golem", "unwritten.skirmisher", "unwritten.eraser"]},
-    "finale.01": {"aiCount": 1, "difficulty": "easy", "loam": 350, "lumen": 200,
+    "finale.01": {"aiCount": 1, "difficulty": "easy", "loam": 500, "lumen": 250,
                   "units": ["earthans.banner_guard", "earthans.firecart", "earthans.jade_ox",
-                            "earthans.artisan", "earthans.artisan"]},
+                            "earthans.artisan", "earthans.artisan", "earthans.dragon_cannon",
+                            "earthans.dragon_cannon", "earthans.banner_guard", "earthans.repeater_crossbow"]},
     "finale.02": {"aiCount": 1, "difficulty": "easy", "loam": 450, "lumen": 150,
                   "units": ["choir.wolfpack", "choir.spitter", "choir.chorister",
                             "choir.mammoth", "choir.rootweaver", "choir.chorister",
@@ -254,6 +267,21 @@ def standard_triggers(
     ]
 
 
+def apply_balance_override(data: dict, mission_id: str, ai_count: int) -> int:
+    override = BALANCE_OVERRIDES.get(mission_id)
+    if not override:
+        return ai_count
+    ai_count = override.get("aiCount", ai_count)
+    data["enemyAiCount"] = ai_count
+    if "difficulty" in override:
+        data["aiDifficulty"] = override["difficulty"]
+    resources = data["startingResources"]
+    resources["loam"] = resources.get("loam", 0) + override.get("loam", 0)
+    resources["lumen"] = resources.get("lumen", 0) + override.get("lumen", 0)
+    data["startingForces"]["player"].extend(override.get("units", []))
+    return ai_count
+
+
 def new_mission(
     mission_id,
     race,
@@ -299,16 +327,7 @@ def new_mission(
         data["requiresMissions"] = requires_missions
     if outcomes:
         data["outcomes"] = outcomes
-    override = BALANCE_OVERRIDES.get(mission_id)
-    if override:
-        ai_count = override.get("aiCount", ai_count)
-        data["enemyAiCount"] = ai_count
-        if "difficulty" in override:
-            data["aiDifficulty"] = override["difficulty"]
-        resources = data["startingResources"]
-        resources["loam"] = resources.get("loam", 0) + override.get("loam", 0)
-        resources["lumen"] = resources.get("lumen", 0) + override.get("lumen", 0)
-        data["startingForces"]["player"].extend(override.get("units", []))
+    ai_count = apply_balance_override(data, mission_id, ai_count)
     return data, {"slug": scenario_slug, "name": scenario_name, "enemy_ai_count": ai_count}
 
 
@@ -818,7 +837,7 @@ def build_new_missions():
 
 
 def build_map(slug: str, title: str, stream: int, used: set[str]) -> str:
-    width, height = 30, 18
+    width, height = CAMPAIGN_WIDTH, CAMPAIGN_HEIGHT
     seed = int.from_bytes(__import__("hashlib").sha256(slug.encode("utf-8")).digest()[:8], "big")
     style = (seed + stream) % 6
     attempt = 0
@@ -967,22 +986,23 @@ def footprint_cells(center: tuple[float, float], radius: float, width: int, heig
 
 def canonical_starts(starts: list[dict]) -> list[dict]:
     if len(starts) == 1:
-        return [{"slot": 0, "center": [4.5, 9.0]}]
-    if len(starts) == 2:
+        return [{"slot": 0, "center": [CAMPAIGN_START_LEFT, 9.0]}]
+    if len(starts) in (2, 3):
+        # All campaign missions are 1v1; the legacy 3-start base-mission
+        # scenarios only ever spawn one enemy base and normalize onto two
+        # main-base sites that fit the 5.4-radius pads.
         return [
-            {"slot": 0, "center": [4.5, 9.0]},
-            {"slot": 1, "center": [25.5, 9.0]},
-        ]
-    if len(starts) == 3:
-        return [
-            {"slot": 0, "center": [4.5, 9.0]},
-            {"slot": 1, "center": [25.5, 4.5]},
-            {"slot": 2, "center": [25.5, 13.5]},
+            {"slot": 0, "center": [CAMPAIGN_START_LEFT, 9.0]},
+            {"slot": 1, "center": [CAMPAIGN_START_RIGHT, 9.0]},
         ]
     raise ValueError(f"Unsupported campaign start count {len(starts)}")
 
 
-def layout_campaign_bases(starts: list[dict], cluster_specs: list[list[dict]], width: int = 30, height: int = 18):
+def layout_campaign_bases(
+        starts: list[dict],
+        cluster_specs: list[list[dict]],
+        width: int = CAMPAIGN_WIDTH,
+        height: int = CAMPAIGN_HEIGHT):
     nodes: list[dict] = []
     base_sites: list[dict] = []
     for index, start in enumerate(starts):
@@ -1007,6 +1027,8 @@ def layout_campaign_bases(starts: list[dict], cluster_specs: list[list[dict]], w
             raise ValueError(f"Campaign base slot {index} needs Loam and Lumen nodes")
         layout = base_node_layout(
             center, facing, len(loams), len(lumens), side, main_base=True)
+        building = main_building_position(center, facing, layout)
+        start["center"] = [building[0], building[1]]
         loam_index = 0
         lumen_index = 0
         for kind, position in layout:
@@ -1049,11 +1071,13 @@ def clear_campaign_base_terrain(map_text: str, scenario: dict) -> str:
     header = lines[0] if lines and lines[0].startswith(";") else ""
     map_lines = [line for line in lines if line and not line.startswith(";")]
     height = len(map_lines)
-    width = len(map_lines[0])
-    grid = [list(line) for line in map_lines]
+    width = max(len(map_lines[0]), CAMPAIGN_WIDTH)
+    grid = [list(line.ljust(width, ".")) for line in map_lines]
     cells: set[tuple[int, int]] = set()
-    for start in scenario.get("starts", []):
-        centers = start["center"]
+    base_sites = scenario.get("baseSites") or [
+        {"center": start["center"]} for start in scenario.get("starts", [])]
+    for site in base_sites:
+        centers = site["center"]
         cells.update(footprint_cells((centers[0], centers[1]), MAIN_BASE_PAD_RADIUS + 0.05, width, height))
     for node in scenario.get("nodes", []):
         pos = node["position"]
@@ -1067,17 +1091,17 @@ def clear_campaign_base_terrain(map_text: str, scenario: dict) -> str:
 
 
 def build_scenario(slug: str, name: str, enemy_ai_count: int):
-    starts = [{"slot": 0, "center": [4.5, 9.0]}]
+    starts = [{"slot": 0, "center": [CAMPAIGN_START_LEFT, 9.0]}]
     if enemy_ai_count == 1:
-        starts.append({"slot": 1, "center": [25.5, 9.0]})
+        starts.append({"slot": 1, "center": [CAMPAIGN_START_RIGHT, 9.0]})
         enemy_node_sets = [[
             ("loam", [27.5, 8.0], 900),
             ("loam", [27.5, 10.0], 900),
             ("lumen", [26.5, 11.5], 1200),
         ]]
     else:
-        starts.append({"slot": 1, "center": [25.5, 4.5]})
-        starts.append({"slot": 2, "center": [25.5, 13.5]})
+        starts.append({"slot": 1, "center": [CAMPAIGN_START_RIGHT, 4.5]})
+        starts.append({"slot": 2, "center": [CAMPAIGN_START_RIGHT, 13.5]})
         enemy_node_sets = [
             [
                 ("loam", [27.5, 4.5], 900),
@@ -1121,13 +1145,19 @@ ELEVATION_TEMPLATES = [
 ]
 
 
+# Campaign bases must cover the full main-base build pad (radius 5.4 around
+# starts at x=5.5 / 28.5 on a 34-wide map): cells x 0..10 and x 23..33.
+CAMPAIGN_BASE_LEFT_EDGE = 10
+CAMPAIGN_BASE_RIGHT_EDGE = 19
+
+
 def _template_level(template: str, x: int, y: int, width: int, height: int) -> int:
-    left_base = x <= 6
-    right_base = x >= width - 7
+    left_base = x <= CAMPAIGN_BASE_LEFT_EDGE
+    right_base = x >= width - (CAMPAIGN_BASE_LEFT_EDGE + 1)
     if template == "highland_siege":
         if left_base or right_base:
             return 2
-        if x <= 9 or x >= width - 10:
+        if x <= 12 or x >= width - 13:
             return 1
         return 0
     if template == "river_valley_ambush":
@@ -1139,7 +1169,7 @@ def _template_level(template: str, x: int, y: int, width: int, height: int) -> i
     if template == "stepped_citadel":
         if left_base or right_base:
             return 2
-        if x <= 9 or x >= width - 10:
+        if x <= 12 or x >= width - 13:
             return 1
         if 7 <= y <= 11 and 12 <= x <= 17:
             return 1
@@ -1147,7 +1177,7 @@ def _template_level(template: str, x: int, y: int, width: int, height: int) -> i
     if template == "island_sanctuary":
         if left_base or right_base:
             return 1
-        if x <= 9 or x >= width - 10:
+        if x <= 12 or x >= width - 13:
             return 0
         # Inner sanctuary high shelf (kept away from bridge crossings on row 8/9).
         if 12 <= x <= 17 and 2 <= y <= 5:
@@ -1229,7 +1259,9 @@ def apply_campaign_elevation(map_text: str, scenario: dict, template: str) -> tu
                 levels[y][x] = 0
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     nx, ny = x + dx, y + dy
-                    if 0 <= nx < width and 0 <= ny < height and grid[ny][nx] == "." and not (nx <= 6 or nx >= width - 7):
+                    if (0 <= nx < width and 0 <= ny < height and grid[ny][nx] == "." and
+                            not (nx <= CAMPAIGN_BASE_LEFT_EDGE or
+                                 nx >= width - (CAMPAIGN_BASE_LEFT_EDGE + 1))):
                         levels[ny][nx] = 0
     # Smooth away any >1 tier adjacency caused by terrain holes (outside protected base bands).
     changed = True
@@ -1237,7 +1269,8 @@ def apply_campaign_elevation(map_text: str, scenario: dict, template: str) -> tu
         changed = False
         for y in range(height):
             for x in range(width):
-                if grid[y][x] != "." or x <= 6 or x >= width - 7:
+                if (grid[y][x] != "." or x <= CAMPAIGN_BASE_LEFT_EDGE or
+                        x >= width - (CAMPAIGN_BASE_LEFT_EDGE + 1)):
                     continue
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     nx, ny = x + dx, y + dy
@@ -1324,8 +1357,10 @@ def apply_campaign_elevation(map_text: str, scenario: dict, template: str) -> tu
     level_glyph = {0: ".", 1: "^", 2: "2", 3: "3"}
     protected: set[tuple[int, int]] = set()
     base_cells: list[tuple[int, int, str]] = []
-    for start in scenario["starts"]:
-        center = (float(start["center"][0]), float(start["center"][1]))
+    base_sites = scenario.get("baseSites") or [
+        {"center": start["center"]} for start in scenario.get("starts", [])]
+    for site in base_sites:
+        center = (float(site["center"][0]), float(site["center"][1]))
         start_cell = (int(math.floor(center[0])), int(math.floor(center[1])))
         level = glyph_level.get(elevation[start_cell[1]][start_cell[0]], 0)
         glyph = level_glyph[level]
@@ -1363,6 +1398,9 @@ def main():
         raise SystemExit(f"missing base campaign missions: {missing}")
     for mission_id, name in BASE_NAME_OVERRIDES.items():
         base_by_id[mission_id]["name"] = name
+    for mission_id, mission in base_by_id.items():
+        if mission_id in BALANCE_OVERRIDES:
+            apply_balance_override(mission, mission_id, mission.get("enemyAiCount", 1))
     # Base-mission balance nudge: the new multi-tier elevation layer made choir.02's
     # starting line slightly fragile; swap one spitter for a second mammoth anchor.
     if "choir.02" in base_by_id:

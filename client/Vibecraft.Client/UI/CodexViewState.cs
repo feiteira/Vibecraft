@@ -2,7 +2,23 @@ using Godot;
 
 namespace Vibecraft.Client.UI;
 
-public sealed record TutorialPageData(string Title, string[] Lines);
+public enum TutorialImageKind
+{
+    Portrait,
+    Icon,
+    Art
+}
+
+public sealed record TutorialImageData(
+    string Id,
+    string Caption,
+    TutorialImageKind Kind = TutorialImageKind.Portrait,
+    string? AccentId = null);
+
+public sealed record TutorialPageData(
+    string Title,
+    string[] Lines,
+    IReadOnlyList<TutorialImageData>? Images = null);
 
 public enum CodexTab
 {
@@ -55,7 +71,13 @@ public sealed record CodexListRow(
 
 public sealed record CodexFactChip(string Label, string Value);
 
-public sealed record CodexLinkItem(string Label, string? TargetId, string SubLabel = "", bool Primary = false, bool OpenDetails = false);
+public sealed record CodexLinkItem(
+    string Label,
+    string? TargetId,
+    string SubLabel = "",
+    bool Primary = false,
+    bool OpenDetails = false,
+    string? ImageGameId = null);
 
 public sealed record CodexLinkGroup(string Title, IReadOnlyList<CodexLinkItem> Items);
 

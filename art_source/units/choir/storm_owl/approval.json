@@ -66,13 +66,13 @@
       "seed": 11447,
       "jobId": "gen-vid-1797525810-9tIBldqdIg4djksVHe0d",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/storm_owl/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_storm_owl/headshot_video/candidate_1.json",
       "sha256": "e5bb212c8ea637a92257f98ad3bc60d1bc3749613fc0f4d5d6621a0de7afb046",
-      "atlasSha256": "a15214574f95a8d0f4594876cddd4b2784c866884618dd40b1d01ac3acdaefc1",
+      "atlasSha256": "06922dfb2d3967f3f9b6c02ebec0b677ab403a528a704b5925a328698f2eb80f",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

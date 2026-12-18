@@ -66,13 +66,13 @@
       "seed": 11616,
       "jobId": "gen-vid-1797525997-cmLybXWFG1XNZjgUES7T",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/unwritten/eraser/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_eraser/headshot_video/candidate_1.json",
       "sha256": "ea1d35e07f61f5cb2806099dcab6e5f7165085af1d61d0d270f1e5d6b5f9cab5",
-      "atlasSha256": "dd077930e2167ed401ed168f7c5278ae35ad2a3f26c5bfcd32fb89c3bdf34b4c",
+      "atlasSha256": "51094030fe0be961e860d6d19e4847d9ab03d2a63260f65238c2d77e1c68e402",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

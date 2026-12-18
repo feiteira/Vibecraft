@@ -59,13 +59,13 @@
       "seed": 4902,
       "jobId": "gen-vid-1797526737-VmYxW4wA2MkiANZeeqgY",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/unwritten/margin_siphon/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_margin_siphon/headshot_video/candidate_1.json",
       "sha256": "451b5e0a1caf734517cfff456b0d5f133a3446e7d6ea9ed98e056ce2440ece5c",
-      "atlasSha256": "99ca6c1021f922fa5508013b22b8047063d7bc705583266ffe68807dcc13ff37",
+      "atlasSha256": "5e1c8b14ac574677116823274c1dea8f5adfe21a675029b17e9bb70cb8eab61a",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -61,7 +61,7 @@
         }
       ],
       "startingResources": {
-        "loam": 450,
+        "loam": 900,
         "lumen": 100
       },
       "startingForces": {
@@ -71,7 +71,16 @@
           "earthans.banner_guard",
           "earthans.repeater_crossbow",
           "earthans.firecart",
-          "earthans.banner_guard"
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.firecart",
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.firecart",
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.firecart"
         ],
         "enemy": [
           "choir.wolfpack",
@@ -2091,8 +2100,8 @@
         }
       ],
       "startingResources": {
-        "loam": 950,
-        "lumen": 250
+        "loam": 1100,
+        "lumen": 300
       },
       "startingForces": {
         "player": [
@@ -2107,7 +2116,11 @@
           "choir.rootweaver",
           "choir.chorister",
           "choir.forager",
-          "choir.forager"
+          "choir.forager",
+          "choir.mammoth",
+          "choir.scythe_mantis",
+          "choir.rootweaver",
+          "choir.spitter"
         ],
         "enemy": [
           "earthans.banner_guard",
@@ -2682,7 +2695,7 @@
       "scenario": "campaign_rorgh_03",
       "enemyRace": "earthans",
       "enemyAiCount": 1,
-      "aiDifficulty": "normal",
+      "aiDifficulty": "easy",
       "briefing": "A holdout fleet refuses Welcome. The Overchorus moves to force communion before the First Voice can speak.",
       "objectives": [
         {
@@ -2728,11 +2741,14 @@
         }
       ],
       "startingResources": {
-        "loam": 450,
-        "lumen": 100
+        "loam": 650,
+        "lumen": 175
       },
       "startingForces": {
         "player": [
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.cantor",
           "rorgh.willbearer",
           "rorgh.chanter",
           "rorgh.cantor"
@@ -4750,8 +4766,8 @@
         }
       ],
       "startingResources": {
-        "loam": 1000,
-        "lumen": 400
+        "loam": 1150,
+        "lumen": 450
       },
       "startingForces": {
         "player": [
@@ -4762,7 +4778,11 @@
           "earthans.firecart",
           "earthans.jade_ox",
           "earthans.artisan",
-          "earthans.artisan"
+          "earthans.artisan",
+          "earthans.dragon_cannon",
+          "earthans.dragon_cannon",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow"
         ],
         "enemy": [
           "rorgh.willbearer",

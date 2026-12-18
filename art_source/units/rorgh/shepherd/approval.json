@@ -66,13 +66,13 @@
       "seed": 10182,
       "jobId": "gen-vid-1797525941-PmeBpWAOFxcl0Ns4P04z",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/rorgh/shepherd/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_shepherd/headshot_video/candidate_1.json",
       "sha256": "e4faba9c1d68553a7066cf9dbf84d7a36d8453aceb1a04b51f6845b7a069f10f",
-      "atlasSha256": "50b3e66528fd7f033875eb87ac680abeeee4c40b5964a6a70cc84beaac002aa5",
+      "atlasSha256": "dd18c1b56b1294e8156bccc4219c05cfa05fafcf4b21654a1623d58fd186fe68",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

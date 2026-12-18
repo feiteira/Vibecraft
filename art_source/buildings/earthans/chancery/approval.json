@@ -64,13 +64,13 @@
       "seed": 7709,
       "jobId": "gen-vid-1797525616-y7hpoMEvQ2nHaMo0riLB",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/earthans/chancery/2d/portrait_master.png"
       ],
@@ -78,7 +78,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_earthans_chancery/headshot_video/candidate_1.json",
       "sha256": "21a831eb21d631c0615950e2889c58dffffa71f8ecb3aed0ea399a57406f60e9",
-      "atlasSha256": "771b5b7d1bab44b73dae3ce9c09fe4892511ee43aea9ec296bfb550a873757eb",
+      "atlasSha256": "48de0ed6e3d0e2ca9487a84b1607eb1d99fffbd06424a156703d16a5c4dbf166",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

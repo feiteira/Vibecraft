@@ -70,13 +70,13 @@
       "seed": 11891,
       "jobId": "gen-vid-1797525994-rAO4OIbmwZ473azkzHks",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/rorgh/willbearer/2d/portrait_master.png"
       ],
@@ -84,7 +84,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_willbearer/headshot_video/candidate_1.json",
       "sha256": "430cda984c505eab855cb91717f48241fbf5167008b8a1ac91aa9285242fef42",
-      "atlasSha256": "b1c424c4792fec0612ea95aca9e192d1f883f96fefaf6a192881b14cf341b329",
+      "atlasSha256": "e1f2cafd0874fcb5b70b7f82d32780ed1c028420363541d1de56ccc92b09f00a",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

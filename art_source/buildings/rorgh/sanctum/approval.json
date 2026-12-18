@@ -59,13 +59,13 @@
       "seed": 5869,
       "jobId": "gen-vid-1797526696-yFlWltpWpjrBsQAQI2Tl",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/sanctum/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_sanctum/headshot_video/candidate_1.json",
       "sha256": "3ce8e9cba6ab5b292166874990fa4ab610f8f2b9be7de6c8451158784b9526d4",
-      "atlasSha256": "917204bf1c8c6459b5730be1fee91ae1847a58a7e5afc99d4dda0df54162fa35",
+      "atlasSha256": "8d02cf7215c8f5852dd32cfcd03abbde9448558557cc1a463553d80b229d0594",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

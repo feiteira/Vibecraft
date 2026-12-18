@@ -66,13 +66,13 @@
       "seed": 11226,
       "jobId": "gen-vid-1797525995-mT2MJzpv3rmzFhrWb35l",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/unwritten/marginal/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_unwritten_marginal/headshot_video/candidate_1.json",
       "sha256": "a32904154da1da0d3f93cd350a2505bd09537991313d5137ff53c1beda535014",
-      "atlasSha256": "13351ab011f4295b1f13e8b60f5e658811e18350e02f1a8af20b77c547ac8923",
+      "atlasSha256": "24e3d78aa8d2cda6642499184037b121dfae5063a8e204993ee6d4cf6e42f693",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

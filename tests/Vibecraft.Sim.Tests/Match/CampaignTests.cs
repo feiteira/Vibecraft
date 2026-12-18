@@ -41,7 +41,7 @@ public class CampaignTests
     }
 
     [Fact]
-    public void CampaignCatalog_UsesUniqueThirtyByEighteenScenarioMaps()
+    public void CampaignCatalog_UsesUniqueThirtyFourByEighteenScenarioMaps()
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
         var catalog = CampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
@@ -49,7 +49,7 @@ public class CampaignTests
         foreach (var mission in catalog.Missions)
         {
             var scenario = library.GetScenario(mission.ScenarioId);
-            Assert.Equal(30, scenario.Grid.Width);
+            Assert.Equal(34, scenario.Grid.Width);
             Assert.Equal(18, scenario.Grid.Height);
             var builder = new System.Text.StringBuilder(scenario.Grid.Width * scenario.Grid.Height);
             for (var y = 0; y < scenario.Grid.Height; y++)

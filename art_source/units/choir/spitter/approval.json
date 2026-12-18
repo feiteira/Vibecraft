@@ -66,13 +66,13 @@
       "seed": 5015,
       "jobId": "gen-vid-1797525809-pbDRJ7REuMkctCqr5m6g",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/spitter/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_spitter/headshot_video/candidate_1.json",
       "sha256": "b3437a683c590e7b7d7c497ea6018a10595f2c20273b07917a0b11f9063f4a82",
-      "atlasSha256": "cea054637de0c2551dfdf7d80a6893bc4a538a0ff08dd6e0a4e89d91827edeb4",
+      "atlasSha256": "7fd8ce80083fab6873775eec2c32a0f8de737a8440466a1f44ef25a9c2b8a9c1",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

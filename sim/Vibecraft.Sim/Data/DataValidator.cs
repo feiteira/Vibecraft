@@ -159,14 +159,17 @@ public static class DataValidator
 
     // Shared base-layout rules. Keep in sync with tools/base_layout.py.
     private const float BasePadRadius = 2.7f;
-    private const float MainBasePadRadius = 4.2f;
+    private const float MainBasePadRadius = 5.4f;
     private const float HqFootprintRadius = 1.35f;
-    private const float MinMainToExpansionFreeAreaRatio = 2.0f;
-    private const float MaxMainToExpansionFreeAreaRatio = 3.0f;
+    private const float MinMainToExpansionFreeAreaRatio = 5.0f;
+    private const float MaxMainToExpansionFreeAreaRatio = 5.0f;
     private const float LoamFootprintRadius = 0.55f;
     private const float LumenFootprintRadius = 0.60f;
     private const float MinBaseNodeDistance = 3.5f;
     private const float MaxBaseNodeDistance = 5.4f;
+    private const float MainMaxBaseNodeDistance = 6.5f;
+    private const float MinMainBuildingNodeDistance = 3.5f;
+    private const float MaxMainBuildingNodeDistance = 5.4f;
     private const float MinNodeSpacing = 1.1f;
     private const float MaxLoamArcSpanDegrees = 110.0f;
     private const float LumenEndMinGapDegrees = 5.0f;
@@ -1273,16 +1276,37 @@ public static class DataValidator
             centers.Add(center);
         }
 
-        bool IsMainCenter(Vec2 center) =>
-            scenario.Starts.Any(start => Vec2.Distance(start.Center, center) <= 0.05f);
-
+        // Main buildings sit inside the main-base pad, offset toward their
+        // resource arc; map each start to the base site whose pad contains it.
+        var mainBuildingBySite = new Dictionary<int, Vec2>();
         foreach (var start in scenario.Starts)
         {
-            if (!centers.Any(center => Vec2.Distance(center, start.Center) <= 0.05f))
+            var nearestIndex = -1;
+            var nearestDistance = float.MaxValue;
+            for (var index = 0; index < centers.Count; index++)
+            {
+                var distance = Vec2.Distance(centers[index], start.Center);
+                if (distance < nearestDistance - 1e-4f)
+                {
+                    nearestDistance = distance;
+                    nearestIndex = index;
+                }
+            }
+
+            if (nearestIndex < 0 || nearestDistance + HqFootprintRadius > MainBasePadRadius + 1e-3f)
             {
                 throw new FormatException(
-                    $"Start slot {start.Slot} at {start.Center} has no matching base site center.");
+                    $"Start slot {start.Slot} main building at {start.Center} is not inside a " +
+                    $"{MainBasePadRadius:0.0}-tile main base build pad.");
             }
+
+            if (mainBuildingBySite.ContainsKey(nearestIndex))
+            {
+                throw new FormatException(
+                    $"Base site {centers[nearestIndex]} has more than one start/main building.");
+            }
+
+            mainBuildingBySite[nearestIndex] = start.Center;
         }
 
         // Single-linkage clustering matches the map tooling's resource-cluster join distance.
@@ -1350,13 +1374,13 @@ public static class DataValidator
             var centroid = new Vec2(
                 cluster.Average(node => node.Position.X),
                 cluster.Average(node => node.Position.Y));
-            if (Vec2.Distance(centroid, baseCenter) > MaxBaseNodeDistance + 1.0f)
+            var mainBase = mainBuildingBySite.ContainsKey(selectedIndex);
+            var maxNodeDistance = mainBase ? MainMaxBaseNodeDistance : MaxBaseNodeDistance;
+            if (Vec2.Distance(centroid, baseCenter) > maxNodeDistance + 1.0f)
             {
                 throw new FormatException(
                     $"Resource cluster near ({centroid.X:0.0},{centroid.Y:0.0}) is too far from base site {baseCenter}.");
             }
-
-            var mainBase = IsMainCenter(baseCenter);
             if (mainBase)
             {
                 mainCount++;
@@ -1366,7 +1390,12 @@ public static class DataValidator
                 expansionCount++;
             }
 
-            ValidateBaseGeometry(baseCenter, cluster, mainBase, scenario.Grid);
+            ValidateBaseGeometry(
+                baseCenter,
+                cluster,
+                mainBase,
+                scenario.Grid,
+                mainBase ? mainBuildingBySite[selectedIndex] : null);
         }
 
         if (unassigned.Count > 0)
@@ -1383,7 +1412,8 @@ public static class DataValidator
                 ratio > MaxMainToExpansionFreeAreaRatio + 1e-4)
             {
                 throw new FormatException(
-                    $"Main base free build space is {ratio:0.00}x an expansion pad (expected 2-3x).");
+                    $"Main base free build space is {ratio:0.00}x an expansion pad " +
+                    $"(expected {MinMainToExpansionFreeAreaRatio:0.0}x-{MaxMainToExpansionFreeAreaRatio:0.0}x).");
             }
         }
     }
@@ -1392,7 +1422,8 @@ public static class DataValidator
         Vec2 center,
         IReadOnlyList<ResourceNodeDefinition> cluster,
         bool mainBase,
-        TerrainGrid grid)
+        TerrainGrid grid,
+        Vec2? mainBuilding = null)
     {
         var padRadius = mainBase ? MainBasePadRadius : BasePadRadius;
         var centerCell = GridGeometry.CellOf(center);
@@ -1407,6 +1438,26 @@ public static class DataValidator
         {
             throw new FormatException(
                 $"Base at {center} lacks a flat same-elevation {padRadius:0.0}-tile buildable pad.");
+        }
+
+        if (mainBase)
+        {
+            if (mainBuilding is not Vec2 buildingCenter)
+            {
+                throw new FormatException($"Main base at {center} is missing its main building position.");
+            }
+
+            if (Vec2.Distance(center, buildingCenter) + HqFootprintRadius > padRadius + 1e-3f)
+            {
+                throw new FormatException(
+                    $"Main building at {buildingCenter} must sit inside the {padRadius:0.0}-tile main base pad at {center}.");
+            }
+
+            if (!IsLandFootprint(grid, buildingCenter, HqFootprintRadius, baseLevel))
+            {
+                throw new FormatException(
+                    $"Main building at {buildingCenter} must sit on flat same-elevation buildable land at base {center}.");
+            }
         }
 
         var loamPositions = new List<Vec2>();
@@ -1436,13 +1487,26 @@ public static class DataValidator
             }
 
             var distance = Vec2.Distance(center, node.Position);
-            if (distance < MinBaseNodeDistance - 1e-3f || distance > MaxBaseNodeDistance + 1e-3f)
+            var maxNodeDistance = mainBase ? MainMaxBaseNodeDistance : MaxBaseNodeDistance;
+            if (distance < MinBaseNodeDistance - 1e-3f || distance > maxNodeDistance + 1e-3f)
             {
                 throw new FormatException(
                     $"{node.Kind} node at {node.Position} is {distance:0.00} tiles from base {center} " +
-                    $"(expected {MinBaseNodeDistance:0.0}-{MaxBaseNodeDistance:0.0}).");
+                    $"(expected {MinBaseNodeDistance:0.0}-{maxNodeDistance:0.0}).");
             }
 
+            if (mainBase && mainBuilding is Vec2 buildingForDistance)
+            {
+                var buildingDistance = Vec2.Distance(buildingForDistance, node.Position);
+                if (buildingDistance < MinMainBuildingNodeDistance - 1e-3f ||
+                    buildingDistance > MaxMainBuildingNodeDistance + 1e-3f)
+                {
+                    throw new FormatException(
+                        $"{node.Kind} node at {node.Position} is {buildingDistance:0.00} tiles from " +
+                        $"main building {buildingForDistance} (expected " +
+                        $"{MinMainBuildingNodeDistance:0.0}-{MaxMainBuildingNodeDistance:0.0}).");
+                }
+            }
         }
 
         if (loamPositions.Count < 2)

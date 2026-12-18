@@ -66,13 +66,13 @@
       "seed": 4983,
       "jobId": "gen-vid-1797525809-LsVoHuAtDBtpk8Atk6Kc",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/earthans/augur/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_earthans_augur/headshot_video/candidate_1.json",
       "sha256": "ac65f8b9164fbdd5ddc12bf660043dc31eab64e843014bea899e5d74cc0c7ac2",
-      "atlasSha256": "2206b494565a2d27c7142c9fec86a9b36508d3956d1b257444dd3dd3da3f15a1",
+      "atlasSha256": "7e3cf27b7505ca3ad0d9f378a6eb813f99bb9f560af784fd90d6e469afcd7cf2",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

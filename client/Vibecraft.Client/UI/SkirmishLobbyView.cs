@@ -19,7 +19,8 @@ public sealed record LobbyParticipant(
     string RaceName,
     int TeamId,
     Color Color,
-    string TeamLabel);
+    string TeamLabel,
+    string Difficulty = "");
 
 public sealed record LobbyState(
     LobbyMode Mode,
@@ -28,6 +29,7 @@ public sealed record LobbyState(
     bool UsesAiCount,
     int AiCount,
     int AiCountMin,
+    int AiCountMax,
     int TotalSlots,
     string HumanRaceId,
     string HumanRaceName,
@@ -61,6 +63,7 @@ public partial class SkirmishLobbyView : Control
     private Action? _onCycleAiRace;
     private Action<int>? _onCycleMap;
     private Action<string>? _onSetDifficulty;
+    private Action<int, string>? _onSetAiDifficulty;
     private Action? _onStart;
     private Action? _onReplays;
     private Action? _onSettings;
@@ -71,6 +74,8 @@ public partial class SkirmishLobbyView : Control
     private bool _built;
     public LobbyState? LastState { get; private set; }
     public int FactionArtCount { get; private set; }
+    public int FactionEmblemStageCount { get; private set; }
+    public bool FactionEmblemsUseMsaa { get; private set; } = true;
     public int ActionButtonCount => CountButtons(this);
 
     private static int CountButtons(Node node)
@@ -103,6 +108,7 @@ public partial class SkirmishLobbyView : Control
         Action onCycleAiRace,
         Action<int> onCycleMap,
         Action<string> onSetDifficulty,
+        Action<int, string> onSetAiDifficulty,
         Action onStart,
         Action onReplays,
         Action onSettings,
@@ -120,6 +126,7 @@ public partial class SkirmishLobbyView : Control
         _onCycleAiRace = onCycleAiRace;
         _onCycleMap = onCycleMap;
         _onSetDifficulty = onSetDifficulty;
+        _onSetAiDifficulty = onSetAiDifficulty;
         _onStart = onStart;
         _onReplays = onReplays;
         _onSettings = onSettings;
@@ -139,6 +146,8 @@ public partial class SkirmishLobbyView : Control
 
         LastState = state;
         FactionArtCount = 0;
+        FactionEmblemStageCount = 0;
+        FactionEmblemsUseMsaa = true;
         _palette = UiPalette.Create(state.HighContrast);
         HearthlineUi.ClearChildren(_dynamicRoot);
 
@@ -187,7 +196,7 @@ public partial class SkirmishLobbyView : Control
             modeButton.TooltipText = mode switch
             {
                 LobbyMode.Experiment => "Solo sandbox (no opponent, full vision, grants)",
-                LobbyMode.AiVsAi => "AI vs AI — watch two bots battle with full-map vision",
+                LobbyMode.AiVsAi => "AI vs AI — watch 2-9 bots battle with full-map vision and per-AI difficulty",
                 _ => $"Mode: {label}"
             };
             tabs.AddChild(modeButton);
@@ -248,67 +257,82 @@ public partial class SkirmishLobbyView : Control
             LobbyMode.OneVsOne => "1v1 — You vs one AI",
             LobbyMode.OneVsTwo => "1v2 — You vs two allied AIs",
             LobbyMode.OneVsMany => $"1v{Math.Clamp(state.TeamAiCount, 1, 8)} — You vs {state.TeamAiCount} allied AI{(state.TeamAiCount == 1 ? "" : "s")}",
-            LobbyMode.AiVsAi => "AI vs AI — watch two bots battle (full vision)",
+            LobbyMode.AiVsAi => state.TotalSlots <= 2
+                ? "AI vs AI — watch two bots battle (full vision)"
+                : $"AI vs AI — watch {state.TotalSlots} bots battle (free-for-all, full vision)",
             LobbyMode.Experiment => "Experiment — solo sandbox, full vision, no win/lose",
             _ => $"FFA — You + {state.FfaAiCount} independent AIs"
         };
         midBox.AddChild(HearthlineUi.Label(_palette, _fonts, modeLine, 14, _palette.Text));
         midBox.AddChild(HearthlineUi.Label(_palette, _fonts,
             aiOnlyMode
-                ? $"{state.TotalSlots}/9 slots used  ·  AI 1: {state.HumanRaceName}  ·  AI 2: {state.FirstAiRaceName}"
+                ? state.TotalSlots <= 2
+                    ? $"{state.TotalSlots}/9 slots used  ·  AI 1: {state.HumanRaceName}  ·  AI 2: {state.FirstAiRaceName}"
+                    : $"{state.TotalSlots}/9 slots used  ·  {state.AiCount} AI commanders"
                 : $"{state.TotalSlots}/9 slots used  ·  Human: {state.HumanRaceName}  ·  First AI: {state.FirstAiRaceName}",
             11, _palette.Muted));
 
         if (aiOnlyMode)
         {
             midBox.AddChild(HearthlineUi.Label(_palette, _fonts,
-                "Both sides are AI-controlled. You observe with full map vision; Tab in battle can take manual control.",
+                "All commanders are AI-controlled. You observe with full map vision; Tab in battle can take manual control. Set each AI's difficulty below.",
                 12, _palette.Muted, wrap: true));
         }
-        else
-        {
-            var aiRow = new HBoxContainer();
-            aiRow.AddThemeConstantOverride("separation", 8);
-            midBox.AddChild(aiRow);
-            aiRow.AddChild(HearthlineUi.Label(_palette, _fonts, state.Mode == LobbyMode.FreeForAll ? "FFA AIs" : "Allied AIs", 12, _palette.Muted));
-            var minus = HearthlineUi.Button(_palette, _fonts, "−", () => _onAiCountDelta?.Invoke(-1), fontSize: 16);
-            minus.CustomMinimumSize = new Vector2(44, 32);
-            minus.Disabled = !state.UsesAiCount || state.AiCount <= state.AiCountMin;
-            aiRow.AddChild(minus);
-            var countLabel = HearthlineUi.Label(_palette, _fonts, state.UsesAiCount ? state.AiCount.ToString() : "–", 16, _palette.Text, mono: true);
-            countLabel.CustomMinimumSize = new Vector2(34, 0);
-            countLabel.HorizontalAlignment = HorizontalAlignment.Center;
-            aiRow.AddChild(countLabel);
-            var plus = HearthlineUi.Button(_palette, _fonts, "+", () => _onAiCountDelta?.Invoke(1), fontSize: 16);
-            plus.CustomMinimumSize = new Vector2(44, 32);
-            plus.Disabled = !state.UsesAiCount || state.AiCount >= 8;
-            aiRow.AddChild(plus);
-        }
+
+        var aiRow = new HBoxContainer();
+        aiRow.AddThemeConstantOverride("separation", 8);
+        midBox.AddChild(aiRow);
+        aiRow.AddChild(HearthlineUi.Label(_palette, _fonts,
+            state.Mode switch
+            {
+                LobbyMode.FreeForAll => "FFA AIs",
+                LobbyMode.AiVsAi => "AI commanders",
+                _ => "Allied AIs"
+            }, 12, _palette.Muted));
+        var minus = HearthlineUi.Button(_palette, _fonts, "−", () => _onAiCountDelta?.Invoke(-1), fontSize: 16);
+        minus.CustomMinimumSize = new Vector2(44, 32);
+        minus.Disabled = !state.UsesAiCount || state.AiCount <= state.AiCountMin;
+        aiRow.AddChild(minus);
+        var countLabel = HearthlineUi.Label(_palette, _fonts, state.UsesAiCount ? state.AiCount.ToString() : "–", 16, _palette.Text, mono: true);
+        countLabel.CustomMinimumSize = new Vector2(34, 0);
+        countLabel.HorizontalAlignment = HorizontalAlignment.Center;
+        aiRow.AddChild(countLabel);
+        var plus = HearthlineUi.Button(_palette, _fonts, "+", () => _onAiCountDelta?.Invoke(1), fontSize: 16);
+        plus.CustomMinimumSize = new Vector2(44, 32);
+        plus.Disabled = !state.UsesAiCount || state.AiCount >= state.AiCountMax;
+        aiRow.AddChild(plus);
 
         var aiRaceButton = HearthlineUi.Button(_palette, _fonts,
             aiOnlyMode
-                ? $"AI 2 race: {state.FirstAiRaceName}  (click to cycle)"
+                ? state.TotalSlots > 2
+                    ? $"AI 2–{state.TotalSlots} race: {state.FirstAiRaceName}  (click to cycle)"
+                    : $"AI 2 race: {state.FirstAiRaceName}  (click to cycle)"
                 : $"First AI race: {state.FirstAiRaceName}  (click to cycle)",
             () => _onCycleAiRace?.Invoke(), fontSize: 12);
         aiRaceButton.CustomMinimumSize = new Vector2(0, 32);
         aiRaceButton.Alignment = HorizontalAlignment.Left;
         midBox.AddChild(aiRaceButton);
 
-        var diffRow = new HBoxContainer();
-        diffRow.AddThemeConstantOverride("separation", 6);
-        midBox.AddChild(diffRow);
-        diffRow.AddChild(HearthlineUi.Label(_palette, _fonts, "AI difficulty", 12, _palette.Muted));
-        foreach (var difficulty in new[] { "Easy", "Normal", "Hard" })
+        if (!aiOnlyMode)
         {
-            var diffButton = HearthlineUi.Button(_palette, _fonts, difficulty, () => _onSetDifficulty?.Invoke(difficulty),
-                selected: string.Equals(state.Difficulty, difficulty, StringComparison.OrdinalIgnoreCase), fontSize: 12);
-            diffButton.CustomMinimumSize = new Vector2(84, 30);
-            diffButton.TooltipText = "Difficulty changes bot cadence and budgets only — never resources or hidden info.";
-            diffRow.AddChild(diffButton);
+            var diffRow = new HBoxContainer();
+            diffRow.AddThemeConstantOverride("separation", 6);
+            midBox.AddChild(diffRow);
+            diffRow.AddChild(HearthlineUi.Label(_palette, _fonts, "AI difficulty", 12, _palette.Muted));
+            foreach (var difficulty in new[] { "Easy", "Normal", "Hard" })
+            {
+                var diffButton = HearthlineUi.Button(_palette, _fonts, difficulty, () => _onSetDifficulty?.Invoke(difficulty),
+                    selected: string.Equals(state.Difficulty, difficulty, StringComparison.OrdinalIgnoreCase), fontSize: 12);
+                diffButton.CustomMinimumSize = new Vector2(84, 30);
+                diffButton.TooltipText = "Difficulty changes bot cadence and budgets only — never resources or hidden info.";
+                diffRow.AddChild(diffButton);
+            }
         }
 
         midBox.AddChild(HearthlineUi.Rect(new Color(_palette.PanelBorder, 0.8f), 0, 0, 392, 1f));
-        midBox.AddChild(HearthlineUi.Label(_palette, _fonts, "Match roster", 12, _palette.Gold, mono: true));
+        midBox.AddChild(HearthlineUi.Label(_palette, _fonts,
+            aiOnlyMode ? "Match roster  ·  set difficulty per AI" : "Match roster",
+            12, _palette.Gold, mono: true));
         var rosterBox = new VBoxContainer();
         rosterBox.AddThemeConstantOverride("separation", 3);
         midBox.AddChild(rosterBox);
@@ -321,6 +345,29 @@ public partial class SkirmishLobbyView : Control
             foreach (var participant in state.Participants)
             {
                 var row = new HBoxContainer();
+                if (aiOnlyMode)
+                {
+                    row.AddThemeConstantOverride("separation", 4);
+                    row.AddChild(HearthlineUi.Rect(participant.Color, 0, 0, 10, 10));
+                    var rowLabel = HearthlineUi.Label(_palette, _fonts,
+                        $"{participant.Role}  {participant.RaceName}", 11, _palette.Text, mono: true);
+                    rowLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                    rowLabel.VerticalAlignment = VerticalAlignment.Center;
+                    row.AddChild(rowLabel);
+                    foreach (var difficulty in new[] { "Easy", "Normal", "Hard" })
+                    {
+                        var aiIndex = participant.PlayerId;
+                        var diffButton = CompactDifficultyButton(
+                            difficulty,
+                            string.Equals(participant.Difficulty, difficulty, StringComparison.OrdinalIgnoreCase),
+                            () => _onSetAiDifficulty?.Invoke(aiIndex, difficulty));
+                        row.AddChild(diffButton);
+                    }
+
+                    rosterBox.AddChild(row);
+                    continue;
+                }
+
                 row.AddThemeConstantOverride("separation", 8);
                 var swatch = HearthlineUi.Rect(participant.Color, 0, 0, 10, 10);
                 row.AddChild(swatch);
@@ -453,24 +500,24 @@ public partial class SkirmishLobbyView : Control
         card.AddThemeStyleboxOverride("hover", hover);
         card.AddThemeStyleboxOverride("pressed", hover);
 
-        var art = _previewLookup($"keyart_bg_{raceId}");
-        if (art is not null)
+        card.AddChild(HearthlineUi.Rect(new Color(info.Accent, 0.12f), 2, 2, 164, 76));
+        var emblem = new FactionEmblemView
         {
-            FactionArtCount++;
-            card.AddChild(new TextureRect
-            {
-                Texture = art,
-                Position = new Vector2(2, 2),
-                Size = new Vector2(164, 76),
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-                ClipContents = true,
-                MouseFilter = MouseFilterEnum.Ignore
-            });
+            Position = new Vector2(2, 2),
+            Size = new Vector2(164, 76),
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        card.AddChild(emblem);
+        emblem.Configure(raceId, info.Accent);
+        FactionArtCount++;
+        if (emblem.HasEmblem)
+        {
+            FactionEmblemStageCount++;
         }
-        else
+
+        if (emblem.RenderStageMsaa != Viewport.Msaa.Msaa4X)
         {
-            card.AddChild(HearthlineUi.Rect(new Color(info.Accent, 0.18f), 2, 2, 164, 76));
+            FactionEmblemsUseMsaa = false;
         }
 
         card.AddChild(HearthlineUi.Rect(new Color(0.02f, 0.03f, 0.05f, 0.86f), 2, 70, 164, 54));
@@ -497,6 +544,25 @@ public partial class SkirmishLobbyView : Control
     {
         var button = HearthlineUi.Button(_palette, _fonts, text, onPressed, fontSize: 11);
         button.CustomMinimumSize = new Vector2(width, 32);
+        return button;
+    }
+
+    private Button CompactDifficultyButton(string text, bool selected, Action onPressed)
+    {
+        var button = HearthlineUi.Button(_palette, _fonts, text, onPressed, selected: selected, fontSize: 10);
+        foreach (var styleName in new[] { "normal", "hover", "pressed", "disabled" })
+        {
+            if (button.GetThemeStylebox(styleName) is StyleBoxFlat style)
+            {
+                style.ContentMarginLeft = 6f;
+                style.ContentMarginRight = 6f;
+                style.ContentMarginTop = 2f;
+                style.ContentMarginBottom = 2f;
+            }
+        }
+
+        button.CustomMinimumSize = new Vector2(50, 22);
+        button.TooltipText = "Difficulty changes bot cadence and budgets only — never resources or hidden info.";
         return button;
     }
 

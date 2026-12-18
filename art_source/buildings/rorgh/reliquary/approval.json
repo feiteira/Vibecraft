@@ -59,13 +59,13 @@
       "seed": 6031,
       "jobId": "gen-vid-1797526696-c7RjZWSdQubwcvyYpSPy",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/reliquary/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_reliquary/headshot_video/candidate_1.json",
       "sha256": "fb1a5661a166438920754514adba45db47174960ebde4c3fd7df8d2224b1add3",
-      "atlasSha256": "539aacd83afb1f4e7f4756eed89f01b4a445b0d01f8a9567e294ab1fb0e4c54e",
+      "atlasSha256": "23bea1393c4b4b708f64dfeec0ac563488f6ab7437f9b41524e10878435f001b",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

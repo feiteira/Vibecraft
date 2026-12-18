@@ -59,13 +59,13 @@
       "seed": 9319,
       "jobId": "gen-vid-1797526654-V68JmNgReFgMoBgrSgs6",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/rorgh/radiance_spire/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_rorgh_radiance_spire/headshot_video/candidate_1.json",
       "sha256": "2e9dde2154bea253551917ca8e400ba2e7d2dd418c0596cac39f0f0c191d979f",
-      "atlasSha256": "3c378e017bafbe180a2e12dc353cb0ef270e50c12b536dca728fca87e0a1ea3c",
+      "atlasSha256": "f825dfa3b5cdfa08af810d62966520de3b8afcb50f0772ee1f6c60adf0dbac26",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

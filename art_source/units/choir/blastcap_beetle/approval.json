@@ -66,13 +66,13 @@
       "seed": 7463,
       "jobId": "gen-vid-1797525752-VZd6JekCXilk4ygq90Qa",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/blastcap_beetle/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_blastcap_beetle/headshot_video/candidate_1.json",
       "sha256": "94bd4da01c1e898bc459de55f8c3522919fb0aef95847aa4d7dde66f98fb7306",
-      "atlasSha256": "1d454dd740897e5c6e8218de13018209121ad93d006294e528c96578db26ba58",
+      "atlasSha256": "394b4d5ca9820e7293398c64b1c45d60a04d8293b5d9e925c313d78b9b19a5da",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

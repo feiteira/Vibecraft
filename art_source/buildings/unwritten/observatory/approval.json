@@ -59,13 +59,13 @@
       "seed": 9508,
       "jobId": "gen-vid-1797527091-A7uLuMgNRIw6XUoinPkt",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/unwritten/observatory/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_observatory/headshot_video/candidate_1.json",
       "sha256": "ade3b4f662d45b42c11314f28a87d5d3a2e06f9519bded311eee91cd0f7f3d5a",
-      "atlasSha256": "91bc345da40a871517073841776f9a400a2c197e3646b89317de2b5c1122fb49",
+      "atlasSha256": "38d7a72214de24f66d3117b69e7951d6fa0497a26d981e2f7032ab650a331f47",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -66,13 +66,13 @@
       "seed": 12562,
       "jobId": "gen-vid-1797525809-06Sa9Ce0ECPNPuW5gYMm",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/choir/skyherd/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_choir_skyherd/headshot_video/candidate_1.json",
       "sha256": "af0f17f72f6f3a978b177afcf49b986aea6d15dad4bb2c10ead75249aa361fc4",
-      "atlasSha256": "f80625097830a4a6a20eaba7056111e9ba3e43fd6bd112df02f1a8dbe4355a0a",
+      "atlasSha256": "de41a7bb23191ba1a7c31a38e7ee1f73024cfdef7584f1477515fffe1b6254e1",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

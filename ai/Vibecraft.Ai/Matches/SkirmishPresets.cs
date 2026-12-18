@@ -1,3 +1,4 @@
+using Vibecraft.Ai.Bot;
 using Vibecraft.Sim;
 using Vibecraft.Sim.Match;
 
@@ -11,6 +12,46 @@ public static class SkirmishPresets
 {
     public const int MinAlliedAiCount = 1;
     public const int MaxAlliedAiCount = 8;
+    public const int MinAiVsAiCount = 2;
+    public const int MaxAiVsAiCount = 9;
+
+    /// <summary>
+    /// Selects <paramref name="count"/> distinct start slots for a match. When
+    /// <paramref name="random"/> is supplied, slots are sampled and ordered
+    /// randomly; otherwise the lowest-numbered slots are returned in order.
+    /// </summary>
+    public static int[] PickStartSlots(MatchScenario scenario, int count, Random? random = null)
+    {
+        ArgumentNullException.ThrowIfNull(scenario);
+        if (count < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(count), "Start slot count cannot be negative.");
+        }
+
+        var slots = scenario.Starts
+            .OrderBy(start => start.Slot)
+            .Select(start => start.Slot)
+            .ToArray();
+        if (count > slots.Length)
+        {
+            throw new ArgumentException(
+                $"Scenario '{scenario.Id}' has {slots.Length} start slots but {count} are needed.",
+                nameof(scenario));
+        }
+
+        if (random is null)
+        {
+            return slots.Take(count).ToArray();
+        }
+
+        for (var index = 0; index < count; index++)
+        {
+            var swapIndex = random.Next(index, slots.Length);
+            (slots[index], slots[swapIndex]) = (slots[swapIndex], slots[index]);
+        }
+
+        return slots.AsSpan(0, count).ToArray();
+    }
 
     /// <summary>
     /// Creates a 1v1 spectator preset where both players are AI-controlled.
@@ -23,24 +64,70 @@ public static class SkirmishPresets
         ArgumentNullException.ThrowIfNull(scenario);
         ArgumentException.ThrowIfNullOrWhiteSpace(firstAiRace);
         ArgumentException.ThrowIfNullOrWhiteSpace(secondAiRace);
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(2).ToArray();
-        if (starts.Length < 2)
+        return AiVsAi(
+            scenario,
+            2,
+            index => index == 0 ? firstAiRace : secondAiRace);
+    }
+
+    /// <summary>
+    /// Creates an AI-only spectator preset with 2-9 independent AIs on separate
+    /// teams (free-for-all). Each AI can have its own race and difficulty.
+    /// </summary>
+    public static SkirmishParticipant[] AiVsAi(
+        MatchScenario scenario,
+        int aiCount,
+        Func<int, string> aiRaceForIndex,
+        Func<int, BotDifficulty>? aiDifficultyForIndex = null,
+        Random? random = null)
+    {
+        ArgumentNullException.ThrowIfNull(scenario);
+        ArgumentNullException.ThrowIfNull(aiRaceForIndex);
+        if (aiCount < MinAiVsAiCount || aiCount > MaxAiVsAiCount)
         {
-            throw new ArgumentException(
-                $"Scenario '{scenario.Id}' has {starts.Length} start slots but AI vs AI needs 2.",
-                nameof(scenario));
+            throw new ArgumentOutOfRangeException(
+                nameof(aiCount),
+                $"AI vs AI presets support between {MinAiVsAiCount} and {MaxAiVsAiCount} AIs.");
         }
 
-        return
-        [
-            new SkirmishParticipant(0, firstAiRace, starts[0].Slot, 0, IsHuman: false),
-            new SkirmishParticipant(1, secondAiRace, starts[1].Slot, 1, IsHuman: false)
-        ];
+        var startSlots = PickStartSlots(scenario, aiCount, random);
+        var participants = new SkirmishParticipant[aiCount];
+        for (var index = 0; index < aiCount; index++)
+        {
+            var race = aiRaceForIndex(index);
+            if (string.IsNullOrWhiteSpace(race))
+            {
+                throw new ArgumentException(
+                    $"AI race selector returned an empty race for AI {index + 1}.",
+                    nameof(aiRaceForIndex));
+            }
+
+            var difficulty = aiDifficultyForIndex is null
+                ? BotDifficulty.Normal
+                : aiDifficultyForIndex(index);
+            if (!Enum.IsDefined(difficulty))
+            {
+                throw new ArgumentException(
+                    $"AI difficulty selector returned an unknown difficulty for AI {index + 1}.",
+                    nameof(aiDifficultyForIndex));
+            }
+
+            participants[index] = new SkirmishParticipant(
+                index,
+                race,
+                startSlots[index],
+                index,
+                IsHuman: false,
+                Difficulty: difficulty);
+        }
+
+        return participants;
     }
 
     /// <summary>
     /// Creates a 1vN preset: player 0 on team 0, and N allied AIs on team 1.
-    /// Slots use the scenario's start locations ordered by slot id.
+    /// Slots use the scenario's start locations, optionally randomized when
+    /// <paramref name="random"/> is supplied.
     /// </summary>
     public static SkirmishParticipant[] OneVsMany(
         MatchScenario scenario,
@@ -48,7 +135,8 @@ public static class SkirmishPresets
         string humanRace,
         string aiRace,
         Func<int, string>? aiRaceForSlot = null,
-        bool humanIsAi = false)
+        bool humanIsAi = false,
+        Random? random = null)
     {
         ArgumentNullException.ThrowIfNull(scenario);
         if (alliedAiCount < MinAlliedAiCount || alliedAiCount > MaxAlliedAiCount)
@@ -61,19 +149,13 @@ public static class SkirmishPresets
         ArgumentException.ThrowIfNullOrWhiteSpace(humanRace);
         ArgumentException.ThrowIfNullOrWhiteSpace(aiRace);
         var total = 1 + alliedAiCount;
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
-        if (starts.Length < total)
-        {
-            throw new ArgumentException(
-                $"Scenario '{scenario.Id}' has {starts.Length} start slots but 1v{alliedAiCount} needs {total}.",
-                nameof(scenario));
-        }
+        var startSlots = PickStartSlots(scenario, total, random);
 
         var participants = new SkirmishParticipant[total];
         participants[0] = new SkirmishParticipant(
             0,
             humanRace,
-            starts[0].Slot,
+            startSlots[0],
             0,
             IsHuman: !humanIsAi);
         for (var slot = 1; slot < total; slot++)
@@ -89,7 +171,7 @@ public static class SkirmishPresets
             participants[slot] = new SkirmishParticipant(
                 slot,
                 race,
-                starts[slot].Slot,
+                startSlots[slot],
                 1);
         }
 

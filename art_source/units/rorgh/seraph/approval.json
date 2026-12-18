@@ -66,13 +66,13 @@
       "seed": 7745,
       "jobId": "gen-vid-1797525941-GXTysVB1BJt10mnE9zhU",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/units/rorgh/seraph/2d/portrait_master.png"
       ],
@@ -80,7 +80,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/units_rorgh_seraph/headshot_video/candidate_1.json",
       "sha256": "13defde7f318cfdfe41f59749931217411e8f697985d5ade6dd8dc671744059a",
-      "atlasSha256": "dd054249c6a8b69612f11fff348a35523fe0c6c348185c4df6a6d697599435f7",
+      "atlasSha256": "f7b778176062e1ae22f262c0b886e56ec1be555a1de690edd1345106d7cb5105",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

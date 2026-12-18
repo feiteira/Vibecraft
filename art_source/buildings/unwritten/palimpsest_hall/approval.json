@@ -59,13 +59,13 @@
       "seed": 10239,
       "jobId": "gen-vid-1797527093-d8gSw8ZTK66dihY8g3hT",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/unwritten/palimpsest_hall/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_palimpsest_hall/headshot_video/candidate_1.json",
       "sha256": "6469140319a211ab57e0fef530bc30a9a44ae4c75133fa1ebd036912bea97aa7",
-      "atlasSha256": "c4ab3bad952445143a9d38ffabdabe59f4cdd726e527f9c1b6a321374580abda",
+      "atlasSha256": "8d7ffdd6baa0a07a2ffd02e083b83bd5d2ad1594e670592edf8778167506bf58",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

@@ -16,7 +16,8 @@ public sealed record SkirmishParticipant(
     bool IsHuman = false,
     IReadOnlyList<string>? StartingUnits = null,
     int? StartingLoam = null,
-    int? StartingLumen = null);
+    int? StartingLumen = null,
+    BotDifficulty? Difficulty = null);
 
 public sealed record SkirmishPlayerSummary(
     int PlayerId,
@@ -135,7 +136,14 @@ public static class SkirmishRunner
                 .Where(other => other.TeamId != participant.TeamId)
                 .Select(other => startsByPlayer[other.PlayerId])
                 .ToArray();
-            bots.Add(participant.PlayerId, new EconomyBot(catalog, scenario.Grid, hint, hostileBaseHints: hostileHints));
+            bots.Add(
+                participant.PlayerId,
+                new EconomyBot(
+                    catalog,
+                    scenario.Grid,
+                    hint,
+                    participant.Difficulty ?? BotDifficulty.Normal,
+                    hostileBaseHints: hostileHints));
             beliefs.Add(participant.PlayerId, new BeliefState());
         }
 

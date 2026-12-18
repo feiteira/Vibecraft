@@ -59,13 +59,13 @@
       "seed": 4737,
       "jobId": "gen-vid-1797526785-TgpIIctouZ5nYBbHcije",
       "durationSeconds": 8,
-      "fps": 3,
-      "frames": 24,
-      "columns": 6,
-      "rows": 4,
-      "frameSize": 160,
-      "atlasWidth": 960,
-      "atlasHeight": 640,
+      "fps": 24,
+      "frames": 192,
+      "columns": 16,
+      "rows": 12,
+      "frameSize": 128,
+      "atlasWidth": 2048,
+      "atlasHeight": 1536,
       "inputReferences": [
         "art_source/buildings/unwritten/margin_spire/2d/portrait_master.png"
       ],
@@ -73,7 +73,7 @@
       "costUsd": 0.16,
       "sourceCandidate": "art_source/_staging/headshot_video/buildings_unwritten_margin_spire/headshot_video/candidate_1.json",
       "sha256": "9347d7946eb4f8b09eba3a47e111b6d771963868cb2327d43292656417bd8fac",
-      "atlasSha256": "7297f693d3f0a6076fae6842e3eed6d226ca4091255fefe3fadd2186c2ee6a66",
+      "atlasSha256": "d081fba1826438d48b302a6f86523ab0435af614245b96ef32d55b5b3c11a566",
       "license": "CC-BY-SA-4.0",
       "reviewerNotes": "Approved 8s OpenRouter image-to-video headshot after source video + frame-atlas visual review."
     }

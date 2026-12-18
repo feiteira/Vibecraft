@@ -361,19 +361,29 @@ class MapBuilder:
                         for node_b in copy_b_nodes:
                             if math.dist(node_a["position"], node_b["position"]) <= CLUSTER_JOIN_DISTANCE + 0.05:
                                 issues.append("symmetric base clusters are too close")
+            def centroid(nodes: list[dict], copy: int) -> tuple[float, float]:
+                members = [node for node in nodes if node["copy"] == copy]
+                return (
+                    sum(node["position"][0] for node in members) / len(members),
+                    sum(node["position"][1] for node in members) / len(members),
+                )
+
             for site in new_sites:
                 for node in new_nodes:
                     if math.dist(site, node["position"]) < (
                             pad_radius + node_footprint_radius(node["kind"]) + 0.2):
                         issues.append("base pad overlaps a resource node")
-            for node in new_nodes:
-                own_site = new_sites[node["copy"]]
-                own_distance = math.dist(node["position"], own_site)
-                for other_site in new_sites:
-                    if other_site is own_site:
+            # Cluster ownership is resolved by comparing cluster centers, not individual
+            # node proximity: large main-base rings can legitimately sit closer to an
+            # expansion site than to their own center.
+            for copy_index, own_site in enumerate(new_sites):
+                center = centroid(new_nodes, copy_index)
+                own_distance = math.dist(center, own_site)
+                for other_index, other_site in enumerate(new_sites):
+                    if other_index == copy_index:
                         continue
-                    if math.dist(node["position"], other_site) <= own_distance + 0.25:
-                        issues.append("resource node is closer to another base site")
+                    if math.dist(center, other_site) <= own_distance + 0.25:
+                        issues.append("resource cluster is closer to another base site")
             for existing in placed_sites:
                 for site in new_sites:
                     if math.dist(site, existing["center"]) < (pad_radius + existing["pad"] + 0.2):
@@ -382,21 +392,26 @@ class MapBuilder:
                     if math.dist(existing["center"], node["position"]) < (
                             existing["pad"] + node_footprint_radius(node["kind"]) + 0.2):
                         issues.append("a resource node overlaps another base pad")
-                    own_site = new_sites[node["copy"]]
-                    if math.dist(existing["center"], node["position"]) <= math.dist(own_site, node["position"]) + 0.25:
-                        issues.append("resource node is closer to another base site")
+                existing_members = [
+                    node for node in placed_nodes
+                    if node["cluster"] == existing["cluster"] and node["copy"] == existing["copy"]]
+                existing_center = (
+                    sum(node["position"][0] for node in existing_members) / len(existing_members),
+                    sum(node["position"][1] for node in existing_members) / len(existing_members))
+                for copy_index, site in enumerate(new_sites):
+                    center = centroid(new_nodes, copy_index)
+                    if math.dist(center, existing["center"]) <= math.dist(center, site) + 0.25:
+                        issues.append("new resource cluster is closer to another base site")
+                if existing_members:
+                    own_existing_distance = math.dist(existing_center, existing["center"])
+                    for site in new_sites:
+                        if math.dist(existing_center, site) <= own_existing_distance + 0.25:
+                            issues.append("existing resource cluster is closer to another base site")
                 for existing_node in placed_nodes:
-                    own_existing_site = next(
-                        (site["center"] for site in placed_sites
-                         if site["cluster"] == existing_node["cluster"] and site["copy"] == existing_node["copy"]),
-                        None)
                     for site in new_sites:
                         if math.dist(site, existing_node["position"]) < (
                                 pad_radius + node_footprint_radius(existing_node["kind"]) + 0.2):
                             issues.append("base pad overlaps another base's resource node")
-                        if own_existing_site is not None and math.dist(site, existing_node["position"]) <= (
-                                math.dist(own_existing_site, existing_node["position"]) + 0.25):
-                            issues.append("another base site is closer to a resource node")
                     for node in new_nodes:
                         if math.dist(existing_node["position"], node["position"]) <= CLUSTER_JOIN_DISTANCE + 0.05:
                             issues.append("resource clusters from different bases are too close")
@@ -466,9 +481,15 @@ class MapBuilder:
                 pad_invalid = False
                 pad_clear: set[tuple[int, int]] = set()
                 for x, y in pad_cells:
-                    if not (0 <= x < self.width and 0 <= y < self.height) or self.elevation[y][x] == "r":
+                    if not (0 <= x < self.width and 0 <= y < self.height):
                         pad_invalid = True
                         break
+                    if self.elevation[y][x] == "r":
+                        if self.grid[y][x] != LAND:
+                            pad_invalid = True
+                            break
+                        pad_clear.add((x, y))
+                        continue
                     glyph = self.grid[y][x]
                     if glyph != LAND:
                         if glyph == BRIDGE or (glyph == DEEP and not request.main):
@@ -484,6 +505,12 @@ class MapBuilder:
                             main_base=request.main,
                             loam_span_degrees=request.loam_span_degrees,
                             lumen_end_offset_degrees=request.lumen_end_offset_degrees)
+                        try:
+                            main_building = (
+                                base_layout.main_building_position(center, angle, rep_nodes)
+                                if request.main else None)
+                        except ValueError:
+                            continue
                         new_nodes: list[dict] = []
                         flatten_cells: set[tuple[int, int]] = set(pad_cells)
                         clear_cells: set[tuple[int, int]] = set(pad_clear)
@@ -501,8 +528,11 @@ class MapBuilder:
                                         valid = False
                                         break
                                     if self.elevation[y][x] == "r":
-                                        valid = False
-                                        break
+                                        if self.grid[y][x] != LAND:
+                                            valid = False
+                                            break
+                                        clear_cells.add((x, y))
+                                        continue
                                     if self.grid[y][x] != LAND:
                                         glyph = self.grid[y][x]
                                         if glyph != BRIDGE and (request.main or glyph != DEEP):
@@ -526,15 +556,14 @@ class MapBuilder:
                         if len({(int(math.floor(n["position"][0])), int(math.floor(n["position"][1])))
                                 for n in new_nodes}) != len(new_nodes):
                             continue
+                        if any(
+                                cell in self.protected_footprint and
+                                self.elevation[cell[1]][cell[0]] != base_glyph
+                                for cell in flatten_cells):
+                            continue
                         if collision_issues(orbit_sites, new_nodes, pad_radius):
                             continue
-                        if any(
-                                any(
-                                    0 <= x + dx < self.width and 0 <= y + dy < self.height and
-                                    self.grid[y + dy][x + dx] == BRIDGE
-                                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-                                for x, y in flatten_cells):
-                            continue
+
                         # Temporarily clear/flatten the proposed footprint to validate geometry.
                         saved_elev = [(x, y, self.elevation[y][x]) for x, y in flatten_cells]
                         saved_grid = [(x, y, self.grid[y][x]) for x, y in clear_cells]
@@ -545,7 +574,7 @@ class MapBuilder:
                         temp_levels = base_layout.effective_elevation(self.elevation, self.grid)
                         geometry_issues = base_layout.validate_base_geometry(
                             center, rep_nodes, self.grid, self.elevation, temp_levels,
-                            main_base=request.main)
+                            main_base=request.main, main_building=main_building)
                         for x, y, glyph in saved_elev:
                             self.elevation[y][x] = glyph
                         for x, y, glyph in saved_grid:
@@ -554,7 +583,7 @@ class MapBuilder:
                             continue
                         found = (
                             center, rep_nodes, orbit_sites, new_nodes,
-                            flatten_cells, clear_cells, base_glyph)
+                            flatten_cells, clear_cells, base_glyph, main_building)
                         break
                     if found is not None:
                         break
@@ -565,12 +594,20 @@ class MapBuilder:
                     f"No valid base layout near anchor {anchor} "
                     f"(main={request.main}, search={request.search_radius})")
 
-            center, rep_nodes, orbit_sites, new_nodes, flatten_cells, clear_cells, base_glyph = found
+            center, rep_nodes, orbit_sites, new_nodes, flatten_cells, clear_cells, base_glyph, main_building = found
             for x, y in clear_cells:
                 self.grid[y][x] = LAND
             for x, y in flatten_cells:
                 self.elevation[y][x] = base_glyph
             self.protected_footprint.update(flatten_cells)
+            if request.main and main_building is not None:
+                for copy_index, site in enumerate(orbit_sites):
+                    rotated_building = self.rotate_point(main_building, copy_index)
+                    building_center = [round(rotated_building[0], 3), round(rotated_building[1], 3)]
+                    for start_entry in self.starts:
+                        if math.dist(start_entry["center"], site) <= 0.05:
+                            start_entry["center"] = building_center
+                            break
             cluster_index = len(placed_sites)
             for kind, position in rep_nodes:
                 for copy_index, (rx, ry) in enumerate(orbit_point(position)):
@@ -1194,7 +1231,7 @@ def build_twin_rivers(title: str):
                 if abs(x + 0.5 - cx) <= 1.55:
                     builder.set_sym(x, y, SHALLOW if abs(x + 0.5 - cx) > 0.8 else DEEP)
     # Bridges across the west channel; 180-degree symmetry places the east pair.
-    for y in (6, 7):
+    for y in (12, 13):
         cx = round(channel_west(y + 0.5))
         for x in range(cx - 2, cx + 3):
             builder.set_sym(x, y, BRIDGE)
@@ -1336,7 +1373,7 @@ def build_highland_canal(title: str):
     obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
     obstacles += [(e["position"][0], e["position"][1], e["radius"] + 0.8) for e in destructibles]
     requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
+        BaseRequest(builder.start0, fixed=True, main=True, preferred_angle=0.0),
         BaseRequest((19.0, 8.0), fixed=True, preferred_angle=-15, preferred_side=-1),
         BaseRequest((4.0, 17.0), fixed=True, preferred_angle=75, preferred_side=1),
         BaseRequest((26.0, 3.0), fixed=True, preferred_angle=15, preferred_side=-1),
@@ -1387,10 +1424,10 @@ def build_glass_flats(title: str):
     builder.carve_ramp_sym(24, 12, 0, 1, width=2)
 
     requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
         BaseRequest((10.0, 16.0), fixed=True, preferred_angle=-15, preferred_side=-1),
         BaseRequest((4.0, 20.0), fixed=True, preferred_angle=-120, preferred_side=1),
         BaseRequest((15.0, 5.0), fixed=True, preferred_angle=30, preferred_side=-1),
+        BaseRequest(builder.start0, fixed=True, main=True),
     ]
     nodes, base_sites = builder.build_nodes(requests)
     metadata = validate_layout(
@@ -1410,7 +1447,7 @@ def build_glass_flats(title: str):
 
 def build_ember_basin(title: str):
     width, height = 40, 24
-    builder = MapBuilder(width, height, (4.5, 19.5))
+    builder = MapBuilder(width, height, (5.5, 18.5))
     # Central thermal renewal crater with split pools and curved ridge spines.
     builder.rotated_ellipse_sym(20.0, 12.0, 4.9, 2.5, 0.0, SHALLOW, wobble=0.10, lobes=3)
     builder.rotated_ellipse_sym(20.0, 12.0, 2.7, 1.3, 0.0, DEEP, wobble=0.08, lobes=3)
@@ -1421,7 +1458,7 @@ def build_ember_basin(title: str):
         builder.set_sym(x, y, CLIFF)
     builder.rect_sym(2, 2, 4, 3, CLIFF)
     builder.rect_sym(35, 20, 37, 21, CLIFF)
-    builder.clear_land_footprint_sym(4.5, 19.5, MAIN_BASE_PAD_RADIUS + 0.15)
+    builder.clear_land_footprint_sym(5.5, 18.5, MAIN_BASE_PAD_RADIUS + 0.15)
 
     # Tier-1 caldera ring, then Tier-2 outer rim bases (symmetric radial bands).
     for y in range(height):
@@ -1431,17 +1468,17 @@ def build_ember_basin(title: str):
             q = (px / 16.5) ** 2 + (py / 10.5) ** 2
             if q >= 0.18:
                 builder.set_elev_sym(x, y, "^")
-    builder.ellipse_elev_sym(4.5, 19.5, 5.5, 5.0, "2")
-    builder.ellipse_elev_sym(4.5, 19.5, 6.05, 6.05, "2")
+    builder.ellipse_elev_sym(5.5, 18.5, 5.5, 5.0, "2")
+    builder.ellipse_elev_sym(5.5, 18.5, 6.05, 6.05, "2")
     builder.carve_ramp_sym(13, 12, 0, 1, width=2)
     builder.carve_ramp_sym(9, 17, 1, 2, width=2)
     builder.carve_ramp_sym(8, 14, 1, 2, width=2)
 
     requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
         BaseRequest((4.0, 7.0), fixed=True, preferred_angle=15, preferred_side=1),
-        BaseRequest((15.0, 19.0), fixed=True, preferred_angle=-60, preferred_side=1),
+        BaseRequest((17.0, 19.0), fixed=True, preferred_angle=-60, preferred_side=1),
         BaseRequest((13.0, 8.0), fixed=True, preferred_angle=30, preferred_side=-1),
+        BaseRequest(builder.start0, fixed=True, main=True),
     ]
     nodes, base_sites = builder.build_nodes(requests)
     metadata = validate_layout(
@@ -1501,9 +1538,9 @@ def build_fourfold_verge(title: str):
     obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
     obstacles += [(e["position"][0], e["position"][1], e["radius"] + 0.8) for e in destructibles]
     requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
         BaseRequest((18.0, 17.0), fixed=True, preferred_angle=105, preferred_side=1),
         BaseRequest((7.0, 28.0), fixed=True, preferred_angle=0, preferred_side=1),
+        BaseRequest(builder.start0, fixed=True, main=True),
     ]
     nodes, base_sites = builder.build_nodes(requests, obstacles)
     starts = [start["center"] for start in builder.starts]
@@ -1530,11 +1567,26 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
     width = height = 64
     center = 32.0
     starts: list[dict] = []
+    base_centers: list[tuple[float, float]] = []
     for slot in range(9):
-        angle = math.radians(-90.0 + 40.0 * slot)
+        angle_deg = -90.0 + 40.0 * slot
+        angle = math.radians(angle_deg)
+        target_building = (
+            round(center + 21.5 * math.cos(angle), 2),
+            round(center + 21.5 * math.sin(angle), 2))
+        side = 1 if slot % 2 == 0 else -1
+        relative_layout = base_node_layout(
+            (0.0, 0.0), angle_deg, 6, 1, side, main_base=True)
+        offset = base_layout.main_building_position((0.0, 0.0), angle_deg, relative_layout)
+        # Keep the main building near the original radial start position; the
+        # larger pad/resource ring center sits slightly inward toward the map.
+        base_center = (
+            round(target_building[0] - offset[0], 3),
+            round(target_building[1] - offset[1], 3))
+        base_centers.append(base_center)
         starts.append({
             "slot": slot,
-            "center": [round(center + 21.5 * math.cos(angle), 2), round(center + 21.5 * math.sin(angle), 2)],
+            "center": [base_center[0], base_center[1]],
         })
 
     # Original 64x64 Ninefold Basin terrain: land ring around the central Long Garden
@@ -1574,9 +1626,8 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
     elevation = [["." for _ in range(width)] for _ in range(height)]
 
     # Nine radial Tier-1 plateau terraces around each start base.
-    start_plateau_radius = 5.4
-    for start in starts:
-        sx, sy = start["center"]
+    start_plateau_radius = 7.0
+    for sx, sy in base_centers:
         for y in range(height):
             for x in range(width):
                 if grid[y][x] != LAND:
@@ -1615,7 +1666,7 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
     for slot in range(9):
         angle_deg = -90.0 + 40.0 * slot
         requests.append(BaseRequest(
-            tuple(starts[slot]["center"]),
+            tuple(base_centers[slot]),
             fixed=True,
             main=True,
             preferred_angle=angle_deg,
@@ -1693,8 +1744,8 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
         for x, y in widened:
             builder.elevation[y][x] = "r"
 
-    for start in starts:
-        carve_plateau_ramps(start["center"], 0, 1, max_ramps=8, radius=8.0)
+    for base_center in base_centers:
+        carve_plateau_ramps(base_center, 0, 1, max_ramps=8, radius=8.0)
     carve_plateau_ramps((center, center), 1, 2, max_ramps=8, radius=7.5)
 
     # Interleave the four contested central nodes through the node id order so

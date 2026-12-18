@@ -215,19 +215,24 @@ def bake(data_dir: Path) -> dict:
                         dst_atlas = assets / "portraits" / "videos" / folder / f"{file_stem}.jpg"
                         dst_atlas.parent.mkdir(parents=True, exist_ok=True)
                         with Image.open(atlas_src) as atlas_img:
-                            atlas_rgb = atlas_img.convert("RGB")
-                            atlas_rgb.save(dst_atlas, format="JPEG", quality=86, optimize=True, subsampling=1)
-                            atlas_w, atlas_h = atlas_rgb.size
+                            atlas_w, atlas_h = atlas_img.size
+                            is_rgb_jpeg = atlas_img.format == "JPEG" and atlas_img.mode == "RGB"
+                            if not is_rgb_jpeg:
+                                atlas_img.convert("RGB").save(
+                                    dst_atlas, format="JPEG", quality=82, optimize=True, subsampling=2
+                                )
+                        if is_rgb_jpeg:
+                            shutil.copyfile(atlas_src, dst_atlas)
                         atlas_raw = dst_atlas.read_bytes()
                         entry["video"] = {
                             "file": f"portraits/videos/{folder}/{file_stem}.jpg",
                             "width": atlas_w,
                             "height": atlas_h,
-                            "frames": int(video_art.get("frames", 24)),
-                            "fps": float(video_art.get("fps", 3.0)),
-                            "columns": int(video_art.get("columns", 6)),
-                            "rows": int(video_art.get("rows", 4)),
-                            "frameSize": int(video_art.get("frameSize", 160)),
+                            "frames": int(video_art.get("frames", 192)),
+                            "fps": float(video_art.get("fps", 24.0)),
+                            "columns": int(video_art.get("columns", 16)),
+                            "rows": int(video_art.get("rows", 12)),
+                            "frameSize": int(video_art.get("frameSize", 128)),
                             "durationSeconds": int(video_art.get("durationSeconds", 8)),
                             "sha256": sha256_bytes(atlas_raw),
                             "bakedBy": BAKED_BY,
