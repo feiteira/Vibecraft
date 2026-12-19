@@ -5,15 +5,16 @@
 - **Client:** Godot 4.x + C#.
 - **Simulation/AI core:** pure .NET 8+ class libraries, engine-independent, headless, batchable.
 - **Platforms:** Windows 10/11 x64, Linux x64, macOS x64 + Apple Silicon; Linux headless server/AI runner.
-- **Networking:** online human 1v1 arrives in Alpha on a headless authoritative server. The POC is local 1v1 vs bot plus AI-vs-AI.
+- **Networking:** engine-independent `Vibecraft.Net` library plus the `Vibecraft.Relay` rendezvous server. Up to 8 online players in PvP or mixed human/AI PvE, using Syncthing-style cryptographic Device IDs, mutual-TLS certificate pinning, LAN discovery, STUN/UPnP NAT helpers and an opaque end-to-end-encrypted relay fallback. The host is authoritative and broadcasts a sealed command stream.
 
 ## Repository shape
 
 ```text
 /sim        pure .NET library — rules, fixed-tick simulation, map, pathfinding, fog, abilities, economy, commands
 /ai         pure .NET library + console runner — bot, belief state, strategy, tactics, batch evaluation
-/client     Godot 4 + C# project — rendering, input, UI, audio, camera, local skirmish
-/server     headless host wrapping /sim — later online 1v1 authoritative server
+/client     Godot 4 + C# project — rendering, input, UI, audio, camera, local & online skirmish
+/net        pure .NET library — engine-independent online networking (identity, protocol, transport, discovery, relay, sessions)
+/server     headless relay/rendezvous server (`Vibecraft.Relay`) wrapping /net
 /data       JSON definitions — races, units, buildings, abilities, maps, input, terrain
 /tests      unit tests + simulation regression tests + bot scenario tests
 /tools      Python utilities — data validation, balance reports, AI batch analysis, optional ML bridge
@@ -104,7 +105,30 @@ Godot is accepted as the POC client, but we expect to write our own engine later
 - Run the 30 Hz full-match/FFA performance gates with `dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark full-match --units 520 --ticks 240 --warmup 30 --tick-rate 30 --min-live-units 400 --max-mean-ms 15 --max-p99-ms 100 --max-alloc-bytes 500000000 --verify` and `dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark ffa9 --units 420 --ticks 240 --warmup 30 --tick-rate 30 --min-live-units 400 --max-mean-ms 20 --max-p99-ms 120 --max-alloc-bytes 2000000000 --verify`.
 - Run full-completion soak batches with `dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --soak ffa9 --games 2 --max-ticks 24000 --require-complete --verify` and `--soak 1v8 --games 4 --max-ticks 24000 --require-complete --verify`; run the all-16-pairing matrix with `bash scripts/run_pairing_matrix.sh --max-ticks 24000`.
 - Build the client with `dotnet build client/Vibecraft.Client/Vibecraft.Client.csproj`. It pins `Godot.NET.Sdk/4.7.2`; Godot 4.8's packages target .NET 10, while the simulation and client target .NET 8. Running the scene needs the matching Godot .NET editor.
-- `/server` is not scaffolded yet; it should remain a thin headless host over `/sim`.
+- `/server` is a thin headless relay/rendezvous daemon (`Vibecraft.Relay`, launched with `./scripts/run_relay.sh`); the authoritative match host runs inside the `Vibecraft.Net` `MultiplayerHostSession`.
+
+## Online multiplayer (Vibecraft.Net + Vibecraft.Relay)
+
+`/net/Vibecraft.Net` is a pure .NET 8 class library with **zero Godot references** and **zero third-party packages** (only the BCL). It is split into:
+
+- **Identity** — `DeviceId` (SHA-256 of a self-signed ECDSA P-256 certificate, Base32 + Luhn-mod-32 checks, 8×7 hyphenated groups), `DeviceIdentity` (PEM cert/key persistence, SslStream-safe PFX round-trip), `PeerEndpoint`, `PeerAddressBook` (persistent trusted roster), and `InviteTicket`/`JoinTargetParser` (`vcraft1:<base64url>`).
+- **Protocol** — `NetConstants`, `FrameCodec` (length-prefixed + optional GZip JSON frames) and the typed `NetEnvelope`/message DTOs for lobby, peer-sharing, chat and match sync.
+- **Transport** — `TlsTcpPeerTransport` (mutual TLS 1.2/1.3 with Device ID certificate pinning), `FramedPeerConnection`, `InMemoryPeerTransport` (deterministic test hub with simulated drops) and `MultiPathDialer` (happy-eyeballs direct racing + relay fallback).
+- **Discovery** — `LanDiscoveryService` (UDP multicast/broadcast), `StunClient` (RFC 5389) and `UpnpPortMapper` (SSDP + IGD SOAP), all best-effort and non-fatal.
+- **Relay** — `RelayServerCore`/`RelayClient`: a Syncthing `strelaysrv`/`stdiscosrv` equivalent that registers hosts, resolves lookups and blindly byte-splices tunnels so mutual TLS runs end-to-end and the relay never sees plaintext.
+- **Session** — `LobbyModels` (8-slot PvP/PvE presets + validation), `MultiplayerHostSession` (authoritative 20 Hz simulation, host-run AI, anti-spoof command validation, introducer peer sharing, disconnect grace + AI takeover, reconnect catch-up) and `MultiplayerClientSession` (join, lobby actions, command submission, ordered tick buffer, hash-check desync detection).
+
+The client (`Main.Multiplayer.cs`) wires identity/landiscovery/relay, hosts the `MultiplayerLobbyView` browser and 8-slot staging room, drives `StepOnlineBattle`, and adds in-battle chat, status banners and automatic online replay saving (`--multiplayer`, `--verify-multiplayer`). Both host and clients attach `ReplayRecorder`, so every online match saves a verified `.vcreplay`.
+
+### 2-Player Online Co-op Campaign — *The Two-Voice Register*
+
+The co-op campaign reuses the deterministic simulation and networking stack with a bespoke story layer:
+
+- **Data** — `data/campaign/coop_campaign.json` (10 chapters, 3 Acts, 2 forks, 3 endings) plus ten handcrafted battlefields in `data/campaign/coop_scenarios/*.json` and `data/campaign/coop_maps/*.txt(+.elev.txt)`. `CampaignMissionDefinition` gained backwards-compatible co-op fields (partner race, second enemy race, ally resources/forces, act/recap/commander roles, `allowRaceChoice`) and `CampaignMissionState` gained dual-commander logic: shared team defeat, `requireBothPlayers` capture, `assignedPlayerSlot` escort tracking, co-op trigger owners (`player`/`player1`/`ally`/`enemy2`), co-op spawn points, and a full `DialogueHistory`.
+- **Loader** — `CoopCampaignCatalog` validates every map (terrestrial connectivity, HQ placement for all races, regions, triggers) and exposes a shared `CampaignCatalog` so existing `CampaignProgress` branching/unlock logic is reused unchanged. The solo 31-mission catalog and golden data snapshot are untouched.
+- **Protocol** — `CoopProgressSyncMessage` (chapter tree + completion/outcomes, host → peers), `CoopMissionResultMessage` (authoritative victory + branch outcome + next chapter), and `TacticalPingMessage` (allied battlefield pings). `MatchStartMessage.CoopMissionId` and participant starting-force fields let the client rebuild the exact co-op `PlayerSetup`s, and replayed sealed history reproduces every wave, region trigger, objective counter and dialogue beat bit-for-bit on reconnect.
+- **Session** — `MultiplayerHostSession`/`MultiplayerClientSession` gained `LobbyPresetKind.CoopCampaign` (4 fixed slots: 2 allied commanders vs 2 enemy AI, optional AI partner), `SelectCoopMission`, `SetCoopOptions`, `SendTacticalPing`, `ReturnToLobbyForNextMission` (next chapter while peers stay connected) and exposed `CampaignState`.
+- **Client** — the `CoopCampaignView` hub (`--coop-campaign`) stages the chapter, twin-commander cards and connection sharing; the battle HUD shows the shared objectives, a 3-line dialogue banner, an `F7` story log, `Alt+right-click` tactical pings and a Story Debrief card with **NEXT CHAPTER**. An end-to-end `--verify-coop-campaign` self-test drives a two-peer online co-op match and checks convergence, pings and branching.
 
 
 ### Map layers, replay polish, and tutorial notes

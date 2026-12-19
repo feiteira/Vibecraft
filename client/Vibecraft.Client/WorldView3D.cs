@@ -13,9 +13,10 @@ namespace Vibecraft.Client;
 /// </summary>
 public partial class WorldView3D : Node2D
 {
+    public const int RenderStageZIndex = -10;
     private static readonly Vector2 WorldMapOrigin = new(0f, 0f);
     private static readonly Vector2 WorldMapSize = new(1280f, 720f);
-    private const float DefaultYawDegrees = 45f;
+    public const float DefaultYawDegrees = 45f;
     private const float DefaultPitchDegrees = -35.264f;
     private readonly IReadOnlyList<Color> _palette;
     private readonly Dictionary<string, StandardMaterial3D> _materials = new();
@@ -81,6 +82,7 @@ public partial class WorldView3D : Node2D
     private float _yawDegrees;
     private bool _spectator;
     private int? _spectatorPerspectivePlayerId;
+    private int _localPlayerId;
     private ImmediateMesh? _latticeMesh;
     private StandardMaterial3D? _latticeMaterial;
 
@@ -600,7 +602,7 @@ public partial class WorldView3D : Node2D
             Stretch = false,
             StretchShrink = 1,
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            ZIndex = -10
+            ZIndex = RenderStageZIndex
         };
         AddChild(_container);
 
@@ -684,7 +686,27 @@ public partial class WorldView3D : Node2D
 
     public int? SpectatorPerspectivePlayerId => _spectatorPerspectivePlayerId;
 
-    public void Build(MatchCatalog catalog, MatchSimulation match, TerrainGrid grid, bool spectator = false)
+    /// <summary>Sets the local player whose fog of war and visibility drive rendering.</summary>
+    public void SetLocalPlayer(int playerId)
+    {
+        if (_localPlayerId == playerId)
+        {
+            return;
+        }
+
+        _localPlayerId = playerId;
+        if (_fogExploredScratch is not null)
+        {
+            Array.Clear(_fogExploredScratch);
+        }
+
+        _fogNeedsFullUpdate = true;
+        _fogLastTick = -1;
+    }
+
+    public int LocalPlayerId => _localPlayerId;
+
+    public void Build(MatchCatalog catalog, MatchSimulation match, TerrainGrid grid, bool spectator = false, int localPlayerId = 0)
     {
         EnsureCreated();
         if (!_knownModelsPreloaded)
@@ -697,6 +719,7 @@ public partial class WorldView3D : Node2D
         _grid = grid;
         _spectator = spectator;
         _spectatorPerspectivePlayerId = null;
+        _localPlayerId = localPlayerId;
         _time = 0f;
         _yawDegrees = DefaultYawDegrees;
         _cameraCalibrated = false;
@@ -1142,7 +1165,7 @@ public partial class WorldView3D : Node2D
         var allVision = _spectator && _spectatorPerspectivePlayerId is null;
         if (!allVision)
         {
-            var viewerId = _spectator ? _spectatorPerspectivePlayerId!.Value : 0;
+            var viewerId = _spectator ? _spectatorPerspectivePlayerId!.Value : _localPlayerId;
             if (match.Players.Any(player => player.Id == viewerId))
             {
                 match.CopyVisibilityTo(viewerId, visibility);
@@ -1951,11 +1974,24 @@ public partial class WorldView3D : Node2D
         int ownerId,
         int entityId,
         Vec2 position,
-        MatchUnit? unit = null)
+        MatchUnit? unit = null,
+        bool useVisibleScratch = false)
     {
         if (!_spectator)
         {
-            return ownerId != 0 && !_visibleEnemyScratch.Contains(entityId);
+            if (ownerId == _localPlayerId || !match.ArePlayersHostile(_localPlayerId, ownerId))
+            {
+                return false;
+            }
+
+            if (useVisibleScratch)
+            {
+                return !_visibleEnemyScratch.Contains(entityId);
+            }
+
+            return unit is not null
+                ? !match.IsUnitVisibleTo(_localPlayerId, unit)
+                : !match.IsPositionVisibleTo(_localPlayerId, position);
         }
 
         if (_spectatorPerspectivePlayerId is not int viewerId || ownerId == viewerId)
@@ -1988,7 +2024,7 @@ public partial class WorldView3D : Node2D
             }
 
             _aliveIdScratch.Add(building.Id);
-            if (HideEnemy(match, building.OwnerId, building.Id, building.Position))
+            if (HideEnemy(match, building.OwnerId, building.Id, building.Position, useVisibleScratch: true))
             {
                 RemoveView(_buildingViews, building.Id);
                 continue;
@@ -2450,7 +2486,8 @@ public partial class WorldView3D : Node2D
 
             aliveIds.Add(projectile.Id);
             var race = match.Units.FirstOrDefault(unit => unit.Id == projectile.SourceUnitId)?.Definition.RaceId
-                       ?? (projectile.OwnerId == 0 ? "earthans" : "choir");
+                       ?? match.Players.FirstOrDefault(player => player.Id == projectile.OwnerId)?.RaceId
+                       ?? "earthans";
             var worldPosition = new Vector3(
                 projectile.Position.X,
                 TerrainHeightAt(projectile.Position) + 0.58f,
@@ -3936,7 +3973,7 @@ public partial class WorldView3D : Node2D
             }
 
             _aliveIdScratch.Add(unit.Id);
-            if (HideEnemy(match, unit.OwnerId, unit.Id, unit.Body.Position, unit))
+            if (HideEnemy(match, unit.OwnerId, unit.Id, unit.Body.Position, unit, useVisibleScratch: true))
             {
                 RemoveView(_unitViews, unit.Id);
                 continue;

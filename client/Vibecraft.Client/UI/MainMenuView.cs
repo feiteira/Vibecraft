@@ -9,6 +9,7 @@ public partial class MainMenuView : Control
     private Func<string, Texture2D?> _textureLookup = _ => null;
     private Action? _onCampaign;
     private Action? _onSkirmish;
+    private Action? _onMultiplayer;
     private Action? _onLoadGame;
     private Action? _onReplays;
     private Action? _onTutorial;
@@ -39,6 +40,7 @@ public partial class MainMenuView : Control
         Func<string, Texture2D?> textureLookup,
         Action onCampaign,
         Action onSkirmish,
+        Action onMultiplayer,
         Action onLoadGame,
         Action onReplays,
         Action onTutorial,
@@ -51,6 +53,7 @@ public partial class MainMenuView : Control
         _textureLookup = textureLookup;
         _onCampaign = onCampaign;
         _onSkirmish = onSkirmish;
+        _onMultiplayer = onMultiplayer;
         _onLoadGame = onLoadGame;
         _onReplays = onReplays;
         _onTutorial = onTutorial;
@@ -189,25 +192,30 @@ public partial class MainMenuView : Control
         AddChild(HearthlineUi.Rect(new Color(_palette.Gold, 0.65f), 56, 214, 330, 1.5f));
 
         // Navigation rail.
-        AddNavButton("CAMPAIGN", 228, 330, () => _onCampaign?.Invoke(), primary: true);
+        AddNavButton("CAMPAIGN", 220, 330, () => _onCampaign?.Invoke(), primary: true, height: 40);
         _campaignSubLabel = HearthlineUi.Label(_palette, _fonts, "Hearthline story arc", 11, _palette.Muted);
-        _campaignSubLabel.Position = new Vector2(70, 274);
+        _campaignSubLabel.Position = new Vector2(70, 262);
         AddChild(_campaignSubLabel);
-        AddNavButton("SKIRMISH", 296, 330, () => _onSkirmish?.Invoke());
+        AddNavButton("SKIRMISH", 278, 330, () => _onSkirmish?.Invoke(), height: 40);
         var skirmishSub = HearthlineUi.Label(_palette, _fonts, "1v1 · 1vN · FFA up to 9 slots · AI vs AI · Experiment", 11, _palette.Muted);
-        skirmishSub.Position = new Vector2(70, 342);
+        skirmishSub.Position = new Vector2(70, 320);
         AddChild(skirmishSub);
-        AddNavButton("LOAD GAME", 364, 330, () => _onLoadGame?.Invoke());
+        AddNavButton("MULTIPLAYER", 336, 330, () => _onMultiplayer?.Invoke(), height: 40);
+        var multiplayerSub = HearthlineUi.Label(_palette, _fonts, "Online PvP · Co-op PvE (up to 8p) · 2P Story Campaign", 10, _palette.Muted);
+        multiplayerSub.Position = new Vector2(70, 378);
+        multiplayerSub.Size = new Vector2(360, 30);
+        AddChild(multiplayerSub);
+        AddNavButton("LOAD GAME", 396, 330, () => _onLoadGame?.Invoke(), height: 38);
         var loadSub = HearthlineUi.Label(_palette, _fonts, "Resume a saved skirmish or campaign battle", 11, _palette.Muted);
-        loadSub.Position = new Vector2(70, 410);
+        loadSub.Position = new Vector2(70, 436);
         AddChild(loadSub);
-        AddNavButton("REPLAYS", 430, 330, () => _onReplays?.Invoke());
-        AddNavButton("HELP & CODEX", 480, 330, () => _onTutorial?.Invoke());
+        AddNavButton("REPLAYS", 452, 330, () => _onReplays?.Invoke(), height: 36);
+        AddNavButton("HELP & CODEX", 492, 330, () => _onTutorial?.Invoke(), height: 38);
         var codexSub = HearthlineUi.Label(_palette, _fonts, "Guided tech trees · 3D units · Buildings · Upgrades · Lore", 11, _palette.Muted);
-        codexSub.Position = new Vector2(70, 526);
+        codexSub.Position = new Vector2(70, 532);
         AddChild(codexSub);
-        AddNavButton("SETTINGS & HOTKEYS", 542, 330, () => _onSettings?.Invoke());
-        AddNavButton("QUIT", 594, 220, () => _onQuit?.Invoke(), danger: true);
+        AddNavButton("SETTINGS & HOTKEYS", 548, 330, () => _onSettings?.Invoke(), height: 36);
+        AddNavButton("QUIT", 588, 220, () => _onQuit?.Invoke(), danger: true, height: 36);
 
         // Faction preview strip.
         var stripTitle = HearthlineUi.Label(_palette, _fonts, "PREVIEW FACTION VISTA", 11, _palette.Gold, mono: true);
@@ -249,7 +257,7 @@ public partial class MainMenuView : Control
             _factionButtons[id] = button;
         }
 
-        var footer = HearthlineUi.Label(_palette, _fonts, "v0.1.1  ·  Local PvE Build  ·  4 Races  ·  31 Missions  ·  No networking", 11, _palette.Muted, mono: true);
+        var footer = HearthlineUi.Label(_palette, _fonts, "v0.1.1  ·  Local & Online PvP/PvE (up to 8 players)  ·  4 Races  ·  31 Missions", 11, _palette.Muted, mono: true);
         footer.Position = new Vector2(56, 686);
         AddChild(footer);
         var audio = HearthlineUi.Label(_palette, _fonts, "AUDIO ON", 11, _palette.Jade, mono: true);
@@ -260,11 +268,11 @@ public partial class MainMenuView : Control
         SetCampaignProgress(_campaignCompleted, _campaignTotal);
     }
 
-    private Button AddNavButton(string label, float y, float width, Action onPressed, bool primary = false, bool danger = false)
+    private Button AddNavButton(string label, float y, float width, Action onPressed, bool primary = false, bool danger = false, float height = 44f)
     {
         var button = HearthlineUi.Button(_palette, _fonts, label, onPressed, primary, danger, 17, displayFont: true);
         button.Position = new Vector2(56, y);
-        button.Size = new Vector2(width, 44);
+        button.Size = new Vector2(width, height);
         button.Alignment = HorizontalAlignment.Left;
         AddChild(button);
         _navButtons.Add(button);

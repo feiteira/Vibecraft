@@ -25,7 +25,9 @@ public sealed record CampaignObjectiveDefinition(
     Vec2? RegionCenter = null,
     float RegionRadius = 0f,
     bool FailOnLoss = false,
-    string? RequiresObjectiveId = null)
+    string? RequiresObjectiveId = null,
+    bool RequireBothPlayers = false,
+    int? AssignedPlayerSlot = null)
 {
     public bool HasRegion => RegionCenter is not null && RegionRadius > 0f;
 
@@ -98,7 +100,18 @@ public sealed record CampaignMissionDefinition(
     bool FailOnHeadquartersLoss = false,
     string? GroupId = null,
     IReadOnlyList<string>? RequiresMissionIds = null,
-    IReadOnlyList<CampaignOutcomeDefinition>? Outcomes = null)
+    IReadOnlyList<CampaignOutcomeDefinition>? Outcomes = null,
+    string? AllyRaceId = null,
+    string? EnemyRace2 = null,
+    int? AllyStartingLoam = null,
+    int? AllyStartingLumen = null,
+    IReadOnlyList<string>? AllyStartingUnits = null,
+    IReadOnlyList<string>? Enemy2StartingUnits = null,
+    bool AllowRaceChoice = false,
+    string? ActLabel = null,
+    string? StoryRecap = null,
+    string? Commander1Role = null,
+    string? Commander2Role = null)
 {
     public string EffectiveGroupId => string.IsNullOrWhiteSpace(GroupId) ? RaceId : GroupId!;
 
@@ -106,13 +119,116 @@ public sealed record CampaignMissionDefinition(
 
     public IReadOnlyList<CampaignOutcomeDefinition> MissionOutcomes => Outcomes ?? Array.Empty<CampaignOutcomeDefinition>();
 
+    /// <summary>True when the mission is a two-human co-op chapter (partner race declared).</summary>
+    public bool IsCoop => !string.IsNullOrWhiteSpace(AllyRaceId);
+
     public CampaignOutcomeDefinition? FindOutcome(string outcomeId) =>
         MissionOutcomes.FirstOrDefault(outcome =>
             string.Equals(outcome.Id, outcomeId, StringComparison.Ordinal));
 
-    public PlayerSetup[] CreatePlayerSetups(MatchScenario scenario)
+    public PlayerSetup[] CreatePlayerSetups(MatchScenario scenario) =>
+        CreatePlayerSetups(scenario, null, null);
+
+    public PlayerSetup[] CreatePlayerSetups(MatchScenario scenario, string? p1RaceOverride, string? p2RaceOverride)
     {
         ArgumentNullException.ThrowIfNull(scenario);
+        if (!IsCoop)
+        {
+            return CreateSoloPlayerSetups(scenario);
+        }
+
+        var total = 2 + EnemyAiCount;
+        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
+        if (starts.Length < total)
+        {
+            throw new InvalidOperationException(
+                $"Scenario '{scenario.Id}' has only {starts.Length} starts but mission '{Id}' needs {total}.");
+        }
+
+        var primaryRace = string.IsNullOrWhiteSpace(p1RaceOverride) ? RaceId : p1RaceOverride!;
+        var partnerRace = string.IsNullOrWhiteSpace(p2RaceOverride) ? AllyRaceId! : p2RaceOverride!;
+        var enemyRace2 = string.IsNullOrWhiteSpace(EnemyRace2) ? EnemyRace : EnemyRace2!;
+
+        var setups = new PlayerSetup[total];
+        setups[0] = new PlayerSetup(
+            0,
+            primaryRace,
+            starts[0].Slot,
+            0,
+            ResolveCoopStartingUnits(primaryRace, RaceId, PlayerStartingUnits),
+            PlayerStartingLoam,
+            PlayerStartingLumen);
+        setups[1] = new PlayerSetup(
+            1,
+            partnerRace,
+            starts[1].Slot,
+            0,
+            ResolveCoopStartingUnits(partnerRace, AllyRaceId, AllyStartingUnits),
+            AllyStartingLoam ?? PlayerStartingLoam,
+            AllyStartingLumen ?? PlayerStartingLumen);
+        for (var slot = 2; slot < total; slot++)
+        {
+            var isSecondEnemy = slot == 3 && !string.IsNullOrWhiteSpace(EnemyRace2);
+            var race = isSecondEnemy ? enemyRace2 : EnemyRace;
+            var units = isSecondEnemy && Enemy2StartingUnits is { Count: > 0 }
+                ? Enemy2StartingUnits
+                : EnemyStartingUnits;
+            setups[slot] = new PlayerSetup(
+                slot,
+                race,
+                starts[slot].Slot,
+                1,
+                (units ?? Array.Empty<string>()).ToArray());
+        }
+
+        return setups;
+    }
+
+    private static IReadOnlyList<string> ResolveCoopStartingUnits(
+        string actualRace,
+        string? declaredRace,
+        IReadOnlyList<string>? declaredUnits)
+    {
+        if (string.Equals(actualRace, declaredRace, StringComparison.Ordinal))
+        {
+            return (declaredUnits ?? Array.Empty<string>()).ToArray();
+        }
+
+        return DefaultCoopFinaleStartingUnits(actualRace).ToArray();
+    }
+
+    /// <summary>
+    /// Balanced ~7-unit coalition task force used when a commander picks any race in the
+    /// finale (<c>coop.08</c>, <see cref="AllowRaceChoice"/>), so every race combination
+    /// starts with a strong, valid army.
+    /// </summary>
+    public static IReadOnlyList<string> DefaultCoopFinaleStartingUnits(string raceId) => raceId switch
+    {
+        "earthans" => new[]
+        {
+            "earthans.banner_guard", "earthans.banner_guard", "earthans.repeater_crossbow",
+            "earthans.repeater_crossbow", "earthans.augur", "earthans.dragon_cannon", "earthans.artisan"
+        },
+        "choir" => new[]
+        {
+            "choir.wolfpack", "choir.wolfpack", "choir.spitter", "choir.quillback",
+            "choir.rootweaver", "choir.mammoth", "choir.forager"
+        },
+        "rorgh" => new[]
+        {
+            "rorgh.hymn", "rorgh.hymn", "rorgh.chanter", "rorgh.censer",
+            "rorgh.shepherd", "rorgh.weaver", "rorgh.pilgrim"
+        },
+        "unwritten" => new[]
+        {
+            "unwritten.skirmisher", "unwritten.skirmisher", "unwritten.marginal",
+            "unwritten.revisionist", "unwritten.draft_golem", "unwritten.surveyor", "unwritten.eraser"
+        },
+        _ => Array.Empty<string>()
+    };
+
+    private PlayerSetup[] CreateSoloPlayerSetups(MatchScenario scenario)
+    {
         var total = EnemyAiCount + 1;
         var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
         if (starts.Length < total)
@@ -156,6 +272,16 @@ public sealed class CampaignCatalog
     private CampaignCatalog(IReadOnlyList<CampaignMissionDefinition> missions)
     {
         Missions = missions;
+    }
+
+    /// <summary>
+    /// Builds a catalog from an already-validated mission list (used by the co-op
+    /// campaign loader, which reuses the shared campaign progress model).
+    /// </summary>
+    internal static CampaignCatalog FromMissions(IReadOnlyList<CampaignMissionDefinition> missions)
+    {
+        ArgumentNullException.ThrowIfNull(missions);
+        return new CampaignCatalog(missions.ToArray());
     }
 
     public IReadOnlyList<CampaignMissionDefinition> Missions { get; }
@@ -1014,17 +1140,23 @@ public sealed class CampaignMissionState
     private readonly Dictionary<string, int> _captureProgress = new(StringComparer.Ordinal);
     private readonly Dictionary<string, EscortTracking> _escortTracking = new(StringComparer.Ordinal);
     private readonly Dictionary<string, BossTracking> _bossTracking = new(StringComparer.Ordinal);
+    private readonly List<CampaignDialogueLine> _dialogueHistory = new();
     private readonly int _humanPlayerId;
+    private readonly IReadOnlyList<int> _alliedPlayerIds;
     private int _lastDialogueIndex = -1;
 
     public CampaignMissionState(
         CampaignMissionDefinition mission,
         MatchSimulation match,
-        int humanPlayerId = 0)
+        int humanPlayerId = 0,
+        IReadOnlyList<int>? alliedPlayerIds = null)
     {
         _mission = mission ?? throw new ArgumentNullException(nameof(mission));
         _match = match ?? throw new ArgumentNullException(nameof(match));
         _humanPlayerId = humanPlayerId;
+        _alliedPlayerIds = alliedPlayerIds is { Count: > 0 }
+            ? alliedPlayerIds.ToArray()
+            : new[] { humanPlayerId };
         _objectives = mission.Objectives
             .Select(objective => new CampaignObjectiveProgress(objective, false))
             .ToList();
@@ -1035,6 +1167,15 @@ public sealed class CampaignMissionState
     public CampaignMissionDefinition Mission => _mission;
 
     public IReadOnlyList<CampaignObjectiveProgress> Objectives => _objectives;
+
+    /// <summary>
+    /// Every timed and triggered dialogue line surfaced so far, oldest first, so
+    /// players can review story transmissions in the in-battle log drawer.
+    /// </summary>
+    public IReadOnlyList<CampaignDialogueLine> DialogueHistory => _dialogueHistory;
+
+    /// <summary>The player ids treated as the shared allied command (1 for solo, 2 for co-op).</summary>
+    public IReadOnlyList<int> AlliedPlayerIds => _alliedPlayerIds;
 
     public IReadOnlyCollection<string> ProcessedTriggerIds => _processedTriggerIds;
 
@@ -1069,18 +1210,13 @@ public sealed class CampaignMissionState
             return;
         }
 
-        var human = _match.Players.FirstOrDefault(player => player.Id == _humanPlayerId);
-        if (human is null || human.IsEliminated)
+        if (AllAlliedPlayersEliminated())
         {
             IsDefeat = true;
             return;
         }
 
-        if (_mission.FailOnHeadquartersLoss &&
-            !_match.Buildings.Any(building =>
-                building.IsAlive &&
-                building.OwnerId == _humanPlayerId &&
-                building.Definition.Role == BuildingRole.Headquarters))
+        if (_mission.FailOnHeadquartersLoss && !AnyAlliedHeadquartersAlive())
         {
             IsDefeat = true;
             return;
@@ -1099,6 +1235,35 @@ public sealed class CampaignMissionState
             ResolvedOutcome = ResolveOutcome();
         }
     }
+
+    private bool AllAlliedPlayersEliminated()
+    {
+        var foundAny = false;
+        foreach (var playerId in _alliedPlayerIds)
+        {
+            var player = _match.Players.FirstOrDefault(candidate => candidate.Id == playerId);
+            if (player is null)
+            {
+                continue;
+            }
+
+            foundAny = true;
+            if (!player.IsEliminated)
+            {
+                return false;
+            }
+        }
+
+        return foundAny;
+    }
+
+    private bool AnyAlliedHeadquartersAlive() =>
+        _match.Buildings.Any(building =>
+            building.IsAlive &&
+            _alliedPlayerIds.Contains(building.OwnerId) &&
+            building.Definition.Role == BuildingRole.Headquarters);
+
+    private bool IsAlliedPlayerId(int playerId) => _alliedPlayerIds.Contains(playerId);
 
     private CampaignOutcomeDefinition? ResolveOutcome()
     {
@@ -1233,7 +1398,7 @@ public sealed class CampaignMissionState
             var candidates = _match.Units
                 .Where(unit =>
                     unit.IsAlive &&
-                    unit.OwnerId == _humanPlayerId &&
+                    IsEscortCandidate(definition, unit) &&
                     !unit.IsEcho &&
                     unit.TypeId == definition.UnitTypeId &&
                     !tracking.AssignedIds.Contains(unit.Id))
@@ -1278,9 +1443,9 @@ public sealed class CampaignMissionState
 
         var current = _captureProgress.GetValueOrDefault(definition.Id);
         var requiredUnits = Math.Max(1, definition.TargetCount);
-        var playerUnits = _match.Units.Count(unit =>
+        var alliedUnits = _match.Units.Count(unit =>
             unit.IsAlive &&
-            unit.OwnerId == _humanPlayerId &&
+            IsAlliedPlayerId(unit.OwnerId) &&
             !unit.IsEcho &&
             IsInRegion(unit, region));
         var hostileUnits = _match.Units.Count(unit =>
@@ -1288,26 +1453,57 @@ public sealed class CampaignMissionState
             IsHostileToHuman(unit.OwnerId) &&
             !unit.IsEcho &&
             IsInRegion(unit, region));
+
+        var requireBoth = definition.RequireBothPlayers && _alliedPlayerIds.Count >= 2;
+        var alliesPresent = requireBoth
+            ? _alliedPlayerIds.Select(playerId => _match.Units.Any(unit =>
+                    unit.IsAlive &&
+                    unit.OwnerId == playerId &&
+                    !unit.IsEcho &&
+                    IsInRegion(unit, region)))
+                .ToArray()
+            : Array.Empty<bool>();
+        var allPresent = requireBoth && alliesPresent.All(present => present);
+
         if (hostileUnits > 0)
         {
             current = Math.Max(0, current - 1);
         }
-        else if (playerUnits >= requiredUnits)
+        else if (requireBoth ? allPresent : alliedUnits >= requiredUnits)
         {
             current = Math.Min(definition.TargetTicks, current + 1);
         }
 
         _captureProgress[definition.Id] = current;
         var completed = current >= definition.TargetTicks;
-        var status = completed
-            ? "Secured"
-            : hostileUnits > 0
-                ? $"Contested ({current}/{definition.TargetTicks})"
-                : playerUnits >= requiredUnits
-                    ? $"Holding ({current}/{definition.TargetTicks})"
-                    : $"Awaiting forces ({current}/{definition.TargetTicks})";
+        string status;
+        if (completed)
+        {
+            status = "Secured";
+        }
+        else if (hostileUnits > 0)
+        {
+            status = $"Contested ({current}/{definition.TargetTicks})";
+        }
+        else if (requireBoth)
+        {
+            status = allPresent
+                ? $"Both commanders holding ({current}/{definition.TargetTicks})"
+                : $"Need both commanders (P1 {Marker(alliesPresent[0])}, P2 {Marker(alliesPresent[1])})";
+        }
+        else if (alliedUnits >= requiredUnits)
+        {
+            status = $"Holding ({current}/{definition.TargetTicks})";
+        }
+        else
+        {
+            status = $"Awaiting forces ({current}/{definition.TargetTicks})";
+        }
+
         SetObjective(index, definition, completed, current, definition.TargetTicks, status);
     }
+
+    private static string Marker(bool present) => present ? "✓" : "—";
 
     private void UpdateBossObjective(int index, CampaignObjectiveDefinition definition)
     {
@@ -1371,6 +1567,16 @@ public sealed class CampaignMissionState
         _objectives[index] = new CampaignObjectiveProgress(definition, completed, progress, goal, status);
     }
 
+    private bool IsEscortCandidate(CampaignObjectiveDefinition definition, MatchUnit unit)
+    {
+        if (definition.AssignedPlayerSlot is int slot && slot >= 0 && slot < _alliedPlayerIds.Count)
+        {
+            return unit.OwnerId == _alliedPlayerIds[slot];
+        }
+
+        return IsAlliedPlayerId(unit.OwnerId);
+    }
+
     private bool IsHostileToHuman(int ownerId) =>
         ownerId != _humanPlayerId && _match.ArePlayersHostile(_humanPlayerId, ownerId);
 
@@ -1393,16 +1599,38 @@ public sealed class CampaignMissionState
                 continue;
             }
 
-            var qualifies = watcher == "player"
-                ? unit.OwnerId == _humanPlayerId
-                : IsHostileToHuman(unit.OwnerId);
-            if (qualifies && Vec2.DistanceSquared(unit.Body.Position, region.Center) <= radiusSquared)
+            if (MatchesWatcher(watcher, unit.OwnerId) &&
+                Vec2.DistanceSquared(unit.Body.Position, region.Center) <= radiusSquared)
             {
                 return true;
             }
         }
 
         return false;
+    }
+
+    private bool MatchesWatcher(string watcher, int ownerId) => watcher switch
+    {
+        "player" or "player0" => ownerId == _alliedPlayerIds[0],
+        "player1" or "ally" => ownerId == _alliedPlayerIds[Math.Min(1, _alliedPlayerIds.Count - 1)],
+        "enemy" => IsHostileToHuman(ownerId),
+        "enemy2" => ownerId == SecondHostilePlayerId(),
+        _ => false
+    };
+
+    private int? SecondHostilePlayerId()
+    {
+        var hostiles = _match.Players
+            .Where(player => IsHostileToHuman(player.Id))
+            .OrderBy(player => player.Id)
+            .Select(player => player.Id)
+            .ToArray();
+        if (hostiles.Length == 0)
+        {
+            return null;
+        }
+
+        return hostiles.Length >= 2 ? hostiles[1] : hostiles[0];
     }
 
     private int HostileUnitLosses()
@@ -1470,11 +1698,13 @@ public sealed class CampaignMissionState
     {
         if (action.Kind == CampaignTriggerKind.Dialogue)
         {
-            CurrentDialogue = new CampaignDialogueLine(
+            var triggered = new CampaignDialogueLine(
                 _match.Tick,
                 action.Speaker ?? "Campaign",
                 action.Text ?? string.Empty);
+            CurrentDialogue = triggered;
             DialogueStartedTick = _match.Tick;
+            _dialogueHistory.Add(triggered);
             return;
         }
 
@@ -1495,16 +1725,32 @@ public sealed class CampaignMissionState
 
     private int? ResolveActionOwnerId(string? owner)
     {
-        if (owner == "player")
+        switch (owner)
         {
-            return _humanPlayerId;
+            case "player":
+            case "player0":
+                return _alliedPlayerIds[0];
+            case "player1":
+            case "ally":
+                return _alliedPlayerIds[Math.Min(1, _alliedPlayerIds.Count - 1)];
         }
 
-        return _match.Players
+        var hostiles = _match.Players
             .Where(player => IsHostileToHuman(player.Id))
             .OrderBy(player => player.Id)
-            .Select(player => (int?)player.Id)
-            .FirstOrDefault();
+            .Select(player => player.Id)
+            .ToArray();
+        if (hostiles.Length == 0)
+        {
+            return null;
+        }
+
+        if (owner == "enemy2")
+        {
+            return hostiles.Length >= 2 ? hostiles[1] : hostiles[0];
+        }
+
+        return hostiles[0];
     }
 
     private Vec2 ResolveSpawnPoint(string? spawn, Vec2? explicitPoint, string? actionOwner, int ownerId)
@@ -1519,8 +1765,26 @@ public sealed class CampaignMissionState
             return new Vec2(_match.Grid.Width / 2f, _match.Grid.Height / 2f);
         }
 
-        var preferPlayer = spawn == "player_base" || actionOwner == "player";
-        var preferredOwner = preferPlayer ? _humanPlayerId : ownerId;
+        int preferredOwner;
+        switch (spawn)
+        {
+            case "player_base":
+                preferredOwner = _alliedPlayerIds[0];
+                break;
+            case "ally_base":
+                preferredOwner = _alliedPlayerIds[Math.Min(1, _alliedPlayerIds.Count - 1)];
+                break;
+            case "enemy_base":
+                preferredOwner = ResolveActionOwnerId("enemy") ?? ownerId;
+                break;
+            case "enemy2_base":
+                preferredOwner = ResolveActionOwnerId("enemy2") ?? ownerId;
+                break;
+            default:
+                preferredOwner = actionOwner is "player" or "player0" ? _alliedPlayerIds[0] : ownerId;
+                break;
+        }
+
         var hq = _match.Buildings
             .Where(building =>
                 building.IsAlive &&
@@ -1550,6 +1814,7 @@ public sealed class CampaignMissionState
             CurrentDialogue = lines[i];
             DialogueStartedTick = _match.Tick;
             _lastDialogueIndex = i;
+            _dialogueHistory.Add(lines[i]);
         }
     }
 }

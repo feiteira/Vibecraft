@@ -1,0 +1,232 @@
+{
+  "id": "coop_01_drowned_oath",
+  "name": "The Drowned Crossing",
+  "mapFile": "campaign/coop_maps/coop_01_drowned_oath.txt",
+  "elevationFile": "campaign/coop_maps/coop_01_drowned_oath.elev.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        7.5,
+        22.5
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        38.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 3,
+      "center": [
+        38.5,
+        22.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        25.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        41.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        41.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.5,
+        25.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.5,
+        15.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.5,
+        15.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        20.5,
+        18.5
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        26.5,
+        12.5
+      ],
+      "amount": 1200
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "coop_01_drowned_oath.watch.w",
+      "position": [
+        19.5,
+        14.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    },
+    {
+      "id": "coop_01_drowned_oath.watch.e",
+      "position": [
+        27.5,
+        16.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "coop_01_drowned_oath.rock.w",
+      "position": [
+        17.5,
+        15.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    },
+    {
+      "id": "coop_01_drowned_oath.rock.e",
+      "position": [
+        29.5,
+        15.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        38.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        38.5,
+        22.5
+      ]
+    }
+  ]
+}

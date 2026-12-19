@@ -19,6 +19,8 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 
 - **Campaign — 31 missions.** Each race has its own seven-mission story with a branching mission pair and an ending; all four converge in the shared three-mission Finale. Objectives include base assault, defense, capture, escort and boss fights, with progress saved locally.
 - **Skirmish — play your way.** Take on one AI, up to eight allied AIs (1vN), or a 9-player free-for-all. Pick Easy, Normal or Hard; watch 2–9 AIs battle with a difficulty for each; or unwind in the Experiment sandbox with free resources and no win condition.
+- **Online multiplayer — PvP & Co-op PvE (up to 8 players).** Host or join rooms with Syncthing-style cryptographic Device IDs, mutual-TLS certificate pinning, automatic LAN discovery, STUN/UPnP NAT helpers and an opaque end-to-end-encrypted relay fallback. Share one invite code, mix humans and AI in any team layout, and reconnect mid-match with automatic catch-up and optional AI takeover.
+- **2-Player Online Co-op Campaign — *The Two-Voice Register*.** A handcrafted 10-chapter story (3 Acts, 2 branching forks, 3 endings) for two online commanders, each flying a different faction with their own commander role. Hold joint objectives *together*, trade twin-commander banter, drop tactical pings and bounce straight into the next chapter without leaving the room.
 - **Race-defining warfare.** 46 units, 32 buildings, 35 upgrades and 32 active abilities across four races, with two resources (Loam and Lumen), add-ons, tech trees, capital ships and distinct racial mechanics.
 - **Eight battlefields.** Six competitive 1v1 maps plus the four-player Fourfold Verge and the nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks.
 - **Replays & spectator mode.** Every match is recorded deterministically so you can rewatch with timeline seeking, speed controls and fog-of-war perspectives.
@@ -175,6 +177,8 @@ All you need is the **.NET 8 SDK** (or newer compatible SDK) and **Godot 4.7.2 .
 ./run.sh --replays                # browse saved replays
 ./run.sh --saves                  # load a saved game
 ./run.sh --codex                  # open Help & Codex
+./run.sh --multiplayer            # open the online multiplayer browser
+./scripts/run_relay.sh            # run your own relay/rendezvous server
 ```
 
 The launch scripts auto-detect `dotnet` and Godot; set `DOTNET_ROOT`/`DOTNET_BIN` or `GODOT_BIN` if your tools live elsewhere. After the first build, add `--no-build` to skip rebuilding. Full launch flags and manual commands are listed in the [development reference](docs/DEVELOPMENT.md).
@@ -192,6 +196,8 @@ Nightly packages for Linux, Windows, and macOS are built automatically from `mai
 | Control groups | `Ctrl+1`–`0` assign, `1`–`0` recall, Shift add, Alt steal |
 | Camera | Arrow keys pan, mouse wheel zooms, `Q`/`E` rotate, minimap click/drag |
 | Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `F5` quick save, `F9` quick load, `M` menu |
+| Online match | Space requests a host-synced pause, `Enter` opens chat, `M` leaves the match (auto-saves the replay) |
+| Co-op campaign | `Alt` + right-click drops a tactical ping for your partner; `F7` toggles the story transmission log |
 | Interface | `F8` command log, `F10` hotkey drawer, `F3` performance overlay, `Esc` cancel |
 
 Every hotkey can be rebound in **Settings & Hotkeys**.

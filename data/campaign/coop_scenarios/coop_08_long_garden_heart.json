@@ -1,0 +1,232 @@
+{
+  "id": "coop_08_long_garden_heart",
+  "name": "The Long Garden Heart",
+  "mapFile": "campaign/coop_maps/coop_08_long_garden_heart.txt",
+  "elevationFile": "campaign/coop_maps/coop_08_long_garden_heart.elev.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        7.5,
+        24.5
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        40.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 3,
+      "center": [
+        40.5,
+        24.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        21.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        21.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        27.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        43.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.5,
+        21.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        43.5,
+        21.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.5,
+        27.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        21.5,
+        16.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.5,
+        16.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        21.5,
+        19.5
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.5,
+        13.5
+      ],
+      "amount": 1200
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "coop_08_long_garden_heart.watch.w",
+      "position": [
+        20.5,
+        15.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    },
+    {
+      "id": "coop_08_long_garden_heart.watch.e",
+      "position": [
+        28.5,
+        17.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "coop_08_long_garden_heart.rock.w",
+      "position": [
+        18.5,
+        16.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    },
+    {
+      "id": "coop_08_long_garden_heart.rock.e",
+      "position": [
+        30.5,
+        16.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        24.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        24.5
+      ]
+    }
+  ]
+}

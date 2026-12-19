@@ -1,0 +1,232 @@
+{
+  "id": "coop_06_glass_archive",
+  "name": "The Walled Archive",
+  "mapFile": "campaign/coop_maps/coop_06_glass_archive.txt",
+  "elevationFile": "campaign/coop_maps/coop_06_glass_archive.elev.txt",
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        7.5,
+        22.5
+      ]
+    },
+    {
+      "slot": 2,
+      "center": [
+        39.5,
+        7.5
+      ]
+    },
+    {
+      "slot": 3,
+      "center": [
+        39.5,
+        22.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        4.5,
+        25.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        42.5,
+        4.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.5,
+        10.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        42.5,
+        19.5
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.5,
+        25.5
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        20.5,
+        15.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.5,
+        15.5
+      ],
+      "amount": 1500
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        20.5,
+        18.5
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        26.5,
+        12.5
+      ],
+      "amount": 1200
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "coop_06_glass_archive.watch.w",
+      "position": [
+        19.5,
+        14.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    },
+    {
+      "id": "coop_06_glass_archive.watch.e",
+      "position": [
+        27.5,
+        16.5
+      ],
+      "vision": 22.0,
+      "captureRadius": 4.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "coop_06_glass_archive.rock.w",
+      "position": [
+        17.5,
+        15.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    },
+    {
+      "id": "coop_06_glass_archive.rock.e",
+      "position": [
+        29.5,
+        15.5
+      ],
+      "radius": 1.2,
+      "hp": 600
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        39.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        39.5,
+        22.5
+      ]
+    }
+  ]
+}

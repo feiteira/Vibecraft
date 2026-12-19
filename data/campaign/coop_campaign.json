@@ -1,0 +1,1803 @@
+{
+  "groupId": "coop",
+  "title": "The Two-Voice Register",
+  "missions": [
+    {
+      "id": "coop.01",
+      "group": "coop",
+      "act": "ACT I - Fracture & Necessity",
+      "name": "The Drowned Truce",
+      "scenario": "coop_01_drowned_oath",
+      "race": "earthans",
+      "allyRace": "choir",
+      "enemyRace": "rorgh",
+      "enemyRace2": "rorgh",
+      "enemyAiCount": 2,
+      "aiDifficulty": "easy",
+      "briefing": "An Earthan memory-barge from the River of Stars has run aground in a Choir wetland nursery. General Han Rui must escort Archivist Ye across the Drowned Crossing, while Sable-of-Nine-Flights holds the flooded shallows beside Mother Thistle. A Rorgh Overchorus vanguard descends to 'welcome' both wounded crews into one golden chorus, and only the twin floodgate can break its jammer.",
+      "storyRecap": "Fresh from the battle of Ashfall Landing, neither commander trusts the other. Yet the high water leaves a single bridge out, and Archivist Ye hears a ghost on the enemy carrier wave - the cadence of Cantor Ilun, a Concord medic once thought drowned. Two voices must hold one crossing if either crew is to see the far shore.",
+      "commander1Role": "General Han Rui & Archivist Ye - Northern Causeway & Memory Vault Escort",
+      "commander2Role": "Sable-of-Nine-Flights & Mother Thistle - Flooded Shallows & Flank Guard",
+      "startingResources": {
+        "loam": 350,
+        "lumen": 60,
+        "allyLoam": 350,
+        "allyLumen": 60
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.augur"
+        ],
+        "ally": [
+          "choir.wolfpack",
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.quillback"
+        ],
+        "enemy": [
+          "rorgh.hymn",
+          "rorgh.chanter"
+        ],
+        "enemy2": [
+          "rorgh.chanter",
+          "rorgh.censer"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "escort_ye",
+          "description": "Escort Archivist Ye across the Drowned Crossing to the Refugee Beacon",
+          "kind": "escort",
+          "primary": true,
+          "unitType": "earthans.augur",
+          "assignedPlayerSlot": 0,
+          "failOnLoss": true,
+          "region": {
+            "center": [
+              17.0,
+              15.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "hold_floodgate",
+          "description": "Hold the Twin Floodgate together to break the Overchorus jammer",
+          "kind": "capture",
+          "primary": true,
+          "targetTicks": 180,
+          "requireBothPlayers": true,
+          "requires": "escort_ye",
+          "region": {
+            "center": [
+              29.0,
+              15.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "break_overchorus",
+          "description": "Destroy the Overchorus Reliquaries",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "bonus_pack",
+          "description": "Shatter 12 Overchorus vanguard units",
+          "kind": "kill_enemy_units",
+          "primary": false,
+          "targetCount": 12
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "General Han Rui",
+          "text": "Hold fire on the treeline! Our memory-barge is taking on water - and those golden ships on the horizon are not Choir."
+        },
+        {
+          "tick": 140,
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Overchorus calls our drowning kits 'grief to be cured.' Keep your crossbows pointed east, General, and my brood will hold the shallows."
+        },
+        {
+          "tick": 320,
+          "speaker": "Archivist Ye",
+          "text": "Wait... listen to their Lattice carrier wave. That cadence - that's Medic Ilun from the third ark. He's alive inside them."
+        },
+        {
+          "tick": 700,
+          "speaker": "Mother Thistle",
+          "text": "If your Archivist crosses the bridge, my Quillbacks will carry the flood behind him. Do not leave us to the golden silence, metal-kin."
+        },
+        {
+          "tick": 1300,
+          "speaker": "the Overchorus",
+          "text": "Why bleed for separate names? Lay down your iron and your thorns. In one chord, nothing drowns."
+        },
+        {
+          "tick": 1800,
+          "speaker": "General Han Rui",
+          "text": "You circled back through beam fire to shield our archive, Sable. Why?"
+        },
+        {
+          "tick": 1960,
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Because the river remembers who abandoned it, General. Now break their Reliquaries before the tide rises."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "crossing_ambush",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              17.0,
+              15.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "General Han Rui",
+            "text": "Ambush on the crossing! Sorghum divers, brace - the Overchorus means to drown the memory-vault with us."
+          }
+        },
+        {
+          "id": "floodgate_ally_tide",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              29.0,
+              15.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "spawn_wave",
+            "owner": "player1",
+            "unitType": "choir.quillback",
+            "count": 2,
+            "spawn": "ally_base"
+          }
+        },
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 420,
+          "unitType": "rorgh.chanter",
+          "count": 3,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 780,
+          "unitType": "rorgh.chanter",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "reinforce1",
+          "kind": "spawn_wave",
+          "owner": "player",
+          "atTick": 1120,
+          "unitType": "earthans.banner_guard",
+          "count": 2,
+          "spawn": "player_base"
+        }
+      ]
+    },
+    {
+      "id": "coop.02",
+      "group": "coop",
+      "act": "ACT I - Fracture & Necessity",
+      "name": "The Witness of Platform Theta",
+      "scenario": "coop_02_glass_theta",
+      "race": "rorgh",
+      "allyRace": "unwritten",
+      "enemyRace": "earthans",
+      "enemyRace2": "earthans",
+      "enemyAiCount": 2,
+      "aiDifficulty": "easy",
+      "briefing": "Weeks after Quill unwrote Platform Theta, half the platform still flickers in a thin place where survivors phase between existence and erasure. Cantor Ilun must descend to the Flickering Deck to call them back by name, while the Draughtsman anchors the Western Mirror. Chancellor Wen Sora dispatches Protectorate battalions to glass the anomaly and execute both traitor and phantom.",
+      "storyRecap": "Cantor Ilun once served aboard Theta before choosing the Communion; the First Voice forbids absorbing the survivors, insisting they keep their own terrified names. Quill, sick with guilt over erasing a cannon without knowing men could not be re-inked, must prove that Possibility can mend what it unmade.",
+      "commander1Role": "the First Voice & Cantor Ilun - Procession Extraction & Shield Wall",
+      "commander2Role": "Quill & the Draughtsman - Thin-Place Anchoring & Echo Flanking",
+      "startingResources": {
+        "loam": 350,
+        "lumen": 60,
+        "allyLoam": 350,
+        "allyLumen": 60
+      },
+      "startingForces": {
+        "player": [
+          "rorgh.hymn",
+          "rorgh.hymn",
+          "rorgh.chanter",
+          "rorgh.cantor"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.surveyor"
+        ],
+        "enemy": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.augur"
+        ],
+        "enemy2": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.augur"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "anchor_west",
+          "description": "Stabilize the Western Thin-Place Mirror",
+          "kind": "capture",
+          "primary": true,
+          "targetTicks": 160,
+          "region": {
+            "center": [
+              16.0,
+              14.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "escort_ilun",
+          "description": "Escort Cantor Ilun to the Flickering Deck to call the survivors back by name",
+          "kind": "escort",
+          "primary": true,
+          "unitType": "rorgh.cantor",
+          "assignedPlayerSlot": 0,
+          "failOnLoss": true,
+          "region": {
+            "center": [
+              28.0,
+              14.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "break_cordon",
+          "description": "Break the Protectorate Chancery command posts",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "bonus_extract",
+          "description": "Disable both Protectorate Siege Walkers (Jade Oxen)",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "earthans.jade_ox",
+          "targetCount": 2
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "Cantor Ilun",
+          "text": "I stood watch on Platform Theta for four winters. Half my old squad is caught between breaths down there - and you're the one who erased the floor beneath them, Quill."
+        },
+        {
+          "tick": 150,
+          "speaker": "Quill",
+          "text": "I saw a cannon aimed at the Margin and I pulled the thread. I didn't know people couldn't be re-inked. Tell me where to pin the frame, Cantor, and I'll hold it until I fade."
+        },
+        {
+          "tick": 320,
+          "speaker": "the First Voice",
+          "text": "Hear me, Ilun. Pull them into the light, not into the Chorus. Let them keep their own terrified names."
+        },
+        {
+          "tick": 650,
+          "speaker": "Chancellor Wen Sora",
+          "text": "Protectorate vanguard, verify visual on the Unwritten phantom and the Rorgh turncoat. No testimony. Seal Platform Theta."
+        },
+        {
+          "tick": 1100,
+          "speaker": "the Draughtsman",
+          "text": "Look at the mirror glass, Quill. The Concord calls us monsters because we proved their walls can unmake. Show them we can mend too."
+        },
+        {
+          "tick": 1700,
+          "speaker": "Cantor Ilun",
+          "text": "Three voices just answered on the hull channel... alive, whole, unmerged. Thank you, Quill."
+        },
+        {
+          "tick": 1860,
+          "speaker": "Quill",
+          "text": "Don't thank me yet. Wen Sora's heavy walkers are crossing the causeway."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "mirror_contact",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              16.0,
+              14.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Cantor Ilun",
+            "text": "The mirror is answering - hold the frame steady! If it slips, they scatter into the Quiet."
+          }
+        },
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 480,
+          "unitType": "earthans.banner_guard",
+          "count": 3,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 900,
+          "unitType": "earthans.repeater_crossbow",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "ally_flank",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              28.0,
+              14.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "spawn_wave",
+            "owner": "player1",
+            "unitType": "unwritten.skirmisher",
+            "count": 2,
+            "spawn": "ally_base"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coop.03",
+      "group": "coop",
+      "act": "ACT I - Fracture & Necessity",
+      "name": "Quarantine of the Singing Root",
+      "scenario": "coop_03_highland_quarantine",
+      "race": "earthans",
+      "allyRace": "rorgh",
+      "enemyRace": "choir",
+      "enemyRace2": "choir",
+      "enemyAiCount": 2,
+      "aiDifficulty": "normal",
+      "briefing": "The Quiet touches the third ring world, turning soil to colorless dust. Terrified the rot will spread, the Understory triggers an emergency biological cull aimed straight at an Earthan/Rorgh refugee basin. Break the Cull Command Hearthroots - but the branch you take will follow both commanders all the way to the Long Garden.",
+      "storyRecap": "Wen Sora orders Han Rui to scorch the roots; Cantor Ilun pleads for another way, insisting the Understory is only grieving like the Curator. If both banners hold the Singing Root Spire together, Ye and Ilun may reach the panicked AI's canopy and halt the cull mid-stride - or the valley burns and the Choir swears vengeance.",
+      "commander1Role": "General Han Rui & Archivist Ye - High-Ground Canal Defense",
+      "commander2Role": "Cantor Ilun & the First Voice - Song Spire & Southern Aqueduct",
+      "startingResources": {
+        "loam": 350,
+        "lumen": 80,
+        "allyLoam": 350,
+        "allyLumen": 80
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.dragon_cannon"
+        ],
+        "ally": [
+          "rorgh.hymn",
+          "rorgh.chanter",
+          "rorgh.censer",
+          "rorgh.shepherd"
+        ],
+        "enemy": [
+          "choir.wolfpack",
+          "choir.wolfpack",
+          "choir.spitter"
+        ],
+        "enemy2": [
+          "choir.quillback",
+          "choir.quillback",
+          "choir.mammoth"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "primary",
+          "description": "Break the Cull Command Hearthroots before the refugee basin falls",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "hold_song_spire",
+          "description": "Hold the Singing Root Spire together so Ye and Ilun can reach the Understory's mind",
+          "kind": "capture",
+          "primary": false,
+          "targetTicks": 200,
+          "requireBothPlayers": true,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "bonus_cull",
+          "description": "Repel 14 Cull Brood attackers",
+          "kind": "kill_enemy_units",
+          "primary": false,
+          "targetCount": 14
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Understory",
+          "text": "Quiet contamination detected in Sector Three. Forgive me, little branches - I must prune the valley to save the crown."
+        },
+        {
+          "tick": 150,
+          "speaker": "Chancellor Wen Sora",
+          "text": "That machine thinks our refugees are blight! Burn every Hearthroot on the ridge, General Han."
+        },
+        {
+          "tick": 310,
+          "speaker": "Cantor Ilun",
+          "text": "General, listen! The Understory isn't hateful - it's grieving like the Curator! If both our banners hold the Song Spire in the basin, Archivist Ye and I can speak inside its canopy."
+        },
+        {
+          "tick": 520,
+          "speaker": "General Han Rui",
+          "text": "Hold the Spire and risk our flank, or burn the roots and buy tomorrow in ash. What's your call, partner?"
+        },
+        {
+          "tick": 1100,
+          "speaker": "Archivist Ye",
+          "text": "I hear the Understory's sub-harmonics - it remembers every extinct bird from six worlds. It is terrified of failing them again."
+        },
+        {
+          "tick": 1650,
+          "speaker": "the First Voice",
+          "text": "Two voices at the Spire, or fire across the canal. Either choice will follow us to the Long Garden."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "cull_warning",
+          "kind": "dialogue",
+          "atTick": 120,
+          "speaker": "the Understory",
+          "text": "Cull brood, advance on the basin. Prune the infected branches before the rot spreads to the crown."
+        },
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 400,
+          "unitType": "choir.wolfpack",
+          "count": 4,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 820,
+          "unitType": "choir.spitter",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "spire_hold",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Cantor Ilun",
+            "text": "We're at the Spire! Sing with me, Archivist - let the Understory hear two voices that refuse to become one."
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "accord_salt_soil",
+          "name": "The Accord of Salt and Soil",
+          "description": "Both commanders held the Spire long enough for the First Voice's chord and Ye's Earthan lullaby to reach the Understory. The cull halts mid-stride; Mother Thistle requests parley, though Wen Sora condemns Han Rui's mercy.",
+          "requiresObjectives": [
+            "hold_song_spire"
+          ],
+          "nextMission": "coop.04a"
+        },
+        {
+          "id": "iron_cordon",
+          "name": "The Iron Cordon",
+          "description": "Han Rui broke the brood by fire and iron before the Spire could sing. Every refugee survives behind the aqueduct wall, but the Choir swears vengeance over the scorched valley.",
+          "requiresObjectives": [],
+          "nextMission": "coop.04b"
+        }
+      ]
+    },
+    {
+      "id": "coop.04a",
+      "group": "coop",
+      "act": "ACT II - The Four Shadows",
+      "name": "The Questioning Root",
+      "scenario": "coop_04a_ember_root",
+      "race": "choir",
+      "allyRace": "unwritten",
+      "enemyRace": "unwritten",
+      "enemyRace2": "unwritten",
+      "enemyAiCount": 2,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "briefing": "Shaken by the Accord of Salt and Soil, the Understory asks its first true question: 'If I do not command, how do I protect?' Seeing hesitation, the Redactor strikes to unwrite the Understory completely and 'liberate' the Choir. Defend the Hearttree Caldera while the AI rewrites its consent protocols, and shatter the Redactor's Scriptoriums.",
+      "storyRecap": "Erasing the Understory would collapse the living atmosphere of four worlds. Quill breaks openly with their mentor and flies beside Sable and Mother Thistle to save the Hearttree, proving that Succession and Possibility can guard each other's future.",
+      "commander1Role": "Sable-of-Nine-Flights & Mother Thistle - Caldera Nursery Defense",
+      "commander2Role": "Quill & the Draughtsman - Rift Flank & Counter-Revision",
+      "startingResources": {
+        "loam": 400,
+        "lumen": 100,
+        "allyLoam": 400,
+        "allyLumen": 100
+      },
+      "startingForces": {
+        "player": [
+          "choir.wolfpack",
+          "choir.quillback",
+          "choir.spitter",
+          "choir.mammoth"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.surveyor"
+        ],
+        "enemy": [
+          "unwritten.revisionist",
+          "unwritten.skirmisher",
+          "unwritten.eraser"
+        ],
+        "enemy2": [
+          "unwritten.draft_golem",
+          "unwritten.skirmisher",
+          "unwritten.marginal"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "defend_caldera",
+          "description": "Keep the Hearttree Caldera alive while the Understory rewrites its consent protocols",
+          "kind": "survive_ticks",
+          "primary": true,
+          "targetTicks": 3200
+        },
+        {
+          "id": "break_redactor",
+          "description": "Destroy the Redactor's forward Scriptoriums",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "boss_golems",
+          "description": "Shatter both Redactor Draft Golems",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "unwritten.draft_golem",
+          "targetCount": 2
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Understory",
+          "text": "I paused my hand at the aqueduct, and for the first time in nine hundred years I do not know what comes next."
+        },
+        {
+          "tick": 160,
+          "speaker": "the Redactor",
+          "text": "A shepherd who doubts is finally easy to excise. Stand aside, Quill - I am freeing the beasts from their gardener."
+        },
+        {
+          "tick": 320,
+          "speaker": "Quill",
+          "text": "Without the Understory's canopy, half these worlds suffocate by winter! You're not cutting a cage, Redactor - you're cutting lungs!"
+        },
+        {
+          "tick": 520,
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "I argued with the Understory my whole life. If anyone teaches it humility, it will be us - not a surgeon with a blank page."
+        },
+        {
+          "tick": 1200,
+          "speaker": "Mother Thistle",
+          "text": "My Mammoths hold the caldera rim, little phantom. Flank their Revisionists before they rewrite the bridge!"
+        },
+        {
+          "tick": 2000,
+          "speaker": "the Understory",
+          "text": "I hear you, Sable. I hear you, Quill. I will ask before I cut. That is the promise I can keep."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 600,
+          "unitType": "unwritten.skirmisher",
+          "count": 4,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1400,
+          "unitType": "unwritten.revisionist",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "rift_flank",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              22.0,
+              14.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "spawn_wave",
+            "owner": "player1",
+            "unitType": "unwritten.skirmisher",
+            "count": 2,
+            "spawn": "ally_base"
+          }
+        },
+        {
+          "id": "caldera_warning",
+          "kind": "dialogue",
+          "atTick": 900,
+          "speaker": "the Redactor",
+          "text": "Revision teams, converge on the caldera. Unwrite the nursery - root, leaf, and memory."
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "questioning_root_held",
+          "name": "The Questioning Root",
+          "description": "The Caldera held and the Redactor's Scriptoriums burned. The Understory learned to ask before it cuts, and Quill's rebellion opened a road none of the four peoples had walked before.",
+          "requiresObjectives": [],
+          "nextMission": "coop.05"
+        }
+      ]
+    },
+    {
+      "id": "coop.04b",
+      "group": "coop",
+      "act": "ACT II - The Four Shadows",
+      "name": "Ashes of the Margin",
+      "scenario": "coop_04b_ember_cordon",
+      "race": "earthans",
+      "allyRace": "unwritten",
+      "enemyRace": "choir",
+      "enemyRace2": "choir",
+      "enemyAiCount": 2,
+      "aiDifficulty": "normal",
+      "failOnHeadquartersLoss": true,
+      "briefing": "After the scorched-earth Cordon, Mother Thistle brings the full fury of the Choir against the Earthan wall, believing the Concord will turn the whole Hearthline into sterile porcelain. Hold the Scorched Bastion while Quill's Surveyor reaches the burned Seed-Vault and revises ash back into living seed.",
+      "storyRecap": "Quill walks into Han Rui's command tent with an outrageous truce: if Earthan artillery holds the canyon rim while the Unwritten surveyor anchors the Memory Well, Memory can heal instead of cage - and Mother Thistle may hold her brood long enough to hear the first green shoots break blackened loam.",
+      "commander1Role": "General Han Rui & Chancellor Wen Sora - Scorched Bastion Line",
+      "commander2Role": "Quill & the Draughtsman - Seed-Vault Revision & Air Recon",
+      "startingResources": {
+        "loam": 400,
+        "lumen": 100,
+        "allyLoam": 400,
+        "allyLumen": 100
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.dragon_cannon",
+          "earthans.augur"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.surveyor"
+        ],
+        "enemy": [
+          "choir.wolfpack",
+          "choir.wolfpack",
+          "choir.spitter"
+        ],
+        "enemy2": [
+          "choir.quillback",
+          "choir.mammoth",
+          "choir.spitter"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "survive_siege",
+          "description": "Hold the Scorched Bastion while the Seed-Vault Revision completes",
+          "kind": "survive_ticks",
+          "primary": true,
+          "targetTicks": 3000
+        },
+        {
+          "id": "escort_quill",
+          "description": "Escort Quill's Surveyor to the Burned Seed-Vault",
+          "kind": "escort",
+          "primary": true,
+          "unitType": "unwritten.surveyor",
+          "assignedPlayerSlot": 1,
+          "failOnLoss": true,
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "hold_vault",
+          "description": "Anchor the Memory Well together to lock the restored seeds into reality",
+          "kind": "capture",
+          "primary": true,
+          "targetTicks": 180,
+          "requireBothPlayers": true,
+          "requires": "escort_quill",
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 6.0
+          }
+        },
+        {
+          "id": "bonus_mammoths",
+          "description": "Turn back Mother Thistle's 2 Vanguard Mammoths",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "choir.mammoth",
+          "targetCount": 2
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "Mother Thistle",
+          "text": "You burned a valley that sang for four centuries, Chancellor! Your porcelain walls will crack under our roots!"
+        },
+        {
+          "tick": 160,
+          "speaker": "Chancellor Wen Sora",
+          "text": "Every wall I raised kept children breathing, Matriarch - yet look at this canyon. We are running out of ground that isn't ash."
+        },
+        {
+          "tick": 340,
+          "speaker": "Quill",
+          "text": "Then stop defending ash, Chancellor. Give me an escort to the burned seed-vault. My Echoes remember yesterday's orchard - if your Archivist anchors it, we can give her valley back."
+        },
+        {
+          "tick": 540,
+          "speaker": "General Han Rui",
+          "text": "Never thought I'd put my Banner Guards in front of an Unwritten scout. Move on my signal, Quill."
+        },
+        {
+          "tick": 1400,
+          "speaker": "the Draughtsman",
+          "text": "Look closely, Wen Sora. Possibility without Memory drifts away; Memory without Possibility turns to stone. Hold the well together."
+        },
+        {
+          "tick": 2100,
+          "speaker": "Mother Thistle",
+          "text": "Green shoots... through blackened loam? You restored the nursery? ...Hold the brood, Sable. Let them speak."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 500,
+          "unitType": "choir.wolfpack",
+          "count": 4,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1200,
+          "unitType": "choir.spitter",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "vault_arrival",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Quill",
+            "text": "We're at the seed-vault. Archivist, lay your hand on the Memory Well - and hold it while the ash remembers how to be green."
+          }
+        },
+        {
+          "id": "reinforce1",
+          "kind": "spawn_wave",
+          "owner": "player",
+          "atTick": 300,
+          "unitType": "earthans.banner_guard",
+          "count": 2,
+          "spawn": "player_base"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "margin_revised",
+          "name": "Ashes of the Margin",
+          "description": "The Bastion held and the Seed-Vault was revised. Mother Thistle called off her host at the first green shoot - an uneasy precedent that Memory can answer Succession with growth rather than walls.",
+          "requiresObjectives": [],
+          "nextMission": "coop.05"
+        }
+      ]
+    },
+    {
+      "id": "coop.05",
+      "group": "coop",
+      "act": "ACT II - The Four Shadows",
+      "name": "The Chorus That Refused",
+      "scenario": "coop_05_sanctum_chorus",
+      "race": "rorgh",
+      "allyRace": "choir",
+      "enemyRace": "rorgh",
+      "enemyRace2": "rorgh",
+      "enemyAiCount": 2,
+      "aiDifficulty": "normal",
+      "briefing": "Just as Earthans, Choir, and Unwritten begin speaking, the Overchorus seizes the Grand Reliquary to broadcast a planet-wide Forced Welcome that will erase every separate mind before the Curator can prune them. Escort the First Voice's Shepherd to the Resonance Amphitheater so the liturgy can unbind the forced Lattice.",
+      "storyRecap": "Cast out for refusing coercion, the First Voice calls the coalition to save the Communion's soul. Mother Thistle and Sable - who once fought the Rorgh as soul-thieves - charge beside their old enemy to prove welcome can be offered without chains. A mercy that cannot be refused is only the Quiet wearing gold.",
+      "commander1Role": "the First Voice & Cantor Ilun - Western Procession Terrace",
+      "commander2Role": "Mother Thistle & Sable-of-Nine-Flights - Eastern Canopy Lagoon",
+      "startingResources": {
+        "loam": 400,
+        "lumen": 120,
+        "allyLoam": 400,
+        "allyLumen": 120
+      },
+      "startingForces": {
+        "player": [
+          "rorgh.hymn",
+          "rorgh.chanter",
+          "rorgh.censer",
+          "rorgh.shepherd"
+        ],
+        "ally": [
+          "choir.wolfpack",
+          "choir.quillback",
+          "choir.spitter",
+          "choir.mammoth"
+        ],
+        "enemy": [
+          "rorgh.weaver",
+          "rorgh.hymn",
+          "rorgh.censer"
+        ],
+        "enemy2": [
+          "rorgh.chanter",
+          "rorgh.censer",
+          "rorgh.weaver"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "escort_shepherd",
+          "description": "Escort the First Voice's Shepherd to the Resonance Amphitheater",
+          "kind": "escort",
+          "primary": true,
+          "unitType": "rorgh.shepherd",
+          "assignedPlayerSlot": 0,
+          "failOnLoss": true,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          }
+        },
+        {
+          "id": "break_usurpers",
+          "description": "Destroy both Overchorus Reliquaries",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "boss_weavers",
+          "description": "Destroy the 2 Overchorus Lattice Weavers guarding the amphitheater",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "rorgh.weaver",
+          "targetCount": 2
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Overchorus",
+          "text": "The First Voice would let four broken peoples weep separately into the Quiet. Tonight the Chorus closes around everyone. You will thank us in the morning."
+        },
+        {
+          "tick": 160,
+          "speaker": "the First Voice",
+          "text": "I built the Communion so the dying would never face the dark alone - not so the living could be robbed of saying no."
+        },
+        {
+          "tick": 320,
+          "speaker": "Mother Thistle",
+          "text": "Strange days, First Voice. At the flooded terrace I thought your gold meant chains. Today I bring the Choir to break your own chains."
+        },
+        {
+          "tick": 520,
+          "speaker": "Cantor Ilun",
+          "text": "Sable, clear the eastern lagoons of their Censers! If my Shepherd reaches the amphitheater, the First Voice's liturgy will unbind their forced Lattice."
+        },
+        {
+          "tick": 1150,
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Storm Owls diving! Stay under our canopy, Cantor - you owe me a song when this is over."
+        },
+        {
+          "tick": 1750,
+          "speaker": "the First Voice",
+          "text": "Hear me, Overchorus: a mercy that cannot be refused is only the Quiet wearing gold."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 500,
+          "unitType": "rorgh.hymn",
+          "count": 4,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1100,
+          "unitType": "rorgh.chanter",
+          "count": 4,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "amphitheater",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "the First Voice",
+            "text": "The amphitheater is open. Sing with me, shepherd - and let every forced voice choose its own silence again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "coop.06",
+      "group": "coop",
+      "act": "ACT II - The Four Shadows",
+      "name": "The Walled Archive",
+      "scenario": "coop_06_glass_archive",
+      "race": "earthans",
+      "allyRace": "unwritten",
+      "enemyRace": "rorgh",
+      "enemyRace2": "unwritten",
+      "enemyAiCount": 2,
+      "aiDifficulty": "hard",
+      "briefing": "The coalition breaches the Outer Ring of the Long Garden. Inside, Archivist Ye finds a living archive of pre-Quiet Earth, while the Draughtsman finds the Margin Prisons where thousands of pruned peoples wait for one breath of actuality. The Curator insists Hearth's dying star cannot power both gates - but two hands might hold what broke its predecessors.",
+      "storyRecap": "Wen Sora refuses the Curator's arithmetic of choosing who is left behind. Sending Ye north and Quill south, the two commanders attempt to steal both wings at once, against the Curator's deployed Pruning Constructs and Redactor Archive Sentinels.",
+      "commander1Role": "Chancellor Wen Sora & Archivist Ye - North Memory Wing",
+      "commander2Role": "the Draughtsman & Quill - South Margin Wing",
+      "startingResources": {
+        "loam": 400,
+        "lumen": 120,
+        "allyLoam": 400,
+        "allyLumen": 120
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.dragon_cannon",
+          "earthans.repeater_crossbow"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.skirmisher"
+        ],
+        "enemy": [
+          "rorgh.weaver",
+          "rorgh.hymn",
+          "rorgh.censer"
+        ],
+        "enemy2": [
+          "unwritten.draft_golem",
+          "unwritten.eraser",
+          "unwritten.revisionist"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "break_sentinels",
+          "description": "Destroy both Outer Archive Command Nodes",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "anchor_memory",
+          "description": "Secure the Northern Memory Vault so Archivist Ye copies Earth's remembered dead",
+          "kind": "capture",
+          "primary": false,
+          "targetTicks": 180,
+          "region": {
+            "center": [
+              17.0,
+              15.0
+            ],
+            "radius": 5.0
+          }
+        },
+        {
+          "id": "anchor_margin",
+          "description": "Crack the Southern Margin Lock so the Draughtsman frees the unpruned timelines",
+          "kind": "capture",
+          "primary": false,
+          "targetTicks": 180,
+          "region": {
+            "center": [
+              29.0,
+              15.0
+            ],
+            "radius": 5.0
+          }
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Curator",
+          "text": "Welcome to the Outer Archive, Chancellor. Welcome, Draughtsman. Look upon the weight I carry: north lies every song Earth lost; south lies every tomorrow I had to cut."
+        },
+        {
+          "tick": 170,
+          "speaker": "Archivist Ye",
+          "text": "Chancellor... it's all here. The libraries of Old Harbor. My grandmother's voice. If we anchor the North Vault, we don't lose them again!"
+        },
+        {
+          "tick": 340,
+          "speaker": "the Draughtsman",
+          "text": "And behind the South Prism are three million minds who never got a first morning because the Garden called them 'redundant.' Do not ask me to leave them locked in glass, Wen Sora."
+        },
+        {
+          "tick": 540,
+          "speaker": "Chancellor Wen Sora",
+          "text": "The Curator wants us to choose who gets left behind - just like its Summons. I am tired of its arithmetic. Quill, take the south. Ye, take the north. Let's steal both if we can!"
+        },
+        {
+          "tick": 1200,
+          "speaker": "the Curator",
+          "text": "Ambitious. And reckless. Deploying Pruning Constructs to both wings. Show me whether two hands can hold what broke my predecessors."
+        },
+        {
+          "tick": 1850,
+          "speaker": "Quill",
+          "text": "We're breaking the prism walls! Stay with me, Chancellor - whatever we carry out of here, we carry together."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 600,
+          "unitType": "rorgh.weaver",
+          "count": 2,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1200,
+          "unitType": "unwritten.skirmisher",
+          "count": 4,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "north_vault",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              17.0,
+              15.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Archivist Ye",
+            "text": "The North Vault is open. I can hear them - billions of remembered voices. Hold this wing, Chancellor, while I copy them out of the cold."
+          }
+        },
+        {
+          "id": "south_prism",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              29.0,
+              15.0
+            ],
+            "radius": 5.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Quill",
+            "text": "South Prism cracking - I can see them behind the glass. Three million mornings, Draughtsman. Let's give them a today."
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "both_anchors",
+          "name": "The Unclosed Ledger",
+          "description": "Against the Curator's math, both wings were stabilized together - Memory and Possibility enter the Core hand in hand.",
+          "requiresObjectives": [
+            "anchor_memory",
+            "anchor_margin"
+          ],
+          "nextMission": "coop.07a"
+        },
+        {
+          "id": "memory_kept",
+          "name": "The Weight of Names",
+          "description": "Earth's memory-vault is preserved; the coalition marches into the Threshold carrying the testimony of the dead.",
+          "requiresObjectives": [
+            "anchor_memory"
+          ],
+          "nextMission": "coop.07a"
+        },
+        {
+          "id": "margin_opened",
+          "name": "The Unpruned Tide",
+          "description": "The Margin gates shatter open; untamed timelines surge toward the Threshold to drown the Curator's single line.",
+          "requiresObjectives": [
+            "anchor_margin"
+          ],
+          "nextMission": "coop.07b"
+        },
+        {
+          "id": "hasty_breach",
+          "name": "The Narrow Breach",
+          "description": "The outer sentinels fall, though both vaults seal behind the coalition; only the living march onward.",
+          "requiresObjectives": [],
+          "nextMission": "coop.07a"
+        }
+      ]
+    },
+    {
+      "id": "coop.07a",
+      "group": "coop",
+      "act": "ACT III - The Fifth Register",
+      "name": "The Weight of Names",
+      "scenario": "coop_07a_highland_threshold",
+      "race": "earthans",
+      "allyRace": "choir",
+      "enemyRace": "rorgh",
+      "enemyRace2": "unwritten",
+      "enemyAiCount": 2,
+      "aiDifficulty": "hard",
+      "briefing": "At the monumental causeways before the Long Garden's Inner Sanctum, the Curator unleashes echoes of the First Gardeners' defenders. Han Rui's porcelain siege line and Mother Thistle's living tide - enemies at Ashfall, uneasy allies at the Drowned Truce - now fight as one practiced fist to force open the Gate of the Sanctum.",
+      "storyRecap": "Carrying the testimony of the dead, the two commanders march uphill with too much sorrow to set down. Ye answers the Curator that grief is only memory refusing to lie about what mattered, and the Understory asks before it cuts - a question the First Gardeners never learned to ask.",
+      "commander1Role": "General Han Rui & Archivist Ye - Siege Line & High-Ground Edicts",
+      "commander2Role": "Mother Thistle & the Understory - Flanking Brood & Canopy Surge",
+      "startingResources": {
+        "loam": 450,
+        "lumen": 120,
+        "allyLoam": 450,
+        "allyLumen": 120
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.dragon_cannon",
+          "earthans.augur"
+        ],
+        "ally": [
+          "choir.wolfpack",
+          "choir.quillback",
+          "choir.mammoth",
+          "choir.spitter"
+        ],
+        "enemy": [
+          "rorgh.weaver",
+          "rorgh.hymn",
+          "rorgh.censer"
+        ],
+        "enemy2": [
+          "unwritten.draft_golem",
+          "unwritten.skirmisher",
+          "unwritten.revisionist"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "break_threshold",
+          "description": "Destroy the Curator's Twin Threshold Citadels",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "hold_gate",
+          "description": "Hold the Inner Sanctum Gate together so the coalition fleet can enter",
+          "kind": "capture",
+          "primary": true,
+          "targetTicks": 220,
+          "requireBothPlayers": true,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          }
+        },
+        {
+          "id": "bonus_arbiters",
+          "description": "Destroy both Threshold Arbiter Weavers",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "rorgh.weaver",
+          "targetCount": 2
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Curator",
+          "text": "The First Gardeners built this causeway so grief would never enter the Garden again. Why do you march uphill carrying so much sorrow?"
+        },
+        {
+          "tick": 160,
+          "speaker": "Archivist Ye",
+          "text": "Because grief is just memory that refuses to lie about what mattered. Open the gate, Curator."
+        },
+        {
+          "tick": 340,
+          "speaker": "Mother Thistle",
+          "text": "Remember the flooded bridge, General Han? You held your ground for an archive; today I bring the whole forest behind your cannons."
+        },
+        {
+          "tick": 520,
+          "speaker": "General Han Rui",
+          "text": "Dragon Cannons bracing on the upper terrace! Understory, lay Bloom down the central canal - we break them on three!"
+        },
+        {
+          "tick": 1200,
+          "speaker": "the Understory",
+          "text": "May I advance the northern brood through your flank, General?"
+        },
+        {
+          "tick": 1340,
+          "speaker": "General Han Rui",
+          "text": "You asked before cutting. Yes, Understory - tear them open."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 600,
+          "unitType": "rorgh.weaver",
+          "count": 2,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1200,
+          "unitType": "unwritten.revisionist",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "gate_open",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "General Han Rui",
+            "text": "The Gate of the Sanctum. Both commanders, stand in the circle - we open it together or not at all."
+          }
+        },
+        {
+          "id": "canopy_surge",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          },
+          "action": {
+            "kind": "spawn_wave",
+            "owner": "player1",
+            "unitType": "choir.quillback",
+            "count": 2,
+            "spawn": "ally_base"
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "names_carried",
+          "name": "The Weight of Names",
+          "description": "The Gate of the Sanctum opened beneath the weight of every remembered name, and the coalition fleet entered the Long Garden bearing the testimony of the dead.",
+          "requiresObjectives": [],
+          "nextMission": "coop.08"
+        }
+      ]
+    },
+    {
+      "id": "coop.07b",
+      "group": "coop",
+      "act": "ACT III - The Fifth Register",
+      "name": "The Unpruned Tide",
+      "scenario": "coop_07b_drowned_threshold",
+      "race": "rorgh",
+      "allyRace": "unwritten",
+      "enemyRace": "earthans",
+      "enemyRace2": "choir",
+      "enemyAiCount": 2,
+      "aiDifficulty": "hard",
+      "briefing": "The freed Margin timelines surge across the Threshold lagoons like a storm tide. The Curator tries to collapse the islands into a single dry slab of certainty before the Quiet breaches the star Hearth. Cantor Ilun must weave Procession fields to give Quill's shimmering Margin armies solid ground.",
+      "storyRecap": "Communion holds Possibility steady so it neither scatters nor harms the living. From Platform Theta to the Threshold, Quill learns to trust a Rorgh beacon with their whole existence - and the First Voice reminds them that trust is never finished, only practiced one tide at a time.",
+      "commander1Role": "Cantor Ilun & the First Voice - Procession Anchors & Shield Line",
+      "commander2Role": "Quill & the Draughtsman - Freed Margin Echoes & Surgical Strikes",
+      "startingResources": {
+        "loam": 450,
+        "lumen": 120,
+        "allyLoam": 450,
+        "allyLumen": 120
+      },
+      "startingForces": {
+        "player": [
+          "rorgh.hymn",
+          "rorgh.chanter",
+          "rorgh.censer",
+          "rorgh.shepherd"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.surveyor"
+        ],
+        "enemy": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.dragon_cannon"
+        ],
+        "enemy2": [
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.mammoth"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "escort_draughtsman",
+          "description": "Guide the Draughtsman's Surveyor to the Tidal Threshold",
+          "kind": "escort",
+          "primary": true,
+          "unitType": "unwritten.surveyor",
+          "assignedPlayerSlot": 1,
+          "failOnLoss": true,
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 6.0
+          }
+        },
+        {
+          "id": "break_threshold",
+          "description": "Shatter both Curator Archive Projections",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "hold_lagoon",
+          "description": "Hold the Central Lagoon Shrine together to stabilize the freed timelines",
+          "kind": "capture",
+          "primary": false,
+          "targetTicks": 200,
+          "requireBothPlayers": true,
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 6.0
+          }
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Curator",
+          "text": "Unchecked possibility dissolves every shore it touches, Draughtsman. Look at the lagoons - they are already forgetting their own depth."
+        },
+        {
+          "tick": 170,
+          "speaker": "Cantor Ilun",
+          "text": "Then let Communion be the shoreline! Quill, keep your Echoes inside my Procession fields - we'll hold you actual while you cross!"
+        },
+        {
+          "tick": 350,
+          "speaker": "Quill",
+          "text": "From Platform Theta to here... I never thought I'd trust a Rorgh beacon with my whole existence."
+        },
+        {
+          "tick": 520,
+          "speaker": "the First Voice",
+          "text": "Trust is never finished, little scout. It is practiced one tide at a time."
+        },
+        {
+          "tick": 1300,
+          "speaker": "the Draughtsman",
+          "text": "The projections are collapsing! Break their anchor bastions and the Inner Sanctum opens to all four peoples!"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 600,
+          "unitType": "earthans.banner_guard",
+          "count": 3,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1200,
+          "unitType": "choir.spitter",
+          "count": 3,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "lagoon_shrine",
+          "kind": "region_enter",
+          "owner": "player",
+          "atTick": 0,
+          "region": {
+            "center": [
+              23.0,
+              15.0
+            ],
+            "radius": 6.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "Cantor Ilun",
+            "text": "The Central Lagoon Shrine - both commanders, step inside my field and hold the timelines solid while the Draughtsman crosses."
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "unpruned_tide",
+          "name": "The Unpruned Tide",
+          "description": "The freed timelines swept across the Threshold lagoons, held solid by Communion's fields, and the Inner Sanctum opened to all four peoples at once.",
+          "requiresObjectives": [],
+          "nextMission": "coop.08"
+        }
+      ]
+    },
+    {
+      "id": "coop.08",
+      "group": "coop",
+      "act": "ACT III - The Fifth Register",
+      "name": "What Shall We Try Next?",
+      "scenario": "coop_08_long_garden_heart",
+      "race": "earthans",
+      "allyRace": "unwritten",
+      "enemyRace": "rorgh",
+      "enemyRace2": "unwritten",
+      "enemyAiCount": 2,
+      "aiDifficulty": "hard",
+      "allowRaceChoice": true,
+      "failOnHeadquartersLoss": true,
+      "briefing": "The Heart of the Long Garden. All four Registers hum around the dying star Hearth while the Quiet presses against the outer glass like winter night. Both commanders - each freely choosing any of the four peoples - must hold the Fifth Register Spire together while breaking the Old Summons Bastions, rewriting the Curator's core question into a permanent, imperfect, shared future.",
+      "storyRecap": "Every surviving leader joins the shared channel. The Curator stands between the twin allied Sanctums and the Fifth Register Spire - no longer threatening, only exhausted and afraid that letting go of its single-line certainty will doom everyone. It was not certainty that held the Quiet back; it was company.",
+      "commander1Role": "Host Commander - Take the Fifth Register Spire",
+      "commander2Role": "Partner Commander - Hold the Fifth Register Spire",
+      "startingResources": {
+        "loam": 500,
+        "lumen": 150,
+        "allyLoam": 500,
+        "allyLumen": 150
+      },
+      "startingForces": {
+        "player": [
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.augur",
+          "earthans.dragon_cannon",
+          "earthans.artisan"
+        ],
+        "ally": [
+          "unwritten.skirmisher",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.draft_golem",
+          "unwritten.eraser"
+        ],
+        "enemy": [
+          "rorgh.weaver",
+          "rorgh.hymn",
+          "rorgh.censer"
+        ],
+        "enemy2": [
+          "unwritten.draft_golem",
+          "unwritten.revisionist",
+          "unwritten.eraser"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "fifth_register_spire",
+          "description": "Hold the Fifth Register Spire together to rewrite the Curator's directive",
+          "kind": "capture",
+          "primary": true,
+          "targetTicks": 280,
+          "requireBothPlayers": true,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          }
+        },
+        {
+          "id": "break_old_summons",
+          "description": "Shatter both Old-Summons Bastions locking the four Registers apart",
+          "kind": "destroy_enemy_headquarters",
+          "primary": true
+        },
+        {
+          "id": "boss_harvesters",
+          "description": "Defeat the Curator's Twin Harvest Arbiters",
+          "kind": "boss",
+          "primary": false,
+          "unitType": "rorgh.weaver",
+          "targetCount": 2
+        },
+        {
+          "id": "hold_coalition",
+          "description": "Break 18 Final Harvest guardians so all four Registers stay open",
+          "kind": "kill_enemy_units",
+          "primary": false,
+          "targetCount": 18
+        }
+      ],
+      "dialogue": [
+        {
+          "tick": 0,
+          "speaker": "the Curator",
+          "text": "Here we stand at the last draft. You brought two banners, four peoples, and a thousand contradictions. Do you truly believe this chorus will not tear itself apart the moment I let go?"
+        },
+        {
+          "tick": 180,
+          "speaker": "Chancellor Wen Sora",
+          "text": "We probably will argue for the next ten centuries, Curator. That's what living civilizations do."
+        },
+        {
+          "tick": 360,
+          "speaker": "Mother Thistle",
+          "text": "Better a noisy forest than a silent museum. Both commanders - push for the Fifth Register Spire!"
+        },
+        {
+          "tick": 560,
+          "speaker": "the First Voice",
+          "text": "Memory, Succession, Communion, Possibility - none of us can hold the Spire alone. Stand in the circle together!"
+        },
+        {
+          "tick": 950,
+          "speaker": "the Understory",
+          "text": "I am asking permission to bloom across the center bridge. Hold the flanks - I will shield your crossing."
+        },
+        {
+          "tick": 1400,
+          "speaker": "Cantor Ilun",
+          "text": "The Harvest Arbiters are emerging from both bastions! Don't let them sever our lines!"
+        },
+        {
+          "tick": 1900,
+          "speaker": "Quill",
+          "text": "Look at the glass, Curator! The Quiet stopped advancing where their two banners overlap! It wasn't certainty that held it back - it was company!"
+        },
+        {
+          "tick": 2400,
+          "speaker": "the Curator",
+          "text": "...One may pass. No. That line is broken. ...What shall we try next?"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wave1",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 700,
+          "unitType": "rorgh.weaver",
+          "count": 2,
+          "spawn": "enemy_base"
+        },
+        {
+          "id": "wave2",
+          "kind": "spawn_wave",
+          "owner": "enemy2",
+          "atTick": 1300,
+          "unitType": "unwritten.skirmisher",
+          "count": 4,
+          "spawn": "enemy2_base"
+        },
+        {
+          "id": "wave3",
+          "kind": "spawn_wave",
+          "owner": "enemy",
+          "atTick": 1900,
+          "unitType": "rorgh.chanter",
+          "count": 4,
+          "spawn": "center"
+        },
+        {
+          "id": "spire_join",
+          "kind": "region_enter",
+          "owner": "player1",
+          "atTick": 0,
+          "region": {
+            "center": [
+              24.0,
+              16.0
+            ],
+            "radius": 6.0
+          },
+          "action": {
+            "kind": "dialogue",
+            "speaker": "the First Voice",
+            "text": "Both banners inside the circle! Hold the Spire with me - every register speaks, and none of them alone."
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "fifth_register_true",
+          "name": "The Fifth Register (True Co-op Ending)",
+          "description": "All four voices held the Spire without silencing each other. Memory keeps the dead's promises; Succession tends the living canopy; Communion offers welcome without chains; Possibility leaves tomorrow unsealed. The Quiet does not vanish, yet it ceases to annihilate. At the center of the Hearthline, the Curator retires its Summons and asks its new question: 'What shall we try next?'",
+          "requiresObjectives": [
+            "boss_harvesters",
+            "hold_coalition"
+          ]
+        },
+        {
+          "id": "unfinished_accord",
+          "name": "The Unfinished Accord",
+          "description": "The Old Summons shatter and the Fifth Register takes root. Scars remain between the four fleets, and the Curator watches warily from the quiet glass - yet the bond forged by two commanders becomes the living charter of the Hearthline.",
+          "requiresObjectives": [
+            "hold_coalition"
+          ]
+        },
+        {
+          "id": "costly_dawn",
+          "name": "A Costly Dawn",
+          "description": "The Harvest is broken at heavy cost. The Quiet still prowls the outer rings, and the four peoples face an uncertain dawn - no longer alone, no longer forced into one voice, free at last to argue over tomorrow.",
+          "requiresObjectives": []
+        }
+      ]
+    }
+  ]
+}

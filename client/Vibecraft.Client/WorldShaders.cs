@@ -392,6 +392,32 @@ internal static class WorldShaders
     public static string ResolveBiomeId(string? scenarioId)
     {
         var id = (scenarioId ?? string.Empty).ToLowerInvariant();
+        if (id.StartsWith("coop_", StringComparison.Ordinal))
+        {
+            if (id.StartsWith("coop_01", StringComparison.Ordinal) || id.StartsWith("coop_07b", StringComparison.Ordinal))
+            {
+                return "drowned_terrace";
+            }
+
+            if (id.StartsWith("coop_02", StringComparison.Ordinal) || id.StartsWith("coop_06", StringComparison.Ordinal))
+            {
+                return "glass_flats";
+            }
+
+            if (id.StartsWith("coop_03", StringComparison.Ordinal) || id.StartsWith("coop_07a", StringComparison.Ordinal))
+            {
+                return "highland_canal";
+            }
+
+            if (id.StartsWith("coop_04", StringComparison.Ordinal))
+            {
+                return "ember_basin";
+            }
+
+            // coop_05 (Sanctum Chorus) and coop_08 (Long Garden Heart).
+            return "ninefold_sanctum";
+        }
+
         if (id.Contains("drowned")) return "drowned_terrace";
         if (id.Contains("highland")) return "highland_canal";
         if (id.Contains("glass")) return "glass_flats";

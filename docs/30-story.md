@@ -61,3 +61,9 @@ Each faction has a solo ending that is a real good with real costs:
 ## Delivery
 
 Four perspective campaigns (roughly 6–8 missions each) + a 3-mission finale. The first missions show each way of life before the Summons; middle missions replay hinge events from different sides; final missions deliver each solo ending. Multiplayer is framed as the Garden running possible skirmishes — no faction is canonically the villain.
+
+## The Two-Voice Register (2-Player Online Co-op Campaign)
+
+A parallel, co-operative telling of the same Hearthline: **how the Curator's first axiom was broken**. Two online commanders — each flying a different faction, each a named character from the roster above — are thrown into the same trench across **10 handcrafted chapters in 3 Acts**. Every chapter pairs an Earthan, Choir, Rorgh or Unwritten commander with an allied commander of another people, gives them twin objectives they must hold *together*, and unfolds through multi-beat twin-commander banter that revisits the hinge events (Ashfall Landing, Platform Theta, the Understory cull, the forced Welcomes) from *inside* the alliance rather than from one side.
+
+The story forks twice — the **Accord of Salt and Soil** versus the **Iron Cordon**, and the **Memory Vault** versus the **Margin Prisons** — and converges on three co-op endings at the Heart of the Long Garden: **The Fifth Register** (true), **The Unfinished Accord**, and **A Costly Dawn**. Its thesis is the campaign's quiet centre: it was not certainty that held the Quiet back — it was company.
