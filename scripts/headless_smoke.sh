@@ -63,6 +63,8 @@ run_godot_case pve_4p_map "Vibecraft demo:" --1v3 --map=fourfold_verge --autopla
 run_godot_case assets_selftest "Vibecraft assets selftest: ok" --verify-assets --advance=20
 run_godot_case input_selftest "Vibecraft input selftest: ok" --quickstart --verify-input --advance=20
 run_godot_case ui_selftest "Vibecraft ui selftest: ok" --quickstart --verify-ui --advance=20
+run_godot_case update_selftest "Vibecraft update selftest: ok" --verify-updates
+run_godot_case editor_selftest "Vibecraft editor selftest: ok" --verify-editor
 run_godot_case multiplayer_lobby "Vibecraft multiplayer: ok" --multiplayer
 run_godot_case multiplayer_selftest "Vibecraft multiplayer selftest: ok" --verify-multiplayer
 run_godot_case coop_campaign_hub "Vibecraft coop-campaign: ok missions=10 acts=3" --coop-campaign

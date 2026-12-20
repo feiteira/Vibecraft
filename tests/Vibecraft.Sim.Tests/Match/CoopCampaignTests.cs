@@ -31,6 +31,14 @@ public class CoopCampaignTests
         Assert.All(catalog.Missions, mission => Assert.False(string.IsNullOrWhiteSpace(mission.Commander1Role)));
         Assert.All(catalog.Missions, mission => Assert.False(string.IsNullOrWhiteSpace(mission.Commander2Role)));
         Assert.All(catalog.Missions, mission => Assert.InRange(mission.Dialogue.Count, 5, 12));
+        Assert.All(catalog.Missions, mission => Assert.False(string.IsNullOrWhiteSpace(mission.LevelKind)));
+        Assert.Equal(
+            catalog.Missions.Count,
+            catalog.Missions.Select(mission => mission.LevelKind).Distinct(StringComparer.Ordinal).Count());
+        Assert.Contains(catalog.Missions, mission => mission.LevelKind == "Escort Convoy");
+        Assert.Contains(catalog.Missions, mission => mission.LevelKind == "Fortress Defense");
+        Assert.Contains(catalog.Missions, mission => mission.LevelKind == "Split Heist");
+        Assert.Contains(catalog.Missions, mission => mission.LevelKind == "Boss Finale");
         Assert.All(catalog.Missions, mission => Assert.Contains(mission.Objectives, objective => objective.Primary));
         Assert.All(catalog.Missions, mission => Assert.Equal(2, mission.EnemyAiCount));
         Assert.All(catalog.Missions, mission => Assert.NotNull(mission.Triggers));
@@ -68,6 +76,15 @@ public class CoopCampaignTests
             Assert.InRange(scenario.Grid.Height, 28, 32);
             Assert.Equal(4, scenario.Starts.Count);
             Assert.True(scenario.Nodes.Count >= 12);
+            Assert.NotEmpty(scenario.Triggers);
+            Assert.NotEmpty(scenario.Areas);
+            Assert.True(scenario.PreplacedUnits.Count + scenario.PreplacedBuildings.Count > 0);
+            Assert.Equal(4, scenario.PlayerSlots.Count);
+            Assert.True(scenario.Grid.HasElevation);
+            Assert.Contains(
+                Enumerable.Range(0, scenario.Grid.Height)
+                    .SelectMany(y => Enumerable.Range(0, scenario.Grid.Width).Select(x => scenario.Grid.GetElevation(x, y))),
+                level => level > 0);
 
             // Every start, node, watchtower and destructible sits on land.
             foreach (var start in scenario.Starts)
@@ -314,6 +331,257 @@ public class CoopCampaignTests
     }
 
     [Fact]
+    public void CoopMissions_InstantiateActualSetupsAndPreplacedV2Content()
+    {
+        var catalog = LoadCatalog(out var library);
+        var table = TestData.LoadMovementTable();
+        var settings = TestData.LoadMovementSettings();
+        foreach (var mission in catalog.Missions)
+        {
+            var scenario = catalog.GetScenario(mission.ScenarioId, library);
+            var match = new MatchSimulation(
+                library.Catalog,
+                scenario,
+                mission.CreatePlayerSetups(scenario),
+                table,
+                settings);
+            Assert.NotNull(match.TriggerRuntime);
+            Assert.Equal(scenario.Triggers.Count, match.TriggerRuntime!.States.Count);
+            foreach (var building in scenario.PreplacedBuildings)
+            {
+                Assert.Contains(
+                    match.Buildings,
+                    spawned => spawned.IsAlive &&
+                               spawned.OwnerId == building.OwnerSlot &&
+                               spawned.Tag == building.Tag &&
+                               spawned.TypeId == building.BuildingTypeId);
+            }
+
+            foreach (var unit in scenario.PreplacedUnits)
+            {
+                Assert.Contains(
+                    match.Units,
+                    spawned => spawned.IsAlive &&
+                               spawned.OwnerId == unit.OwnerSlot &&
+                               spawned.Tag == unit.Tag &&
+                               spawned.TypeId == unit.UnitTypeId);
+            }
+
+            var state = new CampaignMissionState(mission, match, 0, new[] { 0, 1 });
+            for (var tick = 0; tick < 5 && !state.IsDecided; tick++)
+            {
+                match.Step();
+            }
+
+            Assert.False(state.IsDefeat, $"{mission.Id} was defeated immediately: {state.Objectives.FirstOrDefault(o => o.Status?.Contains("lost", StringComparison.OrdinalIgnoreCase) == true)?.Status}");
+            Assert.Equal(scenario.Triggers.Count, match.TriggerRuntime.States.Count);
+        }
+    }
+
+    [Fact]
+    public void CoopMissionData_UsesVariedLevelKindsAndTaggedObjectives()
+    {
+        var catalog = LoadCatalog(out var library);
+
+        var allKinds = catalog.Missions
+            .SelectMany(mission => mission.Objectives)
+            .Select(objective => objective.Kind)
+            .Distinct()
+            .ToArray();
+        Assert.Contains(CampaignObjectiveKind.DestroyTaggedBuildings, allKinds);
+        Assert.Contains(CampaignObjectiveKind.DefendTaggedBuildings, allKinds);
+        Assert.Contains(CampaignObjectiveKind.Escort, allKinds);
+        Assert.Contains(CampaignObjectiveKind.Capture, allKinds);
+        Assert.Contains(CampaignObjectiveKind.Boss, allKinds);
+        Assert.Contains(CampaignObjectiveKind.SurviveTicks, allKinds);
+
+        var defend = catalog.Catalog.GetMission("coop.04a");
+        var defendObjective = defend.Objectives.Single(objective => objective.Kind == CampaignObjectiveKind.DefendTaggedBuildings);
+        Assert.Equal("caldera_hearttree", defendObjective.TargetTag);
+        Assert.True(defendObjective.FailOnLoss);
+        var defendScenario = catalog.GetScenario(defend.ScenarioId, library);
+        Assert.Equal(2, defendScenario.PreplacedBuildings.Count(building => building.Tag == defendObjective.TargetTag));
+
+        var sabotage = catalog.Catalog.GetMission("coop.06");
+        var sabotageObjective = sabotage.Objectives.Single(objective => objective.Kind == CampaignObjectiveKind.DestroyTaggedBuildings);
+        Assert.Equal("archive_node", sabotageObjective.TargetTag);
+        var sabotageScenario = catalog.GetScenario(sabotage.ScenarioId, library);
+        Assert.Equal(2, sabotageScenario.PreplacedBuildings.Count(building => building.Tag == sabotageObjective.TargetTag));
+
+        var finale = catalog.Catalog.GetMission("coop.08");
+        Assert.Equal(2, finale.Objectives.Count(objective => objective.Primary));
+        Assert.Contains(finale.Objectives, objective => objective.Kind == CampaignObjectiveKind.DestroyTaggedBuildings);
+        Assert.Contains(finale.Objectives, objective => objective.Kind == CampaignObjectiveKind.Capture && objective.RequireBothPlayers);
+    }
+
+    [Fact]
+    public void CoopMapTriggers_FireFromTheLatestV2TriggerEngine()
+    {
+        var catalog = LoadCatalog(out var library);
+        var mission = catalog.Catalog.GetMission("coop.01");
+        var scenario = catalog.GetScenario(mission.ScenarioId, library);
+        var match = new MatchSimulation(
+            library.Catalog,
+            scenario,
+            mission.CreatePlayerSetups(scenario),
+            TestData.LoadMovementTable(),
+            TestData.LoadMovementSettings());
+        Assert.NotNull(match.TriggerRuntime);
+
+        var scout = match.SpawnScriptedUnitWithTag(0, "earthans.artisan", new Vec2(23.5f, 17.5f), "selftest_scout");
+        Assert.NotNull(scout);
+        match.Step();
+
+        Assert.Contains(
+            match.TriggerRuntime!.ExecutionLog,
+            entry => entry.TriggerId == "ambush_on_crossing" &&
+                     entry.TasksExecuted.Contains("OrderUnitsAttackMove"));
+        var ambushUnits = match.Units
+            .Where(unit => unit.OwnerId >= 2 && (unit.Tag == "ambush_north" || unit.Tag == "ambush_south"))
+            .ToArray();
+        Assert.NotEmpty(ambushUnits);
+        Assert.Contains(ambushUnits, unit =>
+            unit.Order == UnitOrderKind.AttackMove && unit.ScriptedOrderLockUntilTick > match.Tick);
+    }
+
+    [Fact]
+    public void CoopMissionState_DestroyAndDefendTaggedBuildingObjectivesWork()
+    {
+        var content = TestData.LoadMatchContent();
+        var table = TestData.LoadMovementTable();
+        var settings = TestData.LoadMovementSettings();
+        const int width = 20;
+        const int height = 14;
+        var grid = new TerrainGrid(width, height, Enumerable.Repeat(TerrainKind.Land, width * height).ToArray());
+        var scenario = new MatchScenario(
+            grid,
+            new[]
+            {
+                new StartLocation(0, new Vec2(3.5f, 4.5f)),
+                new StartLocation(1, new Vec2(3.5f, 10.5f)),
+                new StartLocation(2, new Vec2(16.5f, 7.5f))
+            },
+            new[]
+            {
+                new ResourceNodeDefinition(ResourceKind.Loam, new Vec2(1.5f, 1.5f), 900),
+                new ResourceNodeDefinition(ResourceKind.Lumen, new Vec2(18.5f, 12.5f), 1200)
+            },
+            "tagged_objective_test",
+            "Tagged Objective Test",
+            formatVersion: 2,
+            biome: "hearthline_meadow",
+            preplacedUnits: new[]
+            {
+                new PreplacedUnitDefinition("attacker", 0, "earthans.banner_guard", new Vec2(9.0f, 11.0f), "attacker", "idle")
+            },
+            preplacedBuildings: new[]
+            {
+                new PreplacedBuildingDefinition("target", 2, "earthans.supply_depot", new Vec2(11.0f, 11.0f), IsComplete: false, Tag: "archive_node")
+            });
+        var mission = new CampaignMissionDefinition(
+            "coop.test.tagged",
+            "earthans",
+            "Tagged Objective Test",
+            "tagged_objective_test",
+            "earthans",
+            1,
+            "normal",
+            "Destroy the tagged archive node.",
+            new[]
+            {
+                new CampaignObjectiveDefinition(
+                    "destroy_node",
+                    "Destroy the pre-placed Archive Node",
+                    CampaignObjectiveKind.DestroyTaggedBuildings,
+                    0,
+                    true,
+                    TargetCount: 1,
+                    TargetTag: "archive_node")
+            },
+            Array.Empty<CampaignDialogueLine>(),
+            AllyRaceId: "earthans");
+        var setups = mission.CreatePlayerSetups(scenario);
+        var match = new MatchSimulation(content.Catalog, scenario, setups, table, settings);
+        var state = new CampaignMissionState(mission, match, 0, new[] { 0, 1 });
+        var objective = state.Objectives.Single();
+        Assert.Equal(0, objective.Progress);
+        Assert.False(objective.Completed);
+
+        var target = match.Buildings.Single(building => building.Tag == "archive_node");
+        var attacker = match.Units.Single(unit => unit.Tag == "attacker");
+        match.Submit(new AttackCommand(0, new[] { attacker.Id }, target.Id));
+        for (var i = 0; i < 600 && !state.IsVictory && !state.IsDefeat && match.Outcome == MatchOutcome.Ongoing; i++)
+        {
+            match.Step();
+        }
+
+        Assert.True(state.Objectives.Single().Completed,
+            $"objective={state.Objectives.Single().Status} hp={target.Hp} alive={target.IsAlive} " +
+            $"attacker={attacker.IsAlive} order={attacker.Order} outcome={match.Outcome} " +
+            $"rejected={match.LastRejectedCommandDetail} tick={match.Tick}");
+        Assert.True(state.IsVictory);
+
+        // Now verify defend objective semantics on a tiny synthetic match.
+        var defendScenario = new MatchScenario(
+            grid,
+            new[]
+            {
+                new StartLocation(0, new Vec2(3.5f, 7.5f)),
+                new StartLocation(1, new Vec2(16.5f, 7.5f))
+            },
+            new[]
+            {
+                new ResourceNodeDefinition(ResourceKind.Loam, new Vec2(1.5f, 1.5f), 900),
+                new ResourceNodeDefinition(ResourceKind.Lumen, new Vec2(18.5f, 12.5f), 1200)
+            },
+            "defend_objective_test",
+            "Defend Objective Test",
+            formatVersion: 2,
+            biome: "hearthline_meadow",
+            preplacedBuildings: new[]
+            {
+                new PreplacedBuildingDefinition("relic", 0, "earthans.supply_depot", new Vec2(10.5f, 7.5f), IsComplete: true, Tag: "relic")
+            });
+        var defendMission = new CampaignMissionDefinition(
+            "coop.test.defend",
+            "earthans",
+            "Defend Objective Test",
+            "defend_objective_test",
+            "earthans",
+            1,
+            "normal",
+            "Keep the relic alive.",
+            new[]
+            {
+                new CampaignObjectiveDefinition(
+                    "defend_relic",
+                    "Defend the relic",
+                    CampaignObjectiveKind.DefendTaggedBuildings,
+                    5,
+                    true,
+                    TargetCount: 1,
+                    FailOnLoss: true,
+                    TargetTag: "relic")
+            },
+            Array.Empty<CampaignDialogueLine>());
+        var defendMatch = new MatchSimulation(
+            content.Catalog,
+            defendScenario,
+            defendMission.CreatePlayerSetups(defendScenario),
+            table,
+            settings);
+        var defendState = new CampaignMissionState(defendMission, defendMatch, 0);
+        Assert.False(defendState.IsVictory);
+        for (var i = 0; i < 5 && !defendState.IsDecided; i++)
+        {
+            defendMatch.Step();
+        }
+
+        Assert.True(defendState.Objectives.Single().Completed);
+        Assert.True(defendState.IsVictory);
+    }
+
+    [Fact]
     public void CoopCampaign_DefinesBranchingForkGraphAndThreeEndings()
     {
         var catalog = LoadCatalog(out _);
@@ -498,5 +766,183 @@ public class CoopCampaignTests
         }
 
         Assert.True(state.IsDefeat);
+    }
+
+    [Fact]
+    public void CoopObjectives_ReferenceExistingStartingEscortsAndCorrectlyOwnedTargets()
+    {
+        var catalog = LoadCatalog(out var library);
+        foreach (var mission in catalog.Missions)
+        {
+            var scenario = catalog.GetScenario(mission.ScenarioId, library);
+            var setups = mission.CreatePlayerSetups(scenario);
+            foreach (var objective in mission.Objectives)
+            {
+                switch (objective.Kind)
+                {
+                    case CampaignObjectiveKind.Escort:
+                    {
+                        var slot = objective.AssignedPlayerSlot ?? 0;
+                        Assert.InRange(slot, 0, 1);
+                        Assert.Contains(objective.UnitTypeId!, setups[slot].StartingUnits!);
+                        break;
+                    }
+                    case CampaignObjectiveKind.DestroyTaggedBuildings:
+                    {
+                        var hostile = scenario.PreplacedBuildings.Count(building =>
+                            building.Tag == objective.TargetTag &&
+                            scenario.PlayerSlots.Any(slot => slot.Slot == building.OwnerSlot && slot.TeamId == 1));
+                        Assert.True(
+                            hostile >= objective.TargetCount,
+                            $"{mission.Id}/{objective.Id}: expected {objective.TargetCount} hostile '{objective.TargetTag}', found {hostile}");
+                        break;
+                    }
+                    case CampaignObjectiveKind.DefendTaggedBuildings:
+                    {
+                        var allied = scenario.PreplacedBuildings.Count(building =>
+                            building.Tag == objective.TargetTag &&
+                            scenario.PlayerSlots.Any(slot => slot.Slot == building.OwnerSlot && slot.TeamId == 0));
+                        Assert.True(
+                            allied >= objective.TargetCount,
+                            $"{mission.Id}/{objective.Id}: expected {objective.TargetCount} allied '{objective.TargetTag}', found {allied}");
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void CoopMapTriggers_EveryTaskExecutesWhenItsConditionsAreMet()
+    {
+        var catalog = LoadCatalog(out var library);
+        var table = TestData.LoadMovementTable();
+        var settings = TestData.LoadMovementSettings();
+        var failures = new List<string>();
+        foreach (var mission in catalog.Missions)
+        {
+            var scenario = catalog.GetScenario(mission.ScenarioId, library);
+            foreach (var trigger in scenario.Triggers)
+            {
+                var match = new MatchSimulation(
+                    library.Catalog,
+                    scenario,
+                    mission.CreatePlayerSetups(scenario),
+                    table,
+                    settings);
+                var satisfied = new HashSet<string>(StringComparer.Ordinal);
+
+                void SatisfyTrigger(MapTriggerDefinition current)
+                {
+                    if (!satisfied.Add(current.Id))
+                    {
+                        return;
+                    }
+
+                    foreach (var condition in current.ConditionList)
+                    {
+                        SatisfyCondition(condition);
+                    }
+                }
+
+                void SatisfyCondition(TriggerConditionDefinition condition)
+                {
+                    switch (condition.Kind)
+                    {
+                        case TriggerConditionKind.UnitInArea:
+                        {
+                            var area = scenario.Areas.Single(candidate => candidate.Id == condition.AreaId);
+                            var slots = condition.Owner switch
+                            {
+                                "slot:0" => new[] { 0 },
+                                "slot:1" => new[] { 1 },
+                                "player" or "player0" or "any" or "ally" => new[] { 0 },
+                                "enemy" => new[] { 2 },
+                                _ => throw new NotSupportedException(condition.Owner)
+                            };
+                            foreach (var slot in slots)
+                            {
+                                var player = match.Players.Single(candidate => candidate.StartSlot == slot);
+                                var unitType = library.Catalog.GetRace(player.RaceId).WorkerUnitId;
+                                if (match.SpawnScriptedUnitWithTag(player.Id, unitType, area.TargetPoint, "probe") is null)
+                                {
+                                    throw new InvalidOperationException(
+                                        $"probe spawn failed for {scenario.Id}/{trigger.Id}");
+                                }
+                            }
+                            break;
+                        }
+                        case TriggerConditionKind.WatchtowerControlled:
+                        {
+                            var tower = scenario.Watchtowers.Single(candidate => candidate.Id == condition.TargetId);
+                            foreach (var guard in match.Units.Where(unit =>
+                                         unit.IsAlive &&
+                                         match.ArePlayersHostile(0, unit.OwnerId) &&
+                                         Vec2.DistanceSquared(unit.Body.Position, tower.Position) <=
+                                         tower.CaptureRadius * tower.CaptureRadius).ToArray())
+                            {
+                                match.RemoveScriptedUnit(guard.Id, kill: true);
+                            }
+                            var player = match.Players.Single(candidate => candidate.StartSlot == 0);
+                            var unitType = library.Catalog.GetRace(player.RaceId).WorkerUnitId;
+                            if (match.SpawnScriptedUnitWithTag(player.Id, unitType, tower.Position, "probe_tower") is null)
+                            {
+                                throw new InvalidOperationException(
+                                    $"tower probe spawn failed for {scenario.Id}/{trigger.Id}");
+                            }
+                            break;
+                        }
+                        case TriggerConditionKind.DestructibleDestroyed:
+                        {
+                            var target = match.Destructibles.Single(candidate => candidate.DefinitionId == condition.TargetId);
+                            typeof(MatchDestructible).GetProperty("Hp")!.SetValue(target, 0);
+                            typeof(MatchDestructible).GetProperty("IsAlive")!.SetValue(target, false);
+                            break;
+                        }
+                        case TriggerConditionKind.ElapsedTicks:
+                            while (match.Tick < condition.Ticks)
+                            {
+                                match.Step();
+                            }
+                            break;
+                        case TriggerConditionKind.TriggerFired:
+                        {
+                            var other = scenario.Triggers.Single(candidate => candidate.Id == condition.TargetId);
+                            SatisfyTrigger(other);
+                            for (var i = 0; i < 3 && match.TriggerRuntime!.States[other.Id].ExecutionCount == 0; i++)
+                            {
+                                match.Step();
+                            }
+                            break;
+                        }
+                        default:
+                            throw new NotSupportedException(condition.Kind.ToString());
+                    }
+                }
+
+                SatisfyTrigger(trigger);
+                var steps = 0;
+                while (match.TriggerRuntime!.States[trigger.Id].ExecutionCount == 0 && steps++ < 8)
+                {
+                    match.Step();
+                }
+
+                if (match.TriggerRuntime.States[trigger.Id].ExecutionCount == 0)
+                {
+                    failures.Add($"{scenario.Id}/{trigger.Id}: did not fire");
+                    continue;
+                }
+
+                var record = match.TriggerRuntime.ExecutionLog.Last(entry => entry.TriggerId == trigger.Id);
+                if (record.TasksExecuted.Count != trigger.TaskList.Count)
+                {
+                    failures.Add(
+                        $"{scenario.Id}/{trigger.Id}: executed {record.TasksExecuted.Count}/{trigger.TaskList.Count} tasks " +
+                        $"({string.Join(",", record.TasksExecuted)}) expected ({string.Join(",", trigger.TaskList.Select(task => task.Kind))})");
+                }
+            }
+        }
+
+        Assert.True(failures.Count == 0, string.Join("\n", failures));
     }
 }

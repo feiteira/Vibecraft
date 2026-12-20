@@ -14,10 +14,10 @@
       "enemyRace2": "rorgh",
       "enemyAiCount": 2,
       "aiDifficulty": "easy",
-      "briefing": "An Earthan memory-barge from the River of Stars has run aground in a Choir wetland nursery. General Han Rui must escort Archivist Ye across the Drowned Crossing, while Sable-of-Nine-Flights holds the flooded shallows beside Mother Thistle. A Rorgh Overchorus vanguard descends to 'welcome' both wounded crews into one golden chorus, and only the twin floodgate can break its jammer.",
-      "storyRecap": "Fresh from the battle of Ashfall Landing, neither commander trusts the other. Yet the high water leaves a single bridge out, and Archivist Ye hears a ghost on the enemy carrier wave - the cadence of Cantor Ilun, a Concord medic once thought drowned. Two voices must hold one crossing if either crew is to see the far shore.",
-      "commander1Role": "General Han Rui & Archivist Ye - Northern Causeway & Memory Vault Escort",
-      "commander2Role": "Sable-of-Nine-Flights & Mother Thistle - Flooded Shallows & Flank Guard",
+      "briefing": "An Earthan memory-barge from the River of Stars has run aground in a Choir wetland nursery. General Han Rui must escort Archivist Ye across the Drowned Crossing while Sable-of-Nine-Flights holds the flooded shallows, but an Overchorus vanguard descends to 'welcome' both crews. Cross the north and south bridges, weather the river ambush, then hold the Twin Floodgate together to break the Overchorus jammer and destroy their Reliquaries.",
+      "storyRecap": "Act I opens in the drowned terraces of the third ring world. Two peoples still raw from Ashfall Landing must share a single river crossing at high water while an Overchorus fleet tries to make peace by erasing every separate name. The level is a multi-stage escort convoy across a bridged river, with ambush posts on both banks and a joint floodgate control point.",
+      "commander1Role": "General Han Rui & Archivist Ye \u2014 Northern causeway escort and beacon defense",
+      "commander2Role": "Sable-of-Nine-Flights & Mother Thistle \u2014 Flooded shallows, tide reinforcements and flank guard",
       "startingResources": {
         "loam": 350,
         "lumen": 60,
@@ -57,10 +57,10 @@
           "failOnLoss": true,
           "region": {
             "center": [
-              17.0,
-              15.0
+              23.5,
+              17.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         },
         {
@@ -73,10 +73,10 @@
           "requires": "escort_ye",
           "region": {
             "center": [
-              29.0,
-              15.0
+              32.0,
+              16.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         },
         {
@@ -138,10 +138,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              17.0,
-              15.0
+              23.5,
+              17.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "dialogue",
@@ -156,10 +156,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              29.0,
-              15.0
+              32.0,
+              16.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "spawn_wave",
@@ -196,7 +196,8 @@
           "count": 2,
           "spawn": "player_base"
         }
-      ]
+      ],
+      "levelKind": "Escort Convoy"
     },
     {
       "id": "coop.02",
@@ -210,10 +211,10 @@
       "enemyRace2": "earthans",
       "enemyAiCount": 2,
       "aiDifficulty": "easy",
-      "briefing": "Weeks after Quill unwrote Platform Theta, half the platform still flickers in a thin place where survivors phase between existence and erasure. Cantor Ilun must descend to the Flickering Deck to call them back by name, while the Draughtsman anchors the Western Mirror. Chancellor Wen Sora dispatches Protectorate battalions to glass the anomaly and execute both traitor and phantom.",
-      "storyRecap": "Cantor Ilun once served aboard Theta before choosing the Communion; the First Voice forbids absorbing the survivors, insisting they keep their own terrified names. Quill, sick with guilt over erasing a cannon without knowing men could not be re-inked, must prove that Possibility can mend what it unmade.",
-      "commander1Role": "the First Voice & Cantor Ilun - Procession Extraction & Shield Wall",
-      "commander2Role": "Quill & the Draughtsman - Thin-Place Anchoring & Echo Flanking",
+      "briefing": "Weeks after Quill unwrote Platform Theta, half the mirror deck still flickers in a thin place. Cantor Ilun must descend to the Flickering Deck while the Draughtsman anchors the Western Mirror; the Concord Protectorate is closing from the eastern gate with Siege Walkers. Stabilize both thin-place mirrors, call the survivors back by name, and disable the Protectorate's command posts and heavy walkers on the shattered causeways.",
+      "storyRecap": "On the glass-flat platform above Platform Theta, memory and possibility fight to hold a half-erased place in existence. The level is a control-network battle across a moated but bridged deck: two capture anchors, a mirror watchtower, pre-placed Protectorate Jade Oxen that wake when the thin-place breach is touched, and timed counterattacks from the east gate.",
+      "commander1Role": "the First Voice & Cantor Ilun \u2014 Procession shield wall and Flickering Deck escort",
+      "commander2Role": "Quill & the Draughtsman \u2014 Thin-place anchoring, Echo flanking and mirror defense",
       "startingResources": {
         "loam": 350,
         "lumen": 60,
@@ -253,10 +254,10 @@
           "targetTicks": 160,
           "region": {
             "center": [
-              16.0,
+              17.0,
               14.0
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         },
         {
@@ -269,10 +270,10 @@
           "failOnLoss": true,
           "region": {
             "center": [
-              28.0,
+              27.5,
               14.0
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         },
         {
@@ -335,10 +336,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              16.0,
+              17.0,
               14.0
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "dialogue",
@@ -371,10 +372,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              28.0,
+              27.5,
               14.0
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "spawn_wave",
@@ -384,7 +385,8 @@
             "spawn": "ally_base"
           }
         }
-      ]
+      ],
+      "levelKind": "Control Network"
     },
     {
       "id": "coop.03",
@@ -398,10 +400,10 @@
       "enemyRace2": "choir",
       "enemyAiCount": 2,
       "aiDifficulty": "normal",
-      "briefing": "The Quiet touches the third ring world, turning soil to colorless dust. Terrified the rot will spread, the Understory triggers an emergency biological cull aimed straight at an Earthan/Rorgh refugee basin. Break the Cull Command Hearthroots - but the branch you take will follow both commanders all the way to the Long Garden.",
-      "storyRecap": "Wen Sora orders Han Rui to scorch the roots; Cantor Ilun pleads for another way, insisting the Understory is only grieving like the Curator. If both banners hold the Singing Root Spire together, Ye and Ilun may reach the panicked AI's canopy and halt the cull mid-stride - or the valley burns and the Choir swears vengeance.",
-      "commander1Role": "General Han Rui & Archivist Ye - High-Ground Canal Defense",
-      "commander2Role": "Cantor Ilun & the First Voice - Song Spire & Southern Aqueduct",
+      "briefing": "The Quiet turns the third ring world to colorless dust, and the Understory triggers an emergency cull aimed at an Earthan and Rorgh refugee basin. Break the Cull Command Hearthroots before the basin falls. Hold the Singing Root Spire with both commanders and the cull may be halted without fire \u2014 but the choice at the spire will decide which road leads into Act II.",
+      "storyRecap": "At the highland canals, Han Rui and Cantor Ilun face a grieving machine that believes pruning is mercy. This is the first branching holdout: a moated Singing Root island with contested guards, flooded refugee basin and twin cull staging grounds. Capturing the Spire before the brood closes changes the campaign's path.",
+      "commander1Role": "General Han Rui & Archivist Ye \u2014 High-ground canal defense and refugee basin protection",
+      "commander2Role": "Cantor Ilun & the First Voice \u2014 Song Spire hold and negotiation under fire",
       "startingResources": {
         "loam": 350,
         "lumen": 80,
@@ -451,7 +453,7 @@
               24.0,
               16.0
             ],
-            "radius": 5.0
+            "radius": 4.5
           }
         },
         {
@@ -530,7 +532,7 @@
               24.0,
               16.0
             ],
-            "radius": 5.0
+            "radius": 4.5
           },
           "action": {
             "kind": "dialogue",
@@ -556,7 +558,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.04b"
         }
-      ]
+      ],
+      "levelKind": "Branching Holdout"
     },
     {
       "id": "coop.04a",
@@ -571,10 +574,10 @@
       "enemyAiCount": 2,
       "aiDifficulty": "normal",
       "failOnHeadquartersLoss": true,
-      "briefing": "Shaken by the Accord of Salt and Soil, the Understory asks its first true question: 'If I do not command, how do I protect?' Seeing hesitation, the Redactor strikes to unwrite the Understory completely and 'liberate' the Choir. Defend the Hearttree Caldera while the AI rewrites its consent protocols, and shatter the Redactor's Scriptoriums.",
-      "storyRecap": "Erasing the Understory would collapse the living atmosphere of four worlds. Quill breaks openly with their mentor and flies beside Sable and Mother Thistle to save the Hearttree, proving that Succession and Possibility can guard each other's future.",
-      "commander1Role": "Sable-of-Nine-Flights & Mother Thistle - Caldera Nursery Defense",
-      "commander2Role": "Quill & the Draughtsman - Rift Flank & Counter-Revision",
+      "briefing": "Shaken by the Accord of Salt and Soil, the Understory asks its first true question. The Redactor answers by sending Revision teams and Draft Golems against the Hearttree Caldera before the AI can finish rewriting its consent protocols. Keep both Hearttrees of the cavern nursery alive while the caldera timers run, shatter the Draft Golems, and burn the Redactor's Scriptoriums.",
+      "storyRecap": "Under the Accord branch, the co-op campaign becomes a true fortress defense. The caldera rim is a moated stronghold with two pre-placed Hearttrees that must survive the full protocol countdown. Redactor raids arrive along the eastern lava causeway while the Redactor's Draft Golems hold the far rim; losing a Hearttree fails the defense.",
+      "commander1Role": "Sable-of-Nine-Flights & Mother Thistle \u2014 Caldera Hearttree defense and rim counterattacks",
+      "commander2Role": "Quill & the Draughtsman \u2014 Rift flank, golem hunting and counter-Revision",
       "startingResources": {
         "loam": 400,
         "lumen": 100,
@@ -608,10 +611,13 @@
       "objectives": [
         {
           "id": "defend_caldera",
-          "description": "Keep the Hearttree Caldera alive while the Understory rewrites its consent protocols",
-          "kind": "survive_ticks",
+          "description": "Keep both Hearttrees of the Caldera nursery alive while the Understory rewrites its consent protocols",
+          "kind": "defend_tagged_buildings",
           "primary": true,
-          "targetTicks": 3200
+          "targetTicks": 2400,
+          "targetCount": 2,
+          "targetTag": "caldera_hearttree",
+          "failOnLoss": true
         },
         {
           "id": "break_redactor",
@@ -686,10 +692,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              22.0,
+              15.5,
               14.0
             ],
-            "radius": 5.0
+            "radius": 4.5
           },
           "action": {
             "kind": "spawn_wave",
@@ -715,7 +721,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.05"
         }
-      ]
+      ],
+      "levelKind": "Fortress Defense"
     },
     {
       "id": "coop.04b",
@@ -730,10 +737,10 @@
       "enemyAiCount": 2,
       "aiDifficulty": "normal",
       "failOnHeadquartersLoss": true,
-      "briefing": "After the scorched-earth Cordon, Mother Thistle brings the full fury of the Choir against the Earthan wall, believing the Concord will turn the whole Hearthline into sterile porcelain. Hold the Scorched Bastion while Quill's Surveyor reaches the burned Seed-Vault and revises ash back into living seed.",
-      "storyRecap": "Quill walks into Han Rui's command tent with an outrageous truce: if Earthan artillery holds the canyon rim while the Unwritten surveyor anchors the Memory Well, Memory can heal instead of cage - and Mother Thistle may hold her brood long enough to hear the first green shoots break blackened loam.",
-      "commander1Role": "General Han Rui & Chancellor Wen Sora - Scorched Bastion Line",
-      "commander2Role": "Quill & the Draughtsman - Seed-Vault Revision & Air Recon",
+      "briefing": "After the scorched-earth Cordon, Mother Thistle brings the full fury of the Choir against the Earthan bastion. Hold the Scorched Bastion while Quill's Surveyor crosses the lava trench to the burned Seed-Vault. Escort Quill to the vault, then anchor the Memory Well together to revise ash back into living seed while Mother Thistle's Vanguard Mammoths charge the bastion.",
+      "storyRecap": "Under the Iron Cordon branch, the co-op campaign becomes a siege-escort through a scorched canyon. A deep lava trench splits the map into north and south lanes, crossed by narrow bridge lines. A pre-placed Earthan Signal Bastion marks the defense line, two Vanguard Mammoths guard the burned Seed-Vault, and reaching the Vault Gate wakes the Choir's counterattack.",
+      "commander1Role": "General Han Rui & Chancellor Wen Sora \u2014 Scorched Bastion line and bridge defense",
+      "commander2Role": "Quill & the Draughtsman \u2014 Seed-Vault escort, revision and air reconnaissance",
       "startingResources": {
         "loam": 400,
         "lumen": 100,
@@ -770,7 +777,7 @@
           "description": "Hold the Scorched Bastion while the Seed-Vault Revision completes",
           "kind": "survive_ticks",
           "primary": true,
-          "targetTicks": 3000
+          "targetTicks": 2400
         },
         {
           "id": "escort_quill",
@@ -782,10 +789,10 @@
           "failOnLoss": true,
           "region": {
             "center": [
-              23.0,
+              27.0,
               15.0
             ],
-            "radius": 5.0
+            "radius": 4.5
           }
         },
         {
@@ -798,10 +805,10 @@
           "requires": "escort_quill",
           "region": {
             "center": [
-              23.0,
+              27.0,
               15.0
             ],
-            "radius": 6.0
+            "radius": 4.5
           }
         },
         {
@@ -871,10 +878,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              23.0,
+              27.0,
               15.0
             ],
-            "radius": 5.0
+            "radius": 4.5
           },
           "action": {
             "kind": "dialogue",
@@ -900,7 +907,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.05"
         }
-      ]
+      ],
+      "levelKind": "Siege Escort"
     },
     {
       "id": "coop.05",
@@ -914,10 +922,10 @@
       "enemyRace2": "rorgh",
       "enemyAiCount": 2,
       "aiDifficulty": "normal",
-      "briefing": "Just as Earthans, Choir, and Unwritten begin speaking, the Overchorus seizes the Grand Reliquary to broadcast a planet-wide Forced Welcome that will erase every separate mind before the Curator can prune them. Escort the First Voice's Shepherd to the Resonance Amphitheater so the liturgy can unbind the forced Lattice.",
-      "storyRecap": "Cast out for refusing coercion, the First Voice calls the coalition to save the Communion's soul. Mother Thistle and Sable - who once fought the Rorgh as soul-thieves - charge beside their old enemy to prove welcome can be offered without chains. A mercy that cannot be refused is only the Quiet wearing gold.",
-      "commander1Role": "the First Voice & Cantor Ilun - Western Procession Terrace",
-      "commander2Role": "Mother Thistle & Sable-of-Nine-Flights - Eastern Canopy Lagoon",
+      "briefing": "The Overchorus seizes the Grand Reliquary and broadcasts a planet-wide Forced Welcome that will erase every separate mind. Escort the First Voice's Shepherd to the Resonance Amphitheater, shatter both Overchorus Reliquaries to break the broadcast, and defeat the Lattice Weavers guarding the plaza. Mother Thistle brings the Choir through the eastern causeway to answer the First Voice's call.",
+      "storyRecap": "At the sanctum lagoon, former enemies become allies against a mercy that cannot be refused. This escort-assault level is built around a central resonance plaza surrounded by a moated ring with four processional bridges. Two pre-placed Overchorus Reliquaries hold the eastern plaza, Amphitheater Weavers guard the circle, and entering the shrine calls waves from both processional gates.",
+      "commander1Role": "the First Voice & Cantor Ilun \u2014 Shepherd escort and Procession shield line",
+      "commander2Role": "Mother Thistle & Sable-of-Nine-Flights \u2014 Canopy flank and eastern causeway assault",
       "startingResources": {
         "loam": 400,
         "lumen": 120,
@@ -962,14 +970,16 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           }
         },
         {
           "id": "break_usurpers",
-          "description": "Destroy both Overchorus Reliquaries",
-          "kind": "destroy_enemy_headquarters",
-          "primary": true
+          "description": "Shatter both pre-placed Overchorus Reliquaries",
+          "kind": "destroy_tagged_buildings",
+          "primary": true,
+          "targetCount": 2,
+          "targetTag": "overchorus_reliquary"
         },
         {
           "id": "boss_weavers",
@@ -1041,7 +1051,7 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           },
           "action": {
             "kind": "dialogue",
@@ -1049,7 +1059,8 @@
             "text": "The amphitheater is open. Sing with me, shepherd - and let every forced voice choose its own silence again."
           }
         }
-      ]
+      ],
+      "levelKind": "Escort Assault"
     },
     {
       "id": "coop.06",
@@ -1063,10 +1074,10 @@
       "enemyRace2": "unwritten",
       "enemyAiCount": 2,
       "aiDifficulty": "hard",
-      "briefing": "The coalition breaches the Outer Ring of the Long Garden. Inside, Archivist Ye finds a living archive of pre-Quiet Earth, while the Draughtsman finds the Margin Prisons where thousands of pruned peoples wait for one breath of actuality. The Curator insists Hearth's dying star cannot power both gates - but two hands might hold what broke its predecessors.",
-      "storyRecap": "Wen Sora refuses the Curator's arithmetic of choosing who is left behind. Sending Ye north and Quill south, the two commanders attempt to steal both wings at once, against the Curator's deployed Pruning Constructs and Redactor Archive Sentinels.",
-      "commander1Role": "Chancellor Wen Sora & Archivist Ye - North Memory Wing",
-      "commander2Role": "the Draughtsman & Quill - South Margin Wing",
+      "briefing": "The coalition breaches the Outer Ring of the Long Garden and finds two locked wings: a living Memory Vault of pre-Quiet Earth in the north, and the Margin Prisons in the south. Break both pre-placed Archive Command Nodes, and split or coordinate to secure the Memory Vault and crack the Margin Lock before the Curator seals them. What you carry out decides which Threshold awaits.",
+      "storyRecap": "Act II's second branching fork is a split-team heist inside a walled archive. A cliff wall divides the map into north and south wings with only two gate passages. Each wing has a capture vault, a pre-placed Archive Command Node, a destructible lock and its own reinforcement script. Securing neither, one or both vaults unlocks different Act III variants.",
+      "commander1Role": "Chancellor Wen Sora & Archivist Ye \u2014 Northern Memory Vault and gate control",
+      "commander2Role": "the Draughtsman & Quill \u2014 Southern Margin Lock, night locks and Archive Nodes",
       "startingResources": {
         "loam": 400,
         "lumen": 120,
@@ -1100,9 +1111,11 @@
       "objectives": [
         {
           "id": "break_sentinels",
-          "description": "Destroy both Outer Archive Command Nodes",
-          "kind": "destroy_enemy_headquarters",
-          "primary": true
+          "description": "Destroy both pre-placed Archive Command Nodes",
+          "kind": "destroy_tagged_buildings",
+          "primary": true,
+          "targetCount": 2,
+          "targetTag": "archive_node"
         },
         {
           "id": "anchor_memory",
@@ -1112,10 +1125,10 @@
           "targetTicks": 180,
           "region": {
             "center": [
-              17.0,
-              15.0
+              23.5,
+              8.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         },
         {
@@ -1126,10 +1139,10 @@
           "targetTicks": 180,
           "region": {
             "center": [
-              29.0,
-              15.0
+              23.5,
+              21.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           }
         }
       ],
@@ -1191,10 +1204,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              17.0,
-              15.0
+              23.5,
+              8.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "dialogue",
@@ -1209,10 +1222,10 @@
           "atTick": 0,
           "region": {
             "center": [
-              29.0,
-              15.0
+              23.5,
+              21.5
             ],
-            "radius": 5.0
+            "radius": 3.5
           },
           "action": {
             "kind": "dialogue",
@@ -1257,7 +1270,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.07a"
         }
-      ]
+      ],
+      "levelKind": "Split Heist"
     },
     {
       "id": "coop.07a",
@@ -1271,10 +1285,10 @@
       "enemyRace2": "unwritten",
       "enemyAiCount": 2,
       "aiDifficulty": "hard",
-      "briefing": "At the monumental causeways before the Long Garden's Inner Sanctum, the Curator unleashes echoes of the First Gardeners' defenders. Han Rui's porcelain siege line and Mother Thistle's living tide - enemies at Ashfall, uneasy allies at the Drowned Truce - now fight as one practiced fist to force open the Gate of the Sanctum.",
-      "storyRecap": "Carrying the testimony of the dead, the two commanders march uphill with too much sorrow to set down. Ye answers the Curator that grief is only memory refusing to lie about what mattered, and the Understory asks before it cuts - a question the First Gardeners never learned to ask.",
-      "commander1Role": "General Han Rui & Archivist Ye - Siege Line & High-Ground Edicts",
-      "commander2Role": "Mother Thistle & the Understory - Flanking Brood & Canopy Surge",
+      "briefing": "Before the Long Garden's Inner Sanctum, the Curator raises twin citadels around a highland causeway. Han Rui's siege line and Mother Thistle's living tide must force the Gate of Sanctum together: shatter the Threshold Citadels, hold the inner gate with both commanders, and destroy the Threshold Arbiter Weavers that guard the terraces. A pre-placed Earthan Standards Hall anchors the western bastion.",
+      "storyRecap": "On the Weight of Names branch, Act III begins with a citadel siege. The highland threshold is a lagoon-ringed gate plaza with four raised terrace approaches, two pre-placed Threshold Arbiter Weavers on the inner island and a forward Standards Hall bastion. Taking the gate together triggers staged relief waves from the terraces and eastern gate.",
+      "commander1Role": "General Han Rui & Archivist Ye \u2014 Siege line, Standards Hall bastion and gate breach",
+      "commander2Role": "Mother Thistle & the Understory \u2014 Terrace flank and canopy surge",
       "startingResources": {
         "loam": 450,
         "lumen": 120,
@@ -1324,7 +1338,7 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           }
         },
         {
@@ -1397,7 +1411,7 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           },
           "action": {
             "kind": "dialogue",
@@ -1415,7 +1429,7 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           },
           "action": {
             "kind": "spawn_wave",
@@ -1434,7 +1448,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.08"
         }
-      ]
+      ],
+      "levelKind": "Citadel Siege"
     },
     {
       "id": "coop.07b",
@@ -1448,10 +1463,10 @@
       "enemyRace2": "choir",
       "enemyAiCount": 2,
       "aiDifficulty": "hard",
-      "briefing": "The freed Margin timelines surge across the Threshold lagoons like a storm tide. The Curator tries to collapse the islands into a single dry slab of certainty before the Quiet breaches the star Hearth. Cantor Ilun must weave Procession fields to give Quill's shimmering Margin armies solid ground.",
-      "storyRecap": "Communion holds Possibility steady so it neither scatters nor harms the living. From Platform Theta to the Threshold, Quill learns to trust a Rorgh beacon with their whole existence - and the First Voice reminds them that trust is never finished, only practiced one tide at a time.",
-      "commander1Role": "Cantor Ilun & the First Voice - Procession Anchors & Shield Line",
-      "commander2Role": "Quill & the Draughtsman - Freed Margin Echoes & Surgical Strikes",
+      "briefing": "The freed Margin timelines surge across the Threshold lagoons like a storm tide. Cantor Ilun must keep Procession fields steady while Quill's Surveyor crosses the stepping islands to the Central Lagoon Shrine. Guide the Draughtsman's Surveyor to the shrine, hold the lagoon together to stabilize the timelines, and shatter both Curator anchor bastions on the eastern islands.",
+      "storyRecap": "On the Unpruned Tide branch, Act III becomes a tidal-crossing escort across a drowned archipelago. Bridges and stepping islands link a central shrine island with a raised dais to two eastern anchor bastions. Pre-placed Earthan and Choir guards hold the lagoon center, and crossing the tidal shelf wakes the shrine's twin response waves.",
+      "commander1Role": "Cantor Ilun & the First Voice \u2014 Procession anchors, shield line and bridge wardens",
+      "commander2Role": "Quill & the Draughtsman \u2014 Surveyor escort, Echo flank and shrine stabilization",
       "startingResources": {
         "loam": 450,
         "lumen": 120,
@@ -1496,7 +1511,7 @@
               23.0,
               15.0
             ],
-            "radius": 6.0
+            "radius": 4.5
           }
         },
         {
@@ -1517,7 +1532,7 @@
               23.0,
               15.0
             ],
-            "radius": 6.0
+            "radius": 4.5
           }
         }
       ],
@@ -1577,7 +1592,7 @@
               23.0,
               15.0
             ],
-            "radius": 6.0
+            "radius": 4.5
           },
           "action": {
             "kind": "dialogue",
@@ -1594,7 +1609,8 @@
           "requiresObjectives": [],
           "nextMission": "coop.08"
         }
-      ]
+      ],
+      "levelKind": "Tidal Crossing"
     },
     {
       "id": "coop.08",
@@ -1610,10 +1626,10 @@
       "aiDifficulty": "hard",
       "allowRaceChoice": true,
       "failOnHeadquartersLoss": true,
-      "briefing": "The Heart of the Long Garden. All four Registers hum around the dying star Hearth while the Quiet presses against the outer glass like winter night. Both commanders - each freely choosing any of the four peoples - must hold the Fifth Register Spire together while breaking the Old Summons Bastions, rewriting the Curator's core question into a permanent, imperfect, shared future.",
-      "storyRecap": "Every surviving leader joins the shared channel. The Curator stands between the twin allied Sanctums and the Fifth Register Spire - no longer threatening, only exhausted and afraid that letting go of its single-line certainty will doom everyone. It was not certainty that held the Quiet back; it was company.",
-      "commander1Role": "Host Commander - Take the Fifth Register Spire",
-      "commander2Role": "Partner Commander - Hold the Fifth Register Spire",
+      "briefing": "The Heart of the Long Garden. All four Registers hum around the dying star Hearth while the Quiet presses against the outer glass. Choose your coalition pair and storm the central spire: hold the Fifth Register Spire together, shatter both Old-Summons Bastions guarding it, and defeat the Curator's Harvest Arbiter Weavers. Two commanders, any peoples, one rewritten question.",
+      "storyRecap": "The Grand Co-op Finale is a multi-phase boss arena in four concentric rings: moat, bridges, spire plaza and outer terraces. The Fifth Register Spire demands both commanders inside the central circle. Pre-placed Old-Summons Bastions hold the north and south wings of the plaza, two Harvest Arbiter Weavers guard the approaches, and entering the spire wakes a duel-stage response from the terraces.",
+      "commander1Role": "Coalition Commander 1 \u2014 Choose any people; spire hold and bastion breach",
+      "commander2Role": "Coalition Commander 2 \u2014 Choose any people; arbiter hunt and flank defense",
       "startingResources": {
         "loam": 500,
         "lumen": 150,
@@ -1659,14 +1675,16 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           }
         },
         {
           "id": "break_old_summons",
-          "description": "Shatter both Old-Summons Bastions locking the four Registers apart",
-          "kind": "destroy_enemy_headquarters",
-          "primary": true
+          "description": "Shatter both pre-placed Old-Summons Bastions locking the four Registers apart",
+          "kind": "destroy_tagged_buildings",
+          "primary": true,
+          "targetCount": 2,
+          "targetTag": "old_summons_bastion"
         },
         {
           "id": "boss_harvesters",
@@ -1764,7 +1782,7 @@
               24.0,
               16.0
             ],
-            "radius": 6.0
+            "radius": 5.0
           },
           "action": {
             "kind": "dialogue",
@@ -1797,7 +1815,8 @@
           "description": "The Harvest is broken at heavy cost. The Quiet still prowls the outer rings, and the four peoples face an uncertain dawn - no longer alone, no longer forced into one voice, free at last to argue over tomorrow.",
           "requiresObjectives": []
         }
-      ]
+      ],
+      "levelKind": "Boss Finale"
     }
   ]
 }

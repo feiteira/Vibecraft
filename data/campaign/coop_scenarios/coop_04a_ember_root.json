@@ -1,35 +1,159 @@
 {
+  "formatVersion": 2,
   "id": "coop_04a_ember_root",
   "name": "The Questioning Root",
-  "mapFile": "campaign/coop_maps/coop_04a_ember_root.txt",
-  "elevationFile": "campaign/coop_maps/coop_04a_ember_root.elev.txt",
+  "biome": "ember_basin",
+  "width": 44,
+  "height": 28,
+  "terrain": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "..................sssbbsss..................",
+    "...............ssssssbbssssss...............",
+    "..............ssssdddbbdddssss..............",
+    "..............ssdddddbbdddddss..............",
+    "..............dddddddbbddddddd..............",
+    "..............d.d....bb....ddd..............",
+    ".....................bb.....................",
+    ".....................bb.......d.............",
+    "............................................",
+    "..........................b.................",
+    "..........................b.................",
+    "............................................",
+    ".....................bb.......d.............",
+    ".....................bb.....................",
+    "..............d.d....bb....ddd..............",
+    "..............dddddddbbddddddd..............",
+    "..............ssdddddbbdddddss..............",
+    "..............ssssdddbbdddssss..............",
+    "...............ssssssbbssssss...............",
+    "..................sssbbsss..................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "elevation": [
+    "............................................",
+    ".................^^^^^^^^^^^................",
+    ".................^^^^^^^^^^^................",
+    ".................^^^r^^^r^^^................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".................^^^r^^^r^^^................",
+    ".................^^^^^^^^^^^................",
+    ".................^^^^^^^^^^^................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Questioning Root"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
-        7.5
+        8.5,
+        8.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
-        20.5
+        8.5,
+        19.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        36.5,
-        7.5
+        35.5,
+        8.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        36.5,
-        20.5
+        35.5,
+        19.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        19.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        19.5
       ]
     }
   ],
@@ -37,195 +161,386 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        4.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        10.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        17.5
+        5.8,
+        17.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        17.5
+        8.5,
+        15.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        17.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        23.5
+        11.8,
+        21.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        33.5,
-        4.5
+        38.2,
+        11.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        39.5,
-        4.5
+        35.5,
+        12.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.8,
+        11.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        33.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.5,
-        17.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        39.5,
-        17.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.5,
-        23.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        19.5,
-        14.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.5,
-        14.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        19.5,
-        17.5
+        32.2,
+        6.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        38.2,
+        22.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.5,
+        23.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.8,
+        22.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        25.5,
-        11.5
+        32.2,
+        17.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_04a_ember_root.watch.w",
+      "id": "caldera_watch",
       "position": [
-        18.5,
-        13.5
+        19.0,
+        14.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_04a_ember_root.watch.e",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_04a_ember_root.rock.w",
+      "id": "rim_seal",
       "position": [
-        16.5,
-        14.5
+        24.0,
+        13.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 260
     },
     {
-      "id": "coop_04a_ember_root.rock.e",
+      "id": "rim_seal_2",
       "position": [
-        28.5,
-        14.5
+        19.0,
+        15.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 260
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "golem_a",
+      "ownerSlot": 2,
+      "unitType": "unwritten.draft_golem",
+      "position": [
+        28.5,
+        11.5
+      ],
+      "tag": "boss_golem",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "golem_b",
+      "ownerSlot": 3,
+      "unitType": "unwritten.draft_golem",
+      "position": [
+        28.5,
+        16.5
+      ],
+      "tag": "boss_golem",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "hearttree_a",
+      "ownerSlot": 0,
+      "buildingType": "choir.hearttree",
+      "position": [
+        15.5,
+        12.0
+      ],
+      "isComplete": true,
+      "tag": "caldera_hearttree"
+    },
+    {
+      "id": "hearttree_b",
+      "ownerSlot": 0,
+      "buildingType": "choir.hearttree",
+      "position": [
+        15.5,
+        16.0
+      ],
+      "isComplete": true,
+      "tag": "caldera_hearttree"
+    }
+  ],
+  "areas": [
+    {
+      "id": "caldera_zone",
+      "name": "Hearttree Caldera",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        15.5,
+        14.0
+      ],
+      "radius": 4.6,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "raid_lane_east",
+      "name": "Redactor Raid Lane",
+      "shape": "circle",
+      "center": [
+        31.0,
+        14.0
+      ],
+      "radius": 3.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "boss_berth",
+      "name": "Draft Golem Berth",
+      "shape": "circle",
+      "center": [
+        28.5,
+        14.0
+      ],
+      "radius": 4.2,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "reinforce_west",
+      "name": "Western Ramp",
+      "shape": "circle",
+      "center": [
+        11.5,
+        14.0
+      ],
+      "radius": 2.3,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "elapsed_wave1",
+      "name": "Redactor First Raid",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 360
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "caldera_zone",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 4,
+          "targetAreaId": "raid_lane_east",
+          "tag": "redactor_raid",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "caldera_zone",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        20.5
+      "id": "elapsed_wave2",
+      "name": "Redactor Second Raid",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "set_variable",
+          "variableName": "redactor_phase",
+          "op": "set",
+          "value": 2
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 3,
+          "targetAreaId": "raid_lane_east",
+          "tag": "redactor_raid",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "caldera_zone",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        36.5,
-        7.5
+      "id": "rim_seal_breached",
+      "name": "Caldera Seal Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "rim_seal"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetAreaId": "raid_lane_east",
+          "tag": "seal_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "caldera_zone",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 120,
+          "lumen": 40
+        }
       ]
     },
     {
-      "center": [
-        36.5,
-        20.5
+      "id": "caldera_stand",
+      "name": "Caldera Stand",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "caldera_zone",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "raid_lane_east",
+          "radius": 5,
+          "durationTicks": 0
+        }
       ]
     }
   ]

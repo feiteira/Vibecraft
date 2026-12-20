@@ -155,7 +155,12 @@ def build():
     mb.add_cylinder("EmblemDisc", 10, 0.108, 0.108, 0.028, "BodyPBR", cell="emblem_gold",
                     parent=body, location=(0, -0.2, 1.26), rotation=(math.pi / 2, 0, 0))
     mb.add_octa("EmblemSeal", 0.038, "OwnerAccent", parent=body,
-                location=(0, -0.22, 1.26), scale=(1.0, 0.22, 1.0))
+                location=(0, -0.222, 1.26), scale=(1.0, 0.22, 1.0))
+    mb.add_torus("EmblemRing", 0.117, 0.012, 12, 3, "BodyPBR", cell="gold_bright", parent=body,
+                 location=(0, -0.222, 1.26), rotation=(math.pi * 0.5, 0.0, 0.0))
+    for sign, tag in ((1.0, "L"), (-1.0, "R")):
+        mb.add_octa(f"EmblemJade{tag}", 0.034, "BodyPBR", cell="jade_bright", parent=body,
+                    location=(0.108 * sign, -0.214, 1.214), scale_xyz=(1.15, 0.36, 0.72))
     for sign in (1.0, -1.0):
         tag = "L" if sign > 0 else "R"
         mb.add_box(f"VestStrap{tag}", (0.045, 0.03, 0.32), "BodyPBR", cell="leather",
@@ -174,19 +179,26 @@ def build():
                     parent=body, location=(0, 0, 1.47))
 
     # ---------------- Jade & porcelain pauldrons ----------------
+    # Rounded celadon cabochons set in layered porcelain lames rather than flat slabs.
     for sign in (1.0, -1.0):
         tag = "L" if sign > 0 else "R"
-        mb.add_box(f"PauldronBase{tag}", (0.24, 0.27, 0.08), "BodyPBR", cell="porcelain_trim",
-                   parent=body, location=(0.33 * sign, 0, 1.395), rotation=(0, 0.28 * sign, 0), bevel=0.018)
-        mb.add_box(f"PauldronJade{tag}", (0.18, 0.21, 0.075), "BodyPBR", cell="jade_swirl",
-                   parent=body, location=(0.34 * sign, 0, 1.455), rotation=(0, 0.28 * sign, 0), bevel=0.018)
-        mb.add_box(f"PauldronTrim{tag}", (0.20, 0.245, 0.03), "BodyPBR", cell="gold",
-                   parent=body, location=(0.335 * sign, 0, 1.415), rotation=(0, 0.28 * sign, 0))
-        mb.add_box(f"PauldronEdge{tag}", (0.05, 0.23, 0.048), "BodyPBR", cell="gold_bright",
-                   parent=body, location=(0.438 * sign, 0, 1.365), rotation=(0, 0.28 * sign, 0))
-        for j, (dx, dy) in enumerate(((0.30, -0.10), (0.30, 0.10))):
+        mb.add_box(f"PauldronBase{tag}", (0.22, 0.255, 0.075), "BodyPBR", cell="porcelain_trim",
+                   parent=body, location=(0.292 * sign, 0, 1.405), rotation=(0, 0.28 * sign, 0),
+                   bevel=0.028)
+        mb.add_icosphere(f"PauldronJade{tag}", 2, 1.0, "BodyPBR", cell="jade_swirl", parent=body,
+                         location=(0.300 * sign, 0, 1.462), rotation=(0, 0.28 * sign, 0),
+                         scale=(0.096, 0.116, 0.048), smooth=True)
+        mb.add_box(f"PauldronTrim{tag}", (0.228, 0.263, 0.026), "BodyPBR", cell="gold",
+                   parent=body, location=(0.298 * sign, 0, 1.424), rotation=(0, 0.28 * sign, 0),
+                   bevel=0.010)
+        mb.add_box(f"PauldronLame{tag}", (0.150, 0.235, 0.050), "BodyPBR", cell="porcelain_trim",
+                   parent=body, location=(0.366 * sign, 0, 1.340), rotation=(0, 0.56 * sign, 0),
+                   bevel=0.018)
+        mb.add_box(f"PauldronEdge{tag}", (0.026, 0.244, 0.040), "BodyPBR", cell="gold_bright",
+                   parent=body, location=(0.436 * sign, 0, 1.306), rotation=(0, 0.56 * sign, 0))
+        for j, dy in enumerate((-0.086, 0.086)):
             mb.add_octa(f"PauldronStud{tag}{j}", 0.026, "BodyPBR", cell="gold_bright", parent=body,
-                        location=(dx * sign, dy, 1.505), scale=(1.0, 0.5, 1.0))
+                        location=(0.278 * sign, dy, 1.486), scale=(1.0, 0.7, 0.60))
 
     # ---------------- Arms & mechanical gauntlets ----------------
     # Right arm (-X) holds the jade-tipped mattock.
@@ -244,13 +256,18 @@ def build():
                parent=body, location=(0.42, -0.215, 1.075), rotation=(-0.35, 0, 0.4))
     mb.add_box("KnucklePlateL", (0.068, 0.06, 0.045), "BodyPBR", cell="gold_bright",
                parent=body, location=(0.365, -0.235, 1.04), rotation=(0.25, -0.15, -0.3), bevel=0.01)
-    # Brass caliper held in left hand
-    mb.add_box("CaliperArmA", (0.025, 0.15, 0.022), "BodyPBR", cell="gold_bright",
-               parent=body, location=(0.345, -0.15, 0.985), rotation=(0.5, 0.0, -0.55))
-    mb.add_box("CaliperArmB", (0.025, 0.15, 0.022), "BodyPBR", cell="gold_bright",
-               parent=body, location=(0.395, -0.15, 0.985), rotation=(0.5, 0.0, -0.15))
-    mb.add_octa("CaliperPivot", 0.032, "BodyPBR", cell="bronze", parent=body,
-                location=(0.37, -0.225, 1.01), scale=(0.85, 0.55, 0.85))
+    # Oversized brass-and-steel drafting caliper held in the left hand.
+    caliper_pivot = (0.372, -0.238, 1.012)
+    mb.add_octa("CaliperPivot", 0.036, "BodyPBR", cell="bronze", parent=body,
+                location=caliper_pivot, scale_xyz=(0.85, 0.55, 0.85))
+    add_between(mb, "CaliperArmA", caliper_pivot, (0.418, -0.292, 0.862), 0.014, 0.007, 6,
+                "BodyPBR", cell="steel", parent=body, smooth=True)
+    add_between(mb, "CaliperArmB", caliper_pivot, (0.316, -0.294, 0.876), 0.014, 0.007, 6,
+                "BodyPBR", cell="gold_bright", parent=body, smooth=True)
+    mb.add_octa("CaliperTipA", 0.020, "BodyPBR", cell="steel", parent=body,
+                location=(0.422, -0.294, 0.846), scale_xyz=(0.65, 0.55, 1.35))
+    mb.add_octa("CaliperTipB", 0.020, "BodyPBR", cell="steel", parent=body,
+                location=(0.312, -0.296, 0.860), scale_xyz=(0.65, 0.55, 1.35))
 
     # ---------------- Woven back pannier with glowing contents ----------------
     pannier = mb.make_empty("Pannier", parent=body, location=(0, 0.27, 1.17))
@@ -292,70 +309,81 @@ def build():
                     scale=(0.85, 0.85, 1.25), smooth=True)
 
     # ---------------- Head, hair, goggles & wide conical hat ----------------
-    mb.add_sphere("Face", 12, 7, 0.118, "BodyPBR", cell="skin", parent=body,
-                  location=(0, -0.035, 1.575), scale=(0.88, 0.94, 1.04), smooth=True)
-    mb.add_octa("Nose", 0.032, "BodyPBR", cell="skin", parent=body,
-                location=(0, -0.14, 1.562), scale=(0.55, 0.8, 0.95), smooth=True)
-    mb.add_box("Mouth", (0.055, 0.018, 0.013), "BodyPBR", cell="face_shadow",
-               parent=body, location=(0, -0.136, 1.538))
-    mb.add_box("BrowRidge", (0.172, 0.045, 0.028), "BodyPBR", cell="skin_shadow",
-               parent=body, location=(0, -0.127, 1.625))
-    for side in (-1.0, 1.0):
-        tag = "L" if side > 0 else "R"
-        mb.add_box(f"Eye{tag}", (0.036, 0.02, 0.02), "BodyPBR", cell="eye_dark",
-                   parent=body, location=(0.048 * side, -0.132, 1.60))
-        mb.add_box(f"Eyebrow{tag}", (0.052, 0.02, 0.014), "BodyPBR", cell="hair_dark",
-                   parent=body, location=(0.048 * side, -0.13, 1.63), rotation=(0, 0, -0.16 * side))
+    mb.add_sphere("Face", 12, 7, 0.122, "BodyPBR", cell="skin", parent=body,
+                  location=(0, -0.040, 1.580), scale=(0.92, 0.95, 1.04), smooth=True)
+    add_between(mb, "NoseBridge", (0.0, -0.140, 1.632), (0.0, -0.152, 1.588), 0.011, 0.016, 6,
+                "BodyPBR", cell="skin", parent=body, smooth=True)
+    mb.add_icosphere("Nose", 1, 1.0, "BodyPBR", cell="skin", parent=body,
+                     location=(0, -0.156, 1.574), scale=(0.022, 0.027, 0.032), smooth=True)
+    mb.add_box("Mouth", (0.044, 0.016, 0.009), "BodyPBR", cell="face_shadow",
+               parent=body, location=(0, -0.148, 1.538))
+    for side, tag in ((1.0, "L"), (-1.0, "R")):
+        mb.add_box(f"MouthCorner{tag}", (0.014, 0.016, 0.010), "BodyPBR", cell="face_shadow",
+                   parent=body, location=(0.026 * side, -0.145, 1.543),
+                   rotation=(0.0, 0.45 * side, 0.0))
+        mb.add_icosphere(f"Eye{tag}", 1, 1.0, "BodyPBR", cell="eye_dark", parent=body,
+                         location=(0.048 * side, -0.140, 1.610), scale=(0.029, 0.014, 0.019),
+                         smooth=True)
+        mb.add_octa(f"EyeGlint{tag}", 0.008, "BodyPBR", cell="porcelain", parent=body,
+                    location=(0.054 * side, -0.152, 1.617), scale_xyz=(1.0, 0.6, 1.0))
+        mb.add_box(f"Eyebrow{tag}", (0.046, 0.014, 0.010), "BodyPBR", cell="hair_dark", parent=body,
+                   location=(0.048 * side, -0.139, 1.642), rotation=(0.04, 0.10 * side, 0.0))
         mb.add_octa(f"Ear{tag}", 0.035, "BodyPBR", cell="skin_shadow", parent=body,
-                    location=(0.108 * side, -0.02, 1.575), scale=(0.45, 0.7, 1.1))
-        mb.add_box(f"SideLock{tag}", (0.04, 0.09, 0.16), "BodyPBR", cell="hair_dark",
-                   parent=body, location=(0.115 * side, -0.01, 1.545), rotation=(0.05, 0.1 * side, 0))
-    mb.add_box("HairBack", (0.16, 0.06, 0.14), "BodyPBR", cell="hair_dark",
-               parent=body, location=(0, 0.085, 1.56))
-    mb.add_cylinder("GoggleStrap", 12, 0.126, 0.122, 0.036, "BodyPBR", cell="leather",
-                    parent=body, location=(0, 0.0, 1.675))
-    for side in (-1.0, 1.0):
-        tag = "L" if side > 0 else "R"
-        mb.add_cylinder(f"GoggleRim{tag}", 10, 0.05, 0.05, 0.032, "BodyPBR", cell="gold_bright",
-                        parent=body, location=(0.056 * side, -0.125, 1.688), rotation=(math.pi / 2, 0, 0))
+                    location=(0.112 * side, -0.020, 1.580), scale=(0.45, 0.7, 1.1))
+        mb.add_box(f"SideLock{tag}", (0.030, 0.070, 0.135), "BodyPBR", cell="hair_dark",
+                   parent=body, location=(0.113 * side, 0.006, 1.558), rotation=(0.05, 0.0, 0.08 * side))
+    mb.add_box("HairBack", (0.160, 0.060, 0.140), "BodyPBR", cell="hair_dark",
+               parent=body, location=(0, 0.082, 1.565))
+    # Brass caliper goggles pushed up onto the forehead.
+    mb.add_cylinder("GoggleStrap", 12, 0.128, 0.124, 0.036, "BodyPBR", cell="leather",
+                    parent=body, location=(0, -0.005, 1.692))
+    for side, tag in ((1.0, "L"), (-1.0, "R")):
+        mb.add_cylinder(f"GoggleRim{tag}", 10, 0.049, 0.049, 0.030, "BodyPBR", cell="gold_bright",
+                        parent=body, location=(0.054 * side, -0.136, 1.702),
+                        rotation=(math.pi / 2, 0, 0))
         mb.add_cylinder(f"GoggleLens{tag}", 10, 0.036, 0.036, 0.036, "BodyPBR", cell="goggle_lens",
-                        parent=body, location=(0.056 * side, -0.133, 1.688), rotation=(math.pi / 2, 0, 0))
-        mb.add_octa(f"GoggleKnob{tag}", 0.025, "BodyPBR", cell="gold", parent=body,
-                    location=(0.112 * side, -0.115, 1.688), scale=(0.65, 0.65, 0.65))
-    mb.add_box("GoggleBridge", (0.036, 0.032, 0.024), "BodyPBR", cell="gold",
-               parent=body, location=(0, -0.152, 1.688))
-    # Wide lacquered conical sun-hat
-    mb.add_cylinder("HatCone", 16, 0.44, 0.065, 0.23, "BodyPBR", cell="lacquer_bright",
-                    parent=body, location=(0, 0, 1.855))
-    mb.add_cylinder("HatUnderside", 16, 0.42, 0.13, 0.045, "BodyPBR", cell="lacquer_dark",
-                    parent=body, location=(0, 0, 1.73))
-    mb.add_torus("HatGoldRim", 0.445, 0.020, 16, 4, "BodyPBR", cell="gold_bright",
-                 parent=body, location=(0, 0, 1.741))
-    mb.add_cylinder("HatRibbonBand", 16, 0.405, 0.375, 0.05, "OwnerPrimary",
-                    parent=body, location=(0, 0, 1.78))
+                        parent=body, location=(0.054 * side, -0.146, 1.702),
+                        rotation=(math.pi / 2, 0, 0))
+        mb.add_octa(f"GoggleGlint{tag}", 0.012, "BodyPBR", cell="porcelain", parent=body,
+                    location=(0.044 * side, -0.166, 1.714), scale_xyz=(1.0, 0.5, 1.0))
+        mb.add_octa(f"GoggleKnob{tag}", 0.024, "BodyPBR", cell="gold", parent=body,
+                    location=(0.106 * side, -0.125, 1.702), scale=(0.65, 0.65, 0.65))
+    mb.add_box("GoggleBridge", (0.032, 0.028, 0.022), "BodyPBR", cell="gold",
+               parent=body, location=(0, -0.162, 1.702))
+    # Wide lacquered conical sun-hat, lifted slightly so the face reads in shade.
+    mb.add_cylinder("HatCone", 16, 0.430, 0.065, 0.230, "BodyPBR", cell="lacquer_bright",
+                    parent=body, location=(0, 0, 1.905))
+    mb.add_cylinder("HatUnderside", 16, 0.410, 0.128, 0.045, "BodyPBR", cell="lacquer_dark",
+                    parent=body, location=(0, 0, 1.782))
+    mb.add_torus("HatGoldRim", 0.434, 0.020, 16, 4, "BodyPBR", cell="gold_bright",
+                 parent=body, location=(0, 0, 1.793))
+    mb.add_cylinder("HatRibbonBand", 16, 0.396, 0.366, 0.050, "OwnerPrimary",
+                    parent=body, location=(0, 0, 1.832))
     for i in range(8):
         ang = math.radians(i * 45.0)
-        p0 = (0.07 * math.cos(ang), 0.07 * math.sin(ang), 1.955)
-        p1 = (0.365 * math.cos(ang), 0.365 * math.sin(ang), 1.777)
-        add_box_between(mb, f"HatSensorStrip{i}", p0, p1, 0.026, 0.013, "BodyPBR",
+        p0 = (0.122 * math.cos(ang), 0.122 * math.sin(ang), 1.992)
+        p1 = (0.374 * math.cos(ang), 0.374 * math.sin(ang), 1.836)
+        add_box_between(mb, f"HatSensorStrip{i}", p0, p1, 0.020, 0.010, "BodyPBR",
                         cell="gold_bright", parent=body)
-    mb.add_octa("HatEmblemBacking", 0.095, "BodyPBR", cell="gold_bright", parent=body,
-                location=(0, -0.322, 1.837), rotation=(-0.55, 0, 0), scale=(1.0, 0.24, 1.0))
-    mb.add_octa("HatEmblem", 0.07, "OwnerAccent", parent=body,
-                location=(0, -0.34, 1.83), rotation=(-0.55, 0, 0), scale=(1.0, 0.22, 1.0))
-    mb.add_cylinder("HatFinialBase", 8, 0.078, 0.045, 0.06, "BodyPBR", cell="gold",
-                    parent=body, location=(0, 0, 1.995))
+    mb.add_torus("HatCircuitRing", 0.228, 0.008, 16, 3, "BodyPBR", cell="gold",
+                 parent=body, location=(0, 0, 1.922))
+    mb.add_octa("HatEmblemBacking", 0.090, "BodyPBR", cell="gold_bright", parent=body,
+                location=(0, -0.288, 1.888), rotation=(-0.62, 0, 0), scale=(1.0, 0.24, 1.0))
+    mb.add_octa("HatEmblem", 0.060, "OwnerAccent", parent=body,
+                location=(0, -0.304, 1.882), rotation=(-0.62, 0, 0), scale=(1.0, 0.22, 1.0))
+    mb.add_cylinder("HatFinialBase", 8, 0.078, 0.045, 0.060, "BodyPBR", cell="gold",
+                    parent=body, location=(0, 0, 2.045))
     mb.add_octa("HatFinial", 0.045, "BodyPBR", cell="gold_bright", parent=body,
-                location=(0, 0, 2.045), scale=(1.0, 1.0, 0.9))
-    # OwnerPrimary hat ribbon tails trailing behind
+                location=(0, 0, 2.095), scale=(1.0, 1.0, 0.9))
+    # OwnerPrimary hat ribbon tails trailing behind the raised hat.
     mb.add_prism(
         "HatRibbonTailA",
-        [(0.045, 1.74), (0.09, 1.735), (0.16, 1.56), (0.12, 1.46), (0.08, 1.57)],
+        [(0.045, 1.790), (0.090, 1.785), (0.160, 1.610), (0.120, 1.510), (0.080, 1.620)],
         0.018, "OwnerPrimary", parent=body, location=(0, 0.30, 0.0),
     )
     mb.add_prism(
         "HatRibbonTailB",
-        [(0.105, 1.73), (0.15, 1.72), (0.235, 1.54), (0.19, 1.43), (0.16, 1.55)],
+        [(0.105, 1.780), (0.150, 1.770), (0.235, 1.590), (0.190, 1.480), (0.160, 1.600)],
         0.018, "OwnerPrimary", parent=body, location=(0, 0.27, 0.0),
     )
 
@@ -371,23 +399,25 @@ def build():
                     parent=weapon, location=(0, 0, 0.12))
     mb.add_octa("MattockPommel", 0.036, "BodyPBR", cell="gold_bright", parent=weapon,
                 location=(0, 0, -0.43), scale=(0.85, 0.85, 1.2))
-    mb.add_cylinder("MattockCollar", 8, 0.046, 0.038, 0.06, "BodyPBR", cell="gold",
+    mb.add_cylinder("MattockCollar", 8, 0.054, 0.042, 0.070, "BodyPBR", cell="gold",
                     parent=weapon, location=(0, 0, 0.405))
     mb.add_prism(
         "MattockAdze",
-        [(-0.02, 0.38), (0.13, 0.365), (0.205, 0.43), (0.17, 0.50), (0.065, 0.475), (0.02, 0.46)],
-        0.034, "BodyPBR", cell="steel", parent=weapon, location=(0, 0, 0.0),
+        [(0.000, 0.372), (0.150, 0.352), (0.256, 0.424), (0.214, 0.520), (0.078, 0.490), (0.000, 0.458)],
+        0.042, "BodyPBR", cell="steel", parent=weapon, location=(0, 0, 0.0),
     )
     mb.add_prism(
         "MattockPick",
-        [(-0.02, 0.40), (-0.15, 0.365), (-0.205, 0.395), (-0.13, 0.445), (-0.02, 0.46)],
-        0.034, "BodyPBR", cell="steel", parent=weapon, location=(0, 0, 0.0),
+        [(0.000, 0.402), (-0.175, 0.352), (-0.258, 0.390), (-0.168, 0.454), (0.000, 0.470)],
+        0.042, "BodyPBR", cell="steel", parent=weapon, location=(0, 0, 0.0),
     )
-    mb.add_octa("MattockJadeTip", 0.052, "BodyPBR", cell="jade_bright", parent=weapon,
-                location=(-0.205, 0, 0.392), rotation=(0, 0.85, 0), scale_xyz=(1.15, 0.5, 0.72))
-    mb.add_octa("MattockHeadOrnament", 0.042, "BodyPBR", cell="gold_bright", parent=weapon,
-                location=(0.0, 0, 0.432), scale=(1.0, 0.5, 1.0))
-    muzzle = mb.make_empty("Muzzle", parent=weapon, location=(-0.215, 0.0, 0.41))
+    mb.add_octa("MattockJadeTip", 0.060, "BodyPBR", cell="jade_bright", parent=weapon,
+                location=(-0.258, 0, 0.386), rotation=(0, 0.85, 0), scale_xyz=(1.20, 0.55, 0.78))
+    mb.add_octa("MattockAdzeTip", 0.034, "BodyPBR", cell="jade_bright", parent=weapon,
+                location=(0.250, 0, 0.474), rotation=(0, -0.55, 0), scale_xyz=(0.55, 0.50, 1.05))
+    mb.add_octa("MattockHeadOrnament", 0.048, "BodyPBR", cell="gold_bright", parent=weapon,
+                location=(0.0, 0, 0.440), scale=(1.0, 0.5, 1.0))
+    muzzle = mb.make_empty("Muzzle", parent=weapon, location=(-0.268, 0.0, 0.40))
 
     # ---------------- Animation clips (24 fps, start/end at rest) ----------------
     mb.add_clip("idle", {

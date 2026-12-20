@@ -50,7 +50,8 @@ public sealed record ObservedUnit(
     int MaxShield = 0,
     bool IsSilenced = false,
     bool IsObserved = false,
-    IReadOnlyDictionary<string, int>? AbilityCooldowns = null);
+    IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
+    bool IsScriptedLocked = false);
 
 public sealed record ObservedBuilding(
     int BuildingId,

@@ -180,7 +180,16 @@ public sealed class ReplayPlayer
 
         CampaignState = _campaignMission is null
             ? null
-            : new CampaignMissionState(_campaignMission, Simulation);
+            : new CampaignMissionState(
+                _campaignMission,
+                Simulation,
+                humanPlayerId: 0,
+                alliedPlayerIds: string.Equals(
+                    _campaignMission.EffectiveGroupId,
+                    CoopCampaignCatalog.GroupId,
+                    StringComparison.Ordinal)
+                    ? new[] { 0, 1 }
+                    : null);
         CheckCurrentTick();
     }
 

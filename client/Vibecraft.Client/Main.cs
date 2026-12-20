@@ -13,6 +13,7 @@ using Vibecraft.Sim.Replays;
 using Vibecraft.Sim.Saves;
 using Vibecraft.Sim.Terrain;
 using Vibecraft.Client.UI;
+using Vibecraft.Net.Updates;
 
 namespace Vibecraft.Client;
 
@@ -260,6 +261,10 @@ public partial class Main : Node2D
     private TechTreeCatalog? _codexCatalog;
     private ReplayBrowserView? _replayBrowserView;
     private SettingsView? _settingsView;
+    private UpdateCoordinator? _updates;
+    private UpdatePromptState? _lastUpdateState;
+    private bool _updateAutoCheckStarted;
+    private bool _updateRestartRequested;
     private GameFonts _gameFonts = new();
     private bool _overlayReturnToTitle;
     private int _menuHumanRaceIndex;
@@ -320,7 +325,9 @@ public partial class Main : Node2D
         var dataRoot = FindDataRoot();
         _dataRoot = dataRoot;
         _assetsRoot = Path.Combine(dataRoot, "assets");
-        _library = MatchLibrary.LoadFromDataRoot(dataRoot);
+        PreScanEditorArguments(OS.GetCmdlineUserArgs());
+        _baseLibrary = MatchLibrary.LoadFromDataRoot(dataRoot);
+        _library = _baseLibrary;
         _codexCatalog = TechTreeCatalog.Build(_library.Catalog);
         _campaignCatalog = CampaignCatalog.LoadFromDataRoot(dataRoot, _library.Catalog, _library);
         try
@@ -379,6 +386,18 @@ public partial class Main : Node2D
             }
         }
         _table = MovementTable.LoadFromFile(Path.Combine(dataRoot, "terrain", "movement_classes.json"));
+        if (_baseLibrary is not null)
+        {
+            try
+            {
+                _library = _baseLibrary.LoadCustomMapsFromDirectory(_customMapsDir, _table);
+            }
+            catch (Exception exception)
+            {
+                GD.PrintErr($"Custom map load failed: {exception.Message}");
+                _library = _baseLibrary;
+            }
+        }
         _settings = MovementSettings.LoadFromFile(Path.Combine(dataRoot, "movement", "crowd_settings.json"));
         LoadHotkeySettings(dataRoot);
         LoadAccessibilitySettings();
@@ -396,6 +415,7 @@ public partial class Main : Node2D
         }
 
         _gameFonts = GameFonts.Load(_assetsRoot);
+        _updates = new UpdateCoordinator(OS.GetExecutablePath());
         InitializeUiViews();
         InitializeMultiplayer();
 
@@ -410,6 +430,7 @@ public partial class Main : Node2D
         var verifyCampaign = false;
         var verifyPerformance = false;
         var verifyUi = false;
+        var verifyUpdates = false;
         var verifyCodex = false;
         var settingsStart = false;
         var tutorialStart = false;
@@ -681,6 +702,52 @@ public partial class Main : Node2D
                 verifyUi = true;
                 directStart = true;
             }
+            else if (argument == "--verify-updates")
+            {
+                verifyUpdates = true;
+                directStart = true;
+            }
+            else if (argument == "--editor")
+            {
+                _editorOpenRequested = true;
+                _editorOpenArgument = null;
+            }
+            else if (argument.StartsWith("--editor=", StringComparison.Ordinal))
+            {
+                _editorOpenRequested = true;
+                var editorTarget = argument["--editor=".Length..];
+                _editorOpenArgument = string.IsNullOrWhiteSpace(editorTarget) ? null : editorTarget;
+            }
+            else if (argument == "--editor-bridge")
+            {
+                _editorBridgeRequested = true;
+                _editorBridgeRequestedPort = -1;
+            }
+            else if (argument.StartsWith("--editor-bridge=", StringComparison.Ordinal))
+            {
+                _editorBridgeRequested = true;
+                if (int.TryParse(argument["--editor-bridge=".Length..], out var requestedBridgePort))
+                {
+                    _editorBridgeRequestedPort = Math.Clamp(requestedBridgePort, 0, 65535);
+                }
+                else
+                {
+                    _editorBridgeRequestedPort = -1;
+                }
+            }
+            else if (argument == "--verify-editor")
+            {
+                _verifyEditor = true;
+            }
+            else if (argument.StartsWith("--custom-maps-dir=", StringComparison.Ordinal))
+            {
+                var customDir = argument["--custom-maps-dir=".Length..];
+                if (!string.IsNullOrWhiteSpace(customDir))
+                {
+                    _customMapsDir = Path.GetFullPath(customDir);
+                    try { Directory.CreateDirectory(_customMapsDir); } catch { }
+                }
+            }
             else if (argument == "--performance-overlay")
             {
                 _showPerformanceOverlay = true;
@@ -705,6 +772,30 @@ public partial class Main : Node2D
 
         ApplyAccessibilitySettings(resizeWindow: true, save: false);
         EnsureMenuScenario();
+        if (_verifyEditor)
+        {
+            RunEditorSelfTest();
+            return;
+        }
+
+        if (_editorOpenRequested || _editorBridgeRequested)
+        {
+            OpenMapEditor(_editorOpenRequested ? _editorOpenArgument : null, blank: _editorOpenRequested && string.IsNullOrWhiteSpace(_editorOpenArgument));
+            if (_editorBridgeRequested)
+            {
+                StartEditorBridge();
+            }
+
+            GD.Print($"Vibecraft editor: ok map={_editorSession?.Document.Id ?? "none"} screen={_screen}");
+            return;
+        }
+
+        if (verifyUpdates)
+        {
+            RunUpdateSelfTest();
+            return;
+        }
+
         if (verifyCodex)
         {
             RunCodexSelfTest();
@@ -1009,6 +1100,9 @@ public partial class Main : Node2D
 
     public override void _ExitTree()
     {
+        _editorBridge?.Dispose();
+        _editorBridge = null;
+        _updates?.Dispose();
         ShutdownMultiplayer();
         base._ExitTree();
     }
@@ -1016,8 +1110,15 @@ public partial class Main : Node2D
     public override void _Process(double delta)
     {
         _mousePosition = GetViewport().GetMousePosition();
+        PollUpdates();
         PollMultiplayer(delta);
+        ProcessMapEditor(delta);
         UpdateScreenViews();
+        if (_screen == ScreenMode.MapEditor)
+        {
+            return;
+        }
+
         if (_screen == ScreenMode.Title || _screen == ScreenMode.Menu || _screen == ScreenMode.Campaign || _screen == ScreenMode.Multiplayer || _screen == ScreenMode.CoopCampaign)
         {
             return;
@@ -1390,6 +1491,12 @@ public partial class Main : Node2D
             return;
         }
 
+        if (_screen == ScreenMode.MapEditor)
+        {
+            HandleEditorInput(@event);
+            return;
+        }
+
         if (_match is null || _content is null)
         {
             return;
@@ -1496,7 +1603,7 @@ public partial class Main : Node2D
 
     public override void _Draw()
     {
-        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Multiplayer or ScreenMode.CoopCampaign or ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex)
+        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Multiplayer or ScreenMode.CoopCampaign or ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex or ScreenMode.MapEditor)
         {
             return;
         }
@@ -1515,6 +1622,7 @@ public partial class Main : Node2D
 
         DrawMinimap();
         DrawHud();
+        DrawTriggerBanner();
         DrawCampaignOverlay();
         DrawCommandErrorLog();
         DrawPerformanceOverlay();
@@ -1530,6 +1638,21 @@ public partial class Main : Node2D
 
     private void DrawWorldOverlays()
     {
+        if (_screen == ScreenMode.MapEditor)
+        {
+            _overlayDrawSurface = _worldOverlayCanvas;
+            try
+            {
+                DrawEditorOverlays();
+            }
+            finally
+            {
+                _overlayDrawSurface = null;
+            }
+
+            return;
+        }
+
         if (_match is null || _content is null || _screen != ScreenMode.Battle || _replayPlayer is not null)
         {
             return;
@@ -2015,13 +2138,15 @@ public partial class Main : Node2D
     private void StartSkirmish(
         MatchSetupConfig setup,
         CampaignMissionDefinition? campaignMission = null,
-        BotDifficulty? difficultyOverride = null)
+        BotDifficulty? difficultyOverride = null,
+        bool editorPlaytest = false)
     {
         if (_library is null || _table is null || _settings is null)
         {
             return;
         }
 
+        _isEditorPlaytest = editorPlaytest;
         FlushActiveReplay();
         _currentSetup = setup;
         _activeCampaignMission = campaignMission;
@@ -2091,11 +2216,18 @@ public partial class Main : Node2D
         _selectedUnitIds.Clear();
         _lastRejectedCommands = _match.RejectedCommands;
         _statusTimer = 0;
-        _statusMessage = sandbox
-            ? "Experiment mode: no opponent, full map vision, sandbox resource buttons available."
-            : aiOnly
-                ? "AI vs AI: all commanders are bots — full map vision. Space pauses; M returns to lobby."
-                : "Left-click units to select. Right-click to move/gather/attack.";
+        _lastTriggerMessageCount = 0;
+        _lastTriggerPingCount = 0;
+        _triggerBannerStartTick = -1;
+        _triggerBannerText = string.Empty;
+        _triggerBannerSpeaker = string.Empty;
+        _statusMessage = editorPlaytest
+            ? "Editor Playtest — Esc returns to the Map Editor with your undo history intact."
+            : sandbox
+                ? "Experiment mode: no opponent, full map vision, sandbox resource buttons available."
+                : aiOnly
+                    ? "AI vs AI: all commanders are bots — full map vision. Space pauses; M returns to lobby."
+                    : "Left-click units to select. Right-click to move/gather/attack.";
 
         var workerId = _library.Catalog.GetRace(primary.RaceId).WorkerUnitId;
         foreach (var unit in _match.Units.Where(unit => unit.OwnerId == _localPlayerId && unit.TypeId == workerId))
@@ -2124,7 +2256,15 @@ public partial class Main : Node2D
             ? null
             : new CampaignMissionState(campaignMission, _match);
         _lastObservation = _match.Observe(_localPlayerId);
-        StartRecordingReplay(setup, campaignMission, playerSetups, sandbox);
+        if (editorPlaytest)
+        {
+            _activeRecorder = null;
+            _activeReplaySaved = false;
+        }
+        else
+        {
+            StartRecordingReplay(setup, campaignMission, playerSetups, sandbox);
+        }
         _world?.SetWorldVisible(true);
         _world?.Build(_library.Catalog, _match, setup.Scenario.Grid, spectator: aiOnly, localPlayerId: _localPlayerId);
         _world?.UpdateView(_match, _lastObservation, _cellSize, _cameraCenter, 0);
@@ -2173,6 +2313,13 @@ public partial class Main : Node2D
         foreach (var participant in setup.Participants.Where(participant =>
                      !participant.IsHuman && participant.PlayerId != primary.PlayerId))
         {
+            if (_isEditorPlaytest &&
+                _editorPlaytestControllers.TryGetValue(participant.PlayerId, out var editorController) &&
+                editorController is ScenarioSlotController.Scripted or ScenarioSlotController.Human)
+            {
+                continue;
+            }
+
             _aiPlayerIds.Add(participant.PlayerId);
             _bots[participant.PlayerId] = new EconomyBot(
                 _library.Catalog,
@@ -2213,6 +2360,7 @@ public partial class Main : Node2D
         }
 
         _match.Step();
+        ProcessTriggerFeedback();
         if (_campaignState?.CurrentDialogue is { } dialogue)
         {
             var dialogueKey = $"{dialogue.Speaker}|{dialogue.Text}|{_campaignState.DialogueStartedTick}";
@@ -3309,7 +3457,16 @@ public partial class Main : Node2D
                 OpenSettingsScreen();
             },
             () => GetTree().Quit(),
-            faction => _audio?.PlaySfx("confirm"));
+            faction => _audio?.PlaySfx("confirm"),
+            () => _updates?.Check(),
+            () => _updates?.Install(),
+            OpenUpdateReleasePage,
+            () => OpenMapEditor());
+        if (_updates is not null)
+        {
+            _mainMenuView.SetUpdateState(_updates.State);
+            _lastUpdateState = _updates.State;
+        }
 
         _skirmishLobbyView.Configure(
             palette,
@@ -3455,7 +3612,11 @@ public partial class Main : Node2D
                     OnReady: ready => _mpClient?.SetReady(ready),
                     OnSelectMission: SelectCoopCampaignMission,
                     OnDifficulty: SetCoopCampaignDifficulty,
-                    OnAllowAiPartner: allow => _mpHost?.SetCoopOptions(allow, null),
+                    OnAllowAiPartner: allow =>
+                    {
+                        _mpHost?.SetCoopOptions(allow, null);
+                        RefreshCoopCampaignView();
+                    },
                     OnCycleCommanderRace: CycleCoopCommanderRace,
                     OnCopyInvite: CopyOnlineInvite,
                     OnChat: text => SendOnlineChat(text)));
@@ -3579,6 +3740,7 @@ public partial class Main : Node2D
                 BuildSettingsButtons();
             },
             ReturnToSkirmishMenu);
+        ConfigureMapEditorView();
         UpdateScreenViews();
         // Collect transient C# wrappers for created theme resources now while the engine is alive.
         GC.Collect();
@@ -3619,6 +3781,63 @@ public partial class Main : Node2D
         UpdateBattleHudView();
         GetWindow().Title = "Vibecraft - The Hearthline";
         RequestRedraw();
+        MaybeStartAutomaticUpdateCheck();
+    }
+
+    private void MaybeStartAutomaticUpdateCheck()
+    {
+        if (_updateAutoCheckStarted || _updates is null || DisplayServer.GetName() == "headless")
+        {
+            return;
+        }
+
+        _updateAutoCheckStarted = true;
+        _updates.Check();
+    }
+
+    private void OpenUpdateReleasePage()
+    {
+        var url = _updates?.State.ReleaseUrl;
+        if (string.IsNullOrWhiteSpace(url) ||
+            !url.StartsWith("https://github.com/feiteira/Vibecraft/releases", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        var result = OS.ShellOpen(url);
+        if (result != Error.Ok)
+        {
+            GD.PrintErr($"Could not open release page '{url}': {result}");
+        }
+    }
+
+    private void PollUpdates()
+    {
+        if (_updates is null)
+        {
+            return;
+        }
+
+        var state = _updates.State;
+        if (!state.Equals(_lastUpdateState))
+        {
+            _lastUpdateState = state;
+            _mainMenuView?.SetUpdateState(state);
+        }
+
+        if (!_updateRestartRequested && _updates.HasPendingLaunch)
+        {
+            if (_updates.TryLaunchUpdater(out var error))
+            {
+                _updateRestartRequested = true;
+                GD.Print($"Vibecraft update: launched installer for v{state.LatestVersion ?? "?"}; restarting.");
+                GetTree().Quit();
+            }
+            else if (!string.IsNullOrEmpty(error))
+            {
+                GD.PrintErr($"Vibecraft update: could not start installer: {error}");
+            }
+        }
     }
 
     private void OpenSkirmishLobby()
@@ -3787,6 +4006,7 @@ public partial class Main : Node2D
         _replayBrowserView?.ApplyPalette(palette, _gameFonts);
         _saveBrowserView?.ApplyPalette(palette, _gameFonts);
         _settingsView?.ApplyPalette(palette, _gameFonts);
+        _mapEditorView?.ApplyPalette(palette, _gameFonts);
     }
 
     private void UpdateScreenViews()
@@ -3795,13 +4015,38 @@ public partial class Main : Node2D
         var showLobby = _screen == ScreenMode.Menu;
         var showCampaign = _screen == ScreenMode.Campaign;
         var showBattleHud = _screen == ScreenMode.Battle && _replayPlayer is null;
+        var showEditor = _screen == ScreenMode.MapEditor;
         if (_mainMenuView is not null) _mainMenuView.Visible = showTitle;
         if (_skirmishLobbyView is not null) _skirmishLobbyView.Visible = showLobby;
         if (_campaignHubView is not null) _campaignHubView.Visible = showCampaign;
         if (_multiplayerLobbyView is not null) _multiplayerLobbyView.Visible = _screen == ScreenMode.Multiplayer;
         if (_coopCampaignView is not null) _coopCampaignView.Visible = _screen == ScreenMode.CoopCampaign;
         if (_battleHudView is not null) _battleHudView.Visible = showBattleHud;
-        if (_worldOverlayClip is not null) _worldOverlayClip.Visible = showBattleHud;
+        if (_mapEditorView is not null) _mapEditorView.Visible = showEditor;
+        if (_worldOverlayClip is not null)
+        {
+            _worldOverlayClip.Visible = showBattleHud || showEditor;
+            if (showEditor)
+            {
+                _worldOverlayClip.Position = Vector2.Zero;
+                _worldOverlayClip.Size = MapViewSize;
+                if (_worldOverlayCanvas is not null)
+                {
+                    _worldOverlayCanvas.Position = Vector2.Zero;
+                    _worldOverlayCanvas.Size = MapViewSize;
+                }
+            }
+            else if (showBattleHud)
+            {
+                _worldOverlayClip.Position = new Vector2(0f, TopBarRect.End.Y);
+                _worldOverlayClip.Size = new Vector2(MapViewSize.X, BottomConsoleRect.Position.Y - TopBarRect.End.Y);
+                if (_worldOverlayCanvas is not null)
+                {
+                    _worldOverlayCanvas.Position = new Vector2(0f, -TopBarRect.End.Y);
+                    _worldOverlayCanvas.Size = MapViewSize;
+                }
+            }
+        }
         if (_codexView is not null) _codexView.Visible = _screen == ScreenMode.Codex;
         if (_replayBrowserView is not null) _replayBrowserView.Visible = _screen == ScreenMode.Replays;
         if (_saveBrowserView is not null) _saveBrowserView.Visible = _screen == ScreenMode.Saves;
@@ -4235,7 +4480,7 @@ public partial class Main : Node2D
         var image = TopographicMapRenderer.RenderImage(
             field,
             scenario,
-            WorldShaders.LookFor(scenario.Id),
+            WorldShaders.LookFor(scenario.Biome ?? scenario.Id),
             scale: 4,
             visible: null,
             includeMarkers: true,
@@ -5816,6 +6061,89 @@ public partial class Main : Node2D
         }
 
         OpenTitleScreen();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+    }
+
+    private void RunUpdateSelfTest()
+    {
+        var fixture = """
+        [
+          {"tag_name":"nightly","name":"Nightly","draft":false,"prerelease":true,"html_url":"https://github.com/feiteira/Vibecraft/releases/tag/nightly","body":"nightly"},
+          {"tag_name":"v1000.0.0","name":"Future nightly","draft":false,"prerelease":true,"html_url":"https://example.invalid","body":""},
+          {"tag_name":"v1001.0.0","name":"Draft","draft":true,"prerelease":false,"html_url":"https://example.invalid","body":""},
+          {"tag_name":"v999.0.0","name":"Vibecraft 999.0.0","draft":false,"prerelease":false,"html_url":"https://github.com/feiteira/Vibecraft/releases/tag/v999.0.0","body":"Stable release notes","assets":[{"name":"release-manifest.json","browser_download_url":"https://github.com/feiteira/Vibecraft/releases/download/v999.0.0/release-manifest.json","size":128}]}
+        ]
+        """;
+        ReleaseCheckResult? checkResult = null;
+        var checkOk = false;
+        try
+        {
+            checkResult = GitHubReleaseClient.EvaluateReleases(fixture, ReplayFormat.GameVersion);
+            checkOk = checkResult.Update is not null &&
+                      checkResult.Update.VersionLabel == "999.0.0" &&
+                      checkResult.Update.TagName == "v999.0.0" &&
+                      checkResult.Update.FindAsset("release-manifest.json") is not null;
+        }
+        catch
+        {
+            checkOk = false;
+        }
+
+        var nightlyIgnored = !GameVersion.TryParseReleaseTag("nightly", out _) &&
+                             !GameVersion.TryParseReleaseTag("v0.1.2-nightly", out _) &&
+                             GameVersion.TryParse("0.1.10", out var newer) &&
+                             GameVersion.TryParse("0.1.9", out var older) &&
+                             newer > older &&
+                             GameVersion.TryParse("v0.2.0", out var tagged) &&
+                             tagged.ToDisplayString() == "0.2.0";
+        var sha = new string('a', 64);
+        var manifestJson =
+            "{\"version\":\"999.0.0\",\"godotTemplateVersion\":\"4.7.2.stable.mono\",\"generatedAtUtc\":\"2026-12-20T00:00:00Z\",\"artifacts\":[" +
+            "{\"platform\":\"linux\",\"packageRoot\":\"Vibecraft-999.0.0-linux-x86_64\",\"launcher\":\"Vibecraft.sh\",\"archive\":\"Vibecraft-999.0.0-linux-x86_64.tar.gz\",\"sha256\":\"" + sha + "\",\"bytes\":42}," +
+            "{\"platform\":\"windows\",\"packageRoot\":\"Vibecraft-999.0.0-windows-x86_64\",\"launcher\":\"Vibecraft.bat\",\"archive\":\"Vibecraft-999.0.0-windows-x86_64.zip\",\"sha256\":\"" + sha + "\",\"bytes\":43}," +
+            "{\"platform\":\"macos\",\"packageRoot\":\"Vibecraft-999.0.0-macos-universal\",\"launcher\":\"Vibecraft.command\",\"archive\":\"Vibecraft-999.0.0-macos-universal.zip\",\"sha256\":\"" + sha + "\",\"bytes\":44}]}";
+        var manifestOk = false;
+        try
+        {
+            var manifest = ReleaseManifest.Parse(manifestJson);
+            manifestOk = manifest.Version == "999.0.0" &&
+                         manifest.Artifacts.Count == 3 &&
+                         manifest.FindPlatform("windows")?.Archive == "Vibecraft-999.0.0-windows-x86_64.zip" &&
+                         manifest.FindPlatform("macos")?.Bytes == 44;
+        }
+        catch
+        {
+            manifestOk = false;
+        }
+
+        var cardOk = false;
+        if (_mainMenuView is not null)
+        {
+            OpenTitleScreen();
+            _mainMenuView.SetUpdateState(new UpdatePromptState(
+                UpdatePromptPhase.Available,
+                ReplayFormat.GameVersion,
+                "999.0.0",
+                "UPDATE AVAILABLE · v999.0.0",
+                "Vibecraft 999.0.0 is available on GitHub. Download, verify, and restart in one click.",
+                0,
+                UpdatePromptAction.Install,
+                "UPDATE NOW",
+                UpdatePromptAction.OpenRelease,
+                "RELEASE NOTES",
+                "https://github.com/feiteira/Vibecraft/releases/tag/v999.0.0"));
+            cardOk = _mainMenuView.HasUpdateCard &&
+                     _mainMenuView.UpdateHeadline.Contains("UPDATE AVAILABLE", StringComparison.Ordinal) &&
+                     _mainMenuView.UpdatePrimaryLabel == "UPDATE NOW";
+            _mainMenuView.SetUpdateState(_updates?.State ?? UpdatePromptState.Initial(ReplayFormat.GameVersion));
+        }
+
+        var ok = checkOk && nightlyIgnored && manifestOk && cardOk;
+        GD.Print(
+            $"Vibecraft update selftest: {(ok ? "ok" : "FAILED")} version={ReplayFormat.GameVersion} " +
+            $"latest={checkResult?.Update?.VersionLabel ?? "none"} nightly_ignored={nightlyIgnored} " +
+            $"manifest={manifestOk} card={cardOk}");
         GC.Collect();
         GC.WaitForPendingFinalizers();
     }
@@ -9154,6 +9482,12 @@ public partial class Main : Node2D
             return;
         }
 
+        if (_isEditorPlaytest && key.Keycode == Key.Escape)
+        {
+            ReturnToEditorFromPlaytest();
+            return;
+        }
+
         var keycode = key.Keycode;
         switch (keycode)
         {
@@ -11930,6 +12264,15 @@ public partial class Main : Node2D
             "Load",
             QuickLoad,
             tooltip: "Load a saved battle from user://saves (F9).");
+        if (_isEditorPlaytest)
+        {
+            AddButton(
+                new Rect2(634, 10, 200, 30),
+                "RETURN TO EDITOR (Esc)",
+                ReturnToEditorFromPlaytest,
+                highlighted: true,
+                tooltip: "Return to the Map Editor with your session and undo history intact (Esc).");
+        }
 
         if (_match.IsSandbox)
         {
@@ -14302,6 +14645,7 @@ public partial class Main : Node2D
         Saves,
         Settings,
         Codex,
+        MapEditor,
         Battle
     }
 

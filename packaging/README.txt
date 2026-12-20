@@ -16,6 +16,10 @@ macOS:
 
 Keep the `data/` folder next to the executable (Linux/Windows) or next to Vibecraft.app (macOS). The client locates the data folder relative to the game files.
 
+Auto-update
+-----------
+Packaged builds check GitHub Releases on launch; nightly/prerelease builds are ignored. When a newer stable version is available, the title screen shows UPDATE AVAILABLE with an UPDATE NOW button. The game downloads the package for this platform, verifies its SHA-256 from release-manifest.json, then restarts and replaces the package files. Keep the whole extracted package folder together and writable; if you run from a read-only location or a development/editor build, the update card opens the GitHub release page instead.
+
 Included modes
 --------------
 - 1v1, 1v2, custom 1vN team presets (1-8 allied AIs), FFA up to 9 slots.
@@ -40,4 +44,4 @@ This package contains original procedural audio/art and data only; no third-part
 
 Links / source
 --------------
-See the project README and docs/ for design, contribution, and release information. Networking/multiplayer is intentionally not included in this local PvE release.
+See the project README and docs/ for design, contribution, and release information.

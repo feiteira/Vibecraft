@@ -45,7 +45,7 @@
     "model_3d": {
       "path": "3d/export.glb",
       "status": "approved",
-      "triangles": 1780,
+      "triangles": 4666,
       "textureResolution": 1024,
       "validatedHooks": [
         "Root",
@@ -54,9 +54,9 @@
         "Muzzle",
         "Glow"
       ],
-      "approvedAt": "2026-12-17T15:31:49Z",
-      "reviewerNotes": "Unwritten Draughtsman worker: slender ivory-plaster humanoid with graphite grid lines, cyan eye/chest core, brass-and-cyan floating compass ring, oversized floating nib stylus, parchment apron/scarf; 5k unit budget, 1024 race atlas.",
-      "sha256": "dbc081283e31067790fc5634e7444448d60cde9cf8bf69f74328de8f078ffb8d"
+      "approvedAt": "2026-12-20T17:31:19Z",
+      "reviewerNotes": "Re-authored cycles review: sculpted plaster bust with luminous cyan eye, sketched blind eye, conforming crosshatch cheek decal and vermilion crop bracket; graphite neck, folded team scarf/collar, blueprint chest core, origami vellum apron with proof marks, bookmark ribbon, hip divider/scroll, spinning compass ring (Spin), oversized floating nib stylus (Weapon/Muzzle). 4666 tris, 1024 atlas, 5 clips.",
+      "sha256": "23c769528befea25249a8a21bb79b1e11d194c1d6060c3783abc0c344957a63e"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

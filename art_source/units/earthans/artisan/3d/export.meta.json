@@ -6,10 +6,10 @@
   "model": {
     "format": "glb",
     "gltfVersion": "2.0",
-    "bytes": 2091404,
-    "sha256": "400f48de3338e923cdb2acd47b9f6c9eb133cf4ad359bef2d7b733e3abd97b71",
-    "triangles": 4288,
-    "nodes": 186,
+    "bytes": 2126944,
+    "sha256": "77b7e8e775c71408248680ebd41741e208bd5f1be8693d2c94dca05497ba7c90",
+    "triangles": 4828,
+    "nodes": 201,
     "nodeNames": [
       "BackVest",
       "BeltBuckle",
@@ -20,10 +20,11 @@
       "BeltWrench",
       "BracerL",
       "BracerR",
-      "BrowRidge",
       "CaliperArmA",
       "CaliperArmB",
       "CaliperPivot",
+      "CaliperTipA",
+      "CaliperTipB",
       "ChestVestLower",
       "ChestVestRimL",
       "ChestVestRimR",
@@ -37,10 +38,15 @@
       "ElbowGuardL",
       "ElbowGuardR",
       "EmblemDisc",
+      "EmblemJadeL",
+      "EmblemJadeR",
       "EmblemRim",
+      "EmblemRing",
       "EmblemSeal",
       "EyebrowL",
       "EyebrowR",
+      "EyeGlintL",
+      "EyeGlintR",
       "EyeL",
       "EyeR",
       "Face",
@@ -59,6 +65,8 @@
       "ForearmL",
       "ForearmR",
       "GoggleBridge",
+      "GoggleGlintL",
+      "GoggleGlintR",
       "GoggleKnobL",
       "GoggleKnobR",
       "GoggleLensL",
@@ -71,6 +79,7 @@
       "HarnessRingR",
       "HarnessStrapL",
       "HarnessStrapR",
+      "HatCircuitRing",
       "HatCone",
       "HatEmblem",
       "HatEmblemBacking",
@@ -96,8 +105,11 @@
       "KnucklePlateL",
       "KnucklePlateR",
       "Mouth",
+      "MouthCornerL",
+      "MouthCornerR",
       "Neck",
       "Nose",
+      "NoseBridge",
       "PalmL",
       "PalmR",
       "CanisterCapA",
@@ -127,6 +139,8 @@
       "PauldronEdgeR",
       "PauldronJadeL",
       "PauldronJadeR",
+      "PauldronLameL",
+      "PauldronLameR",
       "PauldronStudL0",
       "PauldronStudL1",
       "PauldronStudR0",
@@ -158,6 +172,7 @@
       "VestStrapR",
       "WaistSash",
       "MattockAdze",
+      "MattockAdzeTip",
       "MattockBandHigh",
       "MattockBandLow",
       "MattockCollar",
@@ -198,8 +213,8 @@
       "LegR",
       "Root"
     ],
-    "meshes": 178,
-    "primitives": 178,
+    "meshes": 193,
+    "primitives": 193,
     "primitivesWithoutUv": 0,
     "materials": 5,
     "materialNames": [
@@ -219,7 +234,7 @@
         "width": 1024,
         "height": 1024,
         "mimeType": "image/png",
-        "bytes": 1641196
+        "bytes": 1636780
       }
     ],
     "textureCount": 1,
@@ -248,23 +263,23 @@
     },
     "bounds": {
       "min": [
-        -0.7126,
+        -0.7807,
         -0.0025,
-        -0.465
+        -0.454
       ],
       "max": [
         0.4941,
-        2.0855,
-        0.465
+        2.1355,
+        0.454
       ],
       "size": [
-        1.2067,
-        2.088,
-        0.93
+        1.2747,
+        2.138,
+        0.908
       ],
       "center": [
-        -0.1093,
-        1.0415,
+        -0.1433,
+        1.0665,
         0.0
       ]
     }
@@ -275,11 +290,11 @@
   },
   "manifestFields": {
     "gltfVersion": "2.0",
-    "bytes": 2091404,
-    "nodes": 186,
-    "meshes": 178,
+    "bytes": 2126944,
+    "nodes": 201,
+    "meshes": 193,
     "materials": 5,
-    "triangles": 4288,
+    "triangles": 4828,
     "animations": 5,
     "animationClips": [
       "idle",
@@ -291,26 +306,26 @@
     "textureResolution": 1024,
     "bounds": {
       "min": [
-        -0.7126,
+        -0.7807,
         -0.0025,
-        -0.465
+        -0.454
       ],
       "max": [
         0.4941,
-        2.0855,
-        0.465
+        2.1355,
+        0.454
       ],
       "size": [
-        1.2067,
-        2.088,
-        0.93
+        1.2747,
+        2.138,
+        0.908
       ],
       "center": [
-        -0.1093,
-        1.0415,
+        -0.1433,
+        1.0665,
         0.0
       ]
     },
-    "sha256": "400f48de3338e923cdb2acd47b9f6c9eb133cf4ad359bef2d7b733e3abd97b71"
+    "sha256": "77b7e8e775c71408248680ebd41741e208bd5f1be8693d2c94dca05497ba7c90"
   }
 }

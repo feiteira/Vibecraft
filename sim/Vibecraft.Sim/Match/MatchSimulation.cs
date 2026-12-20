@@ -54,6 +54,8 @@ public sealed partial class MatchSimulation : ICommandSink
     private readonly List<Action> _postTickHooks = new();
     private Replays.IReplayRecorder? _replayRecorder;
     private readonly Dictionary<int, bool[]> _visibilityByPlayer = new();
+    private readonly MapTriggerRuntime? _triggerRuntime;
+    private readonly bool _allowUnitOnlySurvival;
     private int _nextEntityId;
 
     public MatchSimulation(
@@ -134,6 +136,11 @@ public sealed partial class MatchSimulation : ICommandSink
 
         _hasChoirPlayer = _players.Any(player => player.RaceId == "choir");
         _hasUnwrittenPlayer = _players.Any(player => player.RaceId == "unwritten");
+        _allowUnitOnlySurvival = scenario.PreplacedUnits.Count > 0 || scenario.PreplacedBuildings.Count > 0;
+        if (scenario.Triggers.Count > 0 || scenario.Areas.Count > 0)
+        {
+            _triggerRuntime = new MapTriggerRuntime(scenario);
+        }
 
         foreach (var definition in scenario.Nodes)
         {
@@ -145,6 +152,14 @@ public sealed partial class MatchSimulation : ICommandSink
         foreach (var player in _players)
         {
             var setup = setupArray.First(candidate => candidate.PlayerId == player.Id);
+            var slotDefinition = _scenario.PlayerSlots.FirstOrDefault(slot => slot.Slot == player.StartSlot);
+            var spawnHeadquarters = setup.SpawnDefaultHeadquarters &&
+                                    (slotDefinition?.SpawnDefaultHeadquarters ?? true);
+            if (!spawnHeadquarters)
+            {
+                continue;
+            }
+
             var race = _catalog.GetRace(player.RaceId);
             var hqDefinition = _catalog.GetBuildingsForRace(race.Id)
                 .Single(building => building.Role == BuildingRole.Headquarters);
@@ -230,6 +245,8 @@ public sealed partial class MatchSimulation : ICommandSink
             _destructibleById.Add(id, entity);
             _blockedCells.UnionWith(ComputeFootprintCells(destructible.Position, destructible.Radius));
         }
+
+        SpawnPreplacedEntities();
 
         UpdateVisibility();
         foreach (var player in _players)
@@ -357,6 +374,7 @@ public sealed partial class MatchSimulation : ICommandSink
         UpdateUnwrittenObservation();
         CheckOutcome();
         Tick++;
+        _triggerRuntime?.Step(this);
         foreach (var hook in _postTickHooks)
         {
             hook();
@@ -1292,6 +1310,63 @@ public sealed partial class MatchSimulation : ICommandSink
         return spawned;
     }
 
+    private MatchPlayer? PlayerForSlot(int slot) =>
+        _players.FirstOrDefault(player => player.StartSlot == slot);
+
+    private void SpawnPreplacedEntities()
+    {
+        foreach (var building in _scenario.PreplacedBuildings.OrderBy(entry => entry.Id, StringComparer.Ordinal))
+        {
+            var owner = PlayerForSlot(building.OwnerSlot);
+            if (owner is null ||
+                !_catalog.Buildings.TryGetValue(building.BuildingTypeId, out var definition) ||
+                definition.RaceId != owner.RaceId)
+            {
+                continue;
+            }
+
+            var spawned = SpawnBuilding(
+                owner.Id,
+                definition,
+                building.Position,
+                building.IsComplete,
+                building.IsComplete ? definition.BuildTicks : 0,
+                building.IsComplete ? definition.MaxHp : Math.Max(1, definition.MaxHp / 10),
+                boundNode: null);
+            spawned.Tag = building.Tag;
+        }
+
+        foreach (var unit in _scenario.PreplacedUnits.OrderBy(entry => entry.Id, StringComparer.Ordinal))
+        {
+            var owner = PlayerForSlot(unit.OwnerSlot);
+            if (owner is null ||
+                !_catalog.Units.TryGetValue(unit.UnitTypeId, out var definition) ||
+                definition.RaceId != owner.RaceId)
+            {
+                continue;
+            }
+
+            var spawned = SpawnUnit(owner.Id, definition, unit.Position, countAsTrained: false);
+            spawned.Tag = unit.Tag;
+            if (string.Equals(unit.InitialOrder, "hold", StringComparison.OrdinalIgnoreCase))
+            {
+                spawned.Body.Stop();
+                spawned.Order = UnitOrderKind.Hold;
+            }
+        }
+    }
+
+    /// <summary>The deterministic trigger runtime, or null when the scenario has no triggers or areas.</summary>
+    public MapTriggerRuntime? TriggerRuntime => _triggerRuntime;
+
+    public IReadOnlyList<MapTriggerMessage> TriggerMessages =>
+        _triggerRuntime?.Messages ?? (IReadOnlyList<MapTriggerMessage>)Array.Empty<MapTriggerMessage>();
+
+    public IReadOnlyList<MapTriggerPing> TriggerPings =>
+        _triggerRuntime?.Pings ?? (IReadOnlyList<MapTriggerPing>)Array.Empty<MapTriggerPing>();
+
+    public string? TriggerOutcomeReason { get; private set; }
+
     private void SimulateMovement()
     {
         if (_units.Count == 0 && _buildings.Count == 0)
@@ -1438,6 +1513,26 @@ public sealed partial class MatchSimulation : ICommandSink
                 {
                     // Watchtowers overlook lower shelves and the high ground around them.
                     Reveal(visible, tower.Position, tower.Vision, 3);
+                }
+            }
+        }
+
+        if (_triggerRuntime is not null)
+        {
+            foreach (var reveal in _triggerRuntime.ActiveReveals)
+            {
+                if (!reveal.Permanent && reveal.RemainingTicks <= 0)
+                {
+                    continue;
+                }
+
+                foreach (var player in _players)
+                {
+                    if (player.TeamId == reveal.TeamId &&
+                        _visibilityByPlayer.TryGetValue(player.Id, out var visible))
+                    {
+                        Reveal(visible, reveal.Position, reveal.Radius, 3);
+                    }
                 }
             }
         }
@@ -2854,7 +2949,9 @@ public sealed partial class MatchSimulation : ICommandSink
             }
 
             var hasBuilding = _buildings.Any(building => building.IsAlive && building.OwnerId == player.Id);
-            if (!hasBuilding)
+            var hasUnits = _allowUnitOnlySurvival &&
+                           _units.Any(unit => unit.IsAlive && unit.OwnerId == player.Id);
+            if (!hasBuilding && !hasUnits)
             {
                 player.IsEliminated = true;
                 foreach (var unit in _units)

@@ -1,35 +1,167 @@
 {
+  "formatVersion": 2,
   "id": "coop_08_long_garden_heart",
   "name": "The Long Garden Heart",
-  "mapFile": "campaign/coop_maps/coop_08_long_garden_heart.txt",
-  "elevationFile": "campaign/coop_maps/coop_08_long_garden_heart.elev.txt",
+  "biome": "ninefold_sanctum",
+  "width": 48,
+  "height": 32,
+  "terrain": [
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "..................sssssbbsssss..................",
+    "................sssssssbbsssssss................",
+    "..............ssssdddddbbddddd..ss..............",
+    ".............sssdddddddbbdddd.....s.............",
+    ".............ssdddddd..bb..dd...................",
+    "............ssddddd................s............",
+    "...........ssdddddd................ss...........",
+    "..........sssddddd.................sss..........",
+    "..........ssdddddd................ddss..........",
+    "........bbbbbbbbb..b........bb..bbbbbbbb........",
+    "........bbbbbbbbb..b........bb..bbbbbbbb........",
+    "..........ssdddddd................ddss..........",
+    "..........sssddddd.................sss..........",
+    "...........ssdddddd................ss...........",
+    "............ssddddd................s............",
+    ".............ssdddddd..bb..dd...................",
+    ".............sssdddddddbbdddd.....s.............",
+    "..............ssssdddddbbddddd..ss..............",
+    "................sssssssbbsssssss................",
+    "..................sssssbbsssss..................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "elevation": [
+    "................................................",
+    "................................................",
+    "..................^^^^^...^^^^^.................",
+    "..................^^^^^...^^^^^.................",
+    "..................^^^^^...^^^^^.................",
+    "..................^^r^^...^^r^^.................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "..................^^r^^...^^r^^.................",
+    "..................^^^^^...^^^^^.................",
+    "..................^^^^^...^^^^^.................",
+    "..................^^^^^...^^^^^.................",
+    "................................................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Long Garden Heart"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
         7.5,
-        7.5
+        8.5
       ]
     },
     {
       "slot": 1,
       "center": [
         7.5,
-        24.5
+        23.5
       ]
     },
     {
       "slot": 2,
       "center": [
         40.5,
-        7.5
+        8.5
       ]
     },
     {
       "slot": 3,
       "center": [
         40.5,
-        24.5
+        23.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        23.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        23.5
       ]
     }
   ],
@@ -37,195 +169,508 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        4.8,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        7.5,
+        4.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        10.8,
+        10.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        21.5
+        4.8,
+        21.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        21.5
+        7.5,
+        19.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        21.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        27.5
+        10.8,
+        25.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        37.5,
-        4.5
+        43.2,
+        11.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        43.5,
-        4.5
+        40.5,
+        12.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        11.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        37.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        43.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        37.5,
-        27.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        21.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        21.5,
-        19.5
+        37.2,
+        6.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        43.2,
+        26.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.5,
+        27.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        26.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        27.5,
-        13.5
+        37.2,
+        21.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_08_long_garden_heart.watch.w",
+      "id": "heart_watch",
       "position": [
-        20.5,
-        15.5
+        24.0,
+        16.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_08_long_garden_heart.watch.e",
-      "position": [
-        28.5,
-        17.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 13.0,
+      "captureRadius": 3.5
     }
   ],
   "destructibles": [
     {
-      "id": "coop_08_long_garden_heart.rock.w",
+      "id": "north_seal",
       "position": [
-        18.5,
-        16.5
+        29.5,
+        14.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 340
     },
     {
-      "id": "coop_08_long_garden_heart.rock.e",
+      "id": "south_seal",
       "position": [
-        30.5,
-        16.5
+        29.5,
+        18.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 340
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "harvest_arbiter_a",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        31.0,
+        10.0
+      ],
+      "tag": "harvest_arbiter",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "harvest_arbiter_b",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        31.0,
+        22.0
+      ],
+      "tag": "harvest_arbiter",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "old_summons_bastion_north",
+      "ownerSlot": 2,
+      "buildingType": "rorgh.reliquary",
+      "position": [
+        32.0,
+        12.0
+      ],
+      "isComplete": true,
+      "tag": "old_summons_bastion"
+    },
+    {
+      "id": "old_summons_bastion_south",
+      "ownerSlot": 3,
+      "buildingType": "unwritten.scriptorium",
+      "position": [
+        32.0,
+        20.0
+      ],
+      "isComplete": true,
+      "tag": "old_summons_bastion"
+    }
+  ],
+  "areas": [
+    {
+      "id": "fifth_register_spire",
+      "name": "Fifth Register Spire",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        24.0,
+        16.0
+      ],
+      "radius": 5.0,
+      "color": "#f5e29a"
+    },
+    {
+      "id": "bastion_north",
+      "name": "North Old-Summons Bastion",
+      "shape": "circle",
+      "center": [
+        32.0,
+        12.0
+      ],
+      "radius": 3.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "bastion_south",
+      "name": "South Old-Summons Bastion",
+      "shape": "circle",
+      "center": [
+        32.0,
+        20.0
+      ],
+      "radius": 3.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "reinforce_north",
+      "name": "North Spire Approach",
+      "shape": "circle",
+      "center": [
+        24.0,
+        4.0
+      ],
+      "radius": 2.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "reinforce_south",
+      "name": "South Spire Approach",
+      "shape": "circle",
+      "center": [
+        24.0,
+        28.0
+      ],
+      "radius": 2.5,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "harvest_guard",
+      "name": "Harvest Arbiter Guard",
+      "shape": "circle",
+      "center": [
+        31.0,
+        16.0
+      ],
+      "radius": 6.5,
+      "color": "#ff7568"
+    },
+    {
+      "id": "spire_west_gate",
+      "name": "West Spire Causeway",
+      "shape": "circle",
+      "center": [
+        18.0,
+        16.0
+      ],
+      "radius": 2.2,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "spire_entered",
+      "name": "Fifth Register Spire Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "fifth_register_spire",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "bastion_north",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "bastion_south",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.chanter",
+          "count": 3,
+          "targetAreaId": "reinforce_north",
+          "tag": "finale_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "fifth_register_spire",
+          "lockTicks": 300
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 3,
+          "targetAreaId": "reinforce_south",
+          "tag": "finale_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "fifth_register_spire",
+          "lockTicks": 300
+        },
+        {
+          "kind": "set_variable",
+          "variableName": "finale_phase",
+          "op": "set",
+          "value": 1
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        24.5
+      "id": "harvest_arbiters_awake",
+      "name": "Harvest Arbiters Awaken",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "spire_entered"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "tag": "harvest_arbiter",
+          "targetAreaId": "fifth_register_spire",
+          "lockTicks": 300
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.draft_golem",
+          "count": 1,
+          "targetAreaId": "bastion_south",
+          "tag": "finale_guardian",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "fifth_register_spire",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        40.5,
-        7.5
+      "id": "north_seal_destroyed",
+      "name": "North Seal Destroyed",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "north_seal"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "harvest_guard",
+          "radius": 7,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 200,
+          "lumen": 80
+        }
       ]
     },
     {
-      "center": [
-        40.5,
-        24.5
+      "id": "south_seal_destroyed",
+      "name": "South Seal Destroyed",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "south_seal"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 2,
+          "targetAreaId": "reinforce_south",
+          "tag": "seal_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "fifth_register_spire",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "finale_phase_two",
+      "name": "Finale Phase Two",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "spire_entered"
+        },
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.hymn",
+          "count": 2,
+          "targetAreaId": "reinforce_north",
+          "tag": "finale_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "fifth_register_spire",
+          "lockTicks": 300
+        },
+        {
+          "kind": "set_variable",
+          "variableName": "finale_phase",
+          "op": "set",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "heart_watch_secured",
+      "name": "Heart Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "heart_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 120,
+          "lumen": 60
+        }
       ]
     }
   ]

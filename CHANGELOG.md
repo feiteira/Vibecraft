@@ -2,6 +2,21 @@
 
 All notable changes to Vibecraft are recorded here. Versions follow the release tags in `docs/VERSIONING.md`; the replay format version is independent (`ReplayFormat.Version`).
 
+## Unreleased
+
+### Client updates
+- **GitHub release check and one-click auto-update:** the title screen checks `feiteira/Vibecraft` GitHub Releases on interactive launches, ignoring drafts, prereleases, pre-release suffixes, and the rolling `nightly` release. When a newer stable tag (numeric `vMAJOR.MINOR.PATCH`) is available, the main menu shows an **UPDATE AVAILABLE** card with **UPDATE NOW**.
+- **Package verification and safe apply (`/net/Vibecraft.Net/Updates`):** selects the platform archive (`linux` `.tar.gz`, `windows` `.zip`, `macos` `.zip`) from `release-manifest.json`, downloads it, verifies the manifest/GitHub SHA-256 digest and byte size, safely extracts it (rejecting traversal entries and links), and stages a platform helper script that waits for the game to exit, copies the updated package into the install folder, and relaunches it. Only packaged release layouts enable in-place updates; editor/source/unsupported layouts open the GitHub release page instead.
+- **CLI/tests:** `--verify-updates` validates release filtering/version comparison, manifest parsing, zip/tar extraction, checksum/traversal rejection, install layout detection, launch-script generation, and the main-menu update card; added to `scripts/headless_smoke.sh` as `update_selftest`. Added `UpdateServiceTests` (7 tests). Also made the existing device-id transposition test deterministic when adjacent random characters happen to match.
+
+### Co-op campaign map-editor revisit (The Two-Voice Register)
+- Rebuilt all ten 2-player co-op battlefields as self-contained **v2 map-editor maps** (`formatVersion: 2`, inline terrain/elevation, named areas, pre-placed units/buildings and conditions/tasks map triggers) using the new deterministic `tools/generate_coop_campaign.py`. Each map has unique terrain geometry, water/bridge/causeway layout and multi-tier elevation/ramps (no shared template layout).
+- Added distinct **level kinds** for all ten chapters (`levelKind` in mission data + co-op hub dossier): Escort Convoy, Control Network, Branching Holdout, Fortress Defense, Siege Escort, Escort Assault, Split Heist, Citadel Siege, Tidal Crossing and Boss Finale, with updated briefings, story recaps and commander roles.
+- Added two new data-driven campaign objective kinds: `destroy_tagged_buildings` (sabotage pre-placed tagged structures, e.g. Archive Nodes, Overchorus Reliquaries, Old-Summons Bastions) and `defend_tagged_buildings` (protect pre-placed tagged structures, e.g. the Caldera Hearttrees), parsed by both campaign loaders and evaluated by `CampaignMissionState`.
+- Co-op maps now script live ambushes, timed raids, ordered attack-moves, reinforcement waves, resource rewards, reveals, destructible-lock events and watchtower objectives through the v2 map trigger engine; pre-placed bosses/guardians and structures support the new level archetypes.
+- Tests: added `CoopMissionData_UsesVariedLevelKindsAndTaggedObjectives`, `CoopMapTriggers_FireFromTheLatestV2TriggerEngine`, `CoopMissionState_DestroyAndDefendTaggedBuildingObjectivesWork`, `CoopMissions_InstantiateActualSetupsAndPreplacedV2Content`, `CoopObjectives_ReferenceExistingStartingEscortsAndCorrectlyOwnedTargets`, and `CoopMapTriggers_EveryTaskExecutesWhenItsConditionsAreMet`; strengthened co-op scenario validation (v2 triggers/areas/pre-placed entities/elevation); client `--verify-coop-campaign` checks all ten v2 maps and level kinds. Regenerated campaign trigger regions/objectives to match the new maps.
+- Adversarial-review fixes: `coop.04b`'s Vanguard Mammoth charge and `coop.08`'s Harvest Arbiter awakening now order their pre-placed tagged units (they previously selected empty areas, so the attack-move tasks silently no-oped); `CoopCampaignCatalog` now rejects tagged destroy/defend objectives whose pre-placed structures are not owned by the expected hostile/allied team; co-op campaign replay/save restore now attaches both allied commanders so `requireBothPlayers` captures and `player1` triggers replay identically (covered by `SaveGame_RestoresCoopCampaignWithBothAlliedCommanders`).
+
 ## 0.1.1 — 2026-12-18
 
 ### Game saving and restoring

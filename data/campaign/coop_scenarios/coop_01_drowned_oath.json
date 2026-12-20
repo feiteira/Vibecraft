@@ -1,35 +1,163 @@
 {
+  "formatVersion": 2,
   "id": "coop_01_drowned_oath",
   "name": "The Drowned Crossing",
-  "mapFile": "campaign/coop_maps/coop_01_drowned_oath.txt",
-  "elevationFile": "campaign/coop_maps/coop_01_drowned_oath.elev.txt",
+  "biome": "drowned_terrace",
+  "width": 46,
+  "height": 30,
+  "terrain": [
+    "..............................................",
+    "..............................................",
+    "......................ssss....................",
+    "....................ssd.d.ss..................",
+    "...............###.ssddddddss.................",
+    "...............###.....ssss...................",
+    "...............###............................",
+    "..............................................",
+    "..................s....ddss...................",
+    "..................s....ddsss..................",
+    "..................bbbbbbbbbbb.................",
+    "...................bbbbbbbbbbb................",
+    "....................ssdddddss.................",
+    "....................sss.ddddss................",
+    "..........................dds.................",
+    "...........................d..................",
+    "..............bbbbbb.......d..................",
+    "..............bbbbbb..........................",
+    "...........................ds.................",
+    "...........................dss................",
+    "..........................ddss................",
+    "....................ssd.dddss.................",
+    "....................ssdddddss.................",
+    "...................ssdddddss..................",
+    "..................bb..bbbbbbb.................",
+    ".................bb....bbbbb...###............",
+    ".................s......dss....###............",
+    ".................s......ss.....###............",
+    "..............................................",
+    ".............................................."
+  ],
+  "elevation": [
+    "..............................................",
+    "....................^^^^^^^^..................",
+    "....................^^....^^..................",
+    ".......................r.r....................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Drowned Crossing"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
-        7.5
+        8.5,
+        8.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
-        22.5
+        8.5,
+        21.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        38.5,
-        7.5
+        37.5,
+        8.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        38.5,
-        22.5
+        37.5,
+        21.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        21.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
+        21.5
       ]
     }
   ],
@@ -37,195 +165,413 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        4.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        10.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        19.5
+        5.8,
+        19.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        19.5
+        8.5,
+        17.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        19.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        25.5
+        11.8,
+        23.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        35.5,
-        4.5
+        40.2,
+        11.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        41.5,
-        4.5
+        37.5,
+        12.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        11.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        35.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        35.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        41.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        35.5,
-        25.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        20.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        20.5,
-        18.5
+        34.2,
+        6.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        40.2,
+        24.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.5,
+        25.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        24.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        26.5,
-        12.5
+        34.2,
+        19.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_01_drowned_oath.watch.w",
+      "id": "crossing_watch",
       "position": [
-        19.5,
-        14.5
+        23.5,
+        17.5
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_01_drowned_oath.watch.e",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 11.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_01_drowned_oath.rock.w",
-      "position": [
-        17.5,
-        15.5
-      ],
-      "radius": 1.2,
-      "hp": 600
-    },
-    {
-      "id": "coop_01_drowned_oath.rock.e",
+      "id": "floodgate_lock",
       "position": [
         29.5,
         15.5
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 240
+    },
+    {
+      "id": "floodgate_lock_2",
+      "position": [
+        29.5,
+        17.5
+      ],
+      "radius": 0.55,
+      "hp": 240
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
-      "center": [
-        7.5,
+      "id": "ambush_north_1",
+      "ownerSlot": 2,
+      "unitType": "rorgh.chanter",
+      "position": [
+        20.0,
         7.5
-      ]
+      ],
+      "tag": "ambush_north",
+      "initialOrder": "hold"
     },
     {
-      "center": [
-        7.5,
-        22.5
-      ]
-    },
-    {
-      "center": [
-        38.5,
+      "id": "ambush_north_2",
+      "ownerSlot": 3,
+      "unitType": "rorgh.chanter",
+      "position": [
+        22.0,
         7.5
+      ],
+      "tag": "ambush_north",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "ambush_south_1",
+      "ownerSlot": 2,
+      "unitType": "rorgh.censer",
+      "position": [
+        20.0,
+        27.0
+      ],
+      "tag": "ambush_south",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "ambush_south_2",
+      "ownerSlot": 3,
+      "unitType": "rorgh.chanter",
+      "position": [
+        22.0,
+        27.0
+      ],
+      "tag": "ambush_south",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "escort_beacon",
+      "name": "Refugee Beacon",
+      "shape": "circle",
+      "center": [
+        23.5,
+        17.5
+      ],
+      "radius": 3.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "floodgate_zone",
+      "name": "Twin Floodgate",
+      "shape": "circle",
+      "center": [
+        32.0,
+        16.5
+      ],
+      "radius": 3.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "ambush_north",
+      "name": "North Bank Ambush",
+      "shape": "circle",
+      "center": [
+        21.0,
+        7.5
+      ],
+      "radius": 3.1,
+      "color": "#ff7568"
+    },
+    {
+      "id": "ambush_south",
+      "name": "South Bank Ambush",
+      "shape": "circle",
+      "center": [
+        21.0,
+        26.5
+      ],
+      "radius": 2.5,
+      "color": "#ff7568"
+    },
+    {
+      "id": "guard_zone",
+      "name": "Overchorus Guard Post",
+      "shape": "circle",
+      "center": [
+        32.0,
+        13.0
+      ],
+      "radius": 2.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "river_spawn",
+      "name": "Choir Tide Landing",
+      "shape": "circle",
+      "center": [
+        12.5,
+        15.0
+      ],
+      "radius": 2.4,
+      "color": "#7fe0a5"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "ambush_on_crossing",
+      "name": "Crossing Ambush",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "escort_beacon",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "ambush_north",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "ambush_north",
+          "targetAreaId": "escort_beacon",
+          "lockTicks": 240
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "ambush_south",
+          "targetAreaId": "escort_beacon",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        38.5,
-        22.5
+      "id": "floodgate_lock_breached",
+      "name": "Floodgate Lock Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "floodgate_lock"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "floodgate_zone",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetAreaId": "guard_zone",
+          "tag": "floodgate_guard",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "escort_beacon",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 120,
+          "lumen": 40
+        }
+      ]
+    },
+    {
+      "id": "watchtower_overlook",
+      "name": "Crossing Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "crossing_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "ambush_south",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 80
+        }
+      ]
+    },
+    {
+      "id": "ally_tide_reinforcement",
+      "name": "Tide Reinforcements",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "ambush_on_crossing"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetAreaId": "river_spawn",
+          "tag": "tide_reinforcements",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "floodgate_zone",
+          "lockTicks": 240
+        }
       ]
     }
   ]

@@ -237,7 +237,8 @@ public sealed class CoopCampaignCatalog
             ActLabel: ReadOptionalString(element, "act"),
             StoryRecap: ReadOptionalString(element, "storyRecap"),
             Commander1Role: ReadOptionalString(element, "commander1Role"),
-            Commander2Role: ReadOptionalString(element, "commander2Role"));
+            Commander2Role: ReadOptionalString(element, "commander2Role"),
+            LevelKind: ReadOptionalString(element, "levelKind"));
     }
 
     private static CampaignObjectiveDefinition[] ParseObjectives(
@@ -276,10 +277,13 @@ public sealed class CoopCampaignCatalog
                 "escort" => CampaignObjectiveKind.Escort,
                 "capture" => CampaignObjectiveKind.Capture,
                 "boss" => CampaignObjectiveKind.Boss,
+                "destroy_tagged_buildings" => CampaignObjectiveKind.DestroyTaggedBuildings,
+                "defend_tagged_buildings" => CampaignObjectiveKind.DefendTaggedBuildings,
                 _ => throw new FormatException($"Unknown co-op campaign objective kind '{kindToken}'.")
             };
             var targetTicks = ReadOptionalInt(objectiveElement, "targetTicks", 0);
             var targetCount = ReadOptionalInt(objectiveElement, "targetCount", 0);
+            var targetTag = ReadOptionalString(objectiveElement, "targetTag");
             string? unitType = null;
             Vec2? regionCenter = null;
             float regionRadius = 0f;
@@ -410,6 +414,60 @@ public sealed class CoopCampaignCatalog
                     }
                     break;
                 }
+                case CampaignObjectiveKind.DestroyTaggedBuildings:
+                {
+                    if (string.IsNullOrWhiteSpace(targetTag))
+                    {
+                        throw new FormatException(
+                            $"Co-op mission '{id}' objective '{objectiveId}' needs targetTag.");
+                    }
+
+                    if (targetCount <= 0)
+                    {
+                        targetCount = 1;
+                    }
+
+                    var tagged = scenario.PreplacedBuildings.Count(building =>
+                        string.Equals(building.Tag, targetTag, StringComparison.Ordinal) &&
+                        IsHostileOwnerSlot(scenario, building.OwnerSlot));
+                    if (tagged < targetCount)
+                    {
+                        throw new FormatException(
+                            $"Co-op mission '{id}' objective '{objectiveId}' needs {targetCount} hostile preplaced " +
+                            $"building(s) tagged '{targetTag}', found {tagged}.");
+                    }
+                    break;
+                }
+                case CampaignObjectiveKind.DefendTaggedBuildings:
+                {
+                    if (string.IsNullOrWhiteSpace(targetTag))
+                    {
+                        throw new FormatException(
+                            $"Co-op mission '{id}' objective '{objectiveId}' needs targetTag.");
+                    }
+
+                    if (targetTicks <= 0)
+                    {
+                        throw new FormatException(
+                            $"Co-op mission '{id}' defend objective '{objectiveId}' needs targetTicks > 0.");
+                    }
+
+                    if (targetCount <= 0)
+                    {
+                        targetCount = 1;
+                    }
+
+                    var tagged = scenario.PreplacedBuildings.Count(building =>
+                        string.Equals(building.Tag, targetTag, StringComparison.Ordinal) &&
+                        IsAlliedOwnerSlot(scenario, building.OwnerSlot));
+                    if (tagged < targetCount)
+                    {
+                        throw new FormatException(
+                            $"Co-op mission '{id}' objective '{objectiveId}' needs {targetCount} allied preplaced " +
+                            $"building(s) tagged '{targetTag}', found {tagged}.");
+                    }
+                    break;
+                }
             }
 
             objectives.Add(new CampaignObjectiveDefinition(
@@ -425,7 +483,8 @@ public sealed class CoopCampaignCatalog
                 failOnLoss,
                 requiresObjectiveId,
                 requireBothPlayers,
-                assignedPlayerSlot));
+                assignedPlayerSlot,
+                targetTag));
         }
 
         var objectiveIndexById = objectives
@@ -780,6 +839,18 @@ public sealed class CoopCampaignCatalog
         }
 
         return new CampaignRegionDefinition(center, radius);
+    }
+
+    private static bool IsHostileOwnerSlot(MatchScenario scenario, int ownerSlot)
+    {
+        var team = scenario.PlayerSlots.FirstOrDefault(slot => slot.Slot == ownerSlot)?.TeamId;
+        return team.HasValue ? team.Value != 0 : ownerSlot >= 2;
+    }
+
+    private static bool IsAlliedOwnerSlot(MatchScenario scenario, int ownerSlot)
+    {
+        var team = scenario.PlayerSlots.FirstOrDefault(slot => slot.Slot == ownerSlot)?.TeamId;
+        return team.HasValue ? team.Value == 0 : ownerSlot < 2;
     }
 
     private static int ReadInt(JsonElement element, string name)

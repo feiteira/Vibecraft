@@ -1,34 +1,162 @@
 {
+  "formatVersion": 2,
   "id": "coop_04b_ember_cordon",
   "name": "Ashes of the Margin",
-  "mapFile": "campaign/coop_maps/coop_04b_ember_cordon.txt",
-  "elevationFile": "campaign/coop_maps/coop_04b_ember_cordon.elev.txt",
+  "biome": "ember_basin",
+  "width": 46,
+  "height": 30,
+  "terrain": [
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".........................................s....",
+    "..........................................s...",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "...........bb.........b..........bb...........",
+    "sssssssssssbbs...sssss..........sbbsssssssssss",
+    "dddddddddddbbdddddddd.............bddddddddddd",
+    "dddddddddddbbdddddddd.............bddddddddddd",
+    "sssssssssssbbsssssssss..........sbbsssssssssss",
+    "...........bb.........b..........bb...........",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "....s.........................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "elevation": [
+    "..............................................",
+    "...................^^^^^^^^^^.................",
+    "...................^^^^^^^^^^.................",
+    "...................^^^^^^^^^^.................",
+    "...................^^^r^^r^^^.................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "...................^^^r^^r^^^.................",
+    "...................^^^^^^^^^^.................",
+    "...................^^^^^^^^^^.................",
+    "...................^^^^^^^^^^.................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: Ashes of the Margin"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
+        8.5,
         7.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
+        8.5,
         22.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        38.5,
+        37.5,
         7.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        38.5,
+        37.5,
+        22.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
         22.5
       ]
     }
@@ -37,195 +165,423 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        3.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        9.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        19.5
+        5.8,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        19.5
+        8.5,
+        18.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        25.5
+        11.8,
+        24.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        35.5,
-        4.5
+        40.2,
+        10.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        41.5,
-        4.5
+        37.5,
+        11.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        10.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        35.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        35.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        41.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        35.5,
-        25.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        20.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        20.5,
-        18.5
+        34.2,
+        5.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        40.2,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.5,
+        26.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        26.5,
-        12.5
+        34.2,
+        20.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_04b_ember_cordon.watch.w",
+      "id": "canyon_watch",
       "position": [
-        19.5,
-        14.5
+        23.0,
+        15.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_04b_ember_cordon.watch.e",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_04b_ember_cordon.rock.w",
+      "id": "vault_lock",
       "position": [
-        17.5,
-        15.5
+        30.0,
+        15.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     },
     {
-      "id": "coop_04b_ember_cordon.rock.e",
+      "id": "vault_lock_2",
       "position": [
-        29.5,
-        15.5
+        24.0,
+        18.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "mammoth_north",
+      "ownerSlot": 2,
+      "unitType": "choir.mammoth",
+      "position": [
+        25.0,
+        11.5
+      ],
+      "tag": "vanguard_mammoth",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "mammoth_south",
+      "ownerSlot": 3,
+      "unitType": "choir.mammoth",
+      "position": [
+        29.0,
+        18.5
+      ],
+      "tag": "vanguard_mammoth",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "vault_guard_a",
+      "ownerSlot": 2,
+      "unitType": "choir.spitter",
+      "position": [
+        26.0,
+        14.0
+      ],
+      "tag": "vault_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "vault_guard_b",
+      "ownerSlot": 3,
+      "unitType": "choir.wolfpack",
+      "position": [
+        28.0,
+        16.0
+      ],
+      "tag": "vault_guard",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "scorched_bastion",
+      "ownerSlot": 0,
+      "buildingType": "earthans.signal_bastion",
+      "position": [
+        15.5,
+        11.5
+      ],
+      "isComplete": true,
+      "tag": "scorched_bastion"
+    }
+  ],
+  "areas": [
+    {
+      "id": "burned_seed_vault",
+      "name": "Burned Seed-Vault",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        27.0,
+        15.0
+      ],
+      "radius": 4.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "vault_gate",
+      "name": "Vault Gate",
+      "shape": "circle",
+      "center": [
+        23.0,
+        15.0
+      ],
+      "radius": 2.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "mammoth_berth",
+      "name": "Mammoth Berth",
+      "shape": "circle",
+      "center": [
+        27.0,
+        12.0
+      ],
+      "radius": 4.2,
+      "color": "#ff7568"
+    },
+    {
+      "id": "canyon_south_bridge",
+      "name": "Southern Canyon Bridge",
+      "shape": "circle",
+      "center": [
+        33.0,
+        15.0
+      ],
+      "radius": 2.3,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "bastion_zone",
+      "name": "Scorched Bastion",
+      "shape": "circle",
+      "center": [
+        15.5,
+        11.5
+      ],
+      "radius": 3.2,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "enemy_raid_north",
+      "name": "Choir Raid North",
+      "shape": "circle",
+      "center": [
+        32.0,
+        9.0
+      ],
+      "radius": 2.4,
+      "color": "#ff7568"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "vault_escort_enter",
+      "name": "Escort Reaches the Vault Gate",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "slot:1",
+          "areaId": "vault_gate",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "burned_seed_vault",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "mammoth_berth",
+          "targetAreaId": "burned_seed_vault",
+          "lockTicks": 240
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.spitter",
+          "count": 3,
+          "targetAreaId": "canyon_south_bridge",
+          "tag": "vault_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "vault_gate",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        22.5
+      "id": "mammoth_charge",
+      "name": "Vanguard Mammoths Charge",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "bastion_zone",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "tag": "vanguard_mammoth",
+          "targetAreaId": "bastion_zone",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        38.5,
-        7.5
+      "id": "vault_lock_destroyed",
+      "name": "Vault Lock Destroyed",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "vault_lock"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 150,
+          "lumen": 50
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "choir.wolfpack",
+          "count": 3,
+          "targetAreaId": "enemy_raid_north",
+          "tag": "lock_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "vault_gate",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        38.5,
-        22.5
+      "id": "bastion_held",
+      "name": "Bastion Holds",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "bastion_zone",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "mammoth_berth",
+          "radius": 6,
+          "durationTicks": 0
+        }
       ]
     }
   ]

@@ -38,7 +38,14 @@ public class IdentityAndTicketTests
 
         // Transposition of two adjacent data characters is rejected by the Luhn salt.
         var transposed = raw.ToCharArray();
-        (transposed[1], transposed[2]) = (transposed[2], transposed[1]);
+        var swapIndex = 0;
+        while (swapIndex < transposed.Length - 1 && transposed[swapIndex] == transposed[swapIndex + 1])
+        {
+            swapIndex++;
+        }
+
+        Assert.True(swapIndex < transposed.Length - 1);
+        (transposed[swapIndex], transposed[swapIndex + 1]) = (transposed[swapIndex + 1], transposed[swapIndex]);
         Assert.False(DeviceId.IsValid(new string(transposed)));
     }
 

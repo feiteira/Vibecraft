@@ -44,12 +44,17 @@
     },
     "model_3d": {
       "path": "3d/export.glb",
-      "status": "pending",
-      "triangles": null,
-      "textureResolution": null,
-      "validatedHooks": [],
-      "approvedAt": null,
-      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+      "status": "approved",
+      "triangles": 2928,
+      "textureResolution": 2048,
+      "validatedHooks": [
+        "Root",
+        "Spin",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-20T20:22:07Z",
+      "reviewerNotes": "Re-authored Cycles review: mossy root mound with sprawling buttress roots and glowing mycelial veins, hollow ancient trunk with bone-bark carved plates, arched root-framed hollow containing pulsing emerald-gold Understory server-heart, flanking side shrines, tiered mossy leaf-shelf canopy, blossoms, hanging vines/spore pods, team leaf-silk banners and drifting spore crown; 2928 tris <=3000, 2048 atlas, 5 clips.",
+      "sha256": "c5989100b1c9ebbabb5fb9311b5c79820a2498fa0aea7947772a2073fd0601ac"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

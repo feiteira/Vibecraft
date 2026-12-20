@@ -1,34 +1,162 @@
 {
+  "formatVersion": 2,
   "id": "coop_07b_drowned_threshold",
   "name": "The Unpruned Tide",
-  "mapFile": "campaign/coop_maps/coop_07b_drowned_threshold.txt",
-  "elevationFile": "campaign/coop_maps/coop_07b_drowned_threshold.elev.txt",
+  "biome": "drowned_terrace",
+  "width": 46,
+  "height": 30,
+  "terrain": [
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".................ssssssssssss.................",
+    "...............ssssssddddssssss...............",
+    "..............sssddddddddddddsss..............",
+    "..............sdddddddddddddddds..............",
+    "..............ddddddddddddddd.................",
+    ".............dddddddd....ddd..................",
+    "............dddddddd......dd.....d............",
+    "...........dddddddd........d.....dd...........",
+    ".........ssd....dd..........d.....dss.........",
+    "........bbbb....bb..........bb....bbbb........",
+    "........bbbb....bb..........bb....bbbb........",
+    ".........ssd....dd..........d.....dss.........",
+    "...........dddddddd........d.....dd...........",
+    "............dddddddd......dd.....d............",
+    ".............dddddddd....ddd..................",
+    "..............ddddddddddddddd.................",
+    "..............sdddddddddddddddds..............",
+    "..............sssddddddddddddsss..............",
+    "...............ssssssddddssssss...............",
+    ".................ssssssssssss.................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "elevation": [
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".....................^^r^^....................",
+    ".....................^^^^^....................",
+    "......................^r.^....................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Unpruned Tide"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
+        8.5,
         7.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
+        8.5,
         22.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        38.5,
+        37.5,
         7.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        38.5,
+        37.5,
+        22.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        37.5,
         22.5
       ]
     }
@@ -37,195 +165,424 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        3.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        9.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        19.5
+        5.8,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        19.5
+        8.5,
+        18.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        25.5
+        11.8,
+        24.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        35.5,
-        4.5
+        40.2,
+        10.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        41.5,
-        4.5
+        37.5,
+        11.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        10.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        35.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        35.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        41.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        35.5,
-        25.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        20.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        20.5,
-        18.5
+        34.2,
+        5.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        40.2,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.5,
+        26.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.8,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        26.5,
-        12.5
+        34.2,
+        20.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_07b_drowned_threshold.watch.w",
+      "id": "lagoon_watch",
       "position": [
-        19.5,
-        14.5
+        20.0,
+        15.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_07b_drowned_threshold.watch.e",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_07b_drowned_threshold.rock.w",
+      "id": "lagoon_lock",
       "position": [
-        17.5,
-        15.5
+        26.5,
+        15.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     },
     {
-      "id": "coop_07b_drowned_threshold.rock.e",
+      "id": "lagoon_lock_2",
       "position": [
-        29.5,
-        15.5
+        23.0,
+        17.5
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "tide_guard_1",
+      "ownerSlot": 2,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        21.5,
+        14.5
+      ],
+      "tag": "tide_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "tide_guard_2",
+      "ownerSlot": 2,
+      "unitType": "earthans.repeater_crossbow",
+      "position": [
+        24.5,
+        14.5
+      ],
+      "tag": "tide_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "tide_guard_3",
+      "ownerSlot": 3,
+      "unitType": "choir.wolfpack",
+      "position": [
+        23.0,
+        17.5
+      ],
+      "tag": "tide_guard",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "archive_anchor_north",
+      "ownerSlot": 2,
+      "buildingType": "earthans.signal_bastion",
+      "position": [
+        30.5,
+        11.5
+      ],
+      "isComplete": true,
+      "tag": "archive_anchor"
+    },
+    {
+      "id": "archive_anchor_south",
+      "ownerSlot": 3,
+      "buildingType": "choir.spore_spire",
+      "position": [
+        30.5,
+        18.5
+      ],
+      "isComplete": true,
+      "tag": "archive_anchor"
+    }
+  ],
+  "areas": [
+    {
+      "id": "lagoon_shrine",
+      "name": "Central Lagoon Shrine",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        23.0,
+        15.0
+      ],
+      "radius": 4.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "tidal_crossing",
+      "name": "Tidal Crossing",
+      "shape": "circle",
+      "center": [
+        14.0,
+        15.0
+      ],
+      "radius": 2.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "lagoon_east_island",
+      "name": "Eastern Lagoon Island",
+      "shape": "circle",
+      "center": [
+        32.0,
+        15.0
+      ],
+      "radius": 2.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "reinforce_north",
+      "name": "North Tidal Shelf",
+      "shape": "circle",
+      "center": [
+        23.0,
+        2.6
+      ],
+      "radius": 2.3,
+      "color": "#ff7568"
+    },
+    {
+      "id": "reinforce_south",
+      "name": "South Tidal Shelf",
+      "shape": "circle",
+      "center": [
+        23.0,
+        27.4
+      ],
+      "radius": 2.3,
+      "color": "#7fe0a5"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tidal_crossing_entered",
+      "name": "Tidal Crossing Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "tidal_crossing",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "lagoon_shrine",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "lagoon_shrine",
+          "targetAreaId": "tidal_crossing",
+          "lockTicks": 240
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 3,
+          "targetAreaId": "lagoon_east_island",
+          "tag": "tide_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "lagoon_shrine",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        22.5
+      "id": "shrine_guard_awake",
+      "name": "Shrine Guard Awake",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "lagoon_shrine",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "lagoon_east_island",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "choir.wolfpack",
+          "count": 3,
+          "targetAreaId": "lagoon_east_island",
+          "tag": "shrine_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "lagoon_shrine",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        38.5,
-        7.5
+      "id": "lagoon_lock_breached",
+      "name": "Lagoon Lock Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "lagoon_lock"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetAreaId": "lagoon_east_island",
+          "tag": "lock_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "lagoon_shrine",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 150,
+          "lumen": 50
+        }
       ]
     },
     {
-      "center": [
-        38.5,
-        22.5
+      "id": "lagoon_watch_secured",
+      "name": "Lagoon Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "lagoon_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "lagoon_east_island",
+          "radius": 5,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 100,
+          "lumen": 50
+        }
       ]
     }
   ]

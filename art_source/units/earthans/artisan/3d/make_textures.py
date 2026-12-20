@@ -214,18 +214,19 @@ def cell_hair_dark(c, rng):
 
 
 def cell_skin(c, rng):
-    fill(c, "#e2ae86", top="#efbf99", bottom="#bf8b66", noise=0.02, seed=1341)
-    patina(c, "#c9926c", alpha=0.10, seed=1342, blobs=5)
-    speckles(c, "#a87656", 30, seed=1343, size=1, alpha=0.15)
+    fill(c, "#edbc94", top="#f8d0aa", bottom="#d8a27a", noise=0.018, seed=1341)
+    patina(c, "#d29d77", alpha=0.10, seed=1342, blobs=5)
+    speckles(c, "#b88462", 24, seed=1343, size=1, alpha=0.13)
+    speckles(c, "#ffe2c4", 18, seed=1344, size=1, alpha=0.16)
 
 
 def cell_skin_shadow(c, rng):
-    fill(c, "#a77858", top="#b58966", bottom="#875e45", noise=0.02, seed=1351)
-    patina(c, "#8b6046", alpha=0.12, seed=1352, blobs=5)
+    fill(c, "#b88966", top="#c99c78", bottom="#956a50", noise=0.018, seed=1351)
+    patina(c, "#96694e", alpha=0.12, seed=1352, blobs=5)
 
 
 def cell_face_shadow(c, rng):
-    fill(c, "#996b4e", top="#a87a5b", bottom="#7d5841", noise=0.02, seed=1361)
+    fill(c, "#a27458", top="#b28365", bottom="#855d47", noise=0.018, seed=1361)
 
 
 def cell_eye_dark(c, rng):
@@ -233,10 +234,11 @@ def cell_eye_dark(c, rng):
 
 
 def cell_goggle_lens(c, rng):
-    fill(c, "#d39a3c", top="#f4cf76", bottom="#7c5621", noise=0.025, seed=1381)
-    swirl(c, center=(0.5, 0.5), radius=0.30, color="#fff1bf", turns=2.0, width=0.05, alpha=0.35)
-    speckles(c, "#fff6d6", 60, seed=1382, size=1, alpha=0.3)
-    edge_frame(c, "#5d4219", width=3, alpha=0.55)
+    fill(c, "#e0a33e", top="#ffe49a", bottom="#926421", noise=0.02, seed=1381)
+    swirl(c, center=(0.46, 0.44), radius=0.32, color="#fff7d9", turns=2.1, width=0.055, alpha=0.50)
+    swirl(c, center=(0.66, 0.64), radius=0.20, color="#ffd77a", turns=1.4, width=0.045, alpha=0.38)
+    speckles(c, "#fffbe9", 56, seed=1382, size=1, alpha=0.42)
+    edge_frame(c, "#5d4219", width=4, alpha=0.62)
 
 
 def cell_cloth_weave(c, rng):

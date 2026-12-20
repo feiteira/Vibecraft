@@ -45,7 +45,7 @@
     "model_3d": {
       "path": "3d/export.glb",
       "status": "approved",
-      "triangles": 1832,
+      "triangles": 4868,
       "textureResolution": 1024,
       "validatedHooks": [
         "Root",
@@ -54,9 +54,9 @@
         "Muzzle",
         "Glow"
       ],
-      "approvedAt": "2026-12-17T15:31:16Z",
-      "reviewerNotes": "Choir Forager worker: hunched badger-pangolin quadruped, ivory scutes, twin woven seed panniers, glowing mushroom crest, root-digging fork; 5k unit budget, 1024 race atlas.",
-      "sha256": "0b938eeff204eea6f2b5d09d7f185af7ad455e00d6d453367acb63a311307580"
+      "approvedAt": "2026-12-20T17:31:19Z",
+      "reviewerNotes": "Re-authored cycles review: readable badger face (amber eyes, cream blaze/cheeks, whiskers, ear cuff), layered ivory pangolin scutes, twin wicker seed panniers with team banners/gold-ringed emblems and harvests, draped team caparison valance with seal, glowing lichen crest, root collar, bushy banded tail and root-digging fork. 4868 tris, 1024 atlas, 5 clips.",
+      "sha256": "e3abd515feffe3596656a1a767f448452f6a4c637083852f61ded244b6181a8d"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

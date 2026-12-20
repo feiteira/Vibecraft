@@ -1,35 +1,167 @@
 {
+  "formatVersion": 2,
   "id": "coop_07a_highland_threshold",
   "name": "The Weight of Names",
-  "mapFile": "campaign/coop_maps/coop_07a_highland_threshold.txt",
-  "elevationFile": "campaign/coop_maps/coop_07a_highland_threshold.elev.txt",
+  "biome": "highland_canal",
+  "width": 48,
+  "height": 32,
+  "terrain": [
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "....................sssbbsss....................",
+    ".................ssssssbbssssss.................",
+    "................ssssdddbbdddssss................",
+    "..............sssdddd..bb..ddddsss..............",
+    ".............sssdddd........ddddsss.............",
+    ".............ssdddd..........ddddss.............",
+    "............ssd.dd............ddddss............",
+    "............s.................ddddss............",
+    "..........bbb.....b..........bbbbbbbbb..........",
+    "..........bbb.....b..........bbbbbbbbb..........",
+    "............s.................ddddss............",
+    "............ssd.dd............ddddss............",
+    ".............ssdddd..........ddddss.............",
+    ".............sssdddd........ddddsss.............",
+    "..............sssdddd..bb..ddddsss..............",
+    "................ssssdddbbdddssss................",
+    ".................ssssssbbssssss.................",
+    "....................sssbbsss....................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "elevation": [
+    "................................................",
+    "................................................",
+    ".................^^^^^^...^^^^^^................",
+    ".................^^^^^^...^^^^^^................",
+    ".................^^^^^^...^^^^^^................",
+    ".................^^r^r^...^r^r^^................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    ".................^^r^r^...^r^r^^................",
+    ".................^^^^^^...^^^^^^................",
+    ".................^^^^^^...^^^^^^................",
+    ".................^^^^^^...^^^^^^................",
+    "................................................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Weight of Names"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
         7.5,
-        7.5
+        8.5
       ]
     },
     {
       "slot": 1,
       "center": [
         7.5,
-        24.5
+        23.5
       ]
     },
     {
       "slot": 2,
       "center": [
         40.5,
-        7.5
+        8.5
       ]
     },
     {
       "slot": 3,
       "center": [
         40.5,
-        24.5
+        23.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        23.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        8.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        23.5
       ]
     }
   ],
@@ -37,195 +169,441 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        4.8,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        7.5,
+        4.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        6.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        10.8,
+        10.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        21.5
+        4.8,
+        21.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        21.5
+        7.5,
+        19.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        21.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        27.5
+        10.8,
+        25.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        37.5,
-        4.5
+        43.2,
+        11.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        43.5,
-        4.5
+        40.5,
+        12.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        11.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        37.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        43.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        37.5,
-        27.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        21.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        21.5,
-        19.5
+        37.2,
+        6.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        43.2,
+        26.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.5,
+        27.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        26.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        27.5,
-        13.5
+        37.2,
+        21.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_07a_highland_threshold.watch.w",
+      "id": "highland_watch",
       "position": [
-        20.5,
-        15.5
+        24.0,
+        16.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_07a_highland_threshold.watch.e",
-      "position": [
-        28.5,
-        17.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_07a_highland_threshold.rock.w",
+      "id": "citadel_seal",
       "position": [
-        18.5,
-        16.5
+        24.0,
+        20.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 320
     },
     {
-      "id": "coop_07a_highland_threshold.rock.e",
+      "id": "citadel_seal_2",
       "position": [
-        30.5,
-        16.5
+        19.5,
+        16.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 320
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
-      "center": [
-        7.5,
-        7.5
-      ]
+      "id": "threshold_arbiter_a",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        21.5,
+        14.5
+      ],
+      "tag": "threshold_arbiter",
+      "initialOrder": "hold"
     },
     {
+      "id": "threshold_arbiter_b",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        26.5,
+        17.5
+      ],
+      "tag": "threshold_arbiter",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "threshold_bastion",
+      "ownerSlot": 0,
+      "buildingType": "earthans.standards_hall",
+      "position": [
+        15.5,
+        16.0
+      ],
+      "isComplete": true,
+      "tag": "threshold_bastion"
+    }
+  ],
+  "areas": [
+    {
+      "id": "sanctum_gate",
+      "name": "Inner Sanctum Gate",
+      "shape": "circle",
       "center": [
-        7.5,
-        24.5
-      ]
+        24.0,
+        16.0
+      ],
+      "radius": 5.0,
+      "color": "#f5c45b"
     },
     {
+      "id": "bastion_zone",
+      "name": "Threshold Bastion",
+      "shape": "circle",
+      "center": [
+        15.5,
+        16.0
+      ],
+      "radius": 3.2,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "reinforce_north",
+      "name": "North Terrace",
+      "shape": "circle",
+      "center": [
+        24.0,
+        5.0
+      ],
+      "radius": 2.5,
+      "color": "#ff7568"
+    },
+    {
+      "id": "reinforce_south",
+      "name": "South Terrace",
+      "shape": "circle",
+      "center": [
+        24.0,
+        27.0
+      ],
+      "radius": 2.5,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "reinforce_east",
+      "name": "Threshold East Gate",
+      "shape": "circle",
       "center": [
         40.5,
-        7.5
+        16.0
+      ],
+      "radius": 2.5,
+      "color": "#ff7568"
+    },
+    {
+      "id": "west_causeway",
+      "name": "Western Causeway",
+      "shape": "circle",
+      "center": [
+        15.5,
+        16.0
+      ],
+      "radius": 2.2,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "gate_directive",
+      "name": "Gate Directive",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "sanctum_gate",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "bastion_zone",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "sanctum_gate",
+          "targetAreaId": "bastion_zone",
+          "lockTicks": 240
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 3,
+          "targetAreaId": "reinforce_north",
+          "tag": "threshold_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "sanctum_gate",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        40.5,
-        24.5
+      "id": "gate_under_attack",
+      "name": "Gate Under Attack",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "sanctum_gate",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.hymn",
+          "count": 2,
+          "targetAreaId": "reinforce_south",
+          "tag": "threshold_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "sanctum_gate",
+          "lockTicks": 300
+        }
+      ]
+    },
+    {
+      "id": "citadel_seal_breached",
+      "name": "Citadel Seal Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "citadel_seal"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 150,
+          "lumen": 50
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.chanter",
+          "count": 3,
+          "targetAreaId": "reinforce_east",
+          "tag": "seal_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "sanctum_gate",
+          "lockTicks": 240
+        }
+      ]
+    },
+    {
+      "id": "highland_watch_secured",
+      "name": "Highland Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "highland_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "reinforce_east",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "lumen": 40
+        }
+      ]
+    },
+    {
+      "id": "gate_second_stage",
+      "name": "Gate Second Stage",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "gate_directive"
+        },
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 3,
+          "targetAreaId": "reinforce_south",
+          "tag": "threshold_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "sanctum_gate",
+          "lockTicks": 300
+        }
       ]
     }
   ]

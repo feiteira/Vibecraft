@@ -11,7 +11,9 @@ public enum CampaignObjectiveKind
     KillEnemyUnits,
     Escort,
     Capture,
-    Boss
+    Boss,
+    DestroyTaggedBuildings,
+    DefendTaggedBuildings
 }
 
 public sealed record CampaignObjectiveDefinition(
@@ -27,7 +29,8 @@ public sealed record CampaignObjectiveDefinition(
     bool FailOnLoss = false,
     string? RequiresObjectiveId = null,
     bool RequireBothPlayers = false,
-    int? AssignedPlayerSlot = null)
+    int? AssignedPlayerSlot = null,
+    string? TargetTag = null)
 {
     public bool HasRegion => RegionCenter is not null && RegionRadius > 0f;
 
@@ -111,7 +114,8 @@ public sealed record CampaignMissionDefinition(
     string? ActLabel = null,
     string? StoryRecap = null,
     string? Commander1Role = null,
-    string? Commander2Role = null)
+    string? Commander2Role = null,
+    string? LevelKind = null)
 {
     public string EffectiveGroupId => string.IsNullOrWhiteSpace(GroupId) ? RaceId : GroupId!;
 
@@ -416,10 +420,13 @@ public sealed class CampaignCatalog
                     "escort" => CampaignObjectiveKind.Escort,
                     "capture" => CampaignObjectiveKind.Capture,
                     "boss" => CampaignObjectiveKind.Boss,
+                    "destroy_tagged_buildings" => CampaignObjectiveKind.DestroyTaggedBuildings,
+                    "defend_tagged_buildings" => CampaignObjectiveKind.DefendTaggedBuildings,
                     _ => throw new FormatException($"Unknown campaign objective kind '{kindToken}'.")
                 };
                 var targetTicks = ReadOptionalInt(objectiveElement, "targetTicks", 0);
                 var targetCount = ReadOptionalInt(objectiveElement, "targetCount", 0);
+                var targetTag = ReadOptionalString(objectiveElement, "targetTag");
                 string? unitType = null;
                 Vec2? regionCenter = null;
                 float regionRadius = 0f;
@@ -517,6 +524,36 @@ public sealed class CampaignCatalog
                             targetCount = 1;
                         }
                         break;
+                    case CampaignObjectiveKind.DestroyTaggedBuildings:
+                        if (string.IsNullOrWhiteSpace(targetTag))
+                        {
+                            throw new FormatException(
+                                $"Campaign mission '{id}' objective '{objectiveId}' needs targetTag.");
+                        }
+
+                        if (targetCount <= 0)
+                        {
+                            targetCount = 1;
+                        }
+                        break;
+                    case CampaignObjectiveKind.DefendTaggedBuildings:
+                        if (string.IsNullOrWhiteSpace(targetTag))
+                        {
+                            throw new FormatException(
+                                $"Campaign mission '{id}' objective '{objectiveId}' needs targetTag.");
+                        }
+
+                        if (targetTicks <= 0)
+                        {
+                            throw new FormatException(
+                                $"Campaign mission '{id}' defend objective '{objectiveId}' needs targetTicks > 0.");
+                        }
+
+                        if (targetCount <= 0)
+                        {
+                            targetCount = 1;
+                        }
+                        break;
                 }
 
                 objectives.Add(new CampaignObjectiveDefinition(
@@ -530,7 +567,8 @@ public sealed class CampaignCatalog
                     regionCenter,
                     regionRadius,
                     failOnLoss,
-                    requiresObjectiveId));
+                    requiresObjectiveId,
+                    TargetTag: targetTag));
             }
 
             var objectiveIndexById = objectives
@@ -1044,6 +1082,21 @@ public sealed class CampaignCatalog
         return value.GetBoolean();
     }
 
+    private static string? ReadOptionalString(JsonElement element, string name)
+    {
+        if (!element.TryGetProperty(name, out var value))
+        {
+            return null;
+        }
+
+        if (value.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(value.GetString()))
+        {
+            throw new FormatException($"Campaign property '{name}' must be a non-empty string.");
+        }
+
+        return value.GetString();
+    }
+
     private static string[] ReadOptionalUnitList(
         JsonElement missionElement,
         string containerName,
@@ -1133,6 +1186,13 @@ public sealed class CampaignMissionState
         public int Killed { get; set; }
     }
 
+    private sealed class TaggedBuildingTracking
+    {
+        public HashSet<int> SeenIds { get; } = new();
+        public HashSet<int> AliveIds { get; } = new();
+        public int Destroyed { get; set; }
+    }
+
     private readonly CampaignMissionDefinition _mission;
     private readonly MatchSimulation _match;
     private readonly List<CampaignObjectiveProgress> _objectives;
@@ -1140,6 +1200,8 @@ public sealed class CampaignMissionState
     private readonly Dictionary<string, int> _captureProgress = new(StringComparer.Ordinal);
     private readonly Dictionary<string, EscortTracking> _escortTracking = new(StringComparer.Ordinal);
     private readonly Dictionary<string, BossTracking> _bossTracking = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, TaggedBuildingTracking> _taggedBuildingTracking = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _defendProgress = new(StringComparer.Ordinal);
     private readonly List<CampaignDialogueLine> _dialogueHistory = new();
     private readonly int _humanPlayerId;
     private readonly IReadOnlyList<int> _alliedPlayerIds;
@@ -1372,6 +1434,12 @@ public sealed class CampaignMissionState
                 case CampaignObjectiveKind.Boss:
                     UpdateBossObjective(i, definition);
                     break;
+                case CampaignObjectiveKind.DestroyTaggedBuildings:
+                    UpdateDestroyTaggedBuildingsObjective(i, definition);
+                    break;
+                case CampaignObjectiveKind.DefendTaggedBuildings:
+                    UpdateDefendTaggedBuildingsObjective(i, definition, ref failed);
+                    break;
             }
         }
 
@@ -1554,6 +1622,106 @@ public sealed class CampaignMissionState
             shown,
             targetCount,
             $"Boss defeated {shown}/{targetCount}");
+    }
+
+    private void UpdateDestroyTaggedBuildingsObjective(int index, CampaignObjectiveDefinition definition)
+    {
+        if (string.IsNullOrWhiteSpace(definition.TargetTag))
+        {
+            SetObjective(index, definition, false, 0, Math.Max(1, definition.TargetCount), "Invalid target tag");
+            return;
+        }
+
+        if (!_taggedBuildingTracking.TryGetValue(definition.Id, out var tracking))
+        {
+            tracking = new TaggedBuildingTracking();
+            _taggedBuildingTracking[definition.Id] = tracking;
+        }
+
+        var aliveNow = new HashSet<int>();
+        foreach (var building in _match.Buildings)
+        {
+            if (!building.IsAlive ||
+                !IsHostileToHuman(building.OwnerId) ||
+                !string.Equals(building.Tag, definition.TargetTag, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            aliveNow.Add(building.Id);
+            if (tracking.SeenIds.Add(building.Id))
+            {
+                tracking.AliveIds.Add(building.Id);
+            }
+        }
+
+        foreach (var trackedAliveId in tracking.AliveIds.ToArray())
+        {
+            if (!aliveNow.Contains(trackedAliveId))
+            {
+                tracking.AliveIds.Remove(trackedAliveId);
+                tracking.Destroyed++;
+            }
+        }
+
+        var targetCount = Math.Max(1, definition.TargetCount);
+        var shown = Math.Min(tracking.Destroyed, targetCount);
+        SetObjective(
+            index,
+            definition,
+            tracking.Destroyed >= targetCount,
+            shown,
+            targetCount,
+            $"Targets destroyed {shown}/{targetCount}");
+    }
+
+    private void UpdateDefendTaggedBuildingsObjective(
+        int index,
+        CampaignObjectiveDefinition definition,
+        ref bool failed)
+    {
+        if (string.IsNullOrWhiteSpace(definition.TargetTag) || definition.TargetTicks <= 0)
+        {
+            SetObjective(index, definition, false, 0, Math.Max(1, definition.TargetTicks), "Invalid defend setup");
+            return;
+        }
+
+        var targetCount = Math.Max(1, definition.TargetCount);
+        var alive = _match.Buildings.Count(building =>
+            building.IsAlive &&
+            IsAlliedPlayerId(building.OwnerId) &&
+            string.Equals(building.Tag, definition.TargetTag, StringComparison.Ordinal));
+        var current = _defendProgress.GetValueOrDefault(definition.Id);
+        if (alive < targetCount)
+        {
+            if (definition.FailOnLoss)
+            {
+                failed = true;
+            }
+
+            SetObjective(
+                index,
+                definition,
+                false,
+                current,
+                definition.TargetTicks,
+                $"Structures lost ({alive}/{targetCount})");
+            return;
+        }
+
+        if (current < definition.TargetTicks)
+        {
+            current++;
+            _defendProgress[definition.Id] = current;
+        }
+
+        SetObjective(
+            index,
+            definition,
+            current >= definition.TargetTicks,
+            current,
+            definition.TargetTicks,
+            $"{current}/{definition.TargetTicks} ticks · {alive}/{targetCount} held");
     }
 
     private void SetObjective(

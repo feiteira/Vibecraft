@@ -20,4 +20,5 @@ public sealed record OwnUnit(
     bool IsSilenced = false,
     bool IsObserved = false,
     IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
-    string Reading = "A");
+    string Reading = "A",
+    bool IsScriptedLocked = false);

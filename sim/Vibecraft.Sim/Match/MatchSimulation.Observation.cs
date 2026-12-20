@@ -35,7 +35,8 @@ public sealed partial class MatchSimulation
                     unit.StatusEffects.Any(status => status.Definition.Id == "unwritten.observed"),
                     unit.AbilityCooldowns.Count == 0
                         ? null
-                        : new Dictionary<string, int>(unit.AbilityCooldowns, StringComparer.Ordinal)));
+                        : new Dictionary<string, int>(unit.AbilityCooldowns, StringComparer.Ordinal),
+                    unit.ScriptedOrderLockUntilTick > Tick && unit.Order != UnitOrderKind.Idle));
             }
         }
 
@@ -576,8 +577,77 @@ public sealed partial class MatchSimulation
             }
         }
 
+        if (HasScriptedState)
+        {
+            hasher.AddInt(_triggerRuntime?.ExecutionLog.Count ?? 0);
+            if (_triggerRuntime is not null)
+            {
+                foreach (var entry in _triggerRuntime.ExecutionLog)
+                {
+                    hasher.AddInt(entry.Tick);
+                    hasher.AddString(entry.TriggerId);
+                    hasher.AddInt(entry.TasksExecuted.Count);
+                }
+
+                var states = _triggerRuntime.States.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
+                hasher.AddInt(states.Length);
+                foreach (var pair in states)
+                {
+                    hasher.AddString(pair.Key);
+                    hasher.AddBool(pair.Value.Enabled);
+                    hasher.AddInt(pair.Value.ExecutionCount);
+                    hasher.AddInt(pair.Value.LastExecutedTick);
+                    hasher.AddInt(pair.Value.CooldownUntilTick);
+                }
+
+                var variables = _triggerRuntime.Variables.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
+                hasher.AddInt(variables.Length);
+                foreach (var pair in variables)
+                {
+                    hasher.AddString(pair.Key);
+                    hasher.AddInt(pair.Value);
+                }
+
+                hasher.AddInt(_triggerRuntime.ActiveReveals.Count);
+                foreach (var reveal in _triggerRuntime.ActiveReveals)
+                {
+                    hasher.AddInt(reveal.TeamId);
+                    hasher.AddFloat(reveal.Position.X);
+                    hasher.AddFloat(reveal.Position.Y);
+                    hasher.AddFloat(reveal.Radius);
+                    hasher.AddInt(reveal.RemainingTicks);
+                }
+            }
+
+            foreach (var unit in _units)
+            {
+                hasher.AddInt(unit.Id);
+                hasher.AddString(unit.Tag ?? string.Empty);
+                hasher.AddInt(unit.ScriptedOrderLockUntilTick);
+            }
+
+            foreach (var building in _buildings)
+            {
+                hasher.AddInt(building.Id);
+                hasher.AddString(building.Tag ?? string.Empty);
+            }
+        }
+
         return hasher.Finish();
     }
+
+    /// <summary>
+    /// True when the scenario carries trigger/area/pre-placed/scripted state. The
+    /// scripted hash section is only appended in that case so existing replays keep
+    /// their exact <see cref="DeterminismHash"/>.
+    /// </summary>
+    private bool HasScriptedState =>
+        _scenario.Triggers.Count > 0 ||
+        _scenario.Areas.Count > 0 ||
+        _scenario.PreplacedUnits.Count > 0 ||
+        _scenario.PreplacedBuildings.Count > 0 ||
+        _units.Any(unit => !string.IsNullOrEmpty(unit.Tag) || unit.ScriptedOrderLockUntilTick != 0) ||
+        _buildings.Any(building => !string.IsNullOrEmpty(building.Tag));
 
     private sealed class StateHasher
     {

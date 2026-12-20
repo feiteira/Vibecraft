@@ -15,7 +15,7 @@
     "campaignMissions": 31,
     "hotkeyActions": 88,
     "hotkeyProfiles": 1,
-    "maps": 40,
+    "maps": 1,
     "assetModels": 80,
     "assetAudio": 33,
     "assetPortraits": 106,
@@ -5199,5 +5199,5 @@
   "catalogSha256": "d69d1fb2f81ce8197326cf19eca3c6c140314291947e7914467037dbd7274da1",
   "campaignFileSha256": "eb90af1519b486bcf98caa5b70fc48b8039d3d9fbc36e9c12f12ac38e787ae6d",
   "hotkeyActionsSha256": "74407daea1fe98657dbe21b07b6080526f80eddb86fc33c2f888030813237e4c",
-  "assetManifestSha256": "1334af7c29ab3db02093d48ad7cd837e0941f02bf74114067cf8f27c155297d8"
+  "assetManifestSha256": "57d12fdc8f48cdf7dc7ec641d7faaa9b91e8eb4c4cc9fe15aa77957c3c1ed719"
 }

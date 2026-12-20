@@ -57,7 +57,8 @@ public static class BotObservationAdapter
                     unit.IsSilenced,
                     unit.IsObserved,
                     unit.AbilityCooldowns,
-                    unit.Reading))
+                    unit.Reading,
+                    unit.IsScriptedLocked))
                 .ToArray(),
             belief,
             new BotEconomy(

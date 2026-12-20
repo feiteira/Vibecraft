@@ -21,7 +21,7 @@ from base_layout import (
     main_building_position,
     node_footprint_radius,
 )
-from generate_skirmish_maps import MapBuilder
+from generate_skirmish_maps import MapBuilder, resolve_biome
 
 BASE_MISSION_IDS = [
     "earthans.01",
@@ -1422,66 +1422,65 @@ def main():
     campaign_path.write_text(json.dumps(campaign, indent=2) + "\n", encoding="utf-8")
 
     used_maps = set()
-    for path in (data_root / "maps").glob("campaign_*.txt"):
-        if path.stem.split("_")[-1] in ("03", "04", "05a", "05b", "06") or path.stem.startswith("campaign_finale_"):
-            continue
-        used_maps.add(path.read_text(encoding="utf-8"))
-
     scenario_dir = data_root / "match" / "scenarios"
-    map_dir = data_root / "maps"
-    for index, scenario in enumerate(new_scenarios):
-        slug = scenario["slug"]
-        title = scenario["name"]
-        map_text = build_map(slug, title, index, used_maps)
-        (map_dir / f"campaign_{slug}.txt").write_text(map_text, encoding="utf-8")
-        scenario_data = build_scenario(slug, title, scenario["enemy_ai_count"])
-        (scenario_dir / f"campaign_{slug}.json").write_text(json.dumps(scenario_data, indent=2) + "\n", encoding="utf-8")
 
-    # Normalize every campaign scenario (including preserved base missions) onto
-    # shared valid base sites and clear base footprints from its terrain map.
-    normalized_paths: set[Path] = set()
+    # Base-mission terrain now lives inline in the existing v2 scenarios.
+    base_terrain_by_scenario: dict[str, str] = {}
+    scenario_data_by_id: dict[str, dict] = {}
     for mission in campaign["missions"]:
         scenario_id = mission["scenario"]
         scenario_path = scenario_dir / f"{scenario_id}.json"
-        if scenario_path in normalized_paths or not scenario_path.exists():
-            continue
-        normalized_paths.add(scenario_path)
-        scenario_data = json.loads(scenario_path.read_text(encoding="utf-8"))
-        scenario_data = normalize_campaign_scenario(scenario_data)
-        map_file = scenario_data.get("mapFile", f"maps/{scenario_id}.txt")
-        map_path = data_root / map_file
-        if map_path.exists():
-            cleared_map = clear_campaign_base_terrain(
-                map_path.read_text(encoding="utf-8"), scenario_data)
-            map_path.write_text(cleared_map, encoding="utf-8")
-        scenario_path.write_text(json.dumps(scenario_data, indent=2) + "\n", encoding="utf-8")
-
-    # Assign one of five deterministic multi-tier elevation templates to every
-    # campaign mission (base + generated maps) and attach elevationFile references.
-    elevation_dir = map_dir
-    base_ids = set(BASE_MISSION_IDS)
-    for mission_index, mission in enumerate(campaign["missions"]):
-        scenario_id = mission["scenario"]
-        slug = scenario_id[len("campaign_"):] if scenario_id.startswith("campaign_") else scenario_id
-        scenario_path = scenario_dir / f"{scenario_id}.json"
         if not scenario_path.exists():
             continue
-        scenario_data = json.loads(scenario_path.read_text(encoding="utf-8"))
-        map_file = scenario_data.get("mapFile", f"maps/campaign_{slug}.txt")
-        map_path = data_root / map_file
-        if not map_path.exists():
+        data = json.loads(scenario_path.read_text(encoding="utf-8"))
+        if "terrain" not in data:
             continue
+        scenario_data_by_id[scenario_id] = data
+        text = "; Campaign mission map: base\n" + "\n".join(data["terrain"]) + "\n"
+        base_terrain_by_scenario[scenario_id] = text
+        used_maps.add(text)
+
+    # Build fresh scenario data + terrain for the new missions.
+    new_terrain: dict[str, str] = {}
+    for index, scenario in enumerate(new_scenarios):
+        slug = scenario["slug"]
+        title = scenario["name"]
+        scenario_id = f"campaign_{slug}"
+        scenario_data_by_id[scenario_id] = build_scenario(slug, title, scenario["enemy_ai_count"])
+        new_terrain[scenario_id] = build_map(slug, title, index, used_maps)
+
+    # Normalize, clear base footprints, apply an elevation template and write v2.
+    for mission_index, mission in enumerate(campaign["missions"]):
+        scenario_id = mission["scenario"]
+        if scenario_id not in scenario_data_by_id:
+            continue
+        scenario_data = normalize_campaign_scenario(scenario_data_by_id[scenario_id])
+        map_text = new_terrain.get(scenario_id) or base_terrain_by_scenario.get(scenario_id)
+        if map_text is None:
+            continue
+        cleared = clear_campaign_base_terrain(map_text, scenario_data)
         template = ELEVATION_TEMPLATES[mission_index % len(ELEVATION_TEMPLATES)]
-        elev_text, _ = apply_campaign_elevation(map_path.read_text(encoding="utf-8"), scenario_data, template)
-        elev_file = f"maps/campaign_{slug}.elev.txt"
-        (elevation_dir / f"campaign_{slug}.elev.txt").write_text(elev_text, encoding="utf-8")
-        scenario_data["elevationFile"] = elev_file
-        scenario_path.write_text(json.dumps(scenario_data, indent=2) + "\n", encoding="utf-8")
+        elev_text, _ = apply_campaign_elevation(cleared, scenario_data, template)
+        terrain_rows = [line for line in cleared.splitlines() if line and not line.startswith(";")]
+        elev_rows = [line for line in elev_text.splitlines() if line and not line.startswith(";")]
+        v2 = {
+            "formatVersion": 2,
+            "id": scenario_id,
+            "name": scenario_data.get("name", scenario_id),
+            "biome": resolve_biome(scenario_id),
+            "width": len(terrain_rows[0]),
+            "height": len(terrain_rows),
+            "terrain": terrain_rows,
+            "elevation": elev_rows,
+            "starts": scenario_data["starts"],
+            "nodes": scenario_data["nodes"],
+            "baseSites": scenario_data["baseSites"],
+        }
+        (scenario_dir / f"{scenario_id}.json").write_text(json.dumps(v2, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"generated campaign: missions={len(campaign['missions'])} "
-        f"new_scenarios={len(new_scenarios)} maps={len([p for p in map_dir.glob('campaign_*.txt') if not p.name.endswith('.elev.txt')])} "
-        f"elevation_layers={len(list(map_dir.glob('campaign_*.elev.txt')))}"
+        f"new_scenarios={len(new_scenarios)} v2_scenarios={len(scenario_data_by_id)}"
     )
 
 

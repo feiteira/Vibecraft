@@ -333,9 +333,19 @@ internal static class WorldShaders
         }
         """;
 
-    public static BiomeLook LookFor(string? scenarioId)
+    private static readonly IReadOnlySet<string> ExplicitBiomeIds = new HashSet<string>(StringComparer.Ordinal)
     {
-        var biome = ResolveBiomeId(scenarioId);
+        "hearthline_meadow",
+        "drowned_terrace",
+        "highland_canal",
+        "glass_flats",
+        "ember_basin",
+        "ninefold_sanctum"
+    };
+
+    public static BiomeLook LookFor(string? biomeOrScenarioId)
+    {
+        var biome = ResolveBiomeId(biomeOrScenarioId);
         return biome switch
         {
             "drowned_terrace" => new BiomeLook(
@@ -392,6 +402,11 @@ internal static class WorldShaders
     public static string ResolveBiomeId(string? scenarioId)
     {
         var id = (scenarioId ?? string.Empty).ToLowerInvariant();
+        if (ExplicitBiomeIds.Contains(id))
+        {
+            return id;
+        }
+
         if (id.StartsWith("coop_", StringComparison.Ordinal))
         {
             if (id.StartsWith("coop_01", StringComparison.Ordinal) || id.StartsWith("coop_07b", StringComparison.Ordinal))

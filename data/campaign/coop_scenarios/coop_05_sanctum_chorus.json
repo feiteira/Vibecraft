@@ -1,35 +1,167 @@
 {
+  "formatVersion": 2,
   "id": "coop_05_sanctum_chorus",
   "name": "The Chorus That Refused",
-  "mapFile": "campaign/coop_maps/coop_05_sanctum_chorus.txt",
-  "elevationFile": "campaign/coop_maps/coop_05_sanctum_chorus.elev.txt",
+  "biome": "ninefold_sanctum",
+  "width": 48,
+  "height": 32,
+  "terrain": [
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "....................sssbbsss....................",
+    ".................ssssssbbssssss.................",
+    "................ssssdddbbdddssss................",
+    "...............ssdddd..bb..d.ddss...............",
+    "..............ssdddd...........dss..............",
+    ".............ssdddd............ddss.............",
+    "............ssdddd.............dddss............",
+    "............ss..dd.............d..ss............",
+    "..........bbb....bb..........bb....bbb..........",
+    "..........bbb....bb..........bb....bbb..........",
+    "............ss..dd.............d..ss............",
+    "............ssdddd.............dddss............",
+    ".............ssdddd............ddss.............",
+    "..............ssdddd...........dss..............",
+    "...............ssdddd..bb..d.ddss...............",
+    "................ssssdddbbdddssss................",
+    ".................ssssssbbssssss.................",
+    "....................sssbbsss....................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "elevation": [
+    "................................................",
+    "................................................",
+    "...................^^^^^^^^^....................",
+    "...................^^^^^^^^^....................",
+    "...................^^^r^r^^^....................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "...................^^^r^r^^^....................",
+    "...................^^^^^^^^^....................",
+    "...................^^^^^^^^^....................",
+    "................................................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Chorus That Refused"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
         7.5,
-        7.5
+        9.5
       ]
     },
     {
       "slot": 1,
       "center": [
         7.5,
-        24.5
+        22.5
       ]
     },
     {
       "slot": 2,
       "center": [
         40.5,
-        7.5
+        9.5
       ]
     },
     {
       "slot": 3,
       "center": [
         40.5,
-        24.5
+        22.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        7.5,
+        9.5
+      ]
+    },
+    {
+      "center": [
+        7.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        9.5
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        22.5
       ]
     }
   ],
@@ -37,195 +169,414 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        4.8,
+        7.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        7.5,
+        5.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        7.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        10.8,
+        11.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        21.5
+        4.8,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        21.5
+        7.5,
+        18.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        27.5
+        10.8,
+        24.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        37.5,
-        4.5
+        43.2,
+        12.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        43.5,
-        4.5
+        40.5,
+        13.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        12.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        37.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        43.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        37.5,
-        27.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        21.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        21.5,
-        19.5
+        37.2,
+        7.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        43.2,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.5,
+        26.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        27.5,
-        13.5
+        37.2,
+        20.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_05_sanctum_chorus.watch.w",
+      "id": "sanctum_watch",
       "position": [
-        20.5,
-        15.5
+        24.0,
+        16.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_05_sanctum_chorus.watch.e",
-      "position": [
-        28.5,
-        17.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_05_sanctum_chorus.rock.w",
+      "id": "sanctum_seal",
       "position": [
-        18.5,
-        16.5
+        24.0,
+        20.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 320
     },
     {
-      "id": "coop_05_sanctum_chorus.rock.e",
+      "id": "sanctum_seal_2",
       "position": [
-        30.5,
-        16.5
+        20.0,
+        18.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 320
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "amphitheater_weaver_a",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        21.0,
+        14.0
+      ],
+      "tag": "amphitheater_weaver",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "amphitheater_weaver_b",
+      "ownerSlot": 3,
+      "unitType": "rorgh.weaver",
+      "position": [
+        26.0,
+        18.0
+      ],
+      "tag": "amphitheater_weaver",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "usurper_reliquary_a",
+      "ownerSlot": 2,
+      "buildingType": "rorgh.reliquary",
+      "position": [
+        28.5,
+        13.0
+      ],
+      "isComplete": true,
+      "tag": "overchorus_reliquary"
+    },
+    {
+      "id": "usurper_reliquary_b",
+      "ownerSlot": 3,
+      "buildingType": "rorgh.reliquary",
+      "position": [
+        28.5,
+        19.0
+      ],
+      "isComplete": true,
+      "tag": "overchorus_reliquary"
+    }
+  ],
+  "areas": [
+    {
+      "id": "resonance_amphitheater",
+      "name": "Resonance Amphitheater",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        24.0,
+        16.0
+      ],
+      "radius": 5.0,
+      "color": "#f5e29a"
+    },
+    {
+      "id": "reliquary_east",
+      "name": "Overchorus Reliquaries",
+      "shape": "circle",
+      "center": [
+        28.5,
+        16.0
+      ],
+      "radius": 4.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "reinforce_north",
+      "name": "North Processional",
+      "shape": "circle",
+      "center": [
+        24.0,
+        4.5
+      ],
+      "radius": 2.5,
+      "color": "#ffe29a"
+    },
+    {
+      "id": "reinforce_south",
+      "name": "South Processional",
+      "shape": "circle",
+      "center": [
+        24.0,
+        27.5
+      ],
+      "radius": 2.5,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "west_causeway",
+      "name": "Western Causeway",
+      "shape": "circle",
+      "center": [
+        15.0,
+        16.0
+      ],
+      "radius": 2.3,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "east_causeway",
+      "name": "Eastern Causeway",
+      "shape": "circle",
+      "center": [
+        33.0,
+        16.0
+      ],
+      "radius": 2.3,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "amphitheater_entered",
+      "name": "Amphitheater Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "resonance_amphitheater",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "reliquary_east",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "resonance_amphitheater",
+          "targetAreaId": "west_causeway",
+          "lockTicks": 240
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.chanter",
+          "count": 3,
+          "targetAreaId": "reinforce_north",
+          "tag": "amphitheater_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "resonance_amphitheater",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        24.5
+      "id": "amphitheater_second_wave",
+      "name": "Second Chorus Wave",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "amphitheater_entered"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "rorgh.censer",
+          "count": 2,
+          "targetAreaId": "reinforce_south",
+          "tag": "amphitheater_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "resonance_amphitheater",
+          "lockTicks": 300
+        }
       ]
     },
     {
-      "center": [
-        40.5,
-        7.5
+      "id": "sanctum_seal_breached",
+      "name": "Sanctum Seal Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "sanctum_seal"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "reliquary_east",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetAreaId": "reinforce_north",
+          "tag": "seal_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "resonance_amphitheater",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 120,
+          "lumen": 40
+        }
       ]
     },
     {
-      "center": [
-        40.5,
-        24.5
+      "id": "sanctum_watch_secured",
+      "name": "Sanctum Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "sanctum_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 100,
+          "lumen": 40
+        }
       ]
     }
   ]

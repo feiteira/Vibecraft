@@ -334,7 +334,19 @@ public partial class Main
         var hostName = lobby is not null && lobby.Slots.Count > 0 ? lobby.Slots[0].DisplayName : _mpDisplayName;
         var partnerSlot = lobby is not null && lobby.Slots.Count > 1 ? lobby.Slots[1] : null;
         var partnerName = partnerSlot?.DisplayName ?? "Waiting for Partner…";
-        var biome = WorldShaders.ResolveBiomeId(selected.ScenarioId);
+        var selectedScenario = _library is null
+            ? null
+            : _coopCampaignCatalog.GetScenario(selected.ScenarioId, _library);
+        var biome = WorldShaders.LookFor(selectedScenario?.Biome ?? selected.ScenarioId);
+        var biomeName = FormatBiomeName(biome.Id);
+        var difficultyOverride = lobby?.Settings.CoopDifficultyOverride;
+        if (string.IsNullOrWhiteSpace(difficultyOverride))
+        {
+            var fallbackDifficulty = string.IsNullOrWhiteSpace(selected.AiDifficulty)
+                ? "normal"
+                : selected.AiDifficulty;
+            difficultyOverride = char.ToUpperInvariant(fallbackDifficulty[0]) + fallbackDifficulty[1..].ToLowerInvariant();
+        }
 
         _coopCampaignView.Refresh(new CoopCampaignViewState(
             deviceId,
@@ -348,14 +360,15 @@ public partial class Main
             validationError,
             inviteCode,
             lobby?.Settings.AllowAiPartner ?? _mpHost?.Settings.AllowAiPartner ?? false,
-            lobby?.Settings.CoopDifficultyOverride ?? selected.AiDifficulty,
+            difficultyOverride,
             branch.Length == 0 ? "unset" : branch,
             progress.CompletedMissionIds.Count,
             selectedId,
             rows,
             $"{selected.Id} · {selected.Name}",
             selected.ActLabel ?? "ACT I",
-            $"{biome} · {selected.ScenarioId}",
+            string.IsNullOrWhiteSpace(selected.LevelKind) ? "Mission" : selected.LevelKind!,
+            biomeName,
             selected.StoryRecap ?? string.Empty,
             selected.Briefing,
             $"Commander 1 · {hostName}",
@@ -368,6 +381,19 @@ public partial class Main
             GetPortraitTexture(PortraitIdForRace(selected.AllyRaceId ?? selected.RaceId)),
             selected.AllowRaceChoice,
             _mpChatLines.TakeLast(12).ToArray()));
+    }
+
+    private static string FormatBiomeName(string biomeId)
+    {
+        if (string.IsNullOrWhiteSpace(biomeId))
+        {
+            return "Unknown Terrain";
+        }
+
+        return string.Join(
+            ' ',
+            biomeId.Split('_', StringSplitOptions.RemoveEmptyEntries)
+                .Select(word => char.ToUpperInvariant(word[0]) + word[1..].ToLowerInvariant()));
     }
 
     private void PersistCoopProgress()
@@ -1544,6 +1570,24 @@ public partial class Main
                      catalog.Catalog.GetMission("coop.06").MissionOutcomes.Count == 4 &&
                      catalog.Catalog.GetMission("coop.08").MissionOutcomes.Count == 3;
 
+        var levelKindCount = catalog.Missions
+            .Select(mission => mission.LevelKind)
+            .Where(levelKind => !string.IsNullOrWhiteSpace(levelKind))
+            .Distinct(StringComparer.Ordinal)
+            .Count();
+        var featureOk = catalog.Missions.All(mission =>
+        {
+            if (!catalog.Scenarios.TryGetValue(mission.ScenarioId, out var scenario))
+            {
+                return false;
+            }
+
+            return scenario.FormatVersion == 2 &&
+                   scenario.Triggers.Count > 0 &&
+                   scenario.Areas.Count > 0 &&
+                   scenario.PreplacedUnits.Count + scenario.PreplacedBuildings.Count > 0;
+        });
+
         var branchProgress = new CampaignProgress();
         foreach (var id in new[] { "coop.01", "coop.02", "coop.03" })
         {
@@ -1567,9 +1611,11 @@ public partial class Main
         }
 
         var worldOk = LoadCoopSelfTestWorld(result);
-        var ok = result.Ok && missionCount == 10 && actCount == 3 && forkOk && branchOk && worldOk;
+        var ok = result.Ok && missionCount == 10 && actCount == 3 && levelKindCount >= 8 && featureOk &&
+                 forkOk && branchOk && worldOk;
         GD.Print(
             $"Vibecraft coop-campaign selftest: {(ok ? "ok" : "FAILED")} missions={missionCount} acts={actCount} " +
+            $"level_kinds={levelKindCount} v2_triggers={featureOk} " +
             $"tick={result.Tick} hash={result.Hash} branch={result.Branch} world_local=P{_localPlayerId}");
     }
 

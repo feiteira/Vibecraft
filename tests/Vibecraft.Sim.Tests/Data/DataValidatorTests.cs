@@ -39,7 +39,7 @@ public class DataValidatorTests
         Assert.Equal(31, snapshot.Counts.CampaignMissions);
         Assert.Equal(88, snapshot.Counts.HotkeyActions);
         Assert.Equal(1, snapshot.Counts.HotkeyProfiles);
-        Assert.Equal(40, snapshot.Counts.Maps);
+        Assert.Equal(1, snapshot.Counts.Maps);
         Assert.Equal(80, snapshot.Counts.AssetModels);
         Assert.Equal(33, snapshot.Counts.AssetAudio);
         Assert.Equal(106, snapshot.Counts.AssetPortraits);
@@ -367,7 +367,6 @@ public class DataValidatorTests
     {
         using var copy = new TempDataCopy();
         var scenarioRelative = "match/scenarios/twin_rivers.json";
-        var mapRelative = "maps/twin_rivers.txt";
         var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
         var originalPathingTiles =
             System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject()["metadata"]!["pathingTiles"]!.GetValue<int>();
@@ -404,19 +403,18 @@ public class DataValidatorTests
         copy.Write(scenarioRelative, originalScenario);
 
         // Breaking terrain symmetry is rejected.
-        var originalMap = File.ReadAllText(Path.Combine(copy.Root, mapRelative));
-        var mapLines = originalMap.Replace("\r\n", "\n").Split('\n').ToList();
-        var firstMapLine = mapLines.FindIndex(line => !line.StartsWith(';') && line.Length > 0);
-        var row = mapLines[firstMapLine].ToCharArray();
-        row[0] = row[0] == '.' ? '#' : '.';
-        mapLines[firstMapLine] = new string(row);
-        copy.Write(mapRelative, string.Join("\n", mapLines));
+        scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
+        var terrain = scenarioNode["terrain"]!.AsArray();
+        var terrainRow = terrain[0]!.GetValue<string>().ToCharArray();
+        terrainRow[0] = terrainRow[0] == '.' ? '#' : '.';
+        terrain[0] = new string(terrainRow);
+        copy.Write(scenarioRelative, scenarioNode.ToJsonString());
         var symmetryReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(symmetryReport.Ok);
         Assert.Contains(symmetryReport.Issues, issue =>
             issue.Code == "scenario:twin_rivers" &&
             issue.Message.Contains("rotationally symmetric", StringComparison.OrdinalIgnoreCase));
-        copy.Write(mapRelative, originalMap);
+        copy.Write(scenarioRelative, originalScenario);
 
         var restored = DataValidator.ValidateDataRoot(copy.Root);
         Assert.True(restored.Ok, FormatIssues(restored));
@@ -428,9 +426,7 @@ public class DataValidatorTests
     {
         using var copy = new TempDataCopy();
         var scenarioRelative = "match/scenarios/fourfold_verge.json";
-        var mapRelative = "maps/fourfold_verge.txt";
         var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
-        var originalMap = File.ReadAllText(Path.Combine(copy.Root, mapRelative));
 
         // Wrong adjacent-start pathing cost is rejected.
         var scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
@@ -479,18 +475,18 @@ public class DataValidatorTests
         copy.Write(scenarioRelative, originalScenario);
 
         // Breaking 90-degree terrain symmetry is rejected.
-        var mapLines = originalMap.Replace("\r\n", "\n").Split('\n').ToList();
-        var firstMapLine = mapLines.FindIndex(line => !line.StartsWith(';') && line.Length > 0);
-        var row = mapLines[firstMapLine].ToCharArray();
-        row[0] = row[0] == '.' ? '#' : '.';
-        mapLines[firstMapLine] = new string(row);
-        copy.Write(mapRelative, string.Join("\n", mapLines));
+        scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
+        var terrain = scenarioNode["terrain"]!.AsArray();
+        var terrainRow = terrain[0]!.GetValue<string>().ToCharArray();
+        terrainRow[0] = terrainRow[0] == '.' ? '#' : '.';
+        terrain[0] = new string(terrainRow);
+        copy.Write(scenarioRelative, scenarioNode.ToJsonString());
         var symmetryReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(symmetryReport.Ok);
         Assert.Contains(symmetryReport.Issues, issue =>
             issue.Code == "scenario:fourfold_verge" &&
             issue.Message.Contains("90-degree rotationally symmetric", StringComparison.OrdinalIgnoreCase));
-        copy.Write(mapRelative, originalMap);
+        copy.Write(scenarioRelative, originalScenario);
 
         var restored = DataValidator.ValidateDataRoot(copy.Root);
         Assert.True(restored.Ok, FormatIssues(restored));
@@ -503,31 +499,49 @@ public class DataValidatorTests
         using var copy = new TempDataCopy();
         var scenarioRelative = "match/scenarios/highland_canal.json";
         var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
-        var elevationRelative = "maps/highland_canal.elev.txt";
-        var originalElevation = File.ReadAllText(Path.Combine(copy.Root, elevationRelative));
+
+        void WriteElevation(Func<List<string>, List<string>> mutate)
+        {
+            var node = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
+            var elevation = node["elevation"]!.AsArray()
+                .Select(entry => entry!.GetValue<string>())
+                .ToList();
+            elevation = mutate(elevation);
+            var array = new System.Text.Json.Nodes.JsonArray();
+            foreach (var line in elevation)
+            {
+                array.Add(line);
+            }
+
+            node["elevation"] = array;
+            copy.Write(scenarioRelative, node.ToJsonString());
+        }
 
         // Breaking elevation symmetry is rejected.
-        var elevationLines = originalElevation.Replace("\r\n", "\n").Split('\n').ToList();
-        var firstRow = elevationLines.FindIndex(line => !line.StartsWith(';') && line.Length > 0);
-        var chars = elevationLines[firstRow].ToCharArray();
-        chars[2] = chars[2] == '^' ? '.' : '^';
-        elevationLines[firstRow] = new string(chars);
-        copy.Write(elevationRelative, string.Join("\n", elevationLines));
+        WriteElevation(lines =>
+        {
+            var chars = lines[0].ToCharArray();
+            chars[2] = chars[2] == '^' ? '.' : '^';
+            lines[0] = new string(chars);
+            return lines;
+        });
         var elevationReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(elevationReport.Ok);
         Assert.Contains(elevationReport.Issues, issue =>
             issue.Code == "scenario:highland_canal" &&
             issue.Message.Contains("elevation", StringComparison.OrdinalIgnoreCase));
-        copy.Write(elevationRelative, originalElevation);
+        copy.Write(scenarioRelative, originalScenario);
 
         // Malformed elevation glyphs are reported.
-        copy.Write(elevationRelative, originalElevation.Replace(".", "?").Replace("^", "?").Replace("r", "?"));
+        WriteElevation(lines => lines
+            .Select(line => line.Replace(".", "?").Replace("^", "?").Replace("r", "?"))
+            .ToList());
         var glyphReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(glyphReport.Ok);
         Assert.Contains(glyphReport.Issues, issue =>
             issue.Code == "scenario:highland_canal" &&
             issue.Message.Contains("elevation", StringComparison.OrdinalIgnoreCase));
-        copy.Write(elevationRelative, originalElevation);
+        copy.Write(scenarioRelative, originalScenario);
 
         // Removing one watchtower breaks competitive mirroring.
         var scenarioNode = System.Text.Json.Nodes.JsonNode.Parse(originalScenario)!.AsObject();
@@ -562,9 +576,24 @@ public class DataValidatorTests
     {
         using var copy = new TempDataCopy();
         var scenarioRelative = "match/scenarios/twin_rivers.json";
-        var elevationRelative = "maps/twin_rivers.elev.txt";
         var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
-        var originalElevation = File.ReadAllText(Path.Combine(copy.Root, elevationRelative));
+
+        void WriteElevation(Func<List<string>, List<string>> mutate)
+        {
+            var node = JsonNode.Parse(originalScenario)!.AsObject();
+            var elevation = node["elevation"]!.AsArray()
+                .Select(entry => entry!.GetValue<string>())
+                .ToList();
+            elevation = mutate(elevation);
+            var array = new JsonArray();
+            foreach (var line in elevation)
+            {
+                array.Add(line);
+            }
+
+            node["elevation"] = array;
+            copy.Write(scenarioRelative, node.ToJsonString());
+        }
 
         // Missing explicit baseSites metadata is rejected for every scenario.
         var scenarioNode = JsonNode.Parse(originalScenario)!.AsObject();
@@ -647,21 +676,23 @@ public class DataValidatorTests
         copy.Write(scenarioRelative, originalScenario);
 
         // A base whose pad is broken by a different elevation tier is rejected.
-        var elevationLines = originalElevation.Replace("\r\n", "\n").Split('\n').ToList();
-        var firstRow = elevationLines.FindIndex(line => !line.StartsWith(';') && line.Length > 0);
-        foreach (var (x, y) in new[] { (5, 6), (34, 17) })
+        WriteElevation(lines =>
         {
-            var chars = elevationLines[firstRow + y].ToCharArray();
-            chars[x] = '2';
-            elevationLines[firstRow + y] = new string(chars);
-        }
-        copy.Write(elevationRelative, string.Join("\n", elevationLines));
+            foreach (var (x, y) in new[] { (5, 6), (34, 17) })
+            {
+                var chars = lines[y].ToCharArray();
+                chars[x] = '2';
+                lines[y] = new string(chars);
+            }
+
+            return lines;
+        });
         var padReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(padReport.Ok);
         Assert.Contains(padReport.Issues, issue =>
             issue.Code == "scenario:twin_rivers" &&
             issue.Message.Contains("buildable pad", StringComparison.OrdinalIgnoreCase));
-        copy.Write(elevationRelative, originalElevation);
+        copy.Write(scenarioRelative, originalScenario);
 
         var restored = DataValidator.ValidateDataRoot(copy.Root);
         Assert.True(restored.Ok, FormatIssues(restored));
@@ -727,29 +758,27 @@ public class DataValidatorTests
     public void MalformedMapFuzz_NeverThrowsAndAlwaysReportsErrors()
     {
         using var copy = new TempDataCopy();
-        var mapPath = Path.Combine(copy.Root, "maps", "hearthline_crossing.txt");
-        var validMap = File.ReadAllText(TestData.DataPath("maps", "hearthline_crossing.txt"));
-        var validLines = validMap
-            .Replace("\r\n", "\n", StringComparison.Ordinal)
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Where(line => !line.StartsWith(';'))
+        var scenarioRelative = "match/scenarios/hearthline_crossing.json";
+        var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
+        var validTerrain = JsonNode.Parse(originalScenario)!.AsObject()["terrain"]!.AsArray()
+            .Select(entry => entry!.GetValue<string>())
             .ToArray();
-        var badCharMap = validMap.Replace('.', 'X');
-        var variants = new[]
+
+        var variants = new List<string[]>
         {
-            string.Empty,
-            "; comment only\n",
-            "....\n...\n....\n",
-            "....X....\n".PadRight(1),
-            badCharMap,
-            string.Join("\n", validLines.Take(validLines.Length / 2)),
-            string.Join("\n", Enumerable.Repeat(new string('s', 40), 24)),
-            string.Join("\n", validLines.Select((line, index) => index == 0 ? line + "!" : line))
+            Array.Empty<string>(),
+            new[] { "; comment only" },
+            new[] { "....", "...", "...." },
+            new[] { "....X...." },
+            validTerrain.Select(line => line.Replace('.', 'X')).ToArray(),
+            validTerrain.Take(validTerrain.Length / 2).ToArray(),
+            Enumerable.Repeat(new string('s', 40), 24).ToArray(),
+            validTerrain.Select((line, index) => index == 0 ? line + "!" : line).ToArray()
         };
 
         foreach (var variant in variants)
         {
-            File.WriteAllText(mapPath, variant);
+            WriteTerrain(copy, scenarioRelative, originalScenario, variant);
             var report = DataValidator.ValidateDataRoot(copy.Root);
             Assert.False(report.Ok, "Malformed map variant unexpectedly validated.");
             Assert.Contains(report.Issues, issue => issue.Severity == DataValidationSeverity.Error);
@@ -761,9 +790,26 @@ public class DataValidatorTests
                 FormatIssues(report));
         }
 
-        File.WriteAllText(mapPath, validMap);
+        copy.Write(scenarioRelative, originalScenario);
         var restored = DataValidator.ValidateDataRoot(copy.Root);
         Assert.True(restored.Ok, FormatIssues(restored));
+    }
+
+    private static void WriteTerrain(
+        TempDataCopy copy,
+        string scenarioRelative,
+        string originalScenario,
+        string[] terrain)
+    {
+        var node = JsonNode.Parse(originalScenario)!.AsObject();
+        var array = new JsonArray();
+        foreach (var line in terrain)
+        {
+            array.Add(line);
+        }
+
+        node["terrain"] = array;
+        copy.Write(scenarioRelative, node.ToJsonString());
     }
 
     [Fact]

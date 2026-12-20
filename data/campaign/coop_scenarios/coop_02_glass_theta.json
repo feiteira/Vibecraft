@@ -1,34 +1,158 @@
 {
+  "formatVersion": 2,
   "id": "coop_02_glass_theta",
   "name": "Platform Theta",
-  "mapFile": "campaign/coop_maps/coop_02_glass_theta.txt",
-  "elevationFile": "campaign/coop_maps/coop_02_glass_theta.elev.txt",
+  "biome": "glass_flats",
+  "width": 44,
+  "height": 28,
+  "terrain": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "..................##........................",
+    "..................##.bb.....................",
+    "..................##sbbsss..................",
+    "................ssssdbbdssss................",
+    "..............sssddddbbddddsss..............",
+    "..............sddddddbbdddddds..............",
+    "..............dddd....b...dddd..............",
+    ".............ddd......b.....ddd.............",
+    "............sdd..............dds............",
+    "..............d.............................",
+    ".........b........................bb........",
+    ".........b........................bb........",
+    "..............d.............................",
+    "............sdd..............dds............",
+    ".............ddd......b.....ddd.............",
+    "..............dddd....b...dddd..............",
+    "..............sddddddbbdddddds..............",
+    "..............sssddddbbddddsss..............",
+    "................ssssdbbdssss................",
+    "..................sssbbs###.................",
+    ".....................bb.###.................",
+    "........................###.................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "elevation": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "....................^^r^^...................",
+    "....................^^^^^...................",
+    "....................r^^^....................",
+    "....................^^^^^...................",
+    "....................^^r^^...................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: Platform Theta"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
+        8.5,
         7.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
+        8.5,
         20.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        36.5,
+        35.5,
         7.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        36.5,
+        35.5,
+        20.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        20.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
         20.5
       ]
     }
@@ -37,195 +161,396 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        3.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        9.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        17.5
+        5.8,
+        18.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        17.5
+        8.5,
+        16.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        18.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        23.5
+        11.8,
+        22.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        33.5,
-        4.5
+        38.2,
+        10.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        39.5,
-        4.5
+        35.5,
+        11.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.8,
+        10.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        33.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.5,
-        17.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        39.5,
-        17.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.5,
-        23.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        19.5,
-        14.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.5,
-        14.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        19.5,
-        17.5
+        32.2,
+        5.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        38.2,
+        23.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.5,
+        24.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.8,
+        23.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        25.5,
-        11.5
+        32.2,
+        18.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_02_glass_theta.watch.w",
+      "id": "mirror_watch",
       "position": [
-        18.5,
-        13.5
+        22.0,
+        14.0
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_02_glass_theta.watch.e",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 11.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_02_glass_theta.rock.w",
+      "id": "mirror_seal_w",
       "position": [
-        16.5,
-        14.5
+        18.5,
+        10.5
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 240
     },
     {
-      "id": "coop_02_glass_theta.rock.e",
+      "id": "mirror_seal_e",
       "position": [
-        28.5,
-        14.5
+        25.5,
+        17.5
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 240
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "walker_north",
+      "ownerSlot": 2,
+      "unitType": "earthans.jade_ox",
+      "position": [
+        21.0,
+        10.0
+      ],
+      "tag": "siege_walker",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "walker_south",
+      "ownerSlot": 3,
+      "unitType": "earthans.jade_ox",
+      "position": [
+        21.0,
+        18.0
+      ],
+      "tag": "siege_walker",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "mirror_guard_w",
+      "ownerSlot": 2,
+      "unitType": "earthans.repeater_crossbow",
+      "position": [
+        19.0,
+        13.5
+      ],
+      "tag": "mirror_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "mirror_guard_e",
+      "ownerSlot": 3,
+      "unitType": "earthans.repeater_crossbow",
+      "position": [
+        25.0,
+        14.5
+      ],
+      "tag": "mirror_guard",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "thin_place_west",
+      "name": "Western Thin-Place Mirror",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        17.0,
+        14.0
+      ],
+      "radius": 3.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "flickering_deck",
+      "name": "Flickering Deck",
+      "shape": "circle",
+      "center": [
+        27.5,
+        14.0
+      ],
+      "radius": 3.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "walker_berth",
+      "name": "Walker Berth",
+      "shape": "circle",
+      "center": [
+        22.0,
+        14.0
+      ],
+      "radius": 4.5,
+      "color": "#ff7568"
+    },
+    {
+      "id": "protectorate_gate",
+      "name": "Protectorate Gate",
+      "shape": "circle",
+      "center": [
+        32.0,
+        14.0
+      ],
+      "radius": 2.8,
+      "color": "#ff7568"
+    },
+    {
+      "id": "reinforce_west",
+      "name": "Mirror Causeway",
+      "shape": "circle",
+      "center": [
+        12.0,
+        14.0
+      ],
+      "radius": 2.4,
+      "color": "#7fe0a5"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "thin_place_breach",
+      "name": "Thin-Place Breach",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "thin_place_west",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "protectorate_gate",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 3,
+          "targetAreaId": "protectorate_gate",
+          "tag": "protectorate_counter",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "thin_place_west",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        20.5
+      "id": "walker_awake",
+      "name": "Siege Walkers Advance",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "order_units_attack_move",
+          "owner": "enemy",
+          "sourceAreaId": "walker_berth",
+          "targetAreaId": "thin_place_west",
+          "lockTicks": 240
+        },
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "thin_place_west",
+          "pingKind": "attack"
+        }
       ]
     },
     {
-      "center": [
-        36.5,
-        7.5
+      "id": "mirror_seal_breached",
+      "name": "Mirror Seal Breached",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "mirror_seal_w"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 150,
+          "lumen": 50
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetAreaId": "protectorate_gate",
+          "tag": "seal_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "flickering_deck",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        36.5,
-        20.5
+      "id": "mirror_watch_secured",
+      "name": "Mirror Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "mirror_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "protectorate_gate",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 100
+        }
       ]
     }
   ]

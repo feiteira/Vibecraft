@@ -1432,4 +1432,191 @@ public sealed partial class MatchSimulation
         ClearActionState(unit, stopBody: true);
         unit.Order = UnitOrderKind.Idle;
     }
+
+    /// <summary>
+    /// Issues a deterministic scripted order (used by the trigger engine) reusing the
+    /// same group-move/pathing logic as player commands. Returns the number of units ordered.
+    /// </summary>
+    public int IssueScriptedOrder(IReadOnlyList<int> unitIds, UnitOrderKind orderKind, Vec2? target, int lockTicks = 300)
+    {
+        ArgumentNullException.ThrowIfNull(unitIds);
+        var units = new List<MatchUnit>(unitIds.Count);
+        foreach (var id in unitIds)
+        {
+            if (_unitById.TryGetValue(id, out var unit) && unit.IsAlive && !unit.IsEcho)
+            {
+                units.Add(unit);
+            }
+        }
+
+        if (units.Count == 0)
+        {
+            return 0;
+        }
+
+        switch (orderKind)
+        {
+            case UnitOrderKind.AttackMove:
+                if (target is not Vec2 attackTarget || !TryIssueGroupMove(units, attackTarget))
+                {
+                    return 0;
+                }
+
+                foreach (var unit in units)
+                {
+                    ClearActionState(unit, stopBody: false);
+                    unit.Order = UnitOrderKind.AttackMove;
+                    unit.HasAttackMoveGoal = true;
+                    unit.AttackMoveGoal = attackTarget;
+                    unit.RepathTicks = 0;
+                    ApplyScriptedLock(unit, lockTicks);
+                }
+
+                return units.Count;
+            case UnitOrderKind.Move:
+                if (target is not Vec2 moveTarget || !TryIssueGroupMove(units, moveTarget))
+                {
+                    return 0;
+                }
+
+                foreach (var unit in units)
+                {
+                    ClearActionState(unit, stopBody: false);
+                    unit.Order = UnitOrderKind.Move;
+                    unit.RepathTicks = 0;
+                    ApplyScriptedLock(unit, lockTicks);
+                }
+
+                return units.Count;
+            case UnitOrderKind.Patrol:
+                if (target is not Vec2 patrolTarget || !TryIssueGroupMove(units, patrolTarget))
+                {
+                    return 0;
+                }
+
+                foreach (var unit in units)
+                {
+                    var origin = unit.Body.Position;
+                    ClearActionState(unit, stopBody: false);
+                    unit.Order = UnitOrderKind.Patrol;
+                    unit.HasPatrolRoute = true;
+                    unit.PatrolOrigin = origin;
+                    unit.PatrolTarget = patrolTarget;
+                    unit.PatrolHeadingToTarget = true;
+                    unit.RepathTicks = 0;
+                    ApplyScriptedLock(unit, lockTicks);
+                }
+
+                return units.Count;
+            case UnitOrderKind.Hold:
+                foreach (var unit in units)
+                {
+                    ClearActionState(unit, stopBody: true);
+                    unit.Order = UnitOrderKind.Hold;
+                    ApplyScriptedLock(unit, lockTicks);
+                }
+
+                return units.Count;
+            default:
+                foreach (var unit in units)
+                {
+                    ClearActionState(unit, stopBody: true);
+                    unit.Order = UnitOrderKind.Idle;
+                    unit.ScriptedOrderLockUntilTick = 0;
+                }
+
+                return units.Count;
+        }
+    }
+
+    private void ApplyScriptedLock(MatchUnit unit, int lockTicks)
+    {
+        unit.ScriptedOrderLockUntilTick = lockTicks > 0 ? Tick + lockTicks : 0;
+    }
+
+    public MatchUnit? SpawnScriptedUnitWithTag(int ownerId, string unitTypeId, Vec2 near, string? tag)
+    {
+        if (!_playerById.TryGetValue(ownerId, out var player) ||
+            !_catalog.Units.TryGetValue(unitTypeId, out var definition) ||
+            definition.RaceId != player.RaceId)
+        {
+            return null;
+        }
+
+        var spawn = FindSpawnPoint(near, 0.85f, definition);
+        if (spawn is null)
+        {
+            return null;
+        }
+
+        var unit = SpawnUnit(ownerId, definition, spawn.Value, countAsTrained: false);
+        unit.Tag = tag;
+        return unit;
+    }
+
+    public MatchBuilding? SpawnScriptedBuilding(int ownerId, string buildingTypeId, Vec2 position, bool isComplete, string? tag)
+    {
+        if (!_playerById.TryGetValue(ownerId, out var player) ||
+            !_catalog.Buildings.TryGetValue(buildingTypeId, out var definition) ||
+            definition.RaceId != player.RaceId)
+        {
+            return null;
+        }
+
+        var building = SpawnBuilding(
+            ownerId,
+            definition,
+            position,
+            isComplete,
+            isComplete ? definition.BuildTicks : 0,
+            isComplete ? definition.MaxHp : Math.Max(1, definition.MaxHp / 10),
+            boundNode: null);
+        building.Tag = tag;
+        return building;
+    }
+
+    public void RemoveScriptedUnit(int unitId, bool kill)
+    {
+        if (!_unitById.TryGetValue(unitId, out var unit) || !unit.IsAlive)
+        {
+            return;
+        }
+
+        if (kill)
+        {
+            unit.IsAlive = false;
+        }
+        else
+        {
+            RemoveUnitSilently(unit);
+        }
+    }
+
+    public void GrantScriptedResources(int ownerId, int loamDelta, int lumenDelta)
+    {
+        if (!_playerById.TryGetValue(ownerId, out var player))
+        {
+            return;
+        }
+
+        player.Loam = Math.Max(0, player.Loam + loamDelta);
+        player.Lumen = Math.Max(0, player.Lumen + lumenDelta);
+    }
+
+    public void ForceTriggerOutcome(int winnerTeamId, string? reason)
+    {
+        if (Outcome != MatchOutcome.Ongoing)
+        {
+            return;
+        }
+
+        Outcome = MatchOutcome.Winner;
+        WinnerTeamId = winnerTeamId;
+        WinnerId = _players
+            .Where(player => player.TeamId == winnerTeamId)
+            .OrderBy(player => player.Id)
+            .Select(player => (int?)player.Id)
+            .FirstOrDefault();
+        TriggerOutcomeReason = reason;
+    }
 }

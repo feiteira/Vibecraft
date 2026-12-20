@@ -45,7 +45,7 @@
     "model_3d": {
       "path": "3d/export.glb",
       "status": "approved",
-      "triangles": 4288,
+      "triangles": 4828,
       "textureResolution": 1024,
       "validatedHooks": [
         "Root",
@@ -54,9 +54,9 @@
         "Muzzle",
         "Glow"
       ],
-      "approvedAt": "2026-12-17T14:57:04Z",
-      "reviewerNotes": "Blender-authored Earthans Artisan: reviewed Cycles preview sheet (vermilion conical sun-hat with gold sensor rims/ribbon, brass caliper goggles, porcelain vest with gold phoenix emblem, jade shoulder plates, indigo work robes, mechanical gauntlets, woven back pannier with glowing Loam/Lumen canisters, jade-tipped mattock/calipers); 4288 tris <=5000, 1024 atlas.",
-      "sha256": "400f48de3338e923cdb2acd47b9f6c9eb133cf4ad359bef2d7b733e3abd97b71"
+      "approvedAt": "2026-12-20T17:31:19Z",
+      "reviewerNotes": "Re-authored cycles review: lifted lacquered sun-hat reveals brass caliper goggles and face; added raised gold circuit spokes/ring, rounded celadon pauldrons over layered lames, gold-ringed chest medallion with jade studs, readable long-jaw calipers, larger jade-tipped mattock, brighter skin/goggle atlas. 4828 tris, 1024 atlas, 5 clips.",
+      "sha256": "77b7e8e775c71408248680ebd41741e208bd5f1be8693d2c94dca05497ba7c90"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

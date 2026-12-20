@@ -245,6 +245,83 @@ public class SaveGameTests
     }
 
     [Fact]
+    public void SaveGame_RestoresCoopCampaignWithBothAlliedCommanders()
+    {
+        var environment = LoadEnvironment();
+        var coopCatalog = CoopCampaignCatalog.LoadFromDataRoot(
+            TestData.DataRoot,
+            environment.Library.Catalog,
+            environment.Library);
+        var library = environment.Library.WithAdditionalScenarios(coopCatalog.Scenarios.Values);
+        var mission = coopCatalog.Catalog.GetMission("coop.08");
+        var scenario = coopCatalog.GetScenario(mission.ScenarioId, environment.Library);
+        var setups = mission.CreatePlayerSetups(scenario);
+        var match = new MatchSimulation(
+            environment.Library.Catalog,
+            scenario,
+            setups,
+            environment.Table,
+            environment.Settings);
+        var liveState = new CampaignMissionState(mission, match, 0, new[] { 0, 1 });
+        var recorder = new ReplayRecorder(
+            new ReplayMetadata
+            {
+                Title = mission.Name,
+                Mode = "coop",
+                ScenarioId = scenario.Id,
+                ScenarioName = scenario.Name,
+                Difficulty = mission.AiDifficulty,
+                CampaignMissionId = mission.Id
+            },
+            setups,
+            new ReplayRecorderOptions(CheckpointIntervalTicks: 10, ObservationIntervalTicks: 5));
+        recorder.AttachTo(match);
+        while (match.Tick < 12 && match.Outcome == MatchOutcome.Ongoing && !liveState.IsDecided)
+        {
+            match.Step();
+        }
+
+        var participants = setups
+            .Select(setup => SaveParticipant.FromPlayerSetup(
+                setup,
+                isHuman: setup.PlayerId < 2,
+                difficulty: setup.PlayerId < 2 ? null : mission.AiDifficulty))
+            .ToArray();
+        var document = SaveGameService.Capture(recorder, match, participants, humanPlayerId: 0);
+        var restored = SaveGameService.Restore(
+            SaveGameFile.Deserialize(SaveGameFile.Serialize(document)),
+            library,
+            environment.Table,
+            environment.Settings,
+            coopCatalog.Catalog);
+        Assert.NotNull(restored.CampaignState);
+        Assert.Equal(new[] { 0, 1 }, restored.CampaignState!.AlliedPlayerIds.ToArray());
+        Assert.Equal(match.Tick, restored.Simulation.Tick);
+        var resumedReplay = restored.Recorder.Finish(restored.Simulation);
+        var verification = ReplayVerifier.Verify(
+            resumedReplay,
+            library,
+            environment.Table,
+            environment.Settings,
+            coopCatalog.Catalog);
+        Assert.True(verification.Ok, verification.Message);
+
+        Assert.NotNull(match.SpawnScriptedUnitWithTag(0, "earthans.banner_guard", new Vec2(24f, 16f), "probe"));
+        Assert.NotNull(restored.Simulation.SpawnScriptedUnitWithTag(0, "earthans.banner_guard", new Vec2(24f, 16f), "probe"));
+        for (var i = 0; i < 3; i++)
+        {
+            match.Step();
+            restored.Simulation.Step();
+        }
+
+        var liveObjective = liveState.Objectives.Single(objective => objective.Definition.Id == "fifth_register_spire");
+        var restoredObjective = restored.CampaignState.Objectives.Single(objective => objective.Definition.Id == "fifth_register_spire");
+        Assert.Equal(liveObjective.Progress, restoredObjective.Progress);
+        Assert.Equal(liveObjective.Status, restoredObjective.Status);
+        Assert.Contains("Need both commanders", restoredObjective.Status);
+    }
+
+    [Fact]
     public void SaveGame_RejectsMalformedAndTamperedDocuments()
     {
         var environment = LoadEnvironment();

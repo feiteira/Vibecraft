@@ -9,7 +9,8 @@ public sealed record PlayerSetup(
     int TeamId = -1,
     IReadOnlyList<string>? StartingUnits = null,
     int? StartingLoam = null,
-    int? StartingLumen = null);
+    int? StartingLumen = null,
+    bool SpawnDefaultHeadquarters = true);
 
 public enum UnitReading
 {
@@ -378,6 +379,9 @@ public sealed class MatchBuilding
 
     public Vec2? RallyPoint { get; internal set; }
 
+    /// <summary>Optional authoring tag used by trigger selectors and pre-placed entities.</summary>
+    public string? Tag { get; internal set; }
+
     public string? AddonId { get; internal set; }
 
     public bool AddonComplete { get; internal set; }
@@ -689,6 +693,15 @@ public sealed class MatchUnit
     public bool IsIdle => Order == UnitOrderKind.Idle;
 
     public UnitOrderKind Order { get; internal set; }
+
+    /// <summary>Optional authoring tag used by trigger selectors and pre-placed entities.</summary>
+    public string? Tag { get; internal set; }
+
+    /// <summary>
+    /// While the current tick is below this value the unit is under scripted
+    /// (trigger) control and AI bots must not override its orders.
+    /// </summary>
+    public int ScriptedOrderLockUntilTick { get; internal set; }
 
     public int? GatherNodeId => Order == UnitOrderKind.Gather ? GatherTargetNodeId : null;
 

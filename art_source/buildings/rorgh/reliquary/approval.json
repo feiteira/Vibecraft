@@ -44,12 +44,17 @@
     },
     "model_3d": {
       "path": "3d/export.glb",
-      "status": "pending",
-      "triangles": null,
-      "textureResolution": null,
-      "validatedHooks": [],
-      "approvedAt": null,
-      "reviewerNotes": "Falls back to existing deterministic glTF until a baked model is approved."
+      "status": "approved",
+      "triangles": 2956,
+      "textureResolution": 2048,
+      "validatedHooks": [
+        "Root",
+        "Spin",
+        "Glow"
+      ],
+      "approvedAt": "2026-12-20T20:22:07Z",
+      "reviewerNotes": "Re-authored Cycles review: circular stepped porcelain plinth with gold-inlaid floor, ribbed white dome with gold meridians, giant smoked-obsidian oculus in golden bezel with pulsing star, four sweeping flying-buttress petals with gold tips, three spires, gothic amber/violet lancet windows, layered portal with plum runner, team wall banners, tilted twin golden astrolabe rings and crescent-and-pearl crown; 2956 tris <=3000, 2048 atlas, 5 clips.",
+      "sha256": "6160f8efef402758c24a6cfcadbed48a259b5fef024ee71b785d5ac861965bbc"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

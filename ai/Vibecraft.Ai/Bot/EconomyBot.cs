@@ -275,7 +275,10 @@ public sealed class EconomyBot : IBot
 
         var workerDefinition = _catalog.GetUnit(race.WorkerUnitId);
         var workers = ownUnits.Where(unit => unit.UnitTypeId == race.WorkerUnitId).ToArray();
-        var combatUnits = ownUnits.Where(unit => unit.UnitTypeId != race.WorkerUnitId).ToArray();
+        // Scripted (trigger-ordered) units must not be pulled back to base by the bot.
+        var combatUnits = ownUnits
+            .Where(unit => unit.UnitTypeId != race.WorkerUnitId && !unit.IsScriptedLocked)
+            .ToArray();
         var completeHqs = ownBuildings
             .Where(building => building.Role == BuildingRole.Headquarters && building.IsComplete)
             .OrderBy(building => building.BuildingId)

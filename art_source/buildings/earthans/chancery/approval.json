@@ -45,16 +45,16 @@
     "model_3d": {
       "path": "3d/export.glb",
       "status": "approved",
-      "triangles": 2196,
+      "triangles": 2976,
       "textureResolution": 2048,
       "validatedHooks": [
         "Root",
         "Spin",
         "Glow"
       ],
-      "approvedAt": "2026-12-17T14:23:36Z",
-      "reviewerNotes": "Pilot vertical slice: reviewed Cycles preview sheet (two-tier vermilion pagoda, ivory plaster, stone/jade foundation, amber lantern braziers, golden Edict Mast and streaming Great Edict Banner); 2196 tris <=3000, 2048 atlas.",
-      "sha256": "baa7c36a2bb7baeaa092af20441892ae13d96a394b7b7b1b4dd86e155b57f80c"
+      "approvedAt": "2026-12-20T20:22:06Z",
+      "reviewerNotes": "Re-authored Cycles review: curved swept octagonal pagoda roofs with upturned eave corners, gold hip ridges and horns; layered plinth with jade caps and stairs; glowing lantern windows, twin wood doors with seal and gable; four stone lantern pagodas; golden Edict Mast with wavy Great Edict Banner, Mountain/River/Hearth silk streamers and raised wind-vane rings; 2976 tris <=3000, 2048 atlas, 5 clips.",
+      "sha256": "da088e60028c88fb7af68a3cdfcceec376905501242f5d5353f785e88d7b9543"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

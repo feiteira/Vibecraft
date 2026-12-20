@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Godot;
 using Vibecraft.Sim;
+using Vibecraft.Sim.Editor;
 using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Terrain;
 
@@ -54,6 +55,10 @@ public partial class WorldView3D : Node2D
     private SubViewport? _viewport;
     private Viewport? _rootViewport;
     private Node3D? _root;
+    private Node3D? _terrainRoot;
+    private Node3D? _editorObjectsRoot;
+    private readonly List<ResourceView> _editorResourceViews = new();
+    private readonly List<WatchtowerView> _editorWatchtowers = new();
     private Camera3D? _camera;
     private ImageTexture? _fogTexture;
     private TerrainField? _terrainField;
@@ -64,6 +69,8 @@ public partial class WorldView3D : Node2D
     private int _terrainMaskHeight;
     private Image? _fogImage;
     private byte[]? _fogPixels;
+    private int _fogGridWidth;
+    private int _fogGridHeight;
     private float[]? _fogDisplay;
     private bool[]? _fogExploredScratch;
     private BiomeLook _biome = WorldShaders.LookFor(null);
@@ -734,7 +741,7 @@ public partial class WorldView3D : Node2D
         _terrainMaskTexture = null;
         _terrainHeightTexture = null;
         _terrainMaskPixels = null;
-        _biome = WorldShaders.LookFor(match.Scenario.Id);
+        _biome = WorldShaders.LookFor(match.Scenario.Biome ?? match.Scenario.Id);
         _latticeMesh = null;
         _latticeHasContent = false;
 
@@ -743,6 +750,10 @@ public partial class WorldView3D : Node2D
             _root.QueueFree();
         }
 
+        _terrainRoot = null;
+        _editorObjectsRoot = null;
+        _editorResourceViews.Clear();
+        _editorWatchtowers.Clear();
         _buildingViews.Clear();
         _buildingBoundsByType.Clear();
         _unitViews.Clear();
@@ -777,11 +788,13 @@ public partial class WorldView3D : Node2D
         _root.AddChild(_camera);
 
         BuildFogState(grid);
+        _terrainRoot = new Node3D { Name = "TerrainRoot" };
+        _root.AddChild(_terrainRoot);
         _terrainField = new TerrainField(grid, match.Scenario);
         BuildTerrain(grid);
         BuildWater(grid);
         BuildBridgeProps(grid);
-        WorldDressing.Build(_root, _terrainField, grid, match.Scenario, _biome, _fogTexture!, _terrainMaskPixels, _terrainMaskWidth, _terrainMaskHeight);
+        WorldDressing.Build(_terrainRoot, _terrainField, grid, match.Scenario, _biome, _fogTexture!, _terrainMaskPixels, _terrainMaskWidth, _terrainMaskHeight);
         BuildResourceNodes(match);
         _latticeMesh = new ImmediateMesh();
         _latticeMaterial = new StandardMaterial3D
@@ -1036,8 +1049,439 @@ public partial class WorldView3D : Node2D
         return true;
     }
 
+    // ---------------------------------------------------------------------
+    // In-game Map Editor extensions
+    // ---------------------------------------------------------------------
+
+    /// <summary>Builds the full 3D world for the in-game map editor (all-visible fog, terrain, dressing and object previews).</summary>
+    public void BuildForEditor(MatchCatalog catalog, MapDocument doc)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(doc);
+        EnsureCreated();
+        if (!_knownModelsPreloaded)
+        {
+            PreloadKnownImportedModels();
+        }
+
+        _catalog = catalog;
+        _match = null;
+        _spectator = true;
+        _spectatorPerspectivePlayerId = null;
+        _localPlayerId = 0;
+        _time = 0f;
+        _yawDegrees = DefaultYawDegrees;
+        _cameraCalibrated = false;
+        _fogLastTick = -1;
+        _fogNeedsFullUpdate = true;
+        _fogTexture = null;
+        _fogImage = null;
+        _fogPixels = null;
+        _fogDisplay = null;
+        _fogExploredScratch = null;
+        _terrainField = null;
+        _terrainMaskTexture = null;
+        _terrainHeightTexture = null;
+        _terrainMaskPixels = null;
+        _latticeMesh = null;
+        _latticeHasContent = false;
+        _biome = WorldShaders.LookFor(doc.Biome ?? doc.Id);
+
+        if (_root is not null)
+        {
+            _root.QueueFree();
+        }
+
+        _terrainRoot = null;
+        _editorObjectsRoot = null;
+        _editorResourceViews.Clear();
+        _editorWatchtowers.Clear();
+        _buildingViews.Clear();
+        _buildingBoundsByType.Clear();
+        _unitViews.Clear();
+        _standardViews.Clear();
+        _projectileViews.Clear();
+        _suppressionViews.Clear();
+        _processionFieldViews.Clear();
+        _watchtowerViews.Clear();
+        _destructibleViews.Clear();
+        _effectDiscs.Clear();
+        _effectFlashes.Clear();
+        _nextMuzzleFx.Clear();
+        _trailMaterials.Clear();
+        _resourceViews.Clear();
+        _resourceAnimated.Clear();
+        _materials.Clear();
+
+        _root = new Node3D();
+        _viewport!.AddChild(_root);
+        BuildEnvironmentAndLights();
+
+        _camera = new Camera3D
+        {
+            Projection = Camera3D.ProjectionType.Orthogonal,
+            Current = true,
+            Near = 0.1f,
+            Far = 120f,
+            Size = 10f,
+            RotationDegrees = new Vector3(DefaultPitchDegrees, DefaultYawDegrees, 0f)
+        };
+        _root.AddChild(_camera);
+
+        _grid = doc.BuildGrid();
+        BuildFogState(_grid);
+        _terrainRoot = new Node3D { Name = "TerrainRoot" };
+        _root.AddChild(_terrainRoot);
+        _editorObjectsRoot = new Node3D { Name = "EditorObjectsRoot" };
+        _root.AddChild(_editorObjectsRoot);
+        RebuildTerrainForEditor(doc, includeDressing: true);
+        SyncEditorObjects(doc);
+    }
+
+    /// <summary>Frees and recreates only the terrain/water/bridge/dressing subtree for responsive live painting.</summary>
+    public void RebuildTerrainForEditor(MapDocument doc, bool includeDressing = true)
+    {
+        ArgumentNullException.ThrowIfNull(doc);
+        if (_root is null || _viewport is null)
+        {
+            return;
+        }
+
+        if (_terrainRoot is not null && IsInstanceValid(_terrainRoot))
+        {
+            if (_terrainRoot.GetParent() == _root)
+            {
+                _root.RemoveChild(_terrainRoot);
+            }
+
+            _terrainRoot.QueueFree();
+        }
+
+        _terrainRoot = new Node3D { Name = "TerrainRoot" };
+        _root.AddChild(_terrainRoot);
+        _grid = doc.BuildGrid();
+        var scenario = doc.ToScenario();
+        var look = WorldShaders.LookFor(doc.Biome ?? doc.Id);
+        if (!Equals(look, _biome))
+        {
+            _biome = look;
+            BuildEnvironmentAndLights();
+        }
+
+        if (_fogTexture is null || _fogImage is null ||
+            _fogGridWidth != _grid.Width || _fogGridHeight != _grid.Height)
+        {
+            BuildFogState(_grid);
+        }
+
+        _terrainField = new TerrainField(_grid, scenario);
+        BuildTerrain(_grid);
+        BuildWater(_grid);
+        BuildBridgeProps(_grid);
+        if (includeDressing)
+        {
+            WorldDressing.Build(
+                _terrainRoot,
+                _terrainField,
+                _grid,
+                scenario,
+                _biome,
+                _fogTexture!,
+                _terrainMaskPixels,
+                _terrainMaskWidth,
+                _terrainMaskHeight);
+        }
+    }
+
+    /// <summary>Rebuilds only editor object/entity/start previews without touching the terrain mesh.</summary>
+    public void SyncEditorObjects(MapDocument doc)
+    {
+        ArgumentNullException.ThrowIfNull(doc);
+        if (_root is null)
+        {
+            return;
+        }
+
+        if (_editorObjectsRoot is not null && IsInstanceValid(_editorObjectsRoot))
+        {
+            if (_editorObjectsRoot.GetParent() == _root)
+            {
+                _root.RemoveChild(_editorObjectsRoot);
+            }
+
+            _editorObjectsRoot.QueueFree();
+        }
+
+        _editorObjectsRoot = new Node3D { Name = "EditorObjectsRoot" };
+        _root.AddChild(_editorObjectsRoot);
+        _editorResourceViews.Clear();
+        _editorWatchtowers.Clear();
+        var objectsRoot = _editorObjectsRoot;
+
+        for (var i = 0; i < doc.Nodes.Count; i++)
+        {
+            var node = doc.Nodes[i];
+            var view = node.Kind == ResourceKind.Loam
+                ? CreateLoamNode(10000 + i, node.Position)
+                : CreateHearthwellNode(10000 + i, node.Position);
+            objectsRoot.AddChild(view.Root);
+            _editorResourceViews.Add(view);
+        }
+
+        foreach (var tower in doc.Watchtowers)
+        {
+            var view = CreateWatchtowerView(tower.Position);
+            objectsRoot.AddChild(view.Root);
+            _editorWatchtowers.Add(view);
+        }
+
+        foreach (var destructible in doc.Destructibles)
+        {
+            objectsRoot.AddChild(CreateDestructibleVisual(destructible.Position, destructible.Radius));
+        }
+
+        foreach (var start in doc.Starts)
+        {
+            objectsRoot.AddChild(CreateEditorStartMarker(start.Slot, start.Center));
+        }
+
+        foreach (var unit in doc.PreplacedUnits)
+        {
+            objectsRoot.AddChild(CreateEditorUnitPreview(unit));
+        }
+
+        foreach (var building in doc.PreplacedBuildings)
+        {
+            objectsRoot.AddChild(CreateEditorBuildingPreview(building));
+        }
+    }
+
+    private Node3D CreateEditorStartMarker(int slot, Vec2 position)
+    {
+        var root = new Node3D
+        {
+            Position = new Vector3(position.X, TerrainHeightAt(position), position.Y)
+        };
+        var color = ColorForPlayer(slot);
+        AddAuraDisc(root, 0.92f, color, 0.05f, 0.22f, AuraPattern.Mandala);
+        AddCylinder(root, 0.55f, 0.67f, 0.11f, new Vector3(0f, 0.055f, 0f), color.Darkened(0.25f), 12);
+        AddCylinder(root, 0.045f, 0.06f, 1.55f, new Vector3(0f, 0.82f, 0f), new Color("d6dbe3"), 6);
+        AddBox(root, new Vector3(0.62f, 0.36f, 0.04f), new Vector3(0.34f, 1.38f, 0f), color, emission: true);
+        AddSphere(root, 0.10f, new Vector3(0f, 1.63f, 0f), color, emission: true);
+        return root;
+    }
+
+    private Node3D CreateEditorUnitPreview(PreplacedUnitDefinition unit)
+    {
+        var owner = ColorForPlayer(unit.OwnerSlot);
+        var root = new Node3D
+        {
+            Position = new Vector3(unit.Position.X, TerrainHeightAt(unit.Position), unit.Position.Y)
+        };
+        UnitDefinition? definition = null;
+        if (_catalog is not null)
+        {
+            _catalog.Units.TryGetValue(unit.UnitTypeId, out definition);
+        }
+
+        var imported = TryInstantiateImportedOwnedModel(unit.UnitTypeId, building: false, owner);
+        if (imported is not null)
+        {
+            if (definition is not null)
+            {
+                imported.Scale = Vector3.One * UnitVisualScale(definition);
+            }
+
+            root.AddChild(imported);
+        }
+        else
+        {
+            var accent = RaceAccent(definition?.RaceId ?? RaceFromTypeId(unit.UnitTypeId));
+            AddCylinder(root, 0.28f, 0.36f, 0.80f, new Vector3(0f, 0.40f, 0f), owner, 8);
+            AddSphere(root, 0.24f, new Vector3(0f, 0.94f, 0f), owner.Lightened(0.18f));
+            AddBox(root, new Vector3(0.12f, 0.58f, 0.12f), new Vector3(0.36f, 0.66f, 0f), accent, emission: true);
+        }
+
+        AddAuraDisc(root, 0.46f, owner, 0.035f, 0.14f, AuraPattern.Mandala);
+        if (!string.Equals(unit.InitialOrder, "idle", StringComparison.OrdinalIgnoreCase))
+        {
+            AddCylinder(root, 0.32f, 0.32f, 0.03f, new Vector3(0f, 0.035f, 0f), new Color("9ad47a"), 16);
+        }
+
+        return root;
+    }
+
+    private Node3D CreateEditorBuildingPreview(PreplacedBuildingDefinition building)
+    {
+        var owner = ColorForPlayer(building.OwnerSlot);
+        var root = new Node3D
+        {
+            Position = new Vector3(building.Position.X, TerrainHeightAt(building.Position), building.Position.Y)
+        };
+        BuildingDefinition? definition = null;
+        if (_catalog is not null)
+        {
+            _catalog.Buildings.TryGetValue(building.BuildingTypeId, out definition);
+        }
+
+        var imported = TryInstantiateImportedOwnedModel(building.BuildingTypeId, building: true, owner);
+        if (imported is not null)
+        {
+            root.AddChild(imported);
+        }
+        else
+        {
+            var radius = definition?.Radius ?? 1.35f;
+            var accent = RaceAccent(definition?.RaceId ?? RaceFromTypeId(building.BuildingTypeId));
+            AddBox(root, new Vector3(radius * 1.6f, 0.2f, radius * 1.6f), new Vector3(0f, 0.1f, 0f), new Color("6f6a5e"));
+            AddBox(root, new Vector3(radius * 1.15f, 0.75f, radius * 1.15f), new Vector3(0f, 0.55f, 0f), owner.Darkened(0.15f));
+            AddBox(root, new Vector3(radius * 0.72f, 0.42f, radius * 0.72f), new Vector3(0f, 1.10f, 0f), accent);
+            AddSphere(root, radius * 0.16f, new Vector3(0f, 1.42f, 0f), accent, emission: true);
+        }
+
+        AddAuraDisc(root, MathF.Max(1.25f, (definition?.Radius ?? 1.35f) * 0.95f), owner, 0.035f, 0.14f, AuraPattern.Mandala);
+        return root;
+    }
+
+    private static string RaceFromTypeId(string typeId)
+    {
+        var dot = typeId.IndexOf('.');
+        return dot > 0 ? typeId[..dot] : "earthans";
+    }
+
+    /// <summary>Updates the editor camera and animates water/resources without a MatchSimulation.</summary>
+    public void UpdateEditorView(float cellSize, Vec2 cameraCenter, double delta)
+    {
+        if (_root is null || _camera is null)
+        {
+            return;
+        }
+
+        _time += (float)delta;
+        _animationFrame++;
+        UpdateCamera(cellSize, cameraCenter);
+
+        foreach (var view in _editorResourceViews)
+        {
+            if (view.Glow is not null && view.GlowBaseScale is { } glowBaseScale)
+            {
+                view.Glow.Scale = glowBaseScale * (1f + MathF.Sin(_time * 2.6f + view.NodeId * 0.7f) * 0.08f);
+            }
+
+            if (view.Spin is not null)
+            {
+                view.Spin.RotateY(0.011f);
+                view.Spin.Position = new Vector3(0f, view.SpinBaseY + MathF.Sin(_time * 1.6f + view.NodeId) * 0.02f, 0f);
+            }
+
+            if (view.PulseMaterials is not null && (_animationFrame & 1) == 0)
+            {
+                foreach (var pulse in view.PulseMaterials)
+                {
+                    pulse.Material.EmissionEnergyMultiplier = pulse.BaseEnergy *
+                        (0.78f + 0.40f * (0.5f + 0.5f * MathF.Sin(_time * 2.2f + view.NodeId * 0.6f)));
+                }
+            }
+        }
+
+        foreach (var tower in _editorWatchtowers)
+        {
+            var pulse = 1f + MathF.Sin(_time * 2.1f + tower.Root.Position.X * 0.3f) * 0.04f;
+            tower.Disc.Scale = new Vector3(pulse, 1f, pulse);
+            tower.Spin?.RotateY(0.021f);
+        }
+    }
+
+    /// <summary>
+    /// Elevation-aware orthographic ray-pick: marches down the camera ray from max terrain
+    /// height (4.5) to -1.0 testing ray Y &lt;= TerrainHeightAt(x,z) with binary refinement,
+    /// falling back to the y = 0 ground plane.
+    /// </summary>
+    public bool TryScreenToTerrain(Vector2 screen, out Vec2 world)
+    {
+        world = Vec2.Zero;
+        if (_camera is null || !_cameraCalibrated)
+        {
+            return TryScreenToWorld(screen, out world);
+        }
+
+        var local = screen - WorldMapOrigin;
+        var origin = _camera.ProjectRayOrigin(local);
+        var direction = _camera.ProjectRayNormal(local);
+        if (MathF.Abs(direction.Y) < 1e-6f)
+        {
+            return TryScreenToWorld(screen, out world);
+        }
+
+        const float maxHeight = 4.5f;
+        const float minHeight = -1.0f;
+        var tStart = (maxHeight - origin.Y) / direction.Y;
+        var tEnd = (minHeight - origin.Y) / direction.Y;
+        if (tStart > tEnd)
+        {
+            (tStart, tEnd) = (tEnd, tStart);
+        }
+
+        var steps = Math.Max(24, (int)MathF.Ceiling((tEnd - tStart) * direction.Length() / 0.12f));
+        var previousT = tStart;
+        for (var i = 1; i <= steps; i++)
+        {
+            var t = tStart + (tEnd - tStart) * i / steps;
+            var point = origin + direction * t;
+            var ground = TerrainHeightAt(new Vec2(point.X, point.Z));
+            if (point.Y <= ground)
+            {
+                var lo = previousT;
+                var hi = t;
+                for (var refine = 0; refine < 14; refine++)
+                {
+                    var mid = (lo + hi) * 0.5f;
+                    var midPoint = origin + direction * mid;
+                    var midGround = TerrainHeightAt(new Vec2(midPoint.X, midPoint.Z));
+                    if (midPoint.Y <= midGround)
+                    {
+                        hi = mid;
+                    }
+                    else
+                    {
+                        lo = mid;
+                    }
+                }
+
+                var hit = origin + direction * ((lo + hi) * 0.5f);
+                world = new Vec2(hit.X, hit.Z);
+                return true;
+            }
+
+            previousT = t;
+        }
+
+        return TryScreenToWorld(screen, out world);
+    }
+
+    private void RemoveEnvironmentNodes()
+    {
+        if (_root is null)
+        {
+            return;
+        }
+
+        foreach (var name in new[] { "Environment", "KeyLight", "FillLight", "RimLight" })
+        {
+            var existing = _root.GetNodeOrNull(name);
+            if (existing is null)
+            {
+                continue;
+            }
+
+            _root.RemoveChild(existing);
+            existing.QueueFree();
+        }
+    }
+
     private void BuildEnvironmentAndLights()
     {
+        RemoveEnvironmentNodes();
         var look = _biome;
         var skyMaterial = new ProceduralSkyMaterial
         {
@@ -1071,10 +1515,11 @@ public partial class WorldView3D : Node2D
             GlowHdrThreshold = 1.18f,
             GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Additive
         };
-        _root!.AddChild(new WorldEnvironment { Environment = environment });
+        _root!.AddChild(new WorldEnvironment { Name = "Environment", Environment = environment });
 
         var keyLight = new DirectionalLight3D
         {
+            Name = "KeyLight",
             RotationDegrees = new Vector3(-56f, -34f, 0f),
             LightColor = look.SunColor,
             LightEnergy = look.SunEnergy * 0.86f,
@@ -1088,6 +1533,7 @@ public partial class WorldView3D : Node2D
         _root.AddChild(keyLight);
         var fillLight = new DirectionalLight3D
         {
+            Name = "FillLight",
             RotationDegrees = new Vector3(-32f, 148f, 0f),
             LightColor = look.FillColor,
             LightEnergy = look.FillEnergy * 0.86f,
@@ -1096,6 +1542,7 @@ public partial class WorldView3D : Node2D
         _root.AddChild(fillLight);
         var rimLight = new DirectionalLight3D
         {
+            Name = "RimLight",
             RotationDegrees = new Vector3(-24f, 64f, 0f),
             LightColor = look.RimColor,
             LightEnergy = 0.20f,
@@ -1120,6 +1567,8 @@ public partial class WorldView3D : Node2D
 
     private void BuildFogState(TerrainGrid grid)
     {
+        _fogGridWidth = grid.Width;
+        _fogGridHeight = grid.Height;
         var cellCount = grid.Width * grid.Height;
         _fogVisibilityScratch = new bool[cellCount];
         _fogExploredScratch = new bool[cellCount];
@@ -1272,7 +1721,7 @@ public partial class WorldView3D : Node2D
         material.SetShaderParameter("shallow_bed_color", ToVector3(look.ShallowBed));
         material.SetShaderParameter("deep_bed_color", ToVector3(look.DeepBed));
         material.SetShaderParameter("road_color", ToVector3(look.Ramp.Lerp(look.Bridge, 0.40f).Lightened(0.06f)));
-        _root!.AddChild(new MeshInstance3D
+        (_terrainRoot ?? _root!).AddChild(new MeshInstance3D
         {
             Mesh = mesh,
             MaterialOverride = material,
@@ -1329,7 +1778,7 @@ public partial class WorldView3D : Node2D
         material.SetShaderParameter("wading_color", ToVector3(look.ShallowWater.Lerp(look.Foam, 0.14f).Darkened(0.10f)));
         material.SetShaderParameter("deep_color", ToVector3(look.DeepWater));
         material.SetShaderParameter("foam_color", ToVector3(look.Foam));
-        _root!.AddChild(new MeshInstance3D
+        (_terrainRoot ?? _root!).AddChild(new MeshInstance3D
         {
             Mesh = mesh,
             MaterialOverride = material,
@@ -1344,6 +1793,7 @@ public partial class WorldView3D : Node2D
             return;
         }
 
+        var terrainRoot = _terrainRoot ?? _root!;
         var deckWood = new Color("7b5c3f");
         var deckWoodDark = new Color("644a34");
         var stone = new Color("8a7e6d");
@@ -1369,7 +1819,7 @@ public partial class WorldView3D : Node2D
                 Scale = Vector3.One * scale,
                 CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
             };
-            _root!.AddChild(ring);
+            (_terrainRoot ?? _root!).AddChild(ring);
         }
 
         foreach (var span in _terrainField.BridgeSpans)
@@ -1403,7 +1853,7 @@ public partial class WorldView3D : Node2D
                 var size = horizontal
                     ? new Vector3(alongSize, 0.085f, acrossWidth)
                     : new Vector3(acrossWidth, 0.085f, alongSize);
-                AddBox(_root!, size, new Vector3(x, deckY - 0.045f, z),
+                AddBox(terrainRoot, size, new Vector3(x, deckY - 0.045f, z),
                     seg % 2 == 0 ? deckWood : deckWoodDark);
 
                 // Raised parapet rails along both edges.
@@ -1415,7 +1865,7 @@ public partial class WorldView3D : Node2D
                     var railSize = horizontal
                         ? new Vector3(alongSize + 0.02f, 0.16f, 0.055f)
                         : new Vector3(0.055f, 0.16f, alongSize + 0.02f);
-                    AddBox(_root!, railSize, new Vector3(px, deckY + 0.10f, pz), stone);
+                    AddBox(terrainRoot, railSize, new Vector3(px, deckY + 0.10f, pz), stone);
                 }
             }
 
@@ -1443,8 +1893,8 @@ public partial class WorldView3D : Node2D
                         continue;
                     }
 
-                    AddCylinder(_root!, 0.11f, 0.14f, pierHeight, new Vector3(px, topY - pierHeight * 0.5f, pz), stone, 7);
-                    AddCylinder(_root!, 0.135f, 0.15f, 0.07f, new Vector3(px, topY - 0.035f, pz), iron, 7);
+                    AddCylinder(terrainRoot, 0.11f, 0.14f, pierHeight, new Vector3(px, topY - pierHeight * 0.5f, pz), stone, 7);
+                    AddCylinder(terrainRoot, 0.135f, 0.15f, 0.07f, new Vector3(px, topY - 0.035f, pz), iron, 7);
                     AddFoamRing(new Vector3(px, 0f, pz), 0.62f + 0.10f * (k % 3));
                 }
             }
@@ -1464,8 +1914,8 @@ public partial class WorldView3D : Node2D
                         continue;
                     }
 
-                    AddCylinder(_root!, 0.05f, 0.075f, 0.34f, new Vector3(px, ground + 0.17f, pz), iron, 6);
-                    AddSphere(_root!, 0.075f, new Vector3(px, ground + 0.40f, pz), lanternGlow, emission: true);
+                    AddCylinder(terrainRoot, 0.05f, 0.075f, 0.34f, new Vector3(px, ground + 0.17f, pz), iron, 6);
+                    AddSphere(terrainRoot, 0.075f, new Vector3(px, ground + 0.40f, pz), lanternGlow, emission: true);
                 }
             }
         }
@@ -1476,8 +1926,8 @@ public partial class WorldView3D : Node2D
         foreach (var node in match.Nodes)
         {
             var view = node.Kind == ResourceKind.Loam
-                ? CreateLoamNode(node)
-                : CreateHearthwellNode(node);
+                ? CreateLoamNode(node.Id, node.Position)
+                : CreateHearthwellNode(node.Id, node.Position);
             _root!.AddChild(view.Root);
             _resourceViews.Add(node.Id, view.Root);
             _resourceAnimated.Add(node.Id, view);
@@ -1809,9 +2259,9 @@ public partial class WorldView3D : Node2D
             pulseMaterials);
     }
 
-    private ResourceView CreateLoamNode(ResourceNode node)
+    private ResourceView CreateLoamNode(int nodeId, Vec2 position)
     {
-        var root = new Node3D { Position = new Vector3(node.Position.X, TerrainHeightAt(node.Position), node.Position.Y) };
+        var root = new Node3D { Position = new Vector3(position.X, TerrainHeightAt(position), position.Y) };
         var importedLoam = TryInstantiateImportedModel(ResolveResourceModelFile("loam_bed"));
         if (importedLoam is not null)
         {
@@ -1830,7 +2280,7 @@ public partial class WorldView3D : Node2D
                 root,
                 importedSpin,
                 importedGlow,
-                node.Id,
+                nodeId,
                 importedSpin?.Position.Y ?? 0.40f,
                 PulseOrNull(importedLoam),
                 importedGlow?.Scale);
@@ -1847,7 +2297,7 @@ public partial class WorldView3D : Node2D
         AddCylinder(root, 0.025f, 0.035f, 0.26f, new Vector3(-0.13f, 0.22f, -0.02f), jade, 6);
         AddCylinder(root, 0.022f, 0.030f, 0.20f, new Vector3(0.18f, 0.19f, 0.02f), jade, 6);
         AddCylinder(root, 0.020f, 0.028f, 0.17f, new Vector3(0.05f, 0.17f, 0.19f), jade, 6);
-        return new ResourceView(root, null, null, node.Id);
+        return new ResourceView(root, null, null, nodeId);
     }
 
     private static void TuneLoamMaterials(Node node)
@@ -1904,9 +2354,9 @@ public partial class WorldView3D : Node2D
         }
     }
 
-    private ResourceView CreateHearthwellNode(ResourceNode node)
+    private ResourceView CreateHearthwellNode(int nodeId, Vec2 position)
     {
-        var root = new Node3D { Position = new Vector3(node.Position.X, TerrainHeightAt(node.Position), node.Position.Y) };
+        var root = new Node3D { Position = new Vector3(position.X, TerrainHeightAt(position), position.Y) };
         var importedWell = TryInstantiateImportedModel(ResolveResourceModelFile("hearthwell"));
         if (importedWell is not null)
         {
@@ -1930,7 +2380,7 @@ public partial class WorldView3D : Node2D
                 root,
                 importedSpin,
                 importedGlow,
-                node.Id,
+                nodeId,
                 importedSpin?.Position.Y ?? 0.24f,
                 PulseOrNull(importedWell),
                 importedGlow?.Scale);
@@ -1966,7 +2416,7 @@ public partial class WorldView3D : Node2D
             shard.RotationDegrees = new Vector3(i % 2 == 0 ? 12f : -10f, i * 37f, i % 2 == 0 ? -9f : 8f);
         }
 
-        return new ResourceView(root, spin, glowNode, node.Id, 0.24f, null, glowNode.Scale);
+        return new ResourceView(root, spin, glowNode, nodeId, 0.24f, null, glowNode.Scale);
     }
 
     private bool HideEnemy(
@@ -2347,47 +2797,8 @@ public partial class WorldView3D : Node2D
             aliveIds.Add(tower.Id);
             if (!_watchtowerViews.TryGetValue(tower.Id, out var view))
             {
-                var root = new Node3D
-                {
-                    Position = new Vector3(tower.Position.X, TerrainHeightAt(tower.Position), tower.Position.Y)
-                };
-                var stone = new Color("6f7278");
-                var bronze = new Color("9c845b");
-                var accent = new Color("cfd6df");
-                AddCylinder(root, 0.62f, 0.78f, 0.16f, new Vector3(0f, 0.08f, 0f), stone.Darkened(0.12f), 10);
-                AddCylinder(root, 0.46f, 0.58f, 0.10f, new Vector3(0f, 0.20f, 0f), stone, 10);
-                AddCylinder(root, 0.22f, 0.32f, 1.26f, new Vector3(0f, 0.82f, 0f), stone.Darkened(0.18f), 8);
-                AddCylinder(root, 0.28f, 0.22f, 0.08f, new Vector3(0f, 1.44f, 0f), bronze, 8);
-                var (disc, ringMaterial) = AddAuraDisc(root, 1.18f, accent, 0.06f, 0.24f, AuraPattern.Mandala);
-                AddCylinder(root, 0.18f, 0.24f, 0.10f, new Vector3(0f, 1.52f, 0f), accent, 8);
-                var glowMaterial = MaterialFor(accent, emission: true);
-                AddSphere(root, 0.18f, new Vector3(0f, 1.82f, 0f), accent, emission: true);
-                var spin = new Node3D { Position = new Vector3(0f, 1.82f, 0f) };
-                root.AddChild(spin);
-                var ringMesh = new TorusMesh
-                {
-                    InnerRadius = 0.38f,
-                    OuterRadius = 0.44f,
-                    Rings = 20,
-                    RingSegments = 8
-                };
-                var ringA = new MeshInstance3D
-                {
-                    Mesh = ringMesh,
-                    RotationDegrees = new Vector3(72f, 0f, 0f),
-                    MaterialOverride = MaterialFor(bronze)
-                };
-                var ringB = new MeshInstance3D
-                {
-                    Mesh = ringMesh,
-                    RotationDegrees = new Vector3(-58f, 42f, 0f),
-                    Scale = new Vector3(0.86f, 0.86f, 0.86f),
-                    MaterialOverride = MaterialFor(bronze.Lightened(0.12f))
-                };
-                spin.AddChild(ringA);
-                spin.AddChild(ringB);
-                _root!.AddChild(root);
-                view = new WatchtowerView(root, disc, ringMaterial, glowMaterial, spin);
+                view = CreateWatchtowerView(tower.Position);
+                _root!.AddChild(view.Root);
                 _watchtowerViews.Add(tower.Id, view);
             }
 
@@ -2413,6 +2824,50 @@ public partial class WorldView3D : Node2D
         }
     }
 
+    private WatchtowerView CreateWatchtowerView(Vec2 position)
+    {
+        var root = new Node3D
+        {
+            Position = new Vector3(position.X, TerrainHeightAt(position), position.Y)
+        };
+        var stone = new Color("6f7278");
+        var bronze = new Color("9c845b");
+        var accent = new Color("cfd6df");
+        AddCylinder(root, 0.62f, 0.78f, 0.16f, new Vector3(0f, 0.08f, 0f), stone.Darkened(0.12f), 10);
+        AddCylinder(root, 0.46f, 0.58f, 0.10f, new Vector3(0f, 0.20f, 0f), stone, 10);
+        AddCylinder(root, 0.22f, 0.32f, 1.26f, new Vector3(0f, 0.82f, 0f), stone.Darkened(0.18f), 8);
+        AddCylinder(root, 0.28f, 0.22f, 0.08f, new Vector3(0f, 1.44f, 0f), bronze, 8);
+        var (disc, ringMaterial) = AddAuraDisc(root, 1.18f, accent, 0.06f, 0.24f, AuraPattern.Mandala);
+        AddCylinder(root, 0.18f, 0.24f, 0.10f, new Vector3(0f, 1.52f, 0f), accent, 8);
+        var glowMaterial = MaterialFor(accent, emission: true);
+        AddSphere(root, 0.18f, new Vector3(0f, 1.82f, 0f), accent, emission: true);
+        var spin = new Node3D { Position = new Vector3(0f, 1.82f, 0f) };
+        root.AddChild(spin);
+        var ringMesh = new TorusMesh
+        {
+            InnerRadius = 0.38f,
+            OuterRadius = 0.44f,
+            Rings = 20,
+            RingSegments = 8
+        };
+        var ringA = new MeshInstance3D
+        {
+            Mesh = ringMesh,
+            RotationDegrees = new Vector3(72f, 0f, 0f),
+            MaterialOverride = MaterialFor(bronze)
+        };
+        var ringB = new MeshInstance3D
+        {
+            Mesh = ringMesh,
+            RotationDegrees = new Vector3(-58f, 42f, 0f),
+            Scale = new Vector3(0.86f, 0.86f, 0.86f),
+            MaterialOverride = MaterialFor(bronze.Lightened(0.12f))
+        };
+        spin.AddChild(ringA);
+        spin.AddChild(ringB);
+        return new WatchtowerView(root, disc, ringMaterial, glowMaterial, spin);
+    }
+
     private void SyncDestructibles(MatchSimulation match)
     {
         var aliveIds = new HashSet<int>();
@@ -2426,41 +2881,7 @@ public partial class WorldView3D : Node2D
             aliveIds.Add(destructible.Id);
             if (!_destructibleViews.TryGetValue(destructible.Id, out var root))
             {
-                root = new Node3D
-                {
-                    Position = new Vector3(
-                        destructible.Position.X,
-                        TerrainHeightAt(destructible.Position),
-                        destructible.Position.Y)
-                };
-                var rock = new Color("5f5e60");
-                var moss = new Color("56654f");
-                var bronze = new Color("9c845b");
-                AddSphere(root, destructible.Radius * 0.9f, new Vector3(0f, destructible.Radius * 0.55f, 0f), rock, new Vector3(1.1f, 0.8f, 1.0f));
-                AddSphere(root, destructible.Radius * 0.55f, new Vector3(destructible.Radius * 0.5f, destructible.Radius * 0.38f, destructible.Radius * 0.25f), rock.Lightened(0.08f));
-                AddSphere(root, destructible.Radius * 0.4f, new Vector3(-destructible.Radius * 0.45f, destructible.Radius * 0.32f, -destructible.Radius * 0.3f), moss);
-                AddBox(
-                    root,
-                    new Vector3(destructible.Radius * 1.15f, destructible.Radius * 0.72f, destructible.Radius * 0.95f),
-                    new Vector3(-destructible.Radius * 0.25f, destructible.Radius * 0.34f, destructible.Radius * 0.22f),
-                    rock.Darkened(0.10f),
-                    new Vector3(8f, 24f, -12f));
-                AddBox(
-                    root,
-                    new Vector3(destructible.Radius * 0.72f, destructible.Radius * 0.88f, destructible.Radius * 0.66f),
-                    new Vector3(destructible.Radius * 0.30f, destructible.Radius * 0.42f, -destructible.Radius * 0.28f),
-                    rock.Lightened(0.05f),
-                    new Vector3(-10f, -18f, 14f));
-                AddCylinder(
-                    root,
-                    0.024f,
-                    0.036f,
-                    destructible.Radius * 1.35f,
-                    new Vector3(destructible.Radius * 0.42f, destructible.Radius * 0.95f, destructible.Radius * 0.30f),
-                    bronze,
-                    5,
-                    new Vector3(18f, 0f, -22f));
-                AddSphere(root, destructible.Radius * 0.22f, new Vector3(-destructible.Radius * 0.1f, destructible.Radius * 0.96f, 0f), moss.Lightened(0.12f));
+                root = CreateDestructibleVisual(destructible.Position, destructible.Radius);
                 _root!.AddChild(root);
                 _destructibleViews.Add(destructible.Id, root);
             }
@@ -2472,6 +2893,43 @@ public partial class WorldView3D : Node2D
             _destructibleViews.Remove(id);
             view.QueueFree();
         }
+    }
+
+    private Node3D CreateDestructibleVisual(Vec2 position, float radius)
+    {
+        var root = new Node3D
+        {
+            Position = new Vector3(position.X, TerrainHeightAt(position), position.Y)
+        };
+        var rock = new Color("5f5e60");
+        var moss = new Color("56654f");
+        var bronze = new Color("9c845b");
+        AddSphere(root, radius * 0.9f, new Vector3(0f, radius * 0.55f, 0f), rock, new Vector3(1.1f, 0.8f, 1.0f));
+        AddSphere(root, radius * 0.55f, new Vector3(radius * 0.5f, radius * 0.38f, radius * 0.25f), rock.Lightened(0.08f));
+        AddSphere(root, radius * 0.4f, new Vector3(-radius * 0.45f, radius * 0.32f, -radius * 0.3f), moss);
+        AddBox(
+            root,
+            new Vector3(radius * 1.15f, radius * 0.72f, radius * 0.95f),
+            new Vector3(-radius * 0.25f, radius * 0.34f, radius * 0.22f),
+            rock.Darkened(0.10f),
+            new Vector3(8f, 24f, -12f));
+        AddBox(
+            root,
+            new Vector3(radius * 0.72f, radius * 0.88f, radius * 0.66f),
+            new Vector3(radius * 0.30f, radius * 0.42f, -radius * 0.28f),
+            rock.Lightened(0.05f),
+            new Vector3(-10f, -18f, 14f));
+        AddCylinder(
+            root,
+            0.024f,
+            0.036f,
+            radius * 1.35f,
+            new Vector3(radius * 0.42f, radius * 0.95f, radius * 0.30f),
+            bronze,
+            5,
+            new Vector3(18f, 0f, -22f));
+        AddSphere(root, radius * 0.22f, new Vector3(-radius * 0.1f, radius * 0.96f, 0f), moss.Lightened(0.12f));
+        return root;
     }
 
     private void SyncProjectiles(MatchSimulation match)

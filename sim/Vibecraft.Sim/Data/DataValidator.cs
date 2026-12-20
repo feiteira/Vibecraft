@@ -259,6 +259,8 @@ public static class DataValidator
                         ValidateCompetitiveScenarioMetadata(scenarioFile, scenario, table);
                         ValidateScenarioBaseLayout(scenarioFile, scenario);
                     }
+
+                    ValidateScenarioV2(scenarioFile, scenario, catalog);
                 });
                 if (scenario is null)
                 {
@@ -1230,6 +1232,252 @@ public static class DataValidator
         {
             throw new FormatException(
                 $"PvE 4-player water route mismatch (computed {discoveredWaterRoutes}, metadata {waterRoutes}).");
+        }
+    }
+
+    private static readonly HashSet<string> KnownBiomes = new(StringComparer.Ordinal)
+    {
+        "hearthline_meadow",
+        "drowned_terrace",
+        "highland_canal",
+        "glass_flats",
+        "ember_basin",
+        "ninefold_sanctum"
+    };
+
+    /// <summary>
+    /// Validates the unified v2 map fields (biome, players, pre-placed entities,
+    /// named areas and triggers). Legacy v1 scenarios are skipped.
+    /// </summary>
+    private static void ValidateScenarioV2(string scenarioFile, MatchScenario scenario, MatchCatalog? catalog)
+    {
+        if (scenario.FormatVersion < 2)
+        {
+            return;
+        }
+
+        if (scenario.Biome is not null && !KnownBiomes.Contains(scenario.Biome))
+        {
+            throw new FormatException($"Unknown biome '{scenario.Biome}'.");
+        }
+
+        var startSlots = scenario.Starts.Select(start => start.Slot).ToHashSet();
+
+        var playerSlots = new HashSet<int>();
+        foreach (var slot in scenario.PlayerSlots)
+        {
+            if (!playerSlots.Add(slot.Slot))
+            {
+                throw new FormatException($"Duplicate player slot {slot.Slot}.");
+            }
+
+            if (slot.DefaultRace is not null && catalog is not null && !catalog.Races.ContainsKey(slot.DefaultRace))
+            {
+                throw new FormatException($"Player slot {slot.Slot} references unknown race '{slot.DefaultRace}'.");
+            }
+
+            if (slot.StartingLoam is < 0 || slot.StartingLumen is < 0)
+            {
+                throw new FormatException($"Player slot {slot.Slot} has negative starting resources.");
+            }
+        }
+
+        var preplacedUnitIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var unit in scenario.PreplacedUnits)
+        {
+            if (!preplacedUnitIds.Add(unit.Id))
+            {
+                throw new FormatException($"Duplicate pre-placed unit id '{unit.Id}'.");
+            }
+
+            if (!startSlots.Contains(unit.OwnerSlot))
+            {
+                throw new FormatException($"Pre-placed unit '{unit.Id}' owner slot {unit.OwnerSlot} has no start location.");
+            }
+
+            var cell = GridGeometry.CellOf(unit.Position);
+            if (!scenario.Grid.InBounds(cell))
+            {
+                throw new FormatException($"Pre-placed unit '{unit.Id}' is off-map.");
+            }
+
+            if (unit.InitialOrder is not ("idle" or "hold"))
+            {
+                throw new FormatException($"Pre-placed unit '{unit.Id}' has invalid initial order '{unit.InitialOrder}'.");
+            }
+
+            if (catalog is not null)
+            {
+                if (!catalog.Units.TryGetValue(unit.UnitTypeId, out var definition))
+                {
+                    throw new FormatException($"Pre-placed unit '{unit.Id}' references unknown unit '{unit.UnitTypeId}'.");
+                }
+
+                if (definition.MovementClass != MovementClass.Air &&
+                    scenario.Grid[cell] is TerrainKind.DeepWater or TerrainKind.Cliff)
+                {
+                    throw new FormatException($"Pre-placed unit '{unit.Id}' sits on impassable terrain.");
+                }
+            }
+        }
+
+        var preplacedBuildingIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var building in scenario.PreplacedBuildings)
+        {
+            if (!preplacedBuildingIds.Add(building.Id))
+            {
+                throw new FormatException($"Duplicate pre-placed building id '{building.Id}'.");
+            }
+
+            if (!startSlots.Contains(building.OwnerSlot))
+            {
+                throw new FormatException(
+                    $"Pre-placed building '{building.Id}' owner slot {building.OwnerSlot} has no start location.");
+            }
+
+            var cell = GridGeometry.CellOf(building.Position);
+            if (!scenario.Grid.InBounds(cell))
+            {
+                throw new FormatException($"Pre-placed building '{building.Id}' is off-map.");
+            }
+
+            if (catalog is not null && !catalog.Buildings.ContainsKey(building.BuildingTypeId))
+            {
+                throw new FormatException(
+                    $"Pre-placed building '{building.Id}' references unknown building '{building.BuildingTypeId}'.");
+            }
+        }
+
+        var areaIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var area in scenario.Areas)
+        {
+            if (!areaIds.Add(area.Id))
+            {
+                throw new FormatException($"Duplicate area id '{area.Id}'.");
+            }
+
+            if (area.Shape == MapAreaShape.Rect)
+            {
+                if (area.Min.X >= area.Max.X || area.Min.Y >= area.Max.Y)
+                {
+                    throw new FormatException($"Area '{area.Id}' must have Min < Max.");
+                }
+
+                if (!scenario.Grid.InBounds(GridGeometry.CellOf(area.Min)) ||
+                    !scenario.Grid.InBounds(GridGeometry.CellOf(area.Max)))
+                {
+                    throw new FormatException($"Area '{area.Id}' extends off-map.");
+                }
+            }
+            else
+            {
+                if (area.Radius <= 0f)
+                {
+                    throw new FormatException($"Area '{area.Id}' must have a positive radius.");
+                }
+
+                if (!scenario.Grid.InBounds(GridGeometry.CellOf(area.Center)))
+                {
+                    throw new FormatException($"Area '{area.Id}' center is off-map.");
+                }
+            }
+        }
+
+        var triggerIds = scenario.Triggers.Select(trigger => trigger.Id).ToHashSet(StringComparer.Ordinal);
+        if (triggerIds.Count != scenario.Triggers.Count)
+        {
+            throw new FormatException("Trigger ids must be unique.");
+        }
+
+        var watchtowerIds = scenario.Watchtowers.Select(tower => tower.Id).ToHashSet(StringComparer.Ordinal);
+        var destructibleIds = scenario.Destructibles.Select(destructible => destructible.Id).ToHashSet(StringComparer.Ordinal);
+
+        foreach (var trigger in scenario.Triggers)
+        {
+            foreach (var condition in trigger.ConditionList)
+            {
+                ValidateOwnerToken(condition.Owner, trigger.Id);
+                ValidateAreaReference(condition.AreaId, areaIds, trigger.Id);
+                ValidateUnitTypeReference(condition.UnitTypeId, catalog, trigger.Id);
+                ValidateBuildingTypeReference(condition.BuildingTypeId, catalog, trigger.Id);
+                if (condition.Kind == TriggerConditionKind.WatchtowerControlled &&
+                    condition.TargetId is not null && !watchtowerIds.Contains(condition.TargetId))
+                {
+                    throw new FormatException($"Trigger '{trigger.Id}' references unknown watchtower '{condition.TargetId}'.");
+                }
+
+                if (condition.Kind == TriggerConditionKind.DestructibleDestroyed &&
+                    condition.TargetId is not null && !destructibleIds.Contains(condition.TargetId))
+                {
+                    throw new FormatException($"Trigger '{trigger.Id}' references unknown destructible '{condition.TargetId}'.");
+                }
+
+                if (condition.Kind == TriggerConditionKind.TriggerFired &&
+                    condition.TargetId is not null && !triggerIds.Contains(condition.TargetId))
+                {
+                    throw new FormatException($"Trigger '{trigger.Id}' references unknown trigger '{condition.TargetId}'.");
+                }
+            }
+
+            foreach (var task in trigger.TaskList)
+            {
+                ValidateOwnerToken(task.Owner, trigger.Id);
+                ValidateAreaReference(task.SourceAreaId, areaIds, trigger.Id);
+                ValidateAreaReference(task.TargetAreaId, areaIds, trigger.Id);
+                ValidateAreaReference(task.OrderTargetAreaId, areaIds, trigger.Id);
+                ValidateUnitTypeReference(task.UnitTypeId, catalog, trigger.Id);
+                ValidateBuildingTypeReference(task.BuildingTypeId, catalog, trigger.Id);
+                if (task.TargetTriggerId is not null && !triggerIds.Contains(task.TargetTriggerId))
+                {
+                    throw new FormatException($"Trigger '{trigger.Id}' references unknown trigger '{task.TargetTriggerId}'.");
+                }
+            }
+        }
+    }
+
+    private static void ValidateOwnerToken(string owner, string triggerId)
+    {
+        if (owner is "any" or "player" or "ally" or "enemy")
+        {
+            return;
+        }
+
+        if (owner.StartsWith("slot:", StringComparison.Ordinal) &&
+            int.TryParse(owner.AsSpan("slot:".Length), out var slot) && slot >= 0)
+        {
+            return;
+        }
+
+        if (owner.StartsWith("team:", StringComparison.Ordinal) &&
+            int.TryParse(owner.AsSpan("team:".Length), out var team) && team >= 0)
+        {
+            return;
+        }
+
+        throw new FormatException($"Trigger '{triggerId}' has invalid owner token '{owner}'.");
+    }
+
+    private static void ValidateAreaReference(string? areaId, IReadOnlySet<string> areaIds, string triggerId)
+    {
+        if (areaId is not null && !areaIds.Contains(areaId))
+        {
+            throw new FormatException($"Trigger '{triggerId}' references unknown area '{areaId}'.");
+        }
+    }
+
+    private static void ValidateUnitTypeReference(string? unitTypeId, MatchCatalog? catalog, string triggerId)
+    {
+        if (unitTypeId is not null && catalog is not null && !catalog.Units.ContainsKey(unitTypeId))
+        {
+            throw new FormatException($"Trigger '{triggerId}' references unknown unit '{unitTypeId}'.");
+        }
+    }
+
+    private static void ValidateBuildingTypeReference(string? buildingTypeId, MatchCatalog? catalog, string triggerId)
+    {
+        if (buildingTypeId is not null && catalog is not null && !catalog.Buildings.ContainsKey(buildingTypeId))
+        {
+            throw new FormatException($"Trigger '{triggerId}' references unknown building '{buildingTypeId}'.");
         }
     }
 

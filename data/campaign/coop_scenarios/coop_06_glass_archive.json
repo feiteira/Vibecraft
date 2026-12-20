@@ -1,34 +1,162 @@
 {
+  "formatVersion": 2,
   "id": "coop_06_glass_archive",
   "name": "The Walled Archive",
-  "mapFile": "campaign/coop_maps/coop_06_glass_archive.txt",
-  "elevationFile": "campaign/coop_maps/coop_06_glass_archive.elev.txt",
+  "biome": "glass_flats",
+  "width": 47,
+  "height": 30,
+  "terrain": [
+    "...............................................",
+    "...............................................",
+    ".....................ssss......................",
+    "...................ssddddss....................",
+    "...................ssd...ss....................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "##########....###################....##########",
+    "##########....###################....##########",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...................ssd...ss....................",
+    "...................ssddddss....................",
+    ".....................ssss......................",
+    "...............................................",
+    "..............................................."
+  ],
+  "elevation": [
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............^^^.............................",
+    "...............^^^.............................",
+    "...............^r^.............................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............^r^.............................",
+    "...............^^^.............................",
+    "...............^^^.............................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "..............................................."
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: The Walled Archive"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        7.5,
+        8.5,
         7.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        7.5,
+        8.5,
         22.5
       ]
     },
     {
       "slot": 2,
       "center": [
-        39.5,
+        38.5,
         7.5
       ]
     },
     {
       "slot": 3,
       "center": [
-        39.5,
+        38.5,
+        22.5
+      ]
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        8.5,
+        22.5
+      ]
+    },
+    {
+      "center": [
+        38.5,
+        7.5
+      ]
+    },
+    {
+      "center": [
+        38.5,
         22.5
       ]
     }
@@ -37,195 +165,465 @@
     {
       "kind": "loam",
       "position": [
-        4.5,
-        4.5
+        5.8,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        4.5
+        8.5,
+        3.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        5.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        10.5
+        11.8,
+        9.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        4.5,
-        19.5
+        5.8,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "loam",
       "position": [
-        10.5,
-        19.5
+        8.5,
+        18.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.2,
+        20.0
       ],
       "amount": 3000
     },
     {
       "kind": "lumen",
       "position": [
-        4.5,
-        25.5
+        11.8,
+        24.8
       ],
       "amount": 2500
     },
     {
       "kind": "loam",
       "position": [
-        36.5,
-        4.5
+        41.2,
+        10.0
       ],
-      "amount": 3000
+      "amount": 900
     },
     {
       "kind": "loam",
       "position": [
-        42.5,
-        4.5
+        38.5,
+        11.1
       ],
-      "amount": 3000
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.8,
+        10.0
+      ],
+      "amount": 900
     },
     {
       "kind": "lumen",
       "position": [
-        36.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        36.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        42.5,
-        19.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        36.5,
-        25.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        20.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.5,
-        15.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        20.5,
-        18.5
+        35.2,
+        5.2
       ],
       "amount": 1200
     },
     {
+      "kind": "loam",
+      "position": [
+        41.2,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.5,
+        26.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.8,
+        25.0
+      ],
+      "amount": 900
+    },
+    {
       "kind": "lumen",
       "position": [
-        26.5,
-        12.5
+        35.2,
+        20.2
       ],
       "amount": 1200
     }
   ],
   "watchtowers": [
     {
-      "id": "coop_06_glass_archive.watch.w",
+      "id": "archive_watch",
       "position": [
-        19.5,
-        14.5
+        23.5,
+        11.5
       ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_06_glass_archive.watch.e",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
+      "vision": 12.0,
+      "captureRadius": 3.0
     }
   ],
   "destructibles": [
     {
-      "id": "coop_06_glass_archive.rock.w",
+      "id": "north_lock",
       "position": [
-        17.5,
-        15.5
+        19.0,
+        11.5
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     },
     {
-      "id": "coop_06_glass_archive.rock.e",
+      "id": "south_lock",
       "position": [
-        29.5,
-        15.5
+        19.0,
+        18.0
       ],
-      "radius": 1.2,
-      "hp": 600
+      "radius": 0.55,
+      "hp": 300
     }
   ],
-  "baseSites": [
+  "preplacedUnits": [
     {
+      "id": "vault_guard_north",
+      "ownerSlot": 2,
+      "unitType": "rorgh.weaver",
+      "position": [
+        24.5,
+        8.5
+      ],
+      "tag": "archive_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "vault_guard_south",
+      "ownerSlot": 3,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        24.5,
+        21.5
+      ],
+      "tag": "archive_guard",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "archive_node_north",
+      "ownerSlot": 2,
+      "buildingType": "rorgh.nexus_beacon",
+      "position": [
+        32.5,
+        8.5
+      ],
+      "isComplete": true,
+      "tag": "archive_node"
+    },
+    {
+      "id": "archive_node_south",
+      "ownerSlot": 3,
+      "buildingType": "unwritten.observatory",
+      "position": [
+        32.5,
+        21.5
+      ],
+      "isComplete": true,
+      "tag": "archive_node"
+    }
+  ],
+  "areas": [
+    {
+      "id": "memory_vault",
+      "name": "Northern Memory Vault",
+      "shape": "circle",
       "center": [
-        7.5,
-        7.5
+        23.5,
+        8.5
+      ],
+      "radius": 3.5,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "margin_lock",
+      "name": "Southern Margin Lock",
+      "shape": "circle",
+      "center": [
+        23.5,
+        21.5
+      ],
+      "radius": 3.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "archive_node_north",
+      "name": "North Archive Node",
+      "shape": "circle",
+      "center": [
+        32.5,
+        8.5
+      ],
+      "radius": 3.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "archive_node_south",
+      "name": "South Archive Node",
+      "shape": "circle",
+      "center": [
+        32.5,
+        21.5
+      ],
+      "radius": 3.0,
+      "color": "#ff7568"
+    },
+    {
+      "id": "north_reinforce",
+      "name": "North Processional",
+      "shape": "circle",
+      "center": [
+        23.5,
+        11.5
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "south_reinforce",
+      "name": "South Processional",
+      "shape": "circle",
+      "center": [
+        23.5,
+        18.0
+      ],
+      "radius": 2.4,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "north_gate",
+      "name": "North Gate",
+      "shape": "circle",
+      "center": [
+        12.0,
+        15.0
+      ],
+      "radius": 1.8,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "south_gate",
+      "name": "South Gate",
+      "shape": "circle",
+      "center": [
+        34.5,
+        15.0
+      ],
+      "radius": 1.8,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "north_vault_entered",
+      "name": "Memory Vault Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "memory_vault",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "archive_node_north",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.chanter",
+          "count": 3,
+          "targetAreaId": "north_reinforce",
+          "tag": "archive_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "memory_vault",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        7.5,
-        22.5
+      "id": "south_margin_entered",
+      "name": "Margin Lock Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "margin_lock",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "archive_node_south",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 3,
+          "targetAreaId": "south_reinforce",
+          "tag": "margin_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "margin_lock",
+          "lockTicks": 240
+        }
       ]
     },
     {
-      "center": [
-        39.5,
-        7.5
+      "id": "north_lock_opened",
+      "name": "North Lock Opened",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "north_lock"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "archive_node_north",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 150,
+          "lumen": 50
+        }
       ]
     },
     {
-      "center": [
-        39.5,
-        22.5
+      "id": "south_lock_opened",
+      "name": "South Lock Opened",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "south_lock"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 2,
+          "targetAreaId": "south_reinforce",
+          "tag": "lock_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "margin_lock",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "archive_watch_secured",
+      "name": "Archive Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "archive_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "archive_node_north",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 80
+        }
       ]
     }
   ]

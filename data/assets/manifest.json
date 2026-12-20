@@ -106,11 +106,11 @@
       "file": "models/units/earthans_artisan.glb",
       "purpose": "Earthans worker",
       "gltfVersion": "2.0",
-      "bytes": 2091404,
-      "nodes": 186,
-      "meshes": 178,
+      "bytes": 2126944,
+      "nodes": 201,
+      "meshes": 193,
       "materials": 5,
-      "triangles": 4288,
+      "triangles": 4828,
       "animations": 5,
       "animationClips": [
         "idle",
@@ -122,33 +122,33 @@
       "textureResolution": 1024,
       "bounds": {
         "min": [
-          -0.7126,
+          -0.7807,
           -0.0025,
-          -0.465
+          -0.454
         ],
         "max": [
           0.4941,
-          2.0855,
-          0.465
+          2.1355,
+          0.454
         ],
         "size": [
-          1.2067,
-          2.088,
-          0.93
+          1.2747,
+          2.138,
+          0.908
         ],
         "center": [
-          -0.1093,
-          1.0415,
+          -0.1433,
+          1.0665,
           0.0
         ]
       },
-      "sha256": "400f48de3338e923cdb2acd47b9f6c9eb133cf4ad359bef2d7b733e3abd97b71",
+      "sha256": "77b7e8e775c71408248680ebd41741e208bd5f1be8693d2c94dca05497ba7c90",
       "bakedBy": "tools/bake_assets.py",
       "provenance": {
         "source": "art_source/units/earthans/artisan/3d/export.glb",
-        "approvedAt": "2026-12-17T14:57:04Z",
+        "approvedAt": "2026-12-20T17:31:19Z",
         "license": "CC-BY-SA-4.0",
-        "reviewerNotes": "Blender-authored Earthans Artisan: reviewed Cycles preview sheet (vermilion conical sun-hat with gold sensor rims/ribbon, brass caliper goggles, porcelain vest with gold phoenix emblem, jade shoulder plates, indigo work robes, mechanical gauntlets, woven back pannier with glowing Loam/Lumen canisters, jade-tipped mattock/calipers); 4288 tris <=5000, 1024 atlas."
+        "reviewerNotes": "Re-authored cycles review: lifted lacquered sun-hat reveals brass caliper goggles and face; added raised gold circuit spokes/ring, rounded celadon pauldrons over layered lames, gold-ringed chest medallion with jade studs, readable long-jaw calipers, larger jade-tipped mattock, brighter skin/goggle atlas. 4828 tris, 1024 atlas, 5 clips."
       },
       "fallback": {
         "id": "units_earthans_artisan",
@@ -179,11 +179,11 @@
       "file": "models/units/choir_forager.glb",
       "purpose": "Choir worker",
       "gltfVersion": "2.0",
-      "bytes": 1811988,
-      "nodes": 95,
-      "meshes": 88,
+      "bytes": 2056108,
+      "nodes": 217,
+      "meshes": 207,
       "materials": 6,
-      "triangles": 1832,
+      "triangles": 4868,
       "animations": 5,
       "animationClips": [
         "idle",
@@ -195,33 +195,33 @@
       "textureResolution": 1024,
       "bounds": {
         "min": [
-          -0.8389,
-          -0.0098,
-          -0.8851
+          -0.7662,
+          0.0,
+          -0.8208
         ],
         "max": [
-          0.8389,
-          1.8467,
-          0.9706
+          0.7662,
+          1.8973,
+          0.9694
         ],
         "size": [
-          1.6778,
-          1.8566,
-          1.8557
+          1.5323,
+          1.8973,
+          1.7903
         ],
         "center": [
           0.0,
-          0.9184,
-          0.0428
+          0.9486,
+          0.0743
         ]
       },
-      "sha256": "0b938eeff204eea6f2b5d09d7f185af7ad455e00d6d453367acb63a311307580",
+      "sha256": "e3abd515feffe3596656a1a767f448452f6a4c637083852f61ded244b6181a8d",
       "bakedBy": "tools/bake_assets.py",
       "provenance": {
         "source": "art_source/units/choir/forager/3d/export.glb",
-        "approvedAt": "2026-12-17T15:31:16Z",
+        "approvedAt": "2026-12-20T17:31:19Z",
         "license": "CC-BY-SA-4.0",
-        "reviewerNotes": "Choir Forager worker: hunched badger-pangolin quadruped, ivory scutes, twin woven seed panniers, glowing mushroom crest, root-digging fork; 5k unit budget, 1024 race atlas."
+        "reviewerNotes": "Re-authored cycles review: readable badger face (amber eyes, cream blaze/cheeks, whiskers, ear cuff), layered ivory pangolin scutes, twin wicker seed panniers with team banners/gold-ringed emblems and harvests, draped team caparison valance with seal, glowing lichen crest, root collar, bushy banded tail and root-digging fork. 4868 tris, 1024 atlas, 5 clips."
       },
       "fallback": {
         "id": "units_choir_forager",
@@ -252,11 +252,11 @@
       "file": "models/units/rorgh_pilgrim.glb",
       "purpose": "Rorgh worker",
       "gltfVersion": "2.0",
-      "bytes": 1807984,
-      "nodes": 76,
-      "meshes": 68,
-      "materials": 5,
-      "triangles": 2024,
+      "bytes": 1998076,
+      "nodes": 189,
+      "meshes": 173,
+      "materials": 6,
+      "triangles": 4888,
       "animations": 5,
       "animationClips": [
         "idle",
@@ -268,33 +268,33 @@
       "textureResolution": 1024,
       "bounds": {
         "min": [
-          -0.4253,
-          0.0435,
-          -0.499
+          -0.4589,
+          0.024,
+          -0.4582
         ],
         "max": [
-          0.4253,
-          2.0602,
-          0.54
+          0.4589,
+          2.07,
+          0.597
         ],
         "size": [
-          0.8506,
-          2.0167,
-          1.039
+          0.9177,
+          2.046,
+          1.0552
         ],
         "center": [
           0.0,
-          1.0519,
-          0.0205
+          1.047,
+          0.0694
         ]
       },
-      "sha256": "8f2cd8e1a1e271c964d8512be6d1ae378555e944e70fa9c6cef7e8a69962e079",
+      "sha256": "4cd7d7fe6acdc280e5db868af853e95805a1100d8a9a10114c49d2217b4c0963",
       "bakedBy": "tools/bake_assets.py",
       "provenance": {
         "source": "art_source/units/rorgh/pilgrim/3d/export.glb",
-        "approvedAt": "2026-12-17T15:36:58Z",
+        "approvedAt": "2026-12-20T17:31:19Z",
         "license": "CC-BY-SA-4.0",
-        "reviewerNotes": "Rorgh Pilgrim worker: hovering ceramic acolyte-automaton with white porcelain cowl, obsidian faceplate and glowing choir-eye, plum bell skirt with porcelain panels, hovering ankle pods, offering bowl and spinning censer ring; 5k unit budget, 1024 race atlas."
+        "reviewerNotes": "Re-authored cycles review: rounded open-face gothic porcelain cowl with gold rim piping and curved lappets, kintsugi porcelain, gold lancet bezel and obsidian faceplate with team iris ring and warm choir-eye, double halo, seven gilded porcelain over-robe panels, team stole, plum cape/scarf, hover pods and filigree censer wheel with orbiting gems/motes and levitating bowl. 4888 tris, 1024 atlas, 5 clips."
       },
       "fallback": {
         "id": "units_rorgh_pilgrim",
@@ -325,11 +325,11 @@
       "file": "models/units/unwritten_draughtsman.glb",
       "purpose": "Unwritten worker",
       "gltfVersion": "2.0",
-      "bytes": 1829836,
-      "nodes": 104,
-      "meshes": 96,
-      "materials": 5,
-      "triangles": 1780,
+      "bytes": 2057020,
+      "nodes": 195,
+      "meshes": 186,
+      "materials": 6,
+      "triangles": 4666,
       "animations": 5,
       "animationClips": [
         "idle",
@@ -341,33 +341,33 @@
       "textureResolution": 1024,
       "bounds": {
         "min": [
-          -0.455,
-          0.0,
-          -0.281
+          -0.5824,
+          -0.001,
+          -0.305
         ],
         "max": [
-          0.4425,
-          1.8886,
-          0.4355
+          0.417,
+          1.92,
+          0.3868
         ],
         "size": [
-          0.8975,
-          1.8886,
-          0.7165
+          0.9994,
+          1.921,
+          0.6918
         ],
         "center": [
-          -0.0063,
-          0.9443,
-          0.0772
+          -0.0827,
+          0.9595,
+          0.0409
         ]
       },
-      "sha256": "dbc081283e31067790fc5634e7444448d60cde9cf8bf69f74328de8f078ffb8d",
+      "sha256": "23c769528befea25249a8a21bb79b1e11d194c1d6060c3783abc0c344957a63e",
       "bakedBy": "tools/bake_assets.py",
       "provenance": {
         "source": "art_source/units/unwritten/draughtsman/3d/export.glb",
-        "approvedAt": "2026-12-17T15:31:49Z",
+        "approvedAt": "2026-12-20T17:31:19Z",
         "license": "CC-BY-SA-4.0",
-        "reviewerNotes": "Unwritten Draughtsman worker: slender ivory-plaster humanoid with graphite grid lines, cyan eye/chest core, brass-and-cyan floating compass ring, oversized floating nib stylus, parchment apron/scarf; 5k unit budget, 1024 race atlas."
+        "reviewerNotes": "Re-authored cycles review: sculpted plaster bust with luminous cyan eye, sketched blind eye, conforming crosshatch cheek decal and vermilion crop bracket; graphite neck, folded team scarf/collar, blueprint chest core, origami vellum apron with proof marks, bookmark ribbon, hip divider/scroll, spinning compass ring (Spin), oversized floating nib stylus (Weapon/Muzzle). 4666 tris, 1024 atlas, 5 clips."
       },
       "fallback": {
         "id": "units_unwritten_draughtsman",
@@ -398,11 +398,11 @@
       "file": "models/buildings/earthans_chancery.glb",
       "purpose": "Earthans headquarters",
       "gltfVersion": "2.0",
-      "bytes": 6939160,
-      "nodes": 135,
-      "meshes": 130,
+      "bytes": 7059872,
+      "nodes": 206,
+      "meshes": 201,
       "materials": 6,
-      "triangles": 2196,
+      "triangles": 2976,
       "animations": 5,
       "animationClips": [
         "cast",
@@ -414,33 +414,33 @@
       "textureResolution": 2048,
       "bounds": {
         "min": [
-          -2.1101,
-          -0.14,
-          -2.1101
+          -2.1166,
+          -0.13,
+          -2.1166
         ],
         "max": [
-          2.1101,
-          3.156,
-          2.1101
+          2.1166,
+          3.5925,
+          2.1166
         ],
         "size": [
-          4.2202,
-          3.296,
-          4.2202
+          4.2333,
+          3.7225,
+          4.2333
         ],
         "center": [
           0.0,
-          1.508,
+          1.7313,
           0.0
         ]
       },
-      "sha256": "baa7c36a2bb7baeaa092af20441892ae13d96a394b7b7b1b4dd86e155b57f80c",
+      "sha256": "da088e60028c88fb7af68a3cdfcceec376905501242f5d5353f785e88d7b9543",
       "bakedBy": "tools/bake_assets.py",
       "provenance": {
         "source": "art_source/buildings/earthans/chancery/3d/export.glb",
-        "approvedAt": "2026-12-17T14:23:36Z",
+        "approvedAt": "2026-12-20T20:22:06Z",
         "license": "CC-BY-SA-4.0",
-        "reviewerNotes": "Pilot vertical slice: reviewed Cycles preview sheet (two-tier vermilion pagoda, ivory plaster, stone/jade foundation, amber lantern braziers, golden Edict Mast and streaming Great Edict Banner); 2196 tris <=3000, 2048 atlas."
+        "reviewerNotes": "Re-authored Cycles review: curved swept octagonal pagoda roofs with upturned eave corners, gold hip ridges and horns; layered plinth with jade caps and stairs; glowing lantern windows, twin wood doors with seal and gable; four stone lantern pagodas; golden Edict Mast with wavy Great Edict Banner, Mountain/River/Hearth silk streamers and raised wind-vane rings; 2976 tris <=3000, 2048 atlas, 5 clips."
       },
       "fallback": {
         "id": "buildings_earthans_chancery",
@@ -468,64 +468,220 @@
       "id": "buildings_choir_hearthroot",
       "kind": "building",
       "gameId": "choir.hearthroot",
-      "file": "models/buildings/choir_hearthroot.gltf",
+      "file": "models/buildings/choir_hearthroot.glb",
       "purpose": "Choir headquarters",
       "gltfVersion": "2.0",
-      "nodes": 53,
-      "meshes": 50,
-      "materials": 7,
-      "triangles": 677,
+      "bytes": 6874644,
+      "nodes": 206,
+      "meshes": 202,
+      "materials": 6,
+      "triangles": 2928,
       "animations": 5,
       "animationClips": [
+        "cast",
+        "death",
         "idle",
         "move",
-        "attack",
-        "cast",
-        "death"
+        "attack"
       ],
-      "sha256": "e1105c42caa5e3d1c99c98bb0aa73e39b5c7cdf358a0953a05fe328f3b54d0b5"
+      "textureResolution": 2048,
+      "bounds": {
+        "min": [
+          -1.774,
+          -0.14,
+          -1.774
+        ],
+        "max": [
+          1.774,
+          3.44,
+          1.774
+        ],
+        "size": [
+          3.5479,
+          3.58,
+          3.5479
+        ],
+        "center": [
+          0.0,
+          1.65,
+          -0.0
+        ]
+      },
+      "sha256": "c5989100b1c9ebbabb5fb9311b5c79820a2498fa0aea7947772a2073fd0601ac",
+      "bakedBy": "tools/bake_assets.py",
+      "provenance": {
+        "source": "art_source/buildings/choir/hearthroot/3d/export.glb",
+        "approvedAt": "2026-12-20T20:22:07Z",
+        "license": "CC-BY-SA-4.0",
+        "reviewerNotes": "Re-authored Cycles review: mossy root mound with sprawling buttress roots and glowing mycelial veins, hollow ancient trunk with bone-bark carved plates, arched root-framed hollow containing pulsing emerald-gold Understory server-heart, flanking side shrines, tiered mossy leaf-shelf canopy, blossoms, hanging vines/spore pods, team leaf-silk banners and drifting spore crown; 2928 tris <=3000, 2048 atlas, 5 clips."
+      },
+      "fallback": {
+        "id": "buildings_choir_hearthroot",
+        "kind": "building",
+        "gameId": "choir.hearthroot",
+        "file": "models/buildings/choir_hearthroot.gltf",
+        "purpose": "Choir headquarters",
+        "gltfVersion": "2.0",
+        "nodes": 53,
+        "meshes": 50,
+        "materials": 7,
+        "triangles": 677,
+        "animations": 5,
+        "animationClips": [
+          "idle",
+          "move",
+          "attack",
+          "cast",
+          "death"
+        ],
+        "sha256": "e1105c42caa5e3d1c99c98bb0aa73e39b5c7cdf358a0953a05fe328f3b54d0b5"
+      }
     },
     {
       "id": "buildings_rorgh_reliquary",
       "kind": "building",
       "gameId": "rorgh.reliquary",
-      "file": "models/buildings/rorgh_reliquary.gltf",
+      "file": "models/buildings/rorgh_reliquary.glb",
       "purpose": "Rorgh headquarters",
       "gltfVersion": "2.0",
-      "nodes": 67,
-      "meshes": 64,
-      "materials": 7,
-      "triangles": 1024,
+      "bytes": 6709544,
+      "nodes": 156,
+      "meshes": 149,
+      "materials": 5,
+      "triangles": 2956,
       "animations": 5,
       "animationClips": [
+        "cast",
+        "death",
         "idle",
         "move",
-        "attack",
-        "cast",
-        "death"
+        "attack"
       ],
-      "sha256": "908cdcc6f7c9546d2dbd8304358f757d38d6a759846202bc256576afaccd63ca"
+      "textureResolution": 2048,
+      "bounds": {
+        "min": [
+          -2.0252,
+          -0.14,
+          -2.0848
+        ],
+        "max": [
+          2.0252,
+          3.7925,
+          2.0848
+        ],
+        "size": [
+          4.0505,
+          3.9325,
+          4.1695
+        ],
+        "center": [
+          0.0,
+          1.8262,
+          0.0
+        ]
+      },
+      "sha256": "6160f8efef402758c24a6cfcadbed48a259b5fef024ee71b785d5ac861965bbc",
+      "bakedBy": "tools/bake_assets.py",
+      "provenance": {
+        "source": "art_source/buildings/rorgh/reliquary/3d/export.glb",
+        "approvedAt": "2026-12-20T20:22:07Z",
+        "license": "CC-BY-SA-4.0",
+        "reviewerNotes": "Re-authored Cycles review: circular stepped porcelain plinth with gold-inlaid floor, ribbed white dome with gold meridians, giant smoked-obsidian oculus in golden bezel with pulsing star, four sweeping flying-buttress petals with gold tips, three spires, gothic amber/violet lancet windows, layered portal with plum runner, team wall banners, tilted twin golden astrolabe rings and crescent-and-pearl crown; 2956 tris <=3000, 2048 atlas, 5 clips."
+      },
+      "fallback": {
+        "id": "buildings_rorgh_reliquary",
+        "kind": "building",
+        "gameId": "rorgh.reliquary",
+        "file": "models/buildings/rorgh_reliquary.gltf",
+        "purpose": "Rorgh headquarters",
+        "gltfVersion": "2.0",
+        "nodes": 67,
+        "meshes": 64,
+        "materials": 7,
+        "triangles": 1024,
+        "animations": 5,
+        "animationClips": [
+          "idle",
+          "move",
+          "attack",
+          "cast",
+          "death"
+        ],
+        "sha256": "908cdcc6f7c9546d2dbd8304358f757d38d6a759846202bc256576afaccd63ca"
+      }
     },
     {
       "id": "buildings_unwritten_scriptorium",
       "kind": "building",
       "gameId": "unwritten.scriptorium",
-      "file": "models/buildings/unwritten_scriptorium.gltf",
+      "file": "models/buildings/unwritten_scriptorium.glb",
       "purpose": "Unwritten headquarters",
       "gltfVersion": "2.0",
-      "nodes": 59,
-      "meshes": 56,
-      "materials": 7,
-      "triangles": 712,
+      "bytes": 6883000,
+      "nodes": 201,
+      "meshes": 193,
+      "materials": 6,
+      "triangles": 2688,
       "animations": 5,
       "animationClips": [
+        "cast",
+        "death",
         "idle",
         "move",
-        "attack",
-        "cast",
-        "death"
+        "attack"
       ],
-      "sha256": "043b9e51eec9f294d482a60eb1338261613b51df88265af3c28183adbb8904ba"
+      "textureResolution": 2048,
+      "bounds": {
+        "min": [
+          -1.69,
+          -0.14,
+          -1.69
+        ],
+        "max": [
+          1.69,
+          4.015,
+          1.69
+        ],
+        "size": [
+          3.38,
+          4.155,
+          3.38
+        ],
+        "center": [
+          0.0,
+          1.9375,
+          0.0
+        ]
+      },
+      "sha256": "c8bbc077dbe53a702038d0be8f17c195b60920bcb587676ed037f0af0ec50673",
+      "bakedBy": "tools/bake_assets.py",
+      "provenance": {
+        "source": "art_source/buildings/unwritten/scriptorium/3d/export.glb",
+        "approvedAt": "2026-12-20T20:22:07Z",
+        "license": "CC-BY-SA-4.0",
+        "reviewerNotes": "Re-authored Cycles review: oversized luminous cyan blueprint floorplan with vermilion registration corners, stepped ivory solid tower and left pavilion wing with team eaves, origami banners, glowing portal and floating drafts, pure cyan wireframe right wing with suspended vellum plates and holo screens, open roofless atrium with glowing projector, and floating brass/cyan compass rings around a quill-spire; 2688 tris <=3000, 2048 atlas, 5 clips."
+      },
+      "fallback": {
+        "id": "buildings_unwritten_scriptorium",
+        "kind": "building",
+        "gameId": "unwritten.scriptorium",
+        "file": "models/buildings/unwritten_scriptorium.gltf",
+        "purpose": "Unwritten headquarters",
+        "gltfVersion": "2.0",
+        "nodes": 59,
+        "meshes": 56,
+        "materials": 7,
+        "triangles": 712,
+        "animations": 5,
+        "animationClips": [
+          "idle",
+          "move",
+          "attack",
+          "cast",
+          "death"
+        ],
+        "sha256": "043b9e51eec9f294d482a60eb1338261613b51df88265af3c28183adbb8904ba"
+      }
     },
     {
       "id": "units_earthans_banner_guard",

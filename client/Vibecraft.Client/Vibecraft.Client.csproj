@@ -11,6 +11,7 @@
     <ProjectReference Include="..\..\sim\Vibecraft.Sim\Vibecraft.Sim.csproj" />
     <ProjectReference Include="..\..\ai\Vibecraft.Ai\Vibecraft.Ai.csproj" />
     <ProjectReference Include="..\..\net\Vibecraft.Net\Vibecraft.Net.csproj" />
+    <ProjectReference Include="..\..\tools\Vibecraft.MapEditor.Mcp\Vibecraft.MapEditor.Mcp.csproj" />
   </ItemGroup>
 
 </Project>

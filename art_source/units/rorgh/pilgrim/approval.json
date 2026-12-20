@@ -45,7 +45,7 @@
     "model_3d": {
       "path": "3d/export.glb",
       "status": "approved",
-      "triangles": 2024,
+      "triangles": 4888,
       "textureResolution": 1024,
       "validatedHooks": [
         "Root",
@@ -54,9 +54,9 @@
         "Muzzle",
         "Glow"
       ],
-      "approvedAt": "2026-12-17T15:36:58Z",
-      "reviewerNotes": "Rorgh Pilgrim worker: hovering ceramic acolyte-automaton with white porcelain cowl, obsidian faceplate and glowing choir-eye, plum bell skirt with porcelain panels, hovering ankle pods, offering bowl and spinning censer ring; 5k unit budget, 1024 race atlas.",
-      "sha256": "8f2cd8e1a1e271c964d8512be6d1ae378555e944e70fa9c6cef7e8a69962e079"
+      "approvedAt": "2026-12-20T17:31:19Z",
+      "reviewerNotes": "Re-authored cycles review: rounded open-face gothic porcelain cowl with gold rim piping and curved lappets, kintsugi porcelain, gold lancet bezel and obsidian faceplate with team iris ring and warm choir-eye, double halo, seven gilded porcelain over-robe panels, team stole, plum cape/scarf, hover pods and filigree censer wheel with orbiting gems/motes and levitating bowl. 4888 tris, 1024 atlas, 5 clips.",
+      "sha256": "4cd7d7fe6acdc280e5db868af853e95805a1100d8a9a10114c49d2217b4c0963"
     },
     "headshot_video": {
       "path": "2d/headshot_video.mp4",

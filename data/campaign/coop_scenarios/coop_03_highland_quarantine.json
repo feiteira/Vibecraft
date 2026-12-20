@@ -1,8 +1,114 @@
 {
+  "formatVersion": 2,
   "id": "coop_03_highland_quarantine",
   "name": "Quarantine of the Singing Root",
-  "mapFile": "campaign/coop_maps/coop_03_highland_quarantine.txt",
-  "elevationFile": "campaign/coop_maps/coop_03_highland_quarantine.elev.txt",
+  "biome": "highland_canal",
+  "width": 48,
+  "height": 32,
+  "terrain": [
+    "................................................",
+    "......................ssss......................",
+    "...................sssddddsss...................",
+    "...................ssddddddss...................",
+    ".....................s.ssss.....###.............",
+    "................................###.............",
+    "................................###.............",
+    ".......................bb.......................",
+    "................................................",
+    "....................sss..sss....................",
+    "..................ssssdbbdssss..................",
+    ".................ssddd.bb.dddss.................",
+    "................ssddd......dddss................",
+    "................ssdd........ddss................",
+    "...............ssdd..........ddss...............",
+    "..............bbbbbb........bbbbbb..............",
+    "..............bbbbbb........bbbbbb..............",
+    "...............ssdd..........ddss...............",
+    "................ssdd........ddss................",
+    "................ssddd......dddss................",
+    ".................ssddd.bb.dddss.................",
+    "..................ssssdbbdssss..................",
+    "....................sssbbsss....................",
+    ".......................bb.......................",
+    ".......................bb.......................",
+    "................................................",
+    "..............###...............................",
+    "..............###...............................",
+    "..............###...............................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "elevation": [
+    "................................................",
+    "..................^^^^..........................",
+    "..................^.............................",
+    "..................^.............................",
+    "..................^^r.r.........................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    ".........................^^r^r^.................",
+    ".........................^^^^^^.................",
+    ".........................^^^^^^.................",
+    ".........................^^^^^^.................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "coop",
+    "symmetry": "none",
+    "author": "Vibecraft Co-op Design",
+    "description": "The Two-Voice Register co-op battlefield: Quarantine of the Singing Root"
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 2,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    },
+    {
+      "slot": 3,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "spawnDefaultHeadquarters": true
+    }
+  ],
   "starts": [
     {
       "slot": 0,
@@ -33,176 +139,6 @@
       ]
     }
   ],
-  "nodes": [
-    {
-      "kind": "loam",
-      "position": [
-        4.5,
-        4.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        10.5,
-        4.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        4.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        4.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        10.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        4.5,
-        27.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        4.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        43.5,
-        4.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        37.5,
-        10.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        43.5,
-        21.5
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        37.5,
-        27.5
-      ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        21.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        27.5,
-        16.5
-      ],
-      "amount": 1500
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        21.5,
-        19.5
-      ],
-      "amount": 1200
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        27.5,
-        13.5
-      ],
-      "amount": 1200
-    }
-  ],
-  "watchtowers": [
-    {
-      "id": "coop_03_highland_quarantine.watch.w",
-      "position": [
-        20.5,
-        15.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    },
-    {
-      "id": "coop_03_highland_quarantine.watch.e",
-      "position": [
-        28.5,
-        17.5
-      ],
-      "vision": 22.0,
-      "captureRadius": 4.0
-    }
-  ],
-  "destructibles": [
-    {
-      "id": "coop_03_highland_quarantine.rock.w",
-      "position": [
-        18.5,
-        16.5
-      ],
-      "radius": 1.2,
-      "hp": 600
-    },
-    {
-      "id": "coop_03_highland_quarantine.rock.e",
-      "position": [
-        30.5,
-        16.5
-      ],
-      "radius": 1.2,
-      "hp": 600
-    }
-  ],
   "baseSites": [
     {
       "center": [
@@ -226,6 +162,380 @@
       "center": [
         40.5,
         24.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        4.8,
+        5.0
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.5,
+        3.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        5.0
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        10.8,
+        9.8
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.8,
+        22.0
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.5,
+        20.9
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.2,
+        22.0
+      ],
+      "amount": 3000
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        10.8,
+        26.8
+      ],
+      "amount": 2500
+    },
+    {
+      "kind": "loam",
+      "position": [
+        43.2,
+        10.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.5,
+        11.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        10.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.2,
+        5.2
+      ],
+      "amount": 1200
+    },
+    {
+      "kind": "loam",
+      "position": [
+        43.2,
+        27.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.5,
+        28.1
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.8,
+        27.0
+      ],
+      "amount": 900
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.2,
+        22.2
+      ],
+      "amount": 1200
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "canal_watch",
+      "position": [
+        24.0,
+        16.0
+      ],
+      "vision": 12.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "canal_sluice",
+      "position": [
+        34.0,
+        16.0
+      ],
+      "radius": 0.55,
+      "hp": 300
+    },
+    {
+      "id": "canal_sluice_2",
+      "position": [
+        13.5,
+        16.0
+      ],
+      "radius": 0.55,
+      "hp": 300
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "spire_guard_1",
+      "ownerSlot": 2,
+      "unitType": "choir.wolfpack",
+      "position": [
+        22.0,
+        14.5
+      ],
+      "tag": "spire_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "spire_guard_2",
+      "ownerSlot": 2,
+      "unitType": "choir.wolfpack",
+      "position": [
+        25.5,
+        17.5
+      ],
+      "tag": "spire_guard",
+      "initialOrder": "hold"
+    },
+    {
+      "id": "spire_guard_3",
+      "ownerSlot": 3,
+      "unitType": "choir.spitter",
+      "position": [
+        24.0,
+        18.5
+      ],
+      "tag": "spire_guard",
+      "initialOrder": "hold"
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "song_spire",
+      "name": "Singing Root Spire",
+      "shape": "circle",
+      "center": [
+        24.0,
+        16.0
+      ],
+      "radius": 4.5,
+      "color": "#7fe0a5"
+    },
+    {
+      "id": "cull_staging",
+      "name": "Cull Staging Ground",
+      "shape": "circle",
+      "center": [
+        36.0,
+        16.0
+      ],
+      "radius": 2.8,
+      "color": "#ff7568"
+    },
+    {
+      "id": "refugee_basin",
+      "name": "Refugee Basin",
+      "shape": "circle",
+      "center": [
+        12.0,
+        16.0
+      ],
+      "radius": 2.8,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "bridge_north",
+      "name": "North Bridge",
+      "shape": "circle",
+      "center": [
+        24.0,
+        9.0
+      ],
+      "radius": 2.0,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "spire_entered",
+      "name": "Spire Entered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "ally",
+          "areaId": "song_spire",
+          "operator": ">=",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "ping_minimap",
+          "targetAreaId": "cull_staging",
+          "pingKind": "attack"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.wolfpack",
+          "count": 4,
+          "targetAreaId": "cull_staging",
+          "tag": "cull_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "song_spire",
+          "lockTicks": 300
+        }
+      ]
+    },
+    {
+      "id": "spire_second_wave",
+      "name": "Cull Brood Second Wave",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "trigger_fired",
+          "targetId": "spire_entered"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetAreaId": "cull_staging",
+          "tag": "cull_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "song_spire",
+          "lockTicks": 300
+        }
+      ]
+    },
+    {
+      "id": "sluice_shattered",
+      "name": "Canal Sluice Shattered",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "destructible_destroyed",
+          "targetId": "canal_sluice",
+          "owner": "any"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.spitter",
+          "count": 3,
+          "targetAreaId": "cull_staging",
+          "tag": "sluice_response",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "refugee_basin",
+          "lockTicks": 240
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "loam": 100
+        }
+      ]
+    },
+    {
+      "id": "watchtower_secured",
+      "name": "Canal Watch Secured",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "watchtower_controlled",
+          "owner": "ally",
+          "targetId": "canal_watch"
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "reveal_area",
+          "owner": "ally",
+          "targetAreaId": "cull_staging",
+          "radius": 6,
+          "durationTicks": 0
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "ally",
+          "lumen": 40,
+          "loam": 80
+        }
       ]
     }
   ]

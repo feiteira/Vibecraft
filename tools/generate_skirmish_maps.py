@@ -38,6 +38,78 @@ CLUSTER_JOIN_DISTANCE = base_layout.CLUSTER_JOIN_DISTANCE
 ELEV_LEVEL = {".": 0, "0": 0, "^": 1, "1": 1, "2": 2, "3": 3}
 
 
+def resolve_biome(scenario_id: str) -> str:
+    """Mirror of WorldShaders.ResolveBiomeId for generation-time biome selection."""
+    sid = (scenario_id or "").lower()
+    if sid.startswith("coop_"):
+        if sid.startswith("coop_01") or sid.startswith("coop_07b"):
+            return "drowned_terrace"
+        if sid.startswith("coop_02") or sid.startswith("coop_06"):
+            return "glass_flats"
+        if sid.startswith("coop_03") or sid.startswith("coop_07a"):
+            return "highland_canal"
+        if sid.startswith("coop_04"):
+            return "ember_basin"
+        return "ninefold_sanctum"
+    if "drowned" in sid:
+        return "drowned_terrace"
+    if "highland" in sid:
+        return "highland_canal"
+    if "glass" in sid:
+        return "glass_flats"
+    if "ember" in sid:
+        return "ember_basin"
+    if "ninefold" in sid or "fourfold" in sid:
+        return "ninefold_sanctum"
+    if sid.startswith("campaign_finale"):
+        return "ninefold_sanctum"
+    if sid.startswith("campaign_rorgh"):
+        return "ninefold_sanctum"
+    if sid.startswith("campaign_unwritten"):
+        return "glass_flats"
+    if sid.startswith("campaign_choir"):
+        return "ember_basin" if (sid.endswith("_05b") or sid.endswith("_06")) else "drowned_terrace"
+    if sid.startswith("campaign_earthans"):
+        return "hearthline_meadow" if (sid.endswith("_01") or sid.endswith("_02")) else "highland_canal"
+    return "hearthline_meadow"
+
+
+def ascii_rows(text: str) -> list[str]:
+    """Strip comment/blank lines from a terrain or elevation ASCII block."""
+    return [line.rstrip("\r\n \t") for line in text.splitlines()
+            if line.strip() and not line.lstrip().startswith(";")]
+
+
+def scenario_v2(scenario: dict, terrain_text: str, elevation_text: str | None) -> dict:
+    """Build a self-contained unified v2 scenario dict from a v1 scenario + ASCII layers."""
+    scenario_id = scenario["id"]
+    terrain = ascii_rows(terrain_text)
+    if not terrain:
+        raise ValueError(f"scenario {scenario_id} has no terrain rows")
+    migrated: dict = {
+        "formatVersion": 2,
+        "id": scenario_id,
+        "name": scenario.get("name", scenario_id),
+        "biome": resolve_biome(scenario_id),
+        "width": len(terrain[0]),
+        "height": len(terrain),
+        "terrain": terrain,
+    }
+    if elevation_text is not None:
+        migrated["elevation"] = ascii_rows(elevation_text)
+    if scenario.get("metadata"):
+        migrated["metadata"] = scenario["metadata"]
+    migrated["starts"] = scenario.get("starts", [])
+    migrated["nodes"] = scenario.get("nodes", [])
+    if scenario.get("baseSites"):
+        migrated["baseSites"] = scenario["baseSites"]
+    if scenario.get("watchtowers"):
+        migrated["watchtowers"] = scenario["watchtowers"]
+    if scenario.get("destructibles"):
+        migrated["destructibles"] = scenario["destructibles"]
+    return migrated
+
+
 def level_for_glyph(glyph: str) -> int:
     return ELEV_LEVEL.get(glyph, 0)
 
@@ -1828,11 +1900,8 @@ def main() -> None:
             if path.exists():
                 existing_ninefold = json.loads(path.read_text(encoding="utf-8"))
         map_text, scenario, elevation_text = build_map(map_id, title, existing_ninefold)
-        (map_dir / f"{map_id}.txt").write_text(map_text, encoding="utf-8")
-        if elevation_text is not None:
-            (map_dir / f"{map_id}.elev.txt").write_text(elevation_text, encoding="utf-8")
-            scenario.setdefault("elevationFile", f"maps/{map_id}.elev.txt")
-        (scenario_dir / f"{map_id}.json").write_text(json.dumps(scenario, indent=2) + "\n", encoding="utf-8")
+        v2 = scenario_v2(scenario, map_text, elevation_text)
+        (scenario_dir / f"{map_id}.json").write_text(json.dumps(v2, indent=2) + "\n", encoding="utf-8")
     print(f"generated skirmish/pve maps: {len(MAPS)} maps={len(MAPS)}")
 
 

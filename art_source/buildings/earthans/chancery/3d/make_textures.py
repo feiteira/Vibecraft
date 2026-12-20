@@ -34,6 +34,10 @@ CELLS = {
     "bronze_trim": (5, 1),
     "plaster_shadow": (6, 1),
     "foundation": (7, 1),
+    "silk_jade": (0, 2),
+    "silk_azure": (1, 2),
+    "silk_amber": (2, 2),
+    "roof_ridge": (3, 2),
 }
 
 
@@ -156,6 +160,37 @@ def cell_foundation(c, rng):
     speckles(c, "#c4bfb2", 60, seed=453, size=1, alpha=0.2)
 
 
+def cell_silk_jade(c, rng):
+    fill(c, "#3d8a78", top="#5fb09a", bottom="#276153", noise=0.02, seed=461)
+    stripes(c, "#7fc4ae", "#2f7060", period=12, vertical=True, duty=0.38, seed=462, noise=0.012)
+    seal(c, center=(0.5, 0.5), radius=0.26, color="#f1d58e", bg="#2b6557", sides=8, glyph_color="#d9f3e5")
+    speckles(c, "#d7f4e5", 34, seed=463, size=1, alpha=0.22)
+    edge_frame(c, "#e2c375", width=3, alpha=0.4)
+
+
+def cell_silk_azure(c, rng):
+    fill(c, "#356a98", top="#568fbe", bottom="#22476a", noise=0.02, seed=471)
+    stripes(c, "#79add4", "#2a557c", period=12, vertical=True, duty=0.38, seed=472, noise=0.012)
+    seal(c, center=(0.5, 0.5), radius=0.26, color="#f2d183", bg="#254f75", sides=8, glyph_color="#dcefff")
+    speckles(c, "#d5eafb", 34, seed=473, size=1, alpha=0.22)
+    edge_frame(c, "#e4c57a", width=3, alpha=0.4)
+
+
+def cell_silk_amber(c, rng):
+    fill(c, "#d5943c", top="#efbb64", bottom="#9e6825", noise=0.02, seed=481)
+    stripes(c, "#f5ce7f", "#b97d2f", period=12, vertical=True, duty=0.38, seed=482, noise=0.012)
+    seal(c, center=(0.5, 0.5), radius=0.26, color="#fff0bc", bg="#a56e28", sides=8, glyph_color="#fff6d8")
+    speckles(c, "#fff0c7", 34, seed=483, size=1, alpha=0.24)
+    edge_frame(c, "#f6dc9c", width=3, alpha=0.42)
+
+
+def cell_roof_ridge(c, rng):
+    fill(c, "#6f2a20", top="#873a2b", bottom="#4c1a13", noise=0.02, seed=491)
+    roof_tiles(c, base="#9d3b2a", ridge="#de7650", shadow="#5b2118", rows=10, cols=3, seed=492, noise=0.02)
+    patina(c, "#e2a35f", alpha=0.14, seed=493, blobs=6)
+    edge_frame(c, "#d8ab52", width=4, alpha=0.55)
+
+
 def main() -> None:
     out_dir = Path(__file__).resolve().parent / "textures"
     atlas = Atlas(2048, CELLS, cols=8, rows=8, seed=2048)
@@ -176,6 +211,10 @@ def main() -> None:
         "bronze_trim": cell_bronze_trim,
         "plaster_shadow": cell_plaster_shadow,
         "foundation": cell_foundation,
+        "silk_jade": cell_silk_jade,
+        "silk_azure": cell_silk_azure,
+        "silk_amber": cell_silk_amber,
+        "roof_ridge": cell_roof_ridge,
     }
     for name, painter in painters.items():
         atlas.paint(name, painter)
