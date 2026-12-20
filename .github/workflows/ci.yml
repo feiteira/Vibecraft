@@ -32,8 +32,14 @@ jobs:
           if [ "$status" -ne 0 ]; then
             {
               echo "dotnet test failed with exit code $status"
-              grep -nE "Failed!|Failed [A-Za-z0-9_.]|Error Message:|Stack Trace:|error [A-Z]+[0-9]+|Exception|Assert\." test-output.log | head -n 80
-              tail -n 120 test-output.log
+              awk '
+                /^  Failed / { capture = 1 }
+                capture { print; lines++ }
+                lines >= 40 { exit }
+              ' test-output.log
+              if ! grep -q "^  Failed " test-output.log; then
+                tail -n 80 test-output.log
+              fi
             } > test-failure-summary.txt
             message="$(cat test-failure-summary.txt)"
             message="${message//'%'/'%25'}"
