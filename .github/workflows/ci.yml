@@ -23,7 +23,25 @@ jobs:
       - name: Restore
         run: dotnet restore Vibecraft.sln
       - name: Test simulation and AI
-        run: dotnet test Vibecraft.sln -c Release --no-restore --nologo
+        shell: bash
+        run: |
+          set +e
+          dotnet test Vibecraft.sln -c Release --no-restore --nologo > test-output.log 2>&1
+          status=$?
+          cat test-output.log
+          if [ "$status" -ne 0 ]; then
+            {
+              echo "dotnet test failed with exit code $status"
+              grep -nE "Failed!|Failed [A-Za-z0-9_.]|Error Message:|Stack Trace:|error [A-Z]+[0-9]+|Exception|Assert\." test-output.log | head -n 80
+              tail -n 120 test-output.log
+            } > test-failure-summary.txt
+            message="$(cat test-failure-summary.txt)"
+            message="${message//'%'/'%25'}"
+            message="${message//$'\n'/'%0A'}"
+            message="${message//$'\r'/'%0D'}"
+            echo "::error title=dotnet test failure::$message"
+          fi
+          exit "$status"
       - name: Validate data, maps, and golden snapshot
         run: dotnet run --project tools/Vibecraft.DataValidator -c Release --no-restore -- --data data
       - name: Build Godot C# client (Debug)
