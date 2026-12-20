@@ -10,13 +10,12 @@ namespace Vibecraft.Net.Identity;
 /// </summary>
 public sealed class DeviceIdentity : IDisposable
 {
-    private DeviceIdentity(X509Certificate2 certificate)
+    private DeviceIdentity(X509Certificate2 certificate, string keyPem)
     {
         Certificate = certificate;
         DeviceId = ComputeDeviceId(certificate);
         CertPem = certificate.ExportCertificatePem();
-        var key = certificate.GetECDsaPrivateKey();
-        KeyPem = key?.ExportPkcs8PrivateKeyPem() ?? string.Empty;
+        KeyPem = keyPem;
     }
 
     public string DeviceId { get; }
@@ -32,6 +31,10 @@ public sealed class DeviceIdentity : IDisposable
     public static DeviceIdentity CreateEphemeral()
     {
         using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        // Capture the key while owned by the exportable ECDsa instance. On
+        // Windows, a key retrieved back from X509Certificate2 may reject
+        // PKCS#8 export even though the certificate itself is usable.
+        var keyPem = ecdsa.ExportPkcs8PrivateKeyPem();
         var request = new CertificateRequest(
             $"CN=vibecraft-{Guid.NewGuid():N}",
             ecdsa,
@@ -47,7 +50,7 @@ public sealed class DeviceIdentity : IDisposable
 
         var now = DateTimeOffset.UtcNow;
         using var selfSigned = request.CreateSelfSigned(now.AddDays(-1), now.AddYears(20));
-        return new DeviceIdentity(Normalize(selfSigned));
+        return new DeviceIdentity(Normalize(selfSigned), keyPem);
     }
 
     public static DeviceIdentity LoadOrCreate(string directoryPath)
@@ -79,7 +82,7 @@ public sealed class DeviceIdentity : IDisposable
         var certPem = File.ReadAllText(certPath);
         var keyPem = File.ReadAllText(keyPath);
         using var loaded = X509Certificate2.CreateFromPem(certPem, keyPem);
-        return new DeviceIdentity(Normalize(loaded));
+        return new DeviceIdentity(Normalize(loaded), keyPem);
     }
 
     public void Save(string directoryPath)
