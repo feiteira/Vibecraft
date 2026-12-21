@@ -1242,7 +1242,11 @@ public static class DataValidator
         "highland_canal",
         "glass_flats",
         "ember_basin",
-        "ninefold_sanctum"
+        "ninefold_sanctum",
+        "origin_land",
+        "heartgrove",
+        "chorus_sanctum",
+        "thin_margin"
     };
 
     /// <summary>
@@ -2306,6 +2310,26 @@ public static class DataValidator
                 }
 
                 ValidateModelAsset(dataRoot, entry, id, relativePath);
+                if (entry.TryGetProperty("fallback", out var fallbackElement) &&
+                    fallbackElement.ValueKind == JsonValueKind.Object)
+                {
+                    if (!fallbackElement.TryGetProperty("file", out var fallbackFileElement) ||
+                        fallbackFileElement.ValueKind != JsonValueKind.String ||
+                        string.IsNullOrWhiteSpace(fallbackFileElement.GetString()))
+                    {
+                        throw new FormatException($"Model '{id}' fallback is missing a non-empty file path.");
+                    }
+
+                    var fallbackPath = fallbackFileElement.GetString()!;
+                    if (!ValidateRelativeAssetPath(fallbackPath, "models/"))
+                    {
+                        throw new FormatException(
+                            $"Model '{id}' fallback path '{fallbackPath}' must be under models/.");
+                    }
+
+                    ValidateModelAsset(dataRoot, fallbackElement, $"{id}:fallback", fallbackPath);
+                }
+
                 if (!entry.TryGetProperty("kind", out var kindElement) || kindElement.ValueKind != JsonValueKind.String ||
                     kindElement.GetString() is not ("resource" or "unit" or "building"))
                 {

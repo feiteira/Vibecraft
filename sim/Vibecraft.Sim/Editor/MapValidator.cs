@@ -43,7 +43,11 @@ public static class MapValidator
         "highland_canal",
         "glass_flats",
         "ember_basin",
-        "ninefold_sanctum"
+        "ninefold_sanctum",
+        "origin_land",
+        "heartgrove",
+        "chorus_sanctum",
+        "thin_margin"
     };
 
     private const float HqFootprintRadius = 1.35f;

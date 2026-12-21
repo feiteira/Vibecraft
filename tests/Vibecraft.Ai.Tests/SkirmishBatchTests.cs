@@ -50,7 +50,7 @@ public class SkirmishBatchTests
             AiTestData.LoadMovementSettings(),
             SkirmishBatchRunner.Ffa9Mode,
             games: 1,
-            maxTicks: 24_000,
+            maxTicks: 40_000,
             seed: 1234);
 
         Assert.Equal("ffa9", summary.Mode);
@@ -59,8 +59,8 @@ public class SkirmishBatchTests
         Assert.Equal(0, summary.Timeouts);
         Assert.Equal(0, summary.InvalidCommands);
         Assert.True(summary.AllCompleted);
-        Assert.InRange(summary.MinimumTicks, 1, 24_000);
-        Assert.InRange(summary.MaximumTicks, 1, 24_000);
+        Assert.InRange(summary.MinimumTicks, 1, 40_000);
+        Assert.InRange(summary.MaximumTicks, 1, 40_000);
         var game = Assert.Single(summary.GameResults);
         Assert.Equal("winner", game.Result.Outcome);
         Assert.Equal(9, game.PlayerCount);

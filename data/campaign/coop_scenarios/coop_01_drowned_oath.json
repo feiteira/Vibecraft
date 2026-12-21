@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_01_drowned_oath",
   "name": "The Drowned Crossing",
-  "biome": "drowned_terrace",
+  "biome": "heartgrove",
   "width": 46,
   "height": 30,
   "terrain": [

@@ -15,7 +15,7 @@ public class MatchEconomyTests
         Assert.Equal(2, match.Players.Count);
         Assert.Equal(2, match.Buildings.Count);
         Assert.Equal(12, match.Units.Count);
-        Assert.Equal(40, match.Nodes.Count);
+        Assert.Equal(60, match.Nodes.Count);
         Assert.Equal(200, match.Players[0].Loam);
         Assert.Equal(0, match.Players[0].Lumen);
         Assert.Equal(6, match.GetSupplyUsed(0));

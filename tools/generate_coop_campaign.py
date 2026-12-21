@@ -411,7 +411,7 @@ def build_coop_01() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.01", "The Drowned Crossing", "drowned_terrace", c, starts, node_specs,
+        "coop.01", "The Drowned Crossing", "heartgrove", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, [], areas, triggers,
     )
 
@@ -502,7 +502,7 @@ def build_coop_02() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.02", "Platform Theta", "glass_flats", c, starts, node_specs,
+        "coop.02", "Platform Theta", "thin_margin", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, [], areas, triggers,
     )
 
@@ -590,7 +590,7 @@ def build_coop_03() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.03", "Quarantine of the Singing Root", "highland_canal", c, starts, node_specs,
+        "coop.03", "Quarantine of the Singing Root", "heartgrove", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, [], areas, triggers,
         extra_clear=[(22.0, 14.5, 1.2), (25.5, 17.5, 1.2), (24.0, 18.5, 1.2)],
     )
@@ -681,7 +681,7 @@ def build_coop_04a() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.04a", "The Questioning Root", "ember_basin", c, starts, node_specs,
+        "coop.04a", "The Questioning Root", "heartgrove", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
     )
 
@@ -770,7 +770,7 @@ def build_coop_04b() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.04b", "Ashes of the Margin", "ember_basin", c, starts, node_specs,
+        "coop.04b", "Ashes of the Margin", "chorus_sanctum", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
     )
 
@@ -863,7 +863,7 @@ def build_coop_05() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.05", "The Chorus That Refused", "ninefold_sanctum", c, starts, node_specs,
+        "coop.05", "The Chorus That Refused", "chorus_sanctum", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
         extra_clear=[(21.0, 14.0, 1.2), (26.0, 18.0, 1.2)],
     )
@@ -965,7 +965,7 @@ def build_coop_06() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.06", "The Walled Archive", "glass_flats", c, starts, node_specs,
+        "coop.06", "The Walled Archive", "thin_margin", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
         extra_clear=[(24.5, 8.5, 1.2), (24.5, 21.5, 1.2), (19.0, 11.5, 1.0), (19.0, 18.0, 1.0)],
     )
@@ -1066,7 +1066,7 @@ def build_coop_07a() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.07a", "The Weight of Names", "highland_canal", c, starts, node_specs,
+        "coop.07a", "The Weight of Names", "origin_land", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
         extra_clear=[(21.5, 14.5, 1.2), (26.5, 17.5, 1.2)],
     )
@@ -1156,7 +1156,7 @@ def build_coop_07b() -> dict:
         ),
     ]
     return build_scenario(
-        "coop.07b", "The Unpruned Tide", "drowned_terrace", c, starts, node_specs,
+        "coop.07b", "The Unpruned Tide", "heartgrove", c, starts, node_specs,
         watchtowers, destructibles, preplaced_units, preplaced_buildings, areas, triggers,
         extra_clear=[(21.5, 14.5, 1.1), (24.5, 14.5, 1.1), (23.0, 17.5, 1.1)],
     )

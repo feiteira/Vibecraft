@@ -28,6 +28,9 @@ internal static class WorldShaders
         uniform vec3 shallow_bed_color = vec3(0.25, 0.49, 0.47);
         uniform vec3 deep_bed_color = vec3(0.12, 0.27, 0.33);
         uniform vec3 road_color = vec3(0.52, 0.45, 0.34);
+        uniform vec3 accent_color = vec3(0.85, 0.72, 0.42);
+        uniform float accent_strength = 0.0;
+        uniform int terrain_style = 0;
 
         varying vec3 v_world;
         varying vec3 v_world_normal;
@@ -116,6 +119,37 @@ internal static class WorldShaders
             float cobble = smoothstep(0.42, 0.72, value_noise(rot * p * 4.5));
             road_col *= 0.86 + 0.20 * cobble;
             color = mix(color, road_col, clamp(road * 0.86, 0.0, 1.0));
+
+            // Race map-style surface language (layered on land, never over deep water).
+            if (accent_strength > 0.001 && underwater < 0.55) {
+                if (terrain_style == 1) {
+                    // Origin Land: sunlit field furrows and scattered wildflower flecks.
+                    float field_wave = fbm(p * 0.58 + vec2(3.1, 7.4));
+                    float furrow = smoothstep(0.36, 0.64, abs(fract(p.x * 0.42 + p.y * 0.22 + field_wave * 1.35) - 0.5));
+                    float blossom = smoothstep(0.78, 0.92, value_noise(p * 9.5 + vec2(5.2, 1.8)));
+                    color = mix(color, accent_color * (0.86 + 0.22 * macro), clamp((furrow * 0.11 + blossom * 0.20) * accent_strength, 0.0, 0.5));
+                } else if (terrain_style == 2) {
+                    // Heartgrove: glowing mycelial veins and bioluminescent spore patches.
+                    float vein_field = fbm(p * 0.85 + vec2(8.2, 2.6));
+                    float vein = 1.0 - smoothstep(0.015, 0.075, abs(fract(vein_field * 4.5) - 0.5));
+                    float spore = smoothstep(0.68, 0.86, micro) * smoothstep(0.42, 0.78, value_noise(p * 5.4 + vec2(2.2, 9.6)));
+                    color += accent_color * clamp((vein * 0.22 + spore * 0.26) * accent_strength, 0.0, 0.6);
+                } else if (terrain_style == 3) {
+                    // Chorus Sanctum: inlaid bronze-gold geometric paving and diamond motifs.
+                    vec2 tile = abs(fract(p * 0.28 + vec2(0.5)) - 0.5);
+                    float grid = smoothstep(0.455, 0.495, max(tile.x, tile.y));
+                    float diamond_field = abs(fract(p.x * 0.18 + p.y * 0.18) - 0.5) + abs(fract(p.x * 0.18 - p.y * 0.18 + 0.25) - 0.5);
+                    float inlay = 1.0 - smoothstep(0.028, 0.075, abs(diamond_field - 0.5));
+                    color = mix(color, accent_color * (0.82 + 0.20 * macro), clamp((grid * 0.10 + inlay * 0.18) * accent_strength, 0.0, 0.55));
+                } else if (terrain_style == 4) {
+                    // Thin Margin: drafting rulings, contour lines and sketched margin glitches.
+                    float contour_field = fbm(p * 0.52 + vec2(2.6, 6.1));
+                    float contour = 1.0 - smoothstep(0.018, 0.07, abs(fract(contour_field * 5.2) - 0.5));
+                    float ruling = smoothstep(0.482, 0.498, abs(fract(p.x * 0.21 + p.y * 0.04) - 0.5));
+                    float glitch = smoothstep(0.74, 0.90, value_noise(vec2(p.x * 0.8, p.y * 13.0)));
+                    color = mix(color, accent_color, clamp((contour * 0.15 + ruling * 0.14 + glitch * 0.09) * accent_strength, 0.0, 0.55));
+                }
+            }
 
             // Playable boundary survey line + misty dusk vignette on the horizon skirt.
             vec2 inside = step(vec2(0.0), p) * step(p, playable_size);
@@ -340,7 +374,11 @@ internal static class WorldShaders
         "highland_canal",
         "glass_flats",
         "ember_basin",
-        "ninefold_sanctum"
+        "ninefold_sanctum",
+        "origin_land",
+        "heartgrove",
+        "chorus_sanctum",
+        "thin_margin"
     };
 
     public static BiomeLook LookFor(string? biomeOrScenarioId)
@@ -388,6 +426,54 @@ internal static class WorldShaders
                 new Color("0d1424"), new Color("806e5a"),
                 new Color("FFD995"), new Color("9d9ae0"), new Color("FFE9BC"),
                 1.12f, 0.38f, 0.48f),
+            "origin_land" => new BiomeLook(
+                biome,
+                new Color("6d8f4b"), new Color("b48a55"), new Color("d6bd7c"), new Color("4c7f86"),
+                new Color("c9bfa7"), new Color("b98e57"),
+                new Color("58c8c8"), new Color("1e5e94"), new Color("efffff"),
+                new Color("2a5c9e"), new Color("f4d9a8"),
+                new Color("FFF1C9"), new Color("8fb6df"), new Color("FFE9BF"),
+                1.25f, 0.42f, 0.55f,
+                DressingStyle: "origin_land",
+                TerrainStyle: 1,
+                AccentColor: new Color("e8c26a"),
+                AccentStrength: 0.9f),
+            "heartgrove" => new BiomeLook(
+                biome,
+                new Color("386f4c"), new Color("7a6142"), new Color("4c8f7f"), new Color("123f4a"),
+                new Color("5c6e5b"), new Color("7e8a58"),
+                new Color("55d6b0"), new Color("0f4d5c"), new Color("e6fff2"),
+                new Color("172f3f"), new Color("8fd3b0"),
+                new Color("FFE7A8"), new Color("7dcfa6"), new Color("D8FFD0"),
+                1.05f, 0.45f, 0.55f,
+                DressingStyle: "heartgrove",
+                TerrainStyle: 2,
+                AccentColor: new Color("7dffcf"),
+                AccentStrength: 1.0f),
+            "chorus_sanctum" => new BiomeLook(
+                biome,
+                new Color("8a744a"), new Color("b99752"), new Color("7f8f7d"), new Color("24263c"),
+                new Color("5b5668"), new Color("c9a25a"),
+                new Color("63c7b8"), new Color("231f4d"), new Color("fff3cf"),
+                new Color("241a3d"), new Color("e8a65c"),
+                new Color("FFD08A"), new Color("8a78c7"), new Color("FFE1A1"),
+                1.10f, 0.42f, 0.52f,
+                DressingStyle: "chorus_sanctum",
+                TerrainStyle: 3,
+                AccentColor: new Color("ffd57a"),
+                AccentStrength: 1.0f),
+            "thin_margin" => new BiomeLook(
+                biome,
+                new Color("b9b5aa"), new Color("9aa4b0"), new Color("9bb7c9"), new Color("253a57"),
+                new Color("8a8794"), new Color("a7a3a0"),
+                new Color("8ee2ec"), new Color("1a315f"), new Color("ffffff"),
+                new Color("b9c7e8"), new Color("f0dfe8"),
+                new Color("FDF2DC"), new Color("a9b9ff"), new Color("D8FFFF"),
+                1.08f, 0.45f, 0.60f,
+                DressingStyle: "thin_margin",
+                TerrainStyle: 4,
+                AccentColor: new Color("66e9ff"),
+                AccentStrength: 1.0f),
             _ => new BiomeLook(
                 "hearthline_meadow",
                 new Color("486642"), new Color("8f6b45"), new Color("3f7d78"), new Color("1f4554"),
@@ -409,27 +495,30 @@ internal static class WorldShaders
 
         if (id.StartsWith("coop_", StringComparison.Ordinal))
         {
-            if (id.StartsWith("coop_01", StringComparison.Ordinal) || id.StartsWith("coop_07b", StringComparison.Ordinal))
+            if (id.StartsWith("coop_01", StringComparison.Ordinal) ||
+                id.StartsWith("coop_03", StringComparison.Ordinal) ||
+                id.StartsWith("coop_04a", StringComparison.Ordinal) ||
+                id.StartsWith("coop_07b", StringComparison.Ordinal))
             {
-                return "drowned_terrace";
+                return "heartgrove";
             }
 
             if (id.StartsWith("coop_02", StringComparison.Ordinal) || id.StartsWith("coop_06", StringComparison.Ordinal))
             {
-                return "glass_flats";
+                return "thin_margin";
             }
 
-            if (id.StartsWith("coop_03", StringComparison.Ordinal) || id.StartsWith("coop_07a", StringComparison.Ordinal))
+            if (id.StartsWith("coop_04b", StringComparison.Ordinal) || id.StartsWith("coop_05", StringComparison.Ordinal))
             {
-                return "highland_canal";
+                return "chorus_sanctum";
             }
 
-            if (id.StartsWith("coop_04", StringComparison.Ordinal))
+            if (id.StartsWith("coop_07a", StringComparison.Ordinal))
             {
-                return "ember_basin";
+                return "origin_land";
             }
 
-            // coop_05 (Sanctum Chorus) and coop_08 (Long Garden Heart).
+            // coop_08 (Long Garden Heart).
             return "ninefold_sanctum";
         }
 
@@ -439,23 +528,16 @@ internal static class WorldShaders
         if (id.Contains("ember")) return "ember_basin";
         if (id.Contains("ninefold") || id.Contains("fourfold")) return "ninefold_sanctum";
         if (id.StartsWith("campaign_finale", StringComparison.Ordinal)) return "ninefold_sanctum";
-        if (id.StartsWith("campaign_rorgh", StringComparison.Ordinal)) return "ninefold_sanctum";
-        if (id.StartsWith("campaign_unwritten", StringComparison.Ordinal)) return "glass_flats";
-        if (id.StartsWith("campaign_choir", StringComparison.Ordinal))
-        {
-            return id.EndsWith("_05b", StringComparison.Ordinal) || id.EndsWith("_06", StringComparison.Ordinal)
-                ? "ember_basin"
-                : "drowned_terrace";
-        }
+        if (id.StartsWith("campaign_rorgh", StringComparison.Ordinal)) return "chorus_sanctum";
+        if (id.StartsWith("campaign_unwritten", StringComparison.Ordinal)) return "thin_margin";
+        if (id.StartsWith("campaign_choir", StringComparison.Ordinal)) return "heartgrove";
+        if (id.StartsWith("campaign_earthans", StringComparison.Ordinal)) return "origin_land";
+        if (id.StartsWith("origin", StringComparison.Ordinal) || id.Contains("hearthline")) return "origin_land";
+        if (id.StartsWith("heartgrove", StringComparison.Ordinal) || id.Contains("choir")) return "heartgrove";
+        if (id.StartsWith("chorus", StringComparison.Ordinal) || id.Contains("rorgh")) return "chorus_sanctum";
+        if (id.StartsWith("thin", StringComparison.Ordinal) || id.Contains("unwritten")) return "thin_margin";
 
-        if (id.StartsWith("campaign_earthans", StringComparison.Ordinal))
-        {
-            return id.EndsWith("_01", StringComparison.Ordinal) || id.EndsWith("_02", StringComparison.Ordinal)
-                ? "hearthline_meadow"
-                : "highland_canal";
-        }
-
-        return "hearthline_meadow";
+        return "origin_land";
     }
 }
 
@@ -477,4 +559,9 @@ internal sealed record BiomeLook(
     Color RimColor,
     float SunEnergy,
     float FillEnergy,
-    float AmbientEnergy);
+    float AmbientEnergy,
+    string DressingStyle = "classic",
+    int TerrainStyle = 0,
+    Color? AccentColor = null,
+    float AccentStrength = 0f,
+    Color? FogColor = null);

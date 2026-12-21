@@ -65,15 +65,18 @@ public class MatchCatalogMapTests
         var content = MatchContent.LoadFromDataRoot(TestData.DataRoot);
         var scenario = content.Scenario;
 
-        Assert.Equal(52, scenario.Grid.Width);
-        Assert.Equal(32, scenario.Grid.Height);
+        Assert.Equal("origin_land", scenario.Biome);
+        Assert.Equal(80, scenario.Grid.Width);
+        Assert.Equal(52, scenario.Grid.Height);
         Assert.Equal(2, scenario.Starts.Count);
-        Assert.Equal(40, scenario.Nodes.Count);
-        Assert.Equal(32, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
-        Assert.Equal(8, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        Assert.Equal(12, scenario.BaseSites.Count);
+        Assert.Equal(6, scenario.Metadata!.BasesPerPlayer);
+        Assert.Equal(60, scenario.Nodes.Count);
+        Assert.Equal(48, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(12, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
         Assert.True(scenario.Grid.HasElevation);
-        Assert.Equal(2, scenario.Watchtowers.Count);
-        Assert.Equal(2, scenario.Destructibles.Count);
+        Assert.Equal(4, scenario.Watchtowers.Count);
+        Assert.Equal(4, scenario.Destructibles.Count);
 
         for (var y = 0; y < scenario.Grid.Height; y++)
         {
@@ -119,12 +122,28 @@ public class MatchCatalogMapTests
             "glass_flats",
             "ember_basin"
         };
+        var expectedBiomes = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["hearthline_crossing"] = "origin_land",
+            ["highland_canal"] = "origin_land",
+            ["twin_rivers"] = "heartgrove",
+            ["drowned_terrace"] = "heartgrove",
+            ["ember_basin"] = "chorus_sanctum",
+            ["glass_flats"] = "thin_margin"
+        };
         foreach (var id in competitiveIds)
         {
             var scenario = library.GetScenario(id);
             Assert.Equal(2, scenario.MaxPlayers);
             Assert.Equal(2, scenario.Starts.Count);
-            Assert.True(scenario.Nodes.Count >= 38, $"{id} should include multiple expansion bases");
+            Assert.True(scenario.Grid.Width >= 80 && scenario.Grid.Height >= 52,
+                $"{id} should be a large map");
+            Assert.Equal(expectedBiomes[id], scenario.Biome);
+            Assert.Equal(12, scenario.BaseSites.Count);
+            Assert.Equal(6, scenario.Metadata!.BasesPerPlayer);
+            Assert.True(scenario.Nodes.Count >= 60, $"{id} should include six bases per player");
+            Assert.Equal(4, scenario.Watchtowers.Count);
+            Assert.Equal(4, scenario.Destructibles.Count);
             Assert.Contains(scenario.Nodes, node => node.Kind == ResourceKind.Loam);
             Assert.Contains(scenario.Nodes, node => node.Kind == ResourceKind.Lumen);
             var hasWater = false;
@@ -148,8 +167,19 @@ public class MatchCatalogMapTests
             scenario.ValidateTerrestrialConnectivity(table);
         }
 
+        Assert.Equal(4, expectedBiomes.Values.Distinct(StringComparer.Ordinal).Count());
+        Assert.Contains("origin_land", expectedBiomes.Values);
+        Assert.Contains("heartgrove", expectedBiomes.Values);
+        Assert.Contains("chorus_sanctum", expectedBiomes.Values);
+        Assert.Contains("thin_margin", expectedBiomes.Values);
+
         var ninefold = library.GetScenario("ninefold_basin");
         Assert.Equal(9, ninefold.MaxPlayers);
+        Assert.Equal(104, ninefold.Grid.Width);
+        Assert.Equal(104, ninefold.Grid.Height);
+        Assert.Equal(27, ninefold.BaseSites.Count);
+        Assert.Equal(117, ninefold.Nodes.Count);
+        Assert.True(ninefold.Grid.HasElevation);
     }
 
     [Fact]
@@ -161,13 +191,15 @@ public class MatchCatalogMapTests
 
         Assert.Equal(4, scenario.MaxPlayers);
         Assert.Equal(4, scenario.Starts.Count);
-        Assert.Equal(48, scenario.Grid.Width);
-        Assert.Equal(48, scenario.Grid.Height);
-        Assert.Equal(60, scenario.Nodes.Count);
-        Assert.Equal(48, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
-        Assert.Equal(12, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
-        Assert.Equal(4, scenario.Watchtowers.Count);
-        Assert.Equal(4, scenario.Destructibles.Count);
+        Assert.Equal(96, scenario.Grid.Width);
+        Assert.Equal(96, scenario.Grid.Height);
+        Assert.Equal(20, scenario.BaseSites.Count);
+        Assert.Equal(5, scenario.Metadata!.BasesPerPlayer);
+        Assert.Equal(100, scenario.Nodes.Count);
+        Assert.Equal(80, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(20, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        Assert.Equal(8, scenario.Watchtowers.Count);
+        Assert.Equal(8, scenario.Destructibles.Count);
 
         for (var y = 0; y < scenario.Grid.Height; y++)
         {
@@ -181,17 +213,55 @@ public class MatchCatalogMapTests
         }
 
         var starts = scenario.Starts.OrderBy(start => start.Slot).ToArray();
-        Assert.Equal(8.5, starts[0].Center.X, 3);
-        Assert.Equal(14.578, starts[0].Center.Y, 3);
-        Assert.Equal(33.422, starts[1].Center.X, 3);
-        Assert.Equal(8.5, starts[1].Center.Y, 3);
-        Assert.Equal(39.5, starts[2].Center.X, 3);
-        Assert.Equal(33.422, starts[2].Center.Y, 3);
-        Assert.Equal(14.578, starts[3].Center.X, 3);
-        Assert.Equal(39.5, starts[3].Center.Y, 3);
+        Assert.Equal(scenario.Grid.Width, starts[0].Center.X + starts[2].Center.X, 3);
+        Assert.Equal(scenario.Grid.Height, starts[0].Center.Y + starts[2].Center.Y, 3);
+        Assert.Equal(scenario.Grid.Width, starts[1].Center.Y + starts[3].Center.Y, 3);
         Assert.Contains(scenario.Watchtowers, tower => tower.CaptureRadius >= 3f && tower.Vision >= 10.0);
-        Assert.Contains(scenario.Destructibles, rock => rock.MaxHp == 240);
+        Assert.Contains(scenario.Destructibles, rock => rock.MaxHp >= 240);
         scenario.ValidateTerrestrialConnectivity(table);
+    }
+
+    [Fact]
+    public void CampaignMaps_UseRaceThemedMapStyles()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
+        var expectedPrefixBiome = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["campaign_earthans"] = "origin_land",
+            ["campaign_choir"] = "heartgrove",
+            ["campaign_rorgh"] = "chorus_sanctum",
+            ["campaign_unwritten"] = "thin_margin",
+            ["campaign_finale"] = "ninefold_sanctum"
+        };
+        var campaignScenarios = library.Scenarios
+            .Where(scenario => scenario.Id.StartsWith("campaign_", StringComparison.Ordinal))
+            .ToArray();
+        Assert.Equal(31, campaignScenarios.Length);
+        foreach (var scenario in campaignScenarios)
+        {
+            var expected = expectedPrefixBiome.Single(pair =>
+                scenario.Id.StartsWith(pair.Key, StringComparison.Ordinal)).Value;
+            Assert.Equal(expected, scenario.Biome);
+        }
+
+        var coop = CoopCampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
+        var expectedCoop = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["coop_01_drowned_oath"] = "heartgrove",
+            ["coop_02_glass_theta"] = "thin_margin",
+            ["coop_03_highland_quarantine"] = "heartgrove",
+            ["coop_04a_ember_root"] = "heartgrove",
+            ["coop_04b_ember_cordon"] = "chorus_sanctum",
+            ["coop_05_sanctum_chorus"] = "chorus_sanctum",
+            ["coop_06_glass_archive"] = "thin_margin",
+            ["coop_07a_highland_threshold"] = "origin_land",
+            ["coop_07b_drowned_threshold"] = "heartgrove",
+            ["coop_08_long_garden_heart"] = "ninefold_sanctum"
+        };
+        foreach (var pair in expectedCoop)
+        {
+            Assert.Equal(pair.Value, coop.Scenarios[pair.Key].Biome);
+        }
     }
 
     [Fact]

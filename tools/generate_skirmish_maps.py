@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Generate deterministic competitive skirmish and PvE maps/scenarios.
+"""Generate deterministic large race-styled skirmish and PvE maps/scenarios.
 
-Produces six original 2-player 180-degree rotationally symmetric competitive
-maps (curved rivers/lakes, multi-tier elevation 0..3, 2-wide ramps, bridges,
-fords, watchtowers/destructibles where designed), one dedicated 4-player
-90-degree rotationally symmetric PvE map, and the 9-slot radial Ninefold Basin
-FFA map. All scenarios include symmetry/fairness metadata checked by
+Produces six 80x52 two-player 180-degree rotationally symmetric competitive
+maps (6 bases / 60 nodes per player side, multi-tier elevation 0..3, 2-wide
+ramps, bridges, fords, 4 watchtowers and 4 destructibles each, styled to the
+Origin Land, Heartgrove, Chorus Sanctum and Thin Margin race themes), one
+96x96 four-player 90-degree rotationally symmetric PvE map with 5 bases per
+player, and the 104x104 nine-slot radial Ninefold Basin FFA map with 3 bases
+per player. All scenarios include symmetry/fairness metadata checked by
 DataValidator.
 
 Run: python3 tools/generate_skirmish_maps.py --data data
@@ -39,39 +41,49 @@ ELEV_LEVEL = {".": 0, "0": 0, "^": 1, "1": 1, "2": 2, "3": 3}
 
 
 def resolve_biome(scenario_id: str) -> str:
-    """Mirror of WorldShaders.ResolveBiomeId for generation-time biome selection."""
+    """Map each scenario id to its map style / biome."""
     sid = (scenario_id or "").lower()
-    if sid.startswith("coop_"):
-        if sid.startswith("coop_01") or sid.startswith("coop_07b"):
-            return "drowned_terrace"
-        if sid.startswith("coop_02") or sid.startswith("coop_06"):
-            return "glass_flats"
-        if sid.startswith("coop_03") or sid.startswith("coop_07a"):
-            return "highland_canal"
-        if sid.startswith("coop_04"):
-            return "ember_basin"
+    if sid == "hearthline_crossing" or sid == "highland_canal":
+        return "origin_land"
+    if sid == "twin_rivers" or sid == "drowned_terrace":
+        return "heartgrove"
+    if sid == "ember_basin":
+        return "chorus_sanctum"
+    if sid == "glass_flats":
+        return "thin_margin"
+    if sid in ("fourfold_verge", "ninefold_basin"):
         return "ninefold_sanctum"
-    if "drowned" in sid:
-        return "drowned_terrace"
-    if "highland" in sid:
-        return "highland_canal"
-    if "glass" in sid:
-        return "glass_flats"
-    if "ember" in sid:
-        return "ember_basin"
-    if "ninefold" in sid or "fourfold" in sid:
+    if sid.startswith("coop_"):
+        if sid.startswith("coop_01") or sid.startswith("coop_03") or sid.startswith("coop_04a") or sid.startswith("coop_07b"):
+            return "heartgrove"
+        if sid.startswith("coop_02") or sid.startswith("coop_06"):
+            return "thin_margin"
+        if sid.startswith("coop_04b") or sid.startswith("coop_05"):
+            return "chorus_sanctum"
+        if sid.startswith("coop_07a"):
+            return "origin_land"
         return "ninefold_sanctum"
     if sid.startswith("campaign_finale"):
         return "ninefold_sanctum"
     if sid.startswith("campaign_rorgh"):
-        return "ninefold_sanctum"
+        return "chorus_sanctum"
     if sid.startswith("campaign_unwritten"):
-        return "glass_flats"
+        return "thin_margin"
     if sid.startswith("campaign_choir"):
-        return "ember_basin" if (sid.endswith("_05b") or sid.endswith("_06")) else "drowned_terrace"
+        return "heartgrove"
     if sid.startswith("campaign_earthans"):
-        return "hearthline_meadow" if (sid.endswith("_01") or sid.endswith("_02")) else "highland_canal"
-    return "hearthline_meadow"
+        return "origin_land"
+    if "ninefold" in sid or "fourfold" in sid:
+        return "ninefold_sanctum"
+    if "drowned" in sid or "heartgrove" in sid or "choir" in sid:
+        return "heartgrove"
+    if "glass" in sid or "thin" in sid or "unwritten" in sid:
+        return "thin_margin"
+    if "ember" in sid or "chorus" in sid or "rorgh" in sid:
+        return "chorus_sanctum"
+    if "highland" in sid or "origin" in sid or "hearthline" in sid:
+        return "origin_land"
+    return "origin_land"
 
 
 def ascii_rows(text: str) -> list[str]:
@@ -1069,8 +1081,8 @@ def validate_layout(
         side_totals[owner]["lumen"] += lumen
     if side_totals[0] != side_totals[1]:
         raise ValueError(f"Unbalanced resource budgets: {side_totals}")
-    if side_totals[0]["clusters"] != 4:
-        raise ValueError(f"Expected 4 clusters per player, got {side_totals}")
+    if side_totals[0]["clusters"] != 6:
+        raise ValueError(f"Expected 6 clusters per player, got {side_totals}")
     for owner, start in enumerate(starts):
         nearby = [c for c in clusters
                   if (0 if math.dist((sum(n["position"][0] for n in c) / len(c), sum(n["position"][1] for n in c) / len(c)), starts[0])
@@ -1151,8 +1163,8 @@ def validate_pve_layout(
         nearest[owner] = min(nearest[owner], math.dist((cx, cy), start_points[owner]))
     if any(totals[slot] != totals[0] for slot in range(1, 4)):
         raise ValueError(f"Unbalanced 4-player resource budgets: {totals}")
-    if any(total["clusters"] != 3 for total in totals):
-        raise ValueError(f"Expected 3 base clusters per player, got {totals}")
+    if any(total["clusters"] != 5 for total in totals):
+        raise ValueError(f"Expected 5 base clusters per player, got {totals}")
     if any(distance > 6.0 for distance in nearest):
         raise ValueError(f"Main base cluster too far from a start: {nearest}")
     elevation = builder.elevation if builder.has_elevation() else None
@@ -1215,66 +1227,102 @@ def mirrored_entities(builder: MapBuilder, entities: list[dict]) -> list[dict]:
     return mirrored
 
 
-def build_hearthline_crossing(title: str):
-    width, height = 52, 32
-    builder = MapBuilder(width, height, (9.5, 16.0))
-    # Sweeping S-curve river from top edge to bottom edge.
-    def river_center_x(y: float) -> float:
-        return 26.0 + 5.4 * math.sin(2.0 * math.pi * (y - 16.0) / 32.0)
+def base_requests(anchors: list[tuple[float, float]]) -> list[BaseRequest]:
+    """Six symmetric base requests per player: main first, then five expansions."""
+    return [
+        BaseRequest(anchors[0], fixed=True, main=True),
+        *[BaseRequest(anchor, fixed=True) for anchor in anchors[1:]],
+    ]
 
-    builder.paint_curve_sym(range(height), river_center_x, half_width=1.75, deep_half_width=0.95)
-    # Two curved shallow fords on opposite arcs.
-    for y in list(range(13, 16)) + list(range(17, 20)):
-        cx = river_center_x(y)
-        for x in range(width):
-            if abs(x + 0.5 - cx) <= 1.75:
-                builder.set_sym(x, y, SHALLOW)
-    # Two 2-tile-wide curved arched bridges across the river.
-    for y in (8, 9):
-        for x in range(18, 24):
-            builder.set_sym(x, y, BRIDGE)
-    # Organic corner cliffs / backdoor chokes away from clusters and bridges.
-    builder.rect_sym(1, 2, 2, 4, CLIFF)
-    builder.rect_sym(25, 26, 26, 27, CLIFF)
-    builder.rect_sym(41, 3, 42, 4, CLIFF)
-    builder.rect_sym(13, 2, 14, 3, CLIFF)
-    builder.clear_land_footprint_sym(9.5, 16.0, MAIN_BASE_PAD_RADIUS + 0.15)
 
-    # Tier-2 main plateaus, Tier-1 natural expansions, central Tier-1 bluff island.
-    builder.ellipse_elev_sym(15.0, 7.5, 4.2, 3.8, "^")
-    builder.ellipse_elev_sym(15.0, 24.5, 4.2, 3.8, "^")
-    builder.ellipse_elev_sym(12.5, 9.0, 3.5, 2.5, "^")
-    builder.ellipse_elev_sym(12.5, 23.0, 3.5, 2.5, "^")
-    builder.ellipse_elev_sym(20.0, 16.0, 2.8, 2.4, "^")
-    builder.ellipse_elev_sym(9.0, 16.0, 5.8, 6.2, "2")
-    builder.ellipse_elev_sym(9.5, 16.0, 6.05, 6.05, "2")
-    builder.carve_ramp_sym(12, 10, 1, 2, width=2)
-    builder.carve_ramp_sym(12, 22, 1, 2, width=2)
-    builder.carve_ramp_sym(18, 8, 0, 1, width=2)
-    builder.carve_ramp_sym(18, 24, 0, 1, width=2)
-    builder.carve_ramp_sym(20, 18, 0, 1, width=2)
+def clear_base_land(builder: MapBuilder, anchors: list[tuple[float, float]],
+                    main_radius: float = 5.8, expansion_radius: float = 3.5) -> None:
+    for index, (x, y) in enumerate(anchors):
+        builder.clear_land_footprint_sym(
+            x, y, main_radius if index == 0 else expansion_radius)
 
-    watchtowers = mirrored_entities(builder, [
-        {"id": "crossing_watch", "position": [18.5, 16.0], "vision": 10.0, "captureRadius": 3.0},
-    ])
-    destructibles = mirrored_entities(builder, [
-        {"id": "crossing_rock", "position": [22.0, 25.5], "radius": 0.55, "hp": 240},
-    ])
+
+def clear_entity_spots(builder: MapBuilder, entities: list[dict], radius: float) -> None:
+    for entity in entities:
+        x, y = entity["position"]
+        builder.clear_land_footprint_sym(x, y, radius)
+
+
+def carve_ramps_around(builder: MapBuilder, center_xy: tuple[float, float],
+                       max_ramps: int = 4, radius: float = 11.0,
+                       obstacles: list[tuple[float, float, float]] | None = None) -> None:
+    """Carve evenly distributed two-wide ramps around every tier boundary near a center."""
+    cx, cy = center_xy
+    obstacles = obstacles or []
+    for low_level, high_level in ((0, 1), (1, 2), (2, 3)):
+        levels = base_layout.effective_elevation(builder.elevation, builder.grid)
+        protected = builder.protected_footprint
+        candidates: list[tuple[float, float, int, int]] = []
+        span = int(radius) + 2
+        for y in range(max(0, int(cy) - span), min(builder.height, int(cy) + span + 1)):
+            for x in range(max(0, int(cx) - span), min(builder.width, int(cx) + span + 1)):
+                if x >= builder.width or y >= builder.height:
+                    continue
+                if builder.grid[y][x] != LAND or builder.elevation[y][x] == "r":
+                    continue
+                if (x, y) in protected or levels[y][x] != low_level:
+                    continue
+                if any(math.dist((x + 0.5, y + 0.5), (ox, oy)) < 2.2 + orad for ox, oy, orad in obstacles):
+                    continue
+                touches_high = any(
+                    0 <= x + dx < builder.width and 0 <= y + dy < builder.height and
+                    builder.grid[y + dy][x + dx] == LAND and
+                    builder.elevation[y + dy][x + dx] != "r" and
+                    levels[y + dy][x + dx] == high_level
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if touches_high:
+                    candidates.append((math.atan2(y + 0.5 - cy, x + 0.5 - cx),
+                                       math.hypot(x + 0.5 - cx, y + 0.5 - cy), x, y))
+        if not candidates:
+            continue
+        chosen_orbits: set[tuple[int, int]] = set()
+        carved = 0
+        for index in range(max_ramps):
+            target = -math.pi + (2.0 * math.pi) * index / max_ramps
+            ordered = sorted(
+                candidates,
+                key=lambda item: (
+                    abs(base_layout.normalize_angle(item[0] - target)),
+                    item[1]))
+            for _, _, x, y in ordered:
+                orbit = builder.cell_orbit(x, y)
+                if any(cell in chosen_orbits for cell in orbit):
+                    continue
+                builder.set_elev_sym(x, y, "r")
+                chosen_orbits.update(orbit)
+                carved += 1
+                break
+        if carved == 0:
+            continue
+
+
+def finish_competitive_map(
+        builder: MapBuilder,
+        anchors: list[tuple[float, float]],
+        watchtowers: list[dict],
+        destructibles: list[dict],
+        scenario_id: str,
+        title: str,
+        extra_ramp_centers: list[tuple[float, float]] | None = None) -> tuple[str, dict, str]:
     obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
     obstacles += [(e["position"][0], e["position"][1], e["radius"] + 0.8) for e in destructibles]
-    requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
-        BaseRequest((15.0, 6.0), fixed=True, preferred_angle=-15, preferred_side=-1),
-        BaseRequest((15.0, 25.0), fixed=True, preferred_angle=45, preferred_side=1),
-        BaseRequest((23.0, 16.0), fixed=True, preferred_angle=75, preferred_side=1),
-    ]
+    requests = base_requests(anchors)
     nodes, base_sites = builder.build_nodes(requests, obstacles)
+    ramp_centers = list(anchors) + list(extra_ramp_centers or [])
+    for cx, cy in ramp_centers:
+        carve_ramps_around(builder, (cx, cy), max_ramps=4, radius=11.0, obstacles=obstacles)
+    builder.repair_elevation_connectivity(nodes)
     starts = [start["center"] for start in builder.starts]
     metadata = validate_layout(builder, nodes, starts, base_sites)
     scenario = {
-        "id": "hearthline_crossing",
+        "id": scenario_id,
         "name": title,
-        "mapFile": "maps/hearthline_crossing.txt",
+        "mapFile": f"maps/{scenario_id}.txt",
         "metadata": metadata,
         "starts": builder.starts,
         "nodes": nodes,
@@ -1282,339 +1330,342 @@ def build_hearthline_crossing(title: str):
         "watchtowers": watchtowers,
         "destructibles": destructibles,
     }
-    return (builder.text(f"{title} — flagship 1v1 map, 52x32, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    return (
+        builder.text(
+            f"{title} — large 1v1 race-styled competitive map, 80x52, 6 bases/player, "
+            "180-degree rotational symmetry."),
+        scenario,
+        builder.elevation_text(title),
+    )
 
 
-def build_twin_rivers(title: str):
-    width, height = 40, 24
-    builder = MapBuilder(width, height, (5.5, 5.5))
-    # Twin diverging curved channels bowing outward around a sunken central marsh.
-    def channel_west(y: float) -> float:
-        return 15.4 - 3.4 * math.sin(math.pi * max(0.0, min(1.0, y / height)))
+def build_hearthline_crossing(title: str):
+    width, height = 80, 52
+    start0 = (11.5, 13.0)
+    anchors = [start0, (11.5, 31.0), (28.0, 8.0), (24.5, 36.0), (44.0, 6.5), (41.5, 18.5)]
+    builder = MapBuilder(width, height, start0)
 
-    def channel_east(y: float) -> float:
-        return width - channel_west(height - y)
+    # Broad sunlit S-curve river through the heart of Origin Land, with curved
+    # crossings and golden fords on both mirrored bends.
+    def river_center_x(y: float) -> float:
+        return 40.0 + 5.8 * math.sin(2.0 * math.pi * ((y + 0.5) - 26.0) / 52.0)
 
-    for y in range(height):
-        for cx_fn in (channel_west, channel_east):
-            cx = cx_fn(y + 0.5)
-            for x in range(width):
-                if abs(x + 0.5 - cx) <= 1.55:
-                    builder.set_sym(x, y, SHALLOW if abs(x + 0.5 - cx) > 0.8 else DEEP)
-    # Bridges across the west channel; 180-degree symmetry places the east pair.
-    for y in (12, 13):
-        cx = round(channel_west(y + 0.5))
-        for x in range(cx - 2, cx + 3):
-            builder.set_sym(x, y, BRIDGE)
-    # Organic cliff arcs near outer corners.
-    builder.rect_sym(2, 13, 3, 14, CLIFF)
-    builder.rect_sym(13, 4, 14, 5, CLIFF)
-    builder.rect_sym(24, 2, 25, 3, CLIFF)
-    builder.clear_land_footprint_sym(5.5, 5.5, MAIN_BASE_PAD_RADIUS + 0.15)
-
-    # Tier-1 main plateaus + elevated central watchtower causeway.
-    builder.ellipse_elev_sym(5.8, 7.4, 4.3, 4.8, "^")
-    builder.ellipse_elev_sym(5.5, 5.5, 6.05, 6.05, "^")
-    builder.ellipse_elev_sym(20.0, 12.0, 5.8, 2.9, "^")
-    builder.carve_ramp_sym(9, 6, 0, 1, width=2)
-    builder.carve_ramp_sym(7, 12, 0, 1, width=2)
-    builder.carve_ramp_sym(15, 11, 0, 1, width=2)
-    builder.carve_ramp_sym(20, 15, 0, 1, width=2)
+    builder.paint_curve_sym(range(height), river_center_x, half_width=2.0, deep_half_width=1.05)
+    for ys in ((9, 10), (25, 26)):
+        for y in ys:
+            cx = round(river_center_x(y))
+            for x in range(cx - 4, cx + 5):
+                builder.set_sym(x, y, BRIDGE)
+    for y in (15, 16, 17):
+        cx = river_center_x(y)
+        for x in range(width):
+            if abs(x + 0.5 - cx) <= 2.0:
+                builder.set_sym(x, y, SHALLOW)
+    builder.rect_sym(1, 1, 3, 2, CLIFF)
+    builder.rect_sym(1, 48, 3, 50, CLIFF)
+    builder.rect_sym(14, 1, 16, 2, CLIFF)
 
     watchtowers = mirrored_entities(builder, [
-        {"id": "twin_watch", "position": [18.0, 11.0], "vision": 10.0, "captureRadius": 3.0},
+        {"id": "origin_watch_a", "position": [32.0, 24.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "origin_watch_b", "position": [32.0, 30.0], "vision": 11.0, "captureRadius": 3.0},
     ])
-    obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
-    requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
-        BaseRequest((19.0, 4.0), fixed=True, preferred_angle=30, preferred_side=-1),
-        BaseRequest((8.0, 21.0), fixed=True, preferred_angle=-30, preferred_side=1),
-        BaseRequest((3.0, 18.0), fixed=True, preferred_angle=-90, preferred_side=1),
-    ]
-    nodes, base_sites = builder.build_nodes(requests, obstacles)
-    metadata = validate_layout(
-        builder, nodes, [start["center"] for start in builder.starts], base_sites)
-    scenario = {
-        "id": "twin_rivers",
-        "name": title,
-        "mapFile": "maps/twin_rivers.txt",
-        "metadata": metadata,
-        "starts": builder.starts,
-        "nodes": nodes,
-        "baseSites": base_sites,
-        "watchtowers": watchtowers,
-    }
-    return (builder.text(f"{title} — competitive 1v1 skirmish map, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    destructibles = mirrored_entities(builder, [
+        {"id": "origin_rock_a", "position": [21.0, 22.0], "radius": 0.55, "hp": 260},
+        {"id": "origin_rock_b", "position": [33.0, 13.0], "radius": 0.55, "hp": 260},
+    ])
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
 
+    # Golden terraced highlands: Tier-2 main plateau, Tier-1 natural/forward bases
+    # and a raised central river bluff.
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.3, 6.9, "2")
+    for anchor in anchors[2:]:
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.9, 4.6, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 5.6, 4.2, "^")
 
-def build_drowned_terrace(title: str):
-    width, height = 40, 24
-    builder = MapBuilder(width, height, (5.5, 18.5))
-    # Sweeping curved bay with a wide turquoise shallow shelf and deep center.
-    builder.rotated_ellipse_sym(21.5, 10.8, 9.4, 5.0, math.radians(-12.0), SHALLOW, wobble=0.10, lobes=3)
-    builder.rotated_ellipse_sym(22.5, 9.8, 6.8, 3.2, math.radians(-12.0), DEEP, wobble=0.08, lobes=3)
-    builder.ellipse_sym(15.0, 14.0, 4.4, 2.3, SHALLOW)
-    builder.ellipse_sym(25.0, 10.0, 4.4, 2.3, SHALLOW)
-    # Curved crescent island expansion inside the bay (point-symmetric pair).
-    builder.rotated_ellipse_sym(17.5, 14.0, 3.6, 2.4, math.radians(-25.0), LAND)
-    builder.rotated_ellipse_sym(17.5, 14.0, 1.4, 1.1, math.radians(-25.0), LAND)
-    # Bridges from mainland shore to the crescent island (mirrored pair).
-    for x in (17, 18):
-        for y in (15, 16, 17, 18):
-            if builder.grid[y][x] != LAND:
-                builder.set_sym(x, y, BRIDGE)
-    builder.rect_sym(1, 21, 2, 22, CLIFF)
-    builder.rect_sym(7, 2, 8, 3, CLIFF)
-    builder.clear_land_footprint_sym(5.5, 18.5, MAIN_BASE_PAD_RADIUS + 0.15)
-
-    # Stepped coastal amphitheatre: Tier-2 inland highland mains, Tier-1 terraces.
-    builder.ellipse_elev_sym(13.5, 19.5, 4.4, 3.2, "^")
-    builder.ellipse_elev_sym(13.5, 4.5, 4.4, 3.2, "^")
-    builder.ellipse_elev_sym(5.6, 18.7, 4.6, 4.7, "2")
-    builder.ellipse_elev_sym(5.5, 18.5, 6.05, 6.05, "2")
-    builder.carve_ramp_sym(10, 18, 1, 2, width=2)
-    builder.carve_ramp_sym(17, 19, 0, 1, width=2)
-    builder.carve_ramp_sym(17, 5, 0, 1, width=2)
-
-    requests = [
-        BaseRequest(builder.start0, fixed=True, main=True),
-        BaseRequest((11.0, 9.0), fixed=True, preferred_angle=-165, preferred_side=1),
-        BaseRequest((13.0, 3.0), fixed=True, preferred_angle=0, preferred_side=1),
-        BaseRequest((3.0, 7.0), fixed=True, preferred_angle=-90, preferred_side=1),
-    ]
-    nodes, base_sites = builder.build_nodes(requests)
-    metadata = validate_layout(
-        builder, nodes, [start["center"] for start in builder.starts], base_sites)
-    scenario = {
-        "id": "drowned_terrace",
-        "name": title,
-        "mapFile": "maps/drowned_terrace.txt",
-        "metadata": metadata,
-        "starts": builder.starts,
-        "nodes": nodes,
-        "baseSites": base_sites,
-    }
-    return (builder.text(f"{title} — competitive 1v1 skirmish map, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "hearthline_crossing", title, extra_ramp_centers=[(40.0, 26.0)])
 
 
 def build_highland_canal(title: str):
-    width, height = 40, 24
-    builder = MapBuilder(width, height, (5.5, 5.5))
-    # Curved horizontal aqueduct canal with two reservoirs.
-    def canal_y(x: float) -> float:
-        theta = math.pi * (x - 20.0) / 20.0
-        return 12.0 - 1.9 * math.sin(theta)
+    width, height = 80, 52
+    start0 = (12.0, 12.0)
+    anchors = [start0, (12.1, 26.3), (24.9, 8.8), (27.5, 41.5), (27.9, 27.4), (40.3, 14.8)]
+    builder = MapBuilder(width, height, start0)
 
-    for x in range(width):
-        cy = canal_y(x + 0.5)
-        for y in range(height):
-            delta = abs(y + 0.5 - cy)
-            if delta <= 1.55:
-                builder.set_sym(x, y, SHALLOW if delta > 0.8 else DEEP)
-    builder.ellipse_sym(14.0, 12.0, 2.1, 1.7, DEEP)
-    builder.ellipse_sym(14.0, 12.0, 2.8, 2.2, SHALLOW)
-    builder.ellipse_sym(26.0, 12.0, 2.8, 2.2, SHALLOW)
-    builder.ellipse_sym(26.0, 12.0, 2.1, 1.7, DEEP)
-    # Bridges crossing the canal at left/right bridgeheads (2-wide).
-    for x in (8, 9):
-        center_y = round(canal_y(x + 0.5))
-        for y in range(max(0, center_y - 2), min(height, center_y + 3)):
+    # Twin grand highland canals descending in parallel arcs, crossed by lock bridges.
+    def canal_x(y: float) -> float:
+        return 35.0 + 3.0 * math.sin(2.0 * math.pi * ((y + 0.5) - 26.0) / 52.0)
+
+    for y in range(height):
+        cx = canal_x(y)
+        for x in range(width):
+            delta = abs(x + 0.5 - cx)
+            if delta <= 1.85:
+                builder.set_sym(x, y, SHALLOW if delta > 0.9 else DEEP)
+    for y in (12, 13, 25, 26):
+        cx = round(canal_x(y + 0.5))
+        for x in range(cx - 4, cx + 5):
             builder.set_sym(x, y, BRIDGE)
-    builder.rect_sym(2, 20, 3, 21, CLIFF)
-    builder.rect_sym(19, 2, 20, 3, CLIFF)
-    builder.rect_sym(20, 5, 21, 6, CLIFF)
-    builder.clear_land_footprint_sym(5.5, 5.5, MAIN_BASE_PAD_RADIUS + 0.15)
-
-    # Tier-1 bridgeheads/natural plateaus and Tier-2 main fortress.
-    builder.ellipse_elev_sym(10.5, 5.5, 2.8, 2.6, "^")
-    builder.ellipse_elev_sym(12.0, 6.0, 3.6, 3.6, "^")
-    builder.ellipse_elev_sym(5.5, 5.5, 4.6, 4.3, "2")
-    builder.ellipse_elev_sym(5.5, 5.5, 6.05, 6.05, "2")
-    builder.carve_ramp_sym(9, 5, 1, 2, width=2)
-    builder.carve_ramp_sym(13, 7, 0, 1, width=2)
+    builder.rotated_ellipse_sym(16.0, 38.0, 4.2, 2.7, math.radians(-18.0), SHALLOW, wobble=0.08, lobes=2)
+    builder.rotated_ellipse_sym(16.0, 38.0, 2.5, 1.5, math.radians(-18.0), DEEP, wobble=0.06, lobes=2)
+    builder.rect_sym(2, 47, 4, 49, CLIFF)
+    builder.rect_sym(10, 49, 12, 50, CLIFF)
+    builder.rect_sym(48, 49, 50, 50, CLIFF)
 
     watchtowers = mirrored_entities(builder, [
-        {"id": "canal_watch", "position": [11.0, 16.0], "vision": 10.0, "captureRadius": 3.0},
+        {"id": "highland_watch_a", "position": [22.5, 22.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "highland_watch_b", "position": [24.5, 20.0], "vision": 11.0, "captureRadius": 3.0},
     ])
     destructibles = mirrored_entities(builder, [
-        {"id": "canal_rock", "position": [16.0, 4.5], "radius": 0.55, "hp": 240},
+        {"id": "highland_rock_a", "position": [20.0, 35.0], "radius": 0.55, "hp": 260},
+        {"id": "highland_rock_b", "position": [40.0, 22.0], "radius": 0.55, "hp": 260},
     ])
-    obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
-    obstacles += [(e["position"][0], e["position"][1], e["radius"] + 0.8) for e in destructibles]
-    requests = [
-        BaseRequest(builder.start0, fixed=True, main=True, preferred_angle=0.0),
-        BaseRequest((19.0, 8.0), fixed=True, preferred_angle=-15, preferred_side=-1),
-        BaseRequest((4.0, 17.0), fixed=True, preferred_angle=75, preferred_side=1),
-        BaseRequest((26.0, 3.0), fixed=True, preferred_angle=15, preferred_side=-1),
-    ]
-    nodes, base_sites = builder.build_nodes(requests, obstacles)
-    metadata = validate_layout(
-        builder, nodes, [start["center"] for start in builder.starts], base_sites)
-    scenario = {
-        "id": "highland_canal",
-        "name": title,
-        "mapFile": "maps/highland_canal.txt",
-        "metadata": metadata,
-        "starts": builder.starts,
-        "nodes": nodes,
-        "baseSites": base_sites,
-        "watchtowers": watchtowers,
-        "destructibles": destructibles,
-    }
-    return (builder.text(f"{title} — competitive 1v1 skirmish map, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.2, 7.0, "2")
+    for anchor in anchors[2:]:
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.8, 4.5, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 5.0, 3.6, "^")
+
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "highland_canal", title, extra_ramp_centers=[(40.0, 26.0)])
 
 
-def build_glass_flats(title: str):
-    width, height = 40, 24
-    builder = MapBuilder(width, height, (5.5, 5.5))
-    # Two mirrored crescent mirror-pools (shallow shelf, deep core).
-    builder.rotated_ellipse_sym(22.0, 8.8, 4.6, 2.1, math.radians(-28.0), SHALLOW, wobble=0.12, lobes=2)
-    builder.rotated_ellipse_sym(22.0, 8.8, 2.7, 1.1, math.radians(-28.0), DEEP, wobble=0.10, lobes=2)
-    # Diagonal precursor causeway with bridge decks where it crosses water.
-    for x in range(10, 31):
-        center_y = 4.0 + 0.4 * (x + 0.5)
-        for y in range(height):
-            if abs(y + 0.5 - center_y) <= 1.15:
-                if builder.grid[y][x] in (SHALLOW, DEEP):
-                    builder.set_sym(x, y, BRIDGE)
-    builder.rect_sym(1, 22, 2, 22, CLIFF)
-    builder.rect_sym(14, 3, 15, 4, CLIFF)
-    builder.clear_land_footprint_sym(5.5, 5.5, MAIN_BASE_PAD_RADIUS + 0.15)
+def build_twin_rivers(title: str):
+    width, height = 80, 52
+    start0 = (11.0, 15.0)
+    anchors = [start0, (8.9, 31.4), (13.5, 43.1), (24.5, 10.3), (25.9, 35.9), (37.0, 14.8)]
+    builder = MapBuilder(width, height, start0)
 
-    # Jagged Tier-1 obsidian shelf plateaus + ramps.
-    builder.rotated_elev_ellipse_sym(5.8, 6.0, 4.3, 3.9, 0.0, "^", wobble=0.18, lobes=5)
-    builder.ellipse_elev_sym(5.5, 5.5, 6.05, 6.05, "^")
-    builder.rotated_elev_ellipse_sym(10.5, 19.5, 3.4, 2.7, 0.0, "^", wobble=0.16, lobes=4)
-    builder.rotated_elev_ellipse_sym(20.0, 12.0, 4.2, 2.2, math.radians(20.0), "^", wobble=0.14, lobes=4)
-    builder.carve_ramp_sym(9, 6, 0, 1, width=2)
-    builder.carve_ramp_sym(13, 19, 0, 1, width=2)
-    builder.carve_ramp_sym(16, 12, 0, 1, width=2)
-    builder.carve_ramp_sym(24, 12, 0, 1, width=2)
+    # Vast twin-lobed Heartgrove lagoon with root-island and paired causeway bridges.
+    builder.ellipse_sym(40.0, 26.0, 10.5, 4.4, SHALLOW)
+    builder.ellipse_sym(40.0, 26.0, 7.2, 2.8, DEEP)
+    builder.ellipse_sym(40.0, 26.0, 2.7, 2.2, LAND)
+    for x in (32, 33, 46, 47):
+        for y in range(20, 33):
+            if builder.grid[y][x] != LAND or abs(y + 0.5 - 26.0) <= 4.6:
+                builder.set_sym(x, y, BRIDGE)
+    # Satellite grove pools mirrored across the center.
+    builder.rotated_ellipse_sym(26.0, 24.0, 3.8, 1.8, math.radians(20.0), SHALLOW, wobble=0.08, lobes=2)
+    builder.rotated_ellipse_sym(26.0, 24.0, 2.1, 0.9, math.radians(20.0), DEEP, wobble=0.06, lobes=2)
+    builder.rect_sym(1, 2, 3, 3, CLIFF)
+    builder.rect_sym(44, 48, 46, 50, CLIFF)
+    builder.rect_sym(50, 1, 51, 3, CLIFF)
 
-    requests = [
-        BaseRequest((10.0, 16.0), fixed=True, preferred_angle=-15, preferred_side=-1),
-        BaseRequest((4.0, 20.0), fixed=True, preferred_angle=-120, preferred_side=1),
-        BaseRequest((15.0, 5.0), fixed=True, preferred_angle=30, preferred_side=-1),
-        BaseRequest(builder.start0, fixed=True, main=True),
-    ]
-    nodes, base_sites = builder.build_nodes(requests)
-    metadata = validate_layout(
-        builder, nodes, [start["center"] for start in builder.starts], base_sites)
-    scenario = {
-        "id": "glass_flats",
-        "name": title,
-        "mapFile": "maps/glass_flats.txt",
-        "metadata": metadata,
-        "starts": builder.starts,
-        "nodes": nodes,
-        "baseSites": base_sites,
-    }
-    return (builder.text(f"{title} — competitive 1v1 skirmish map, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    watchtowers = mirrored_entities(builder, [
+        {"id": "grove_watch_a", "position": [28.0, 20.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "grove_watch_b", "position": [25.0, 45.0], "vision": 11.0, "captureRadius": 3.0},
+    ])
+    destructibles = mirrored_entities(builder, [
+        {"id": "grove_root_a", "position": [29.0, 15.5], "radius": 0.55, "hp": 260},
+        {"id": "grove_root_b", "position": [46.0, 13.0], "radius": 0.55, "hp": 260},
+    ])
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.2, 6.8, "2")
+    for anchor in anchors[2:]:
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.7, 4.5, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 3.4, 2.9, "^")
+
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "twin_rivers", title, extra_ramp_centers=[(40.0, 26.0)])
+
+
+def build_drowned_terrace(title: str):
+    width, height = 80, 52
+    start0 = (13.0, 13.0)
+    anchors = [start0, (8.4, 43.4), (10.9, 30.3), (26.1, 23.8), (27.0, 37.0), (41.6, 9.1)]
+    builder = MapBuilder(width, height, start0)
+
+    # Wide terraced coastal lagoon with organic shallows, deep heart and crescent islets.
+    builder.rotated_ellipse_sym(40.0, 26.0, 11.8, 6.6, 0.0, SHALLOW, wobble=0.12, lobes=3)
+    builder.rotated_ellipse_sym(40.0, 26.0, 7.2, 3.9, 0.0, DEEP, wobble=0.10, lobes=3)
+    builder.ellipse_sym(35.0, 26.0, 2.6, 1.9, LAND)
+    builder.ellipse_sym(46.0, 26.0, 2.4, 1.8, LAND)
+    for x in (29, 30, 49, 50):
+        for y in range(20, 33):
+            if builder.grid[y][x] != LAND:
+                builder.set_sym(x, y, BRIDGE)
+    builder.rect_sym(1, 1, 3, 4, CLIFF)
+    builder.rect_sym(1, 47, 4, 50, CLIFF)
+    builder.rect_sym(38, 49, 41, 50, CLIFF)
+
+    watchtowers = mirrored_entities(builder, [
+        {"id": "terrace_watch_a", "position": [23.0, 17.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "terrace_watch_b", "position": [30.0, 44.0], "vision": 11.0, "captureRadius": 3.0},
+    ])
+    destructibles = mirrored_entities(builder, [
+        {"id": "terrace_rock_a", "position": [21.0, 29.0], "radius": 0.55, "hp": 260},
+        {"id": "terrace_rock_b", "position": [33.0, 12.0], "radius": 0.55, "hp": 260},
+    ])
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.2, 7.0, "2")
+    for anchor in (anchors[2], anchors[3], anchors[5]):
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.8, 4.6, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 4.8, 3.4, "^")
+
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "drowned_terrace", title, extra_ramp_centers=[(40.0, 26.0)])
 
 
 def build_ember_basin(title: str):
-    width, height = 40, 24
-    builder = MapBuilder(width, height, (5.5, 18.5))
-    # Central thermal renewal crater with split pools and curved ridge spines.
-    builder.rotated_ellipse_sym(20.0, 12.0, 4.9, 2.5, 0.0, SHALLOW, wobble=0.10, lobes=3)
-    builder.rotated_ellipse_sym(20.0, 12.0, 2.7, 1.3, 0.0, DEEP, wobble=0.08, lobes=3)
-    builder.rotated_ellipse_sym(15.8, 12.0, 1.8, 2.4, 0.0, SHALLOW, wobble=0.08, lobes=3)
-    builder.rotated_ellipse_sym(24.2, 12.0, 1.8, 2.4, 0.0, SHALLOW, wobble=0.08, lobes=3)
-    # Curved ridge spines (cliff arcs) separating the thermal pools.
-    for x, y in ((17, 7), (18, 7), (18, 8), (21, 16), (22, 15), (22, 16)):
-        builder.set_sym(x, y, CLIFF)
-    builder.rect_sym(2, 2, 4, 3, CLIFF)
-    builder.rect_sym(35, 20, 37, 21, CLIFF)
-    builder.clear_land_footprint_sym(5.5, 18.5, MAIN_BASE_PAD_RADIUS + 0.15)
+    width, height = 80, 52
+    start0 = (12.0, 11.5)
+    anchors = [start0, (10.3, 29.2), (20.2, 44.4), (26.0, 11.0), (26.7, 29.3), (36.5, 18.3)]
+    builder = MapBuilder(width, height, start0)
 
-    # Tier-1 caldera ring, then Tier-2 outer rim bases (symmetric radial bands).
-    for y in range(height):
-        for x in range(width):
-            px = x + 0.5 - 20.0
-            py = y + 0.5 - 12.0
-            q = (px / 16.5) ** 2 + (py / 10.5) ** 2
-            if q >= 0.18:
-                builder.set_elev_sym(x, y, "^")
-    builder.ellipse_elev_sym(5.5, 18.5, 5.5, 5.0, "2")
-    builder.ellipse_elev_sym(5.5, 18.5, 6.05, 6.05, "2")
-    builder.carve_ramp_sym(13, 12, 0, 1, width=2)
-    builder.carve_ramp_sym(9, 17, 1, 2, width=2)
-    builder.carve_ramp_sym(8, 14, 1, 2, width=2)
+    # Sanctum caldera: bronze-gold thermal basin, central reliquary island and
+    # twin processional causeways.
+    builder.ellipse_sym(40.0, 26.0, 11.5, 6.8, SHALLOW)
+    builder.ellipse_sym(40.0, 26.0, 8.0, 4.3, DEEP)
+    builder.ellipse_sym(40.0, 26.0, 2.9, 2.4, LAND)
+    for y in (25, 26):
+        for x in range(29, 51):
+            if builder.grid[y][x] != LAND:
+                builder.set_sym(x, y, BRIDGE)
+    builder.rotated_ellipse_sym(23.5, 25.0, 3.2, 1.8, math.radians(-15.0), SHALLOW, wobble=0.08, lobes=2)
+    builder.rotated_ellipse_sym(23.5, 25.0, 1.8, 0.9, math.radians(-15.0), DEEP, wobble=0.06, lobes=2)
+    builder.rect_sym(2, 1, 4, 2, CLIFF)
+    builder.rect_sym(1, 49, 3, 50, CLIFF)
+    builder.rect_sym(45, 49, 47, 50, CLIFF)
 
-    requests = [
-        BaseRequest((4.0, 7.0), fixed=True, preferred_angle=15, preferred_side=1),
-        BaseRequest((17.0, 19.0), fixed=True, preferred_angle=-60, preferred_side=1),
-        BaseRequest((13.0, 8.0), fixed=True, preferred_angle=30, preferred_side=-1),
-        BaseRequest(builder.start0, fixed=True, main=True),
-    ]
-    nodes, base_sites = builder.build_nodes(requests)
-    metadata = validate_layout(
-        builder, nodes, [start["center"] for start in builder.starts], base_sites)
-    scenario = {
-        "id": "ember_basin",
-        "name": title,
-        "mapFile": "maps/ember_basin.txt",
-        "metadata": metadata,
-        "starts": builder.starts,
-        "nodes": nodes,
-        "baseSites": base_sites,
-    }
-    return (builder.text(f"{title} — competitive 1v1 skirmish map, 180-degree rotational symmetry."),
-            scenario, builder.elevation_text(title))
+    watchtowers = mirrored_entities(builder, [
+        {"id": "sanctum_watch_a", "position": [27.0, 17.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "sanctum_watch_b", "position": [25.0, 37.0], "vision": 11.0, "captureRadius": 3.0},
+    ])
+    destructibles = mirrored_entities(builder, [
+        {"id": "sanctum_rock_a", "position": [19.0, 17.0], "radius": 0.55, "hp": 260},
+        {"id": "sanctum_rock_b", "position": [34.0, 37.0], "radius": 0.55, "hp": 260},
+    ])
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.2, 7.0, "2")
+    builder.ellipse_elev_sym(40.0, 26.0, 14.5, 9.8, "^")
+    for anchor in (anchors[1], anchors[2], anchors[4]):
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.8, 4.5, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 3.4, 2.8, "2")
+
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "ember_basin", title, extra_ramp_centers=[(40.0, 26.0)])
+
+
+def build_glass_flats(title: str):
+    width, height = 80, 52
+    start0 = (11.0, 16.0)
+    anchors = [start0, (9.1, 28.7), (10.1, 42.6), (22.0, 36.9), (26.7, 10.0), (37.8, 16.9)]
+    builder = MapBuilder(width, height, start0)
+
+    # Thin Margin mirror-basins: two diagonal ink-blue flats cut by straight
+    # precursor bridges and crystalline cliff spines.
+    builder.rotated_ellipse_sym(45.0, 12.0, 7.6, 3.3, math.radians(-20.0), SHALLOW, wobble=0.12, lobes=2)
+    builder.rotated_ellipse_sym(45.0, 12.0, 4.3, 1.7, math.radians(-20.0), DEEP, wobble=0.08, lobes=2)
+    for y in (11, 12):
+        for x in range(39, 52):
+            if builder.grid[y][x] in (SHALLOW, DEEP):
+                builder.set_sym(x, y, BRIDGE)
+    for y in (14, 15):
+        for x in range(41, 51):
+            if builder.grid[y][x] in (SHALLOW, DEEP):
+                builder.set_sym(x, y, BRIDGE)
+    builder.rect_sym(1, 1, 2, 4, CLIFF)
+    builder.rect_sym(1, 48, 3, 50, CLIFF)
+    builder.rect_sym(20, 49, 22, 50, CLIFF)
+    builder.rect_sym(33, 2, 35, 3, CLIFF)
+
+    watchtowers = mirrored_entities(builder, [
+        {"id": "margin_watch_a", "position": [26.0, 24.0], "vision": 11.0, "captureRadius": 3.0},
+        {"id": "margin_watch_b", "position": [34.0, 28.0], "vision": 11.0, "captureRadius": 3.0},
+    ])
+    destructibles = mirrored_entities(builder, [
+        {"id": "margin_rock_a", "position": [18.0, 24.0], "radius": 0.55, "hp": 260},
+        {"id": "margin_rock_b", "position": [29.0, 19.0], "radius": 0.55, "hp": 260},
+    ])
+    clear_base_land(builder, anchors)
+    clear_entity_spots(builder, watchtowers, 1.9)
+    clear_entity_spots(builder, destructibles, 1.4)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 7.2, 7.0, "2")
+    for anchor in (anchors[2], anchors[4], anchors[5]):
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 4.8, 4.5, "^")
+    builder.ellipse_elev_sym(40.0, 26.0, 5.2, 3.8, "^")
+
+    return finish_competitive_map(
+        builder, anchors, watchtowers, destructibles,
+        "glass_flats", title, extra_ramp_centers=[(40.0, 26.0)])
 
 
 def build_fourfold_verge(title: str):
-    width = height = 48
-    builder = MapBuilder(width, height, (8.5, 12.5), symmetry_order=4)
-    # Curved circular central lake with four-way bridge hub & elevated Sanctuary Island.
+    width = height = 96
+    start0 = (13.0, 14.0)
+    anchors = [start0, (28.0, 11.0), (10.0, 30.0), (29.0, 30.0), (18.0, 46.0)]
+    builder = MapBuilder(width, height, start0, symmetry_order=4)
+
+    # Vast central Sanctuary lagoon with a four-way bridge hub, elevated holy
+    # island and wide concentric outer terraces.
     for y in range(height):
         for x in range(width):
-            px = x + 0.5 - 24.0
-            py = y + 0.5 - 24.0
+            px = x + 0.5 - 48.0
+            py = y + 0.5 - 48.0
             r = math.hypot(px, py)
             theta = math.atan2(py, px)
-            lake_edge = 7.2 + 0.55 * math.cos(4.0 * theta) - 0.25 * math.cos(8.0 * theta)
-            if 2.75 <= r <= lake_edge:
-                builder.set_sym(x, y, SHALLOW if r > 4.4 else DEEP)
-    # Inner Sanctuary Island land.
-    builder.ellipse_sym(24.0, 24.0, 2.75, 2.75, LAND)
-    # Four-way bridge spans across the lake (island stays land at the hub).
-    for x in range(23, 25):
-        for y in range(17, 24):
+            lake_edge = 15.2 + 1.1 * math.cos(4.0 * theta) - 0.5 * math.cos(8.0 * theta)
+            if 7.4 <= r <= lake_edge:
+                builder.set_sym(x, y, SHALLOW if r > 10.0 else DEEP)
+    builder.ellipse_sym(48.0, 48.0, 7.4, 7.4, LAND)
+    for x in (46, 47, 48, 49):
+        for y in range(32, 42):
             if builder.grid[y][x] != LAND:
                 builder.set_sym(x, y, BRIDGE)
-    builder.rect_sym(2, 2, 3, 5, CLIFF)
-    builder.rect_sym(13, 4, 14, 5, CLIFF)
-    builder.clear_land_footprint_sym(8.5, 12.5, MAIN_BASE_PAD_RADIUS + 0.15)
-
-    # Four elevated Tier-1 corner citadels; elevated Sanctuary Island Tier-1.
-    builder.ellipse_elev_sym(8.5, 12.5, 4.6, 4.8, "^")
-    builder.ellipse_elev_sym(8.5, 12.5, 6.05, 6.05, "^")
-    builder.ellipse_elev_sym(24.0, 24.0, 2.75, 2.75, "^")
-    builder.carve_ramp_sym(13, 12, 0, 1, width=2)
-    # Ramp pair at each cardinal bridge landing on the Sanctuary Island.
-    builder.set_elev_sym(23, 21, "r")
-    builder.set_elev_sym(24, 21, "r")
+    builder.rect_sym(2, 2, 5, 6, CLIFF)
+    builder.rect_sym(22, 2, 25, 4, CLIFF)
+    builder.rect_sym(2, 72, 5, 76, CLIFF)
 
     watchtowers = mirrored_entities(builder, [
-        {"id": "verge_watch", "position": [23.5, 11.5], "vision": 10.0, "captureRadius": 3.0},
+        {"id": "verge_watch_a", "position": [36.0, 20.0], "vision": 12.0, "captureRadius": 3.0},
+        {"id": "verge_watch_b", "position": [40.0, 24.0], "vision": 12.0, "captureRadius": 3.0},
     ])
     destructibles = mirrored_entities(builder, [
-        {"id": "verge_rock", "position": [22.5, 16.5], "radius": 0.55, "hp": 240},
+        {"id": "verge_rock_a", "position": [24.0, 40.0], "radius": 0.55, "hp": 300},
+        {"id": "verge_rock_b", "position": [40.0, 60.0], "radius": 0.55, "hp": 300},
     ])
+    for index, (x, y) in enumerate(anchors):
+        builder.clear_land_footprint_sym(x, y, 6.3 if index == 0 else 4.2)
+    clear_entity_spots(builder, watchtowers, 2.0)
+    clear_entity_spots(builder, destructibles, 1.5)
+    for x in (46, 47, 48, 49):
+        for y in range(32, 42):
+            if math.hypot(x + 0.5 - 48.0, y + 0.5 - 48.0) > 7.4:
+                builder.set_sym(x, y, BRIDGE)
+
+    builder.ellipse_elev_sym(start0[0], start0[1], 8.2, 8.2, "2")
+    for anchor in anchors[1:]:
+        builder.ellipse_elev_sym(anchor[0], anchor[1], 5.2, 5.2, "^")
+    builder.ellipse_elev_sym(48.0, 48.0, 7.4, 7.4, "2")
+    builder.ellipse_elev_sym(48.0, 48.0, 10.2, 10.2, "^")
+
     obstacles = [(e["position"][0], e["position"][1], 1.2) for e in watchtowers]
     obstacles += [(e["position"][0], e["position"][1], e["radius"] + 0.8) for e in destructibles]
-    requests = [
-        BaseRequest((18.0, 17.0), fixed=True, preferred_angle=105, preferred_side=1),
-        BaseRequest((7.0, 28.0), fixed=True, preferred_angle=0, preferred_side=1),
-        BaseRequest(builder.start0, fixed=True, main=True),
-    ]
+    requests = base_requests(anchors)
     nodes, base_sites = builder.build_nodes(requests, obstacles)
+    for cx, cy in [(48.0, 48.0)] + anchors:
+        carve_ramps_around(builder, (cx, cy), max_ramps=4, radius=13.0, obstacles=obstacles)
+    builder.repair_elevation_connectivity(nodes)
     starts = [start["center"] for start in builder.starts]
     metadata = validate_pve_layout(builder, nodes, starts, base_sites, title)
     scenario = {
@@ -1629,227 +1680,132 @@ def build_fourfold_verge(title: str):
         "destructibles": destructibles,
     }
     return (
-        builder.text(f"{title} — dedicated 4-player PvE map, 90-degree rotational symmetry."),
+        builder.text(
+            f"{title} — huge 4-player PvE map, 96x96, 5 bases/player, 90-degree rotational symmetry."),
         scenario,
         builder.elevation_text(title),
     )
 
 
 def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str, dict, str]:
-    width = height = 64
-    center = 32.0
+    width = height = 104
+    center = 52.0
     starts: list[dict] = []
-    base_centers: list[tuple[float, float]] = []
+    main_centers: list[tuple[float, float]] = []
+    expansion_centers: list[tuple[float, float]] = []
     for slot in range(9):
         angle_deg = -90.0 + 40.0 * slot
         angle = math.radians(angle_deg)
-        target_building = (
-            round(center + 21.5 * math.cos(angle), 2),
-            round(center + 21.5 * math.sin(angle), 2))
-        side = 1 if slot % 2 == 0 else -1
-        relative_layout = base_node_layout(
-            (0.0, 0.0), angle_deg, 6, 1, side, main_base=True)
-        offset = base_layout.main_building_position((0.0, 0.0), angle_deg, relative_layout)
-        # Keep the main building near the original radial start position; the
-        # larger pad/resource ring center sits slightly inward toward the map.
-        base_center = (
-            round(target_building[0] - offset[0], 3),
-            round(target_building[1] - offset[1], 3))
-        base_centers.append(base_center)
-        starts.append({
-            "slot": slot,
-            "center": [base_center[0], base_center[1]],
-        })
+        main_center = (
+            round(center + 40.5 * math.cos(angle), 3),
+            round(center + 40.5 * math.sin(angle), 3))
+        main_centers.append(main_center)
+        starts.append({"slot": slot, "center": [main_center[0], main_center[1]]})
+        for offset in (-9.0, 9.0):
+            exp_angle = math.radians(angle_deg + offset)
+            expansion_centers.append((
+                round(center + 28.5 * math.cos(exp_angle), 3),
+                round(center + 28.5 * math.sin(exp_angle), 3)))
 
-    # Original 64x64 Ninefold Basin terrain: land ring around the central Long Garden
-    # lagoon, central Sanctuary Island and four cardinal bridge crossings.
     grid = [[LAND for _ in range(width)] for _ in range(height)]
-    lagoon_rows = [
-        ".............................ssbbss............................",
-        "...........................ssssbbssss...........................",
-        ".........................ssssssbbssssss.........................",
-        "........................sssssddbbddsssss........................",
-        "........................sssddddbbddddsss........................",
-        ".......................sssdddddbbdddddsss.......................",
-        ".......................sssdddddbbdddddsss.......................",
-        "......................sssddddd....dddddsss......................",
-        "......................sssdddd......ddddsss......................",
-        "......................bbbbbbb......bbbbbbb......................",
-        "......................bbbbbbb......bbbbbbb......................",
-        "......................sssdddd......ddddsss......................",
-        "......................sssddddd....dddddsss......................",
-        ".......................sssdddddbbdddddsss.......................",
-        ".......................sssdddddbbdddddsss.......................",
-        "........................sssddddbbddddsss........................",
-        "........................sssssddbbddsssss........................",
-        ".........................ssssssbbssssss.........................",
-        "...........................ssssbbssss...........................",
-        ".............................ssbbss.............................",
-    ]
-    for offset, row_text in enumerate(lagoon_rows):
-        row = (row_text + "." * width)[:width]
-        grid[22 + offset] = list(row)
-    # Enlarge the central Sanctuary Island so its base pad and resource arc fit.
     for y in range(height):
         for x in range(width):
-            if math.hypot(x + 0.5 - center, y + 0.5 - center) <= 6.0:
+            r = math.hypot(x + 0.5 - center, y + 0.5 - center)
+            if 12.6 <= r <= 18.6:
+                grid[y][x] = SHALLOW if r > 15.2 else DEEP
+            elif r < 12.6:
                 grid[y][x] = LAND
-
+    # Nine radial processional causeways cross the circular lagoon to the
+    # central Sanctuary island.
+    for slot in range(9):
+        angle = math.radians(-90.0 + 40.0 * slot)
+        dir_x, dir_y = math.cos(angle), math.sin(angle)
+        perp_x, perp_y = -dir_y, dir_x
+        for radius in (12.5 + i * 0.25 for i in range(27)):
+            for side in (-0.85, 0.0, 0.85):
+                px = center + dir_x * radius + perp_x * side
+                py = center + dir_y * radius + perp_y * side
+                cx, cy = int(math.floor(px)), int(math.floor(py))
+                if 0 <= cx < width and 0 <= cy < height and grid[cy][cx] in (SHALLOW, DEEP):
+                    grid[cy][cx] = BRIDGE
     elevation = [["." for _ in range(width)] for _ in range(height)]
 
-    # Nine radial Tier-1 plateau terraces around each start base.
-    start_plateau_radius = 7.0
-    for sx, sy in base_centers:
+    builder = MapBuilder(width, height, main_centers[0], symmetry_order=1)
+    builder.grid = grid
+    builder.elevation = elevation
+    builder.starts = starts
+
+    # Main base plateaus: Tier-1 radial terraces around each capital.
+    for mx, my in main_centers:
         for y in range(height):
             for x in range(width):
                 if grid[y][x] != LAND:
                     continue
-                px = x + 0.5 - sx
-                py = y + 0.5 - sy
-                if px * px + py * py <= start_plateau_radius * start_plateau_radius:
+                if (x + 0.5 - mx) ** 2 + (y + 0.5 - my) ** 2 <= 7.4 ** 2:
                     elevation[y][x] = "^"
-
-    # Central Tier-2 Sanctuary Island with a Tier-1 ring.
+    # Central Sanctuary island terraces.
     for y in range(height):
         for x in range(width):
             if grid[y][x] != LAND:
                 continue
-            px = x + 0.5 - center
-            py = y + 0.5 - center
-            r = math.hypot(px, py)
-            if r <= 6.0:
-                elevation[y][x] = "2" if r <= 2.45 else "^"
-    # Bridge landings become ramps so the lagoon crossing remains connected.
-    for y in range(height):
-        for x in range(width):
-            if grid[y][x] != LAND or elevation[y][x] == ".":
-                continue
-            touches_bridge = any(
-                0 <= x + dx < width and 0 <= y + dy < height and grid[y + dy][x + dx] == BRIDGE
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            if touches_bridge:
-                elevation[y][x] = "r"
+            r = math.hypot(x + 0.5 - center, y + 0.5 - center)
+            if r <= 12.5:
+                elevation[y][x] = "2" if r <= 5.2 else "^"
 
-    builder = MapBuilder(width, height, (starts[0]["center"][0], starts[0]["center"][1]), symmetry_order=1)
-    builder.grid = grid
-    builder.elevation = elevation
-    builder.starts = starts
     requests: list[BaseRequest] = []
     for slot in range(9):
         angle_deg = -90.0 + 40.0 * slot
         requests.append(BaseRequest(
-            tuple(base_centers[slot]),
-            fixed=True,
-            main=True,
-            preferred_angle=angle_deg,
-            preferred_side=1 if slot % 2 == 0 else -1,
-            n_loam=6,
-            n_lumen=1,
-            loam_amount=900,
-            lumen_amount=1200))
-    requests.append(BaseRequest(
-        (center, center),
-        fixed=True,
-        main=False,
-        preferred_angle=0.0,
-        preferred_side=1,
-        n_loam=2,
-        n_lumen=2,
-        lumen_end_offset_degrees=41.0,
-        loam_amount=1200,
-        lumen_amount=1500))
+            main_centers[slot], fixed=True, main=True,
+            preferred_angle=angle_deg, preferred_side=1 if slot % 2 == 0 else -1,
+            n_loam=4, n_lumen=1, loam_amount=900, lumen_amount=1200))
+    for slot in range(9):
+        angle_deg = -90.0 + 40.0 * slot
+        for offset in (-9.0, 9.0):
+            exp_angle_deg = angle_deg + offset
+            exp = (
+                round(center + 28.5 * math.cos(math.radians(exp_angle_deg)), 3),
+                round(center + 28.5 * math.sin(math.radians(exp_angle_deg)), 3))
+            requests.append(BaseRequest(
+                exp, fixed=True,
+                preferred_angle=exp_angle_deg, preferred_side=1,
+                n_loam=3, n_lumen=1, loam_amount=900, lumen_amount=1200))
     nodes, base_sites = builder.build_nodes(requests)
+    # Interleave each commander's 13 nodes round-robin so FFA bot node-order ownership
+    # (node index % player count) matches every player's own main + 2nd + 3rd bases.
+    per_player = len(nodes) // 9
+    if len(nodes) % 9 != 0 or per_player * 9 != len(nodes):
+        raise ValueError(f"Ninefold node pool must divide evenly across 9 players, got {len(nodes)}")
+    buckets = [
+        nodes[slot * per_player:(slot + 1) * per_player]
+        for slot in range(9)
+    ]
+    nodes = [
+        buckets[slot][index]
+        for index in range(per_player)
+        for slot in range(9)
+    ]
 
-    # Restore broad radial ramp access around every base plateau (the shared
-    # validator only requires connectivity, but 9-player FFA flow needs multiple
-    # two-wide exits per plateau).
-    def carve_plateau_ramps(center_xy, low_level, high_level, max_ramps=8, radius=8.0):
-        cx, cy = center_xy
-        level_table = base_layout.effective_elevation(builder.elevation, builder.grid)
-        protected = builder.protected_footprint
-        candidates: list[tuple[float, float, int, int]] = []
-        for y in range(int(cy - radius), int(cy + radius) + 1):
-            for x in range(int(cx - radius), int(cx + radius) + 1):
-                if not (0 <= x < width and 0 <= y < height):
-                    continue
-                if builder.grid[y][x] != LAND or builder.elevation[y][x] == "r":
-                    continue
-                if (x, y) in protected or level_table[y][x] != low_level:
-                    continue
-                touches_high = any(
-                    0 <= x + dx < width and 0 <= y + dy < height and
-                    builder.grid[y + dy][x + dx] == LAND and
-                    builder.elevation[y + dy][x + dx] != "r" and
-                    level_table[y + dy][x + dx] == high_level
-                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-                if touches_high:
-                    angle = math.atan2(y + 0.5 - cy, x + 0.5 - cx)
-                    candidates.append((angle, math.hypot(x + 0.5 - cx, y + 0.5 - cy), x, y))
-        if not candidates:
-            return
-        chosen: list[tuple[int, int]] = []
-        chosen_set: set[tuple[int, int]] = set()
-        for index in range(max_ramps):
-            target = -math.pi + (2.0 * math.pi) * index / max_ramps
-            ordered = sorted(
-                candidates,
-                key=lambda item: (
-                    abs(base_layout.normalize_angle(item[0] - target)),
-                    item[1]))
-            for _, _, x, y in ordered:
-                if (x, y) in chosen_set:
-                    continue
-                chosen.append((x, y))
-                chosen_set.add((x, y))
-                break
-        # Widen each ramp with an adjacent boundary cell when available.
-        all_cells = {(x, y) for _, _, x, y in candidates}
-        widened: list[tuple[int, int]] = []
-        for x, y in chosen:
-            widened.append((x, y))
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                neighbor = (x + dx, y + dy)
-                if neighbor in all_cells and neighbor not in chosen_set:
-                    chosen_set.add(neighbor)
-                    widened.append(neighbor)
-                    break
-        for x, y in widened:
-            builder.elevation[y][x] = "r"
-
-    for base_center in base_centers:
-        carve_plateau_ramps(base_center, 0, 1, max_ramps=8, radius=8.0)
-    carve_plateau_ramps((center, center), 1, 2, max_ramps=8, radius=7.5)
-
-    # Interleave the four contested central nodes through the node id order so
-    # FFA expansion ownership (node index modulo player count) funnels them to a
-    # single claimant instead of having 3-4 players racing the same island.
-    central_nodes = nodes[63:67]
-    outer_nodes = nodes[:63]
-    interleaved: list[dict] = []
-    central_index = 0
-    outer_index = 0
-    central_slots = {0, 9, 18, 27}
-    for index in range(67):
-        if index in central_slots:
-            interleaved.append(central_nodes[central_index])
-            central_index += 1
-        else:
-            interleaved.append(outer_nodes[outer_index])
-            outer_index += 1
-    nodes = interleaved
+    # Broad radial access ramps around every capital terrace and the central island.
+    for center_xy in [(center, center)] + main_centers:
+        carve_ramps_around(builder, center_xy, max_ramps=6, radius=13.0)
+    builder.repair_elevation_connectivity(nodes)
 
     scenario = {
         "id": "ninefold_basin",
         "name": title,
         "mapFile": "maps/ninefold_basin.txt",
         "elevationFile": "maps/ninefold_basin.elev.txt",
-        "starts": starts,
+        "starts": builder.starts,
         "nodes": nodes,
         "baseSites": base_sites,
     }
-    return (builder.text(f"{title} - 9-slot PvE / FFA map, 64x64 radial terraces."),
-            scenario,
-            builder.elevation_text(title))
+    return (
+        builder.text(
+            f"{title} — huge 9-slot PvE/FFA radial Sanctuary map, 104x104, 3 bases/player."),
+        scenario,
+        builder.elevation_text(title),
+    )
 
 
 def build_map(map_id: str, title: str, current_ninefold: dict | None = None) -> tuple[str, dict, str | None]:

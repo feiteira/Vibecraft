@@ -886,194 +886,194 @@
     {
       "id": "drowned_terrace",
       "name": "Drowned Terrace",
-      "width": 40,
-      "height": 24,
+      "width": 80,
+      "height": 52,
       "starts": 2,
-      "nodes": 40,
-      "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
-      },
-      "terrainCounts": {
-        "bridge": 6,
-        "cliff": 8,
-        "deepwater": 26,
-        "land": 848,
-        "shallowwater": 72
-      },
-      "gridSha256": "3e7167055beb4ab92c00d251b0f2b8bb86dd3de38ee738503d71978fff0e2a03",
-      "hasElevation": true,
-      "elevationSha256": "b772932799a7df0d21b5c35a35cfa46121add7658f81d5337513c698f0224aff",
-      "watchtowers": 0,
-      "destructibles": 0
-    },
-    {
-      "id": "ember_basin",
-      "name": "Ember Basin",
-      "width": 40,
-      "height": 24,
-      "starts": 2,
-      "nodes": 40,
-      "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
-      },
-      "terrainCounts": {
-        "bridge": 0,
-        "cliff": 18,
-        "deepwater": 8,
-        "land": 900,
-        "shallowwater": 34
-      },
-      "gridSha256": "6c0724cd69579bb314326142af631d0adcfbee73ee61454521a7fc795afdfa90",
-      "hasElevation": true,
-      "elevationSha256": "321beee6a0b251ce78567b62d519737a6a1e8386af592a70ed99804154a79b10",
-      "watchtowers": 0,
-      "destructibles": 0
-    },
-    {
-      "id": "fourfold_verge",
-      "name": "Fourfold Verge",
-      "width": 48,
-      "height": 48,
-      "starts": 4,
       "nodes": 60,
       "nodeKinds": {
         "loam": 48,
         "lumen": 12
       },
       "terrainCounts": {
-        "bridge": 32,
-        "cliff": 48,
-        "deepwater": 28,
-        "land": 2152,
-        "shallowwater": 44
+        "bridge": 24,
+        "cliff": 72,
+        "deepwater": 60,
+        "land": 3868,
+        "shallowwater": 136
       },
-      "gridSha256": "46a1d80a322d26231b0ee107f107f4bca98cdd221e84e145d91101ecc9e3d69d",
+      "gridSha256": "c9f96931f68e8050a3f652641b9d96f9db456365d7eb87840c4437281f431b88",
       "hasElevation": true,
-      "elevationSha256": "bdf3feb3eab90bf8f3fc12f32517461d5edd949e2342a7079c60ec03ad2b30fe",
+      "elevationSha256": "c2c9994b7528f9a54a9f4ae0990ed5fb031c09cb5e3d07f155265ec21a55affe",
       "watchtowers": 4,
       "destructibles": 4
     },
     {
-      "id": "glass_flats",
-      "name": "Glass Flats",
-      "width": 40,
-      "height": 24,
+      "id": "ember_basin",
+      "name": "Ember Basin",
+      "width": 80,
+      "height": 52,
       "starts": 2,
-      "nodes": 40,
+      "nodes": 60,
       "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
+        "loam": 48,
+        "lumen": 12
       },
       "terrainCounts": {
-        "bridge": 8,
-        "cliff": 2,
-        "deepwater": 22,
-        "land": 902,
-        "shallowwater": 26
+        "bridge": 30,
+        "cliff": 36,
+        "deepwater": 80,
+        "land": 3916,
+        "shallowwater": 98
       },
-      "gridSha256": "ae013a1198e1d1a706c4446446a3b263c66a4813fed70ef30160c324a2a72509",
+      "gridSha256": "4a57bb4cba8544e60ca0f9ed680a2134398c0e2020355a8155506153a6c7c8b7",
       "hasElevation": true,
-      "elevationSha256": "82b3868160a9fd81672a0392faeba6c51b11cf3edef073d76bec9c089b0a8ed3",
-      "watchtowers": 0,
-      "destructibles": 0
+      "elevationSha256": "3e9a7b333c968c1291908613dfe941c60d20c96cfc29f6457273a1b977fcee28",
+      "watchtowers": 4,
+      "destructibles": 4
+    },
+    {
+      "id": "fourfold_verge",
+      "name": "Fourfold Verge",
+      "width": 96,
+      "height": 96,
+      "starts": 4,
+      "nodes": 100,
+      "nodeKinds": {
+        "loam": 80,
+        "lumen": 20
+      },
+      "terrainCounts": {
+        "bridge": 144,
+        "cliff": 184,
+        "deepwater": 96,
+        "land": 8500,
+        "shallowwater": 292
+      },
+      "gridSha256": "fbd9ed137d52830820719115dd6d0d2e03178ab60e850bda6e5b1ce922489a49",
+      "hasElevation": true,
+      "elevationSha256": "f7bf8ed51916b2ece93253722a7e6b66cfba68e26b808fbae3be85bdeefac93a",
+      "watchtowers": 8,
+      "destructibles": 8
+    },
+    {
+      "id": "glass_flats",
+      "name": "Glass Flats",
+      "width": 80,
+      "height": 52,
+      "starts": 2,
+      "nodes": 60,
+      "nodeKinds": {
+        "loam": 48,
+        "lumen": 12
+      },
+      "terrainCounts": {
+        "bridge": 68,
+        "cliff": 58,
+        "deepwater": 20,
+        "land": 3952,
+        "shallowwater": 62
+      },
+      "gridSha256": "5aab16a072ea8f47bfd0c33eef53e9338ca6dfb73348dcb61d6749dcd00b5446",
+      "hasElevation": true,
+      "elevationSha256": "f3c554a6529312254efa4284f2f170d785f617f80ec67aa32e1a36a9d0ae3131",
+      "watchtowers": 4,
+      "destructibles": 4
     },
     {
       "id": "hearthline_crossing",
       "name": "Hearthline Crossing",
-      "width": 52,
-      "height": 32,
+      "width": 80,
+      "height": 52,
       "starts": 2,
-      "nodes": 40,
+      "nodes": 60,
       "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
+        "loam": 48,
+        "lumen": 12
       },
       "terrainCounts": {
-        "bridge": 24,
-        "cliff": 32,
-        "deepwater": 36,
-        "land": 1518,
-        "shallowwater": 54
+        "bridge": 52,
+        "cliff": 42,
+        "deepwater": 68,
+        "land": 3904,
+        "shallowwater": 94
       },
-      "gridSha256": "fae8222e3f4693f0746deafaf8c282cdb01ae8b9d558044818737cbd979c5ec2",
+      "gridSha256": "6bebc11804fd58d28bc6413dd715a9e73e8921febf12b16ae858d67a85ea5c80",
       "hasElevation": true,
-      "elevationSha256": "8f02b798b1d5ba9458c5810026e89f981dbd47d7597899173f1c4067a967e954",
-      "watchtowers": 2,
-      "destructibles": 2
+      "elevationSha256": "93f6e02846f0e065c421f07af34592a5719505dc7fb6848dbe117ea8b30823e4",
+      "watchtowers": 4,
+      "destructibles": 4
     },
     {
       "id": "highland_canal",
       "name": "Highland Canal",
-      "width": 40,
-      "height": 24,
+      "width": 80,
+      "height": 52,
       "starts": 2,
-      "nodes": 40,
+      "nodes": 60,
       "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
+        "loam": 48,
+        "lumen": 12
       },
       "terrainCounts": {
-        "bridge": 20,
-        "cliff": 6,
-        "deepwater": 72,
-        "land": 814,
-        "shallowwater": 48
+        "bridge": 66,
+        "cliff": 42,
+        "deepwater": 170,
+        "land": 3688,
+        "shallowwater": 194
       },
-      "gridSha256": "734d7460a1e38bdeb285c2b99ab8fe73eca69da2e7d33966ecd4f8284382c22d",
+      "gridSha256": "36cc19c8a5082e044277c99645e495d0f864c022c5ee3bacc9044c7b229e69b6",
       "hasElevation": true,
-      "elevationSha256": "2269dd2f2f0eb640f78f576bd842f1dbe5ae2586bbb12b926b83194fe080ad4e",
-      "watchtowers": 2,
-      "destructibles": 2
+      "elevationSha256": "89c833e223d26998fe760437b8a2e0710973b5db08974f00595984392c538b43",
+      "watchtowers": 4,
+      "destructibles": 4
     },
     {
       "id": "ninefold_basin",
       "name": "Ninefold Basin",
-      "width": 64,
-      "height": 64,
+      "width": 104,
+      "height": 104,
       "starts": 9,
-      "nodes": 67,
+      "nodes": 117,
       "nodeKinds": {
-        "loam": 56,
-        "lumen": 11
+        "loam": 90,
+        "lumen": 27
       },
       "terrainCounts": {
-        "bridge": 32,
+        "bridge": 156,
         "cliff": 0,
-        "deepwater": 44,
-        "land": 3892,
-        "shallowwater": 128
+        "deepwater": 162,
+        "land": 10224,
+        "shallowwater": 274
       },
-      "gridSha256": "9db874acdf9963f8017cbf78325312bda12c7f63d22311ec8305097afef9286a",
+      "gridSha256": "67c9312b5381a686dc40ba4abebc5226f9975b1fbbb4cc7c3c70a71cbfc5f6d9",
       "hasElevation": true,
-      "elevationSha256": "5f21e2261398978be5f453eb54b3d7c40a643bd8804940431c8664a78bad2288",
+      "elevationSha256": "34801839a0b34099b3735aa672fa2e3fa49048b744589214a74079cadf6104a8",
       "watchtowers": 0,
       "destructibles": 0
     },
     {
       "id": "twin_rivers",
       "name": "Twin Rivers",
-      "width": 40,
-      "height": 24,
+      "width": 80,
+      "height": 52,
       "starts": 2,
-      "nodes": 40,
+      "nodes": 60,
       "nodeKinds": {
-        "loam": 32,
-        "lumen": 8
+        "loam": 48,
+        "lumen": 12
       },
       "terrainCounts": {
-        "bridge": 20,
-        "cliff": 16,
-        "deepwater": 60,
-        "land": 820,
-        "shallowwater": 44
+        "bridge": 40,
+        "cliff": 42,
+        "deepwater": 52,
+        "land": 3934,
+        "shallowwater": 92
       },
-      "gridSha256": "bea8be3ef9227252a900a943624d65ef19a6aa342b3ad2b93591b6cec75cc4ca",
+      "gridSha256": "9cd01d6f5606916489566f60e0476a3331b830c8cd9a367dad7b8f04284cabfd",
       "hasElevation": true,
-      "elevationSha256": "023d18fee036a8dce517d33ec767a773af4ce9a76eedae1707a8d8a3d288057f",
-      "watchtowers": 2,
-      "destructibles": 0
+      "elevationSha256": "bdd64ec3097a5a64c4f5740c6a48f78474177ee76d7c6c9445d7285dcde2e29a",
+      "watchtowers": 4,
+      "destructibles": 4
     }
   ],
   "campaign": [

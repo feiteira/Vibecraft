@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_06_glass_archive",
   "name": "The Walled Archive",
-  "biome": "glass_flats",
+  "biome": "thin_margin",
   "width": 47,
   "height": 30,
   "terrain": [

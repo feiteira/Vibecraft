@@ -386,8 +386,8 @@ public class DataValidatorTests
         scenarioNode["metadata"]!["pathingTiles"] = originalPathingTiles;
         var nodes = scenarioNode["nodes"]!.AsArray();
         var firstLoam = nodes.First(node => node!["kind"]!.GetValue<string>() == "loam")!.AsObject();
-        var mirroredX = 40.0 - firstLoam["position"]![0]!.GetValue<double>();
-        var mirroredY = 24.0 - firstLoam["position"]![1]!.GetValue<double>();
+        var mirroredX = 80.0 - firstLoam["position"]![0]!.GetValue<double>();
+        var mirroredY = 52.0 - firstLoam["position"]![1]!.GetValue<double>();
         var mirrorNode = nodes.First(node =>
             node!["kind"]!.GetValue<string>() == "loam" &&
             Math.Abs(node["position"]![0]!.GetValue<double>() - mirroredX) < 0.01 &&
@@ -612,8 +612,8 @@ public class DataValidatorTests
         var siteX = baseSiteCenter[0]!.GetValue<double>();
         var siteY = baseSiteCenter[1]!.GetValue<double>();
         scenarioNode["starts"]![0]!["center"] = new JsonArray(siteX, siteY);
-        scenarioNode["starts"]![1]!["center"] = new JsonArray(40.0 - siteX, 24.0 - siteY);
-        scenarioNode["metadata"]!["pathingTiles"] = 56;
+        scenarioNode["starts"]![1]!["center"] = new JsonArray(80.0 - siteX, 52.0 - siteY);
+        scenarioNode["metadata"]!["pathingTiles"] = 98;
         copy.Write(scenarioRelative, scenarioNode.ToJsonString());
         var mainBuildingDistanceReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(mainBuildingDistanceReport.Ok);
@@ -644,15 +644,15 @@ public class DataValidatorTests
             .OfType<JsonObject>()
             .Single(node =>
                 node["kind"]!.GetValue<string>() == "lumen" &&
-                Math.Abs(node["position"]![0]!.GetValue<double>() - (40.0 - lumenX)) < 0.01 &&
-                Math.Abs(node["position"]![1]!.GetValue<double>() - (24.0 - lumenY)) < 0.01);
+                Math.Abs(node["position"]![0]!.GetValue<double>() - (80.0 - lumenX)) < 0.01 &&
+                Math.Abs(node["position"]![1]!.GetValue<double>() - (52.0 - lumenY)) < 0.01);
         var directionX = startX - siteX;
         var directionY = startY - siteY;
         var targetAngle = Math.Atan2(directionY, directionX) - 5.0 * Math.PI / 180.0;
         var targetX = siteX + 6.3 * Math.Cos(targetAngle);
         var targetY = siteY + 6.3 * Math.Sin(targetAngle);
         mainLumen["position"] = new JsonArray(Math.Round(targetX, 3), Math.Round(targetY, 3));
-        mirrorLumen["position"] = new JsonArray(Math.Round(40.0 - targetX, 3), Math.Round(24.0 - targetY, 3));
+        mirrorLumen["position"] = new JsonArray(Math.Round(80.0 - targetX, 3), Math.Round(52.0 - targetY, 3));
         copy.Write(scenarioRelative, scenarioNode.ToJsonString());
         var lumenReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(lumenReport.Ok);
@@ -678,10 +678,10 @@ public class DataValidatorTests
         // A base whose pad is broken by a different elevation tier is rejected.
         WriteElevation(lines =>
         {
-            foreach (var (x, y) in new[] { (5, 6), (34, 17) })
+            foreach (var (x, y) in new[] { (14, 15), (65, 36) })
             {
                 var chars = lines[y].ToCharArray();
-                chars[x] = '2';
+                chars[x] = '.';
                 lines[y] = new string(chars);
             }
 

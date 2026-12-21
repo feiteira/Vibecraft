@@ -124,9 +124,10 @@ internal static class WorldDressing
         ShaderMaterial Material(Color tint, float roughness, float emission = 0f)
         {
             var material = new ShaderMaterial { Shader = propShader, RenderPriority = 2 };
+            var fog = look.FogColor ?? new Color(0.018f, 0.028f, 0.044f);
             material.SetShaderParameter("fog_tex", fogTexture);
             material.SetShaderParameter("fog_world_size", new Vector2(width, height));
-            material.SetShaderParameter("fog_color", new Vector3(0.018f, 0.028f, 0.044f));
+            material.SetShaderParameter("fog_color", new Vector3(fog.R, fog.G, fog.B));
             material.SetShaderParameter("playable_size", new Vector2(width, height));
             material.SetShaderParameter("tint", new Vector3(tint.R, tint.G, tint.B));
             material.SetShaderParameter("roughness", roughness);
@@ -161,6 +162,73 @@ internal static class WorldDressing
             });
         }
 
+        var style = look.DressingStyle;
+        var areaFactor = Math.Clamp(width * height / 2400f, 0.8f, 3.0f);
+        var treeDensity = style switch
+        {
+            "origin_land" => 0.95f,
+            "heartgrove" => 1.50f,
+            "chorus_sanctum" => 0.18f,
+            "thin_margin" => 0.08f,
+            _ => 1.0f
+        };
+        var treeScale = style switch
+        {
+            "origin_land" => 1.08f,
+            "heartgrove" => 1.28f,
+            "chorus_sanctum" => 0.92f,
+            "thin_margin" => 0.80f,
+            _ => 1.0f
+        };
+        var coniferChance = style switch
+        {
+            "origin_land" => 0.22,
+            "heartgrove" => 0.12,
+            "chorus_sanctum" => 0.30,
+            "thin_margin" => 0.35,
+            _ => 0.64
+        };
+        var pillarDensity = style switch
+        {
+            "origin_land" => 1.20f,
+            "heartgrove" => 0.45f,
+            "chorus_sanctum" => 2.10f,
+            "thin_margin" => 1.65f,
+            _ => 1.0f
+        };
+        var grassDensity = style switch
+        {
+            "origin_land" => 1.50f,
+            "heartgrove" => 1.35f,
+            "chorus_sanctum" => 0.45f,
+            "thin_margin" => 0.28f,
+            _ => 1.0f
+        };
+        var reedDensity = style switch
+        {
+            "origin_land" => 0.90f,
+            "heartgrove" => 1.35f,
+            "chorus_sanctum" => 0.55f,
+            "thin_margin" => 0.35f,
+            _ => 1.0f
+        };
+        var stoneDensity = style switch
+        {
+            "origin_land" => 0.85f,
+            "heartgrove" => 0.60f,
+            "chorus_sanctum" => 1.0f,
+            "thin_margin" => 0.55f,
+            _ => 1.0f
+        };
+        var cliffRockChance = style switch
+        {
+            "origin_land" => 0.34f,
+            "heartgrove" => 0.40f,
+            "chorus_sanctum" => 0.30f,
+            "thin_margin" => 0.28f,
+            _ => 0.42f
+        };
+
         Transform3D MakeTransform(float x, float z, float y, float yaw, float scale, float verticalScale = 1f)
         {
             var basis = Basis.Identity.Rotated(Vector3.Up, yaw).Scaled(new Vector3(scale, scale * verticalScale, scale));
@@ -179,7 +247,7 @@ internal static class WorldDressing
                 }
 
                 var roll = TerrainField.Hash2D(x, y, 31.7f);
-                if (roll < 0.42f)
+                if (roll < cliffRockChance)
                 {
                     var jx = x + 0.25f + TerrainField.Hash2D(x, y, 7.1f) * 0.5f;
                     var jz = y + 0.25f + TerrainField.Hash2D(x, y, 11.3f) * 0.5f;
@@ -222,7 +290,8 @@ internal static class WorldDressing
         }
 
         // Weathered flat stones on open land and river stepping stones.
-        for (var i = 0; i < 320; i++)
+        var flatStoneCount = Math.Clamp((int)(320f * areaFactor * stoneDensity), 60, 700);
+        for (var i = 0; i < flatStoneCount; i++)
         {
             var px = 1f + (float)rng.NextDouble() * (width - 2f);
             var pz = 1f + (float)rng.NextDouble() * (height - 2f);
@@ -271,7 +340,9 @@ internal static class WorldDressing
         var coniferTransforms = new List<Transform3D>();
         var broadleafTransforms = new List<Transform3D>();
         var treePositions = new List<Vector2>();
-        for (var attempt = 0; attempt < 1400 && treePositions.Count < 58; attempt++)
+        var treeTarget = Math.Clamp((int)MathF.Round(58f * areaFactor * treeDensity), 4, 190);
+        var treeAttempts = Math.Max(1400, treeTarget * 28);
+        for (var attempt = 0; attempt < treeAttempts && treePositions.Count < treeTarget; attempt++)
         {
             var px = 0.8f + (float)rng.NextDouble() * (width - 1.6f);
             var pz = 0.8f + (float)rng.NextDouble() * (height - 1.6f);
@@ -313,11 +384,11 @@ internal static class WorldDressing
                 continue;
             }
 
-            var s = 0.62f + (float)rng.NextDouble() * 0.75f;
+            var s = (0.62f + (float)rng.NextDouble() * 0.75f) * treeScale;
             var y = field.VisualHeightAt(px, pz);
             var transform = MakeTransform(px, pz, y, (float)rng.NextDouble() * MathF.Tau, s, 0.9f + (float)rng.NextDouble() * 0.25f);
             treePositions.Add(new Vector2(px, pz));
-            if (rng.NextDouble() < 0.64)
+            if (rng.NextDouble() < coniferChance)
             {
                 coniferTransforms.Add(transform);
             }
@@ -330,7 +401,15 @@ internal static class WorldDressing
         // ---------------------------------------------------- Precursor pillars
         var pillarTransforms = new List<Transform3D>();
         var pillarPositions = new List<Vector2>();
-        for (var attempt = 0; attempt < 700 && pillarTransforms.Count < 14; attempt++)
+        var pillarTarget = Math.Clamp((int)MathF.Round(14f * areaFactor * pillarDensity), 0, 48);
+        var pillarAttempts = Math.Max(700, pillarTarget * 60);
+        var pillarSpacing = style switch
+        {
+            "chorus_sanctum" => 5.2f,
+            "thin_margin" => 5.6f,
+            _ => 6.0f
+        };
+        for (var attempt = 0; attempt < pillarAttempts && pillarPositions.Count < pillarTarget; attempt++)
         {
             var px = 1.2f + (float)rng.NextDouble() * (width - 2.4f);
             var pz = 1.2f + (float)rng.NextDouble() * (height - 2.4f);
@@ -356,7 +435,7 @@ internal static class WorldDressing
             {
                 var dx = existing.X - px;
                 var dz = existing.Y - pz;
-                if (dx * dx + dz * dz < 36f)
+                if (dx * dx + dz * dz < pillarSpacing * pillarSpacing)
                 {
                     tooClose = true;
                     break;
@@ -423,7 +502,8 @@ internal static class WorldDressing
                 }
 
                 var h = TerrainField.Hash2D(x, y, 127.1f);
-                var chance = grid[x, y] == TerrainKind.ShallowWater ? 0.34f : 0.42f;
+                var chance = Math.Min(0.78f,
+                    (grid[x, y] == TerrainKind.ShallowWater ? 0.34f : 0.42f) * reedDensity);
                 if (h > chance)
                 {
                     continue;
@@ -445,7 +525,9 @@ internal static class WorldDressing
 
         // ---------------------------------------------------------- Grass tufts
         var grassTransforms = new List<Transform3D>();
-        for (var attempt = 0; attempt < 500 && grassTransforms.Count < 130; attempt++)
+        var grassTarget = Math.Clamp((int)MathF.Round(130f * areaFactor * grassDensity), 12, 360);
+        var grassAttempts = Math.Max(500, grassTarget * 5);
+        for (var attempt = 0; attempt < grassAttempts && grassTransforms.Count < grassTarget; attempt++)
         {
             var px = 0.8f + (float)rng.NextDouble() * (width - 1.6f);
             var pz = 0.8f + (float)rng.NextDouble() * (height - 1.6f);
@@ -535,6 +617,139 @@ internal static class WorldDressing
             }
         }
 
+        // ------------------------------------------- Race-style focal dressing
+        var mushroomTransforms = new List<Transform3D>();
+        if (style == "heartgrove")
+        {
+            var mushroomPositions = new List<Vector2>();
+            var mushroomTarget = Math.Clamp((int)(46f * areaFactor), 18, 130);
+            for (var attempt = 0; attempt < mushroomTarget * 28 && mushroomTransforms.Count < mushroomTarget; attempt++)
+            {
+                var px = 1.0f + (float)rng.NextDouble() * (width - 2.0f);
+                var pz = 1.0f + (float)rng.NextDouble() * (height - 2.0f);
+                var cell = GridGeometry.CellOf(new Vec2(px, pz));
+                if (!grid.InBounds(cell) || grid[cell] != TerrainKind.Land ||
+                    (grid.HasElevation && grid.IsRamp(cell)) ||
+                    RampOrBridgeNear(cell.X, cell.Y, 1) || RoadNear(px, pz, 0.22f) ||
+                    AnchorBlocked(px, pz, 0.9f))
+                {
+                    continue;
+                }
+
+                var tooClose = false;
+                foreach (var existing in mushroomPositions)
+                {
+                    var dx = existing.X - px;
+                    var dz = existing.Y - pz;
+                    if (dx * dx + dz * dz < 1.0f)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                {
+                    continue;
+                }
+
+                mushroomPositions.Add(new Vector2(px, pz));
+                var s = 0.55f + (float)rng.NextDouble() * 0.95f;
+                mushroomTransforms.Add(MakeTransform(
+                    px, pz, field.VisualHeightAt(px, pz) + 0.01f,
+                    (float)rng.NextDouble() * MathF.Tau, s, 0.85f + (float)rng.NextDouble() * 0.55f));
+            }
+        }
+
+        var monumentTransforms = new List<Transform3D>();
+        if (style == "chorus_sanctum")
+        {
+            var monumentPositions = new List<Vector2>();
+            var monumentTarget = Math.Clamp((int)(18f * areaFactor), 8, 48);
+            for (var attempt = 0; attempt < monumentTarget * 60 && monumentTransforms.Count < monumentTarget; attempt++)
+            {
+                var px = 1.6f + (float)rng.NextDouble() * (width - 3.2f);
+                var pz = 1.6f + (float)rng.NextDouble() * (height - 3.2f);
+                var cell = GridGeometry.CellOf(new Vec2(px, pz));
+                if (!grid.InBounds(cell) || grid[cell] != TerrainKind.Land ||
+                    (grid.HasElevation && grid.IsRamp(cell)) ||
+                    WaterNear(cell.X, cell.Y, 1) || RampOrBridgeNear(cell.X, cell.Y, 2) ||
+                    RoadNear(px, pz, 0.22f) || AnchorBlocked(px, pz, 2.6f))
+                {
+                    continue;
+                }
+
+                var tooClose = false;
+                foreach (var existing in monumentPositions)
+                {
+                    var dx = existing.X - px;
+                    var dz = existing.Y - pz;
+                    if (dx * dx + dz * dz < 30.0f)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                {
+                    continue;
+                }
+
+                monumentPositions.Add(new Vector2(px, pz));
+                var s = 0.82f + (float)rng.NextDouble() * 0.55f;
+                monumentTransforms.Add(MakeTransform(
+                    px, pz, field.VisualHeightAt(px, pz), (float)rng.NextDouble() * MathF.Tau, s));
+            }
+        }
+
+        var shardTransforms = new List<Transform3D>();
+        if (style == "thin_margin")
+        {
+            var shardPositions = new List<Vector2>();
+            var shardTarget = Math.Clamp((int)(52f * areaFactor), 20, 150);
+            for (var attempt = 0; attempt < shardTarget * 24 && shardTransforms.Count < shardTarget; attempt++)
+            {
+                var px = 1.0f + (float)rng.NextDouble() * (width - 2.0f);
+                var pz = 1.0f + (float)rng.NextDouble() * (height - 2.0f);
+                var cell = GridGeometry.CellOf(new Vec2(px, pz));
+                if (!grid.InBounds(cell) ||
+                    (grid[cell] != TerrainKind.Land && grid[cell] != TerrainKind.ShallowWater) ||
+                    (grid.HasElevation && grid.IsRamp(cell)) ||
+                    RampOrBridgeNear(cell.X, cell.Y, 1) || RoadNear(px, pz, 0.22f) ||
+                    AnchorBlocked(px, pz, 1.0f))
+                {
+                    continue;
+                }
+
+                var tooClose = false;
+                foreach (var existing in shardPositions)
+                {
+                    var dx = existing.X - px;
+                    var dz = existing.Y - pz;
+                    if (dx * dx + dz * dz < 1.3f)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                {
+                    continue;
+                }
+
+                shardPositions.Add(new Vector2(px, pz));
+                var s = 0.55f + (float)rng.NextDouble() * 0.95f;
+                var onWater = grid[cell] == TerrainKind.ShallowWater;
+                var y = onWater
+                    ? TerrainField.WaterLevel + 0.02f
+                    : field.VisualHeightAt(px, pz) + 0.14f;
+                shardTransforms.Add(MakeTransform(
+                    px, pz, y, (float)rng.NextDouble() * MathF.Tau, s, 0.8f + (float)rng.NextDouble() * 0.65f));
+            }
+        }
+
         // -------------------------------------------------------- Build meshes
         var rockMesh = BuildRockMesh(look);
         var treeMesh = BuildTreeMesh(look);
@@ -551,6 +766,18 @@ internal static class WorldDressing
         AddBatch("Dressing_Reeds", reedMesh, reedTransforms, Material(Colors.White, 0.90f));
         AddBatch("Dressing_Grass", grassMesh, grassTransforms, Material(Colors.White, 0.94f));
         AddBatch("Dressing_Cairns", cairnMesh, cairnTransforms, Material(Colors.White, 0.84f, 0.12f));
+        if (mushroomTransforms.Count > 0)
+        {
+            AddBatch("Dressing_Mushrooms", BuildMushroomMesh(look), mushroomTransforms, Material(Colors.White, 0.78f, 0.32f));
+        }
+        if (monumentTransforms.Count > 0)
+        {
+            AddBatch("Dressing_Monuments", BuildMonumentMesh(look), monumentTransforms, Material(Colors.White, 0.72f, 0.16f));
+        }
+        if (shardTransforms.Count > 0)
+        {
+            AddBatch("Dressing_Shards", BuildShardMesh(look), shardTransforms, Material(Colors.White, 0.55f, 0.36f));
+        }
     }
 
     private static List<(Vec2 Position, float Radius)> BuildAnchors(MatchScenario scenario)
@@ -574,6 +801,11 @@ internal static class WorldDressing
         foreach (var destructible in scenario.Destructibles)
         {
             anchors.Add((destructible.Position, 1.5f));
+        }
+
+        foreach (var site in scenario.BaseSites)
+        {
+            anchors.Add((site, 2.8f));
         }
 
         return anchors;
@@ -959,6 +1191,54 @@ internal static class WorldDressing
         builder.Frustum(new Vector3(0.06f, 0f, 0.03f), 0.018f, 0.003f, 0.18f, 3, grassLight, 0.5f);
         builder.Frustum(new Vector3(-0.05f, 0f, 0.04f), 0.017f, 0.003f, 0.16f, 3, grass, 1.1f);
         builder.Frustum(new Vector3(0.01f, 0f, -0.06f), 0.016f, 0.003f, 0.19f, 3, grassLight, 1.9f);
+        return builder.Build();
+    }
+
+    private static ArrayMesh BuildMushroomMesh(BiomeLook look)
+    {
+        var builder = new MeshBuilder();
+        var stem = Tint(new Color("d8d3b0"), look, 0.18f);
+        var cap = Tint(new Color("2f9b78"), look, 0.22f).Lightened(0.12f);
+        var glow = Tint(new Color("8fffe0"), look, 0.10f);
+        builder.Frustum(new Vector3(0f, 0f, 0f), 0.12f, 0.065f, 0.44f, 7, stem);
+        builder.Blob(new Vector3(0f, 0.50f, 0f), new Vector3(0.34f, 0.16f, 0.34f), 4, 9, cap, 0.3f, 0.12f);
+        builder.Blob(new Vector3(0.02f, 0.52f, -0.01f), new Vector3(0.23f, 0.11f, 0.23f), 3, 8, glow, 1.1f, 0.08f);
+        builder.Frustum(new Vector3(0.20f, 0.02f, 0.08f), 0.065f, 0.015f, 0.22f, 5, stem.Lightened(0.08f), 0.4f);
+        builder.Blob(new Vector3(0.20f, 0.27f, 0.08f), new Vector3(0.15f, 0.08f, 0.15f), 3, 8, cap.Lightened(0.15f), 0.9f, 0.10f);
+        return builder.Build();
+    }
+
+    private static ArrayMesh BuildMonumentMesh(BiomeLook look)
+    {
+        var builder = new MeshBuilder();
+        var stone = Tint(new Color("8b7a5a"), look, 0.20f);
+        var stoneDark = stone.Darkened(0.18f);
+        var gold = Tint(new Color("e2b85f"), look, 0.10f);
+        builder.Box(new Vector3(0f, 0.10f, 0f), new Vector3(0.52f, 0.20f, 0.52f), stoneDark);
+        builder.Frustum(new Vector3(0f, 0.20f, 0f), 0.22f, 0.15f, 0.32f, 6, stone);
+        builder.Frustum(new Vector3(0f, 0.50f, 0f), 0.15f, 0.085f, 1.28f, 4, stone.Lightened(0.05f), 0.78f);
+        builder.Frustum(new Vector3(0f, 1.76f, 0f), 0.15f, 0.05f, 0.22f, 4, gold, 0.78f);
+        builder.Box(new Vector3(0f, 1.52f, 0f), new Vector3(0.36f, 0.06f, 0.36f), gold);
+        builder.Box(new Vector3(0f, 0.66f, 0f), new Vector3(0.42f, 0.05f, 0.42f), gold.Darkened(0.08f));
+        for (var i = 0; i < 4; i++)
+        {
+            var angle = i * MathF.Tau / 4f + MathF.PI * 0.25f;
+            var dir = new Vector3(MathF.Cos(angle), 0f, MathF.Sin(angle));
+            builder.Branch(dir * 0.42f + new Vector3(0f, 1.70f, 0f), dir * 0.28f + new Vector3(0f, 1.70f, 0f), 0.025f, 0.012f, 4, gold);
+        }
+        return builder.Build();
+    }
+
+    private static ArrayMesh BuildShardMesh(BiomeLook look)
+    {
+        var builder = new MeshBuilder();
+        var crystal = Tint(new Color("b8d9e8"), look, 0.16f);
+        var glow = crystal.Lightened(0.30f);
+        var dark = crystal.Darkened(0.12f);
+        builder.Frustum(new Vector3(0f, -0.05f, 0f), 0.15f, 0.015f, 0.90f, 4, crystal, 0.4f);
+        builder.Frustum(new Vector3(0.18f, 0f, 0.08f), 0.09f, 0.008f, 0.58f, 4, glow, 1.0f);
+        builder.Frustum(new Vector3(-0.14f, 0.02f, -0.10f), 0.085f, 0.006f, 0.44f, 4, dark, 1.8f);
+        builder.Frustum(new Vector3(0.02f, 0.66f, -0.03f), 0.055f, 0.010f, 0.28f, 4, glow, 2.4f);
         return builder.Build();
     }
 

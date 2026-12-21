@@ -22,7 +22,7 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 - **Online multiplayer — PvP & Co-op PvE (up to 8 players).** Host or join rooms with Syncthing-style cryptographic Device IDs, mutual-TLS certificate pinning, automatic LAN discovery, STUN/UPnP NAT helpers and an opaque end-to-end-encrypted relay fallback. Share one invite code, mix humans and AI in any team layout, and reconnect mid-match with automatic catch-up and optional AI takeover.
 - **2-Player Online Co-op Campaign — *The Two-Voice Register*.** A handcrafted 10-chapter story (3 Acts, 2 branching forks, 3 endings) for two online commanders, each flying a different faction with their own commander role. Hold joint objectives *together*, trade twin-commander banter, drop tactical pings and bounce straight into the next chapter without leaving the room.
 - **Race-defining warfare.** 46 units, 32 buildings, 35 upgrades and 32 active abilities across four races, with two resources (Loam and Lumen), add-ons, tech trees, capital ships and distinct racial mechanics.
-- **Eight battlefields.** Six competitive 1v1 maps plus the four-player Fourfold Verge and the nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks.
+- **Eight large race-styled battlefields.** Six competitive 1v1 maps (80×52, 6 bases per player) drawn from four race map styles — Origin Land (Earthans), Heartgrove (Choir), Chorus Sanctum (Rorgh) and Thin Margin (Unwritten) — plus the 96×96 four-player Fourfold Verge and the 104×104 nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks.
 - **Replays & spectator mode.** Every match is recorded deterministically so you can rewatch with timeline seeking, speed controls and fog-of-war perspectives.
 - **Save & restore.** F5 quick-saves and F9 quick-loads an in-progress battle; the HUD and main-menu **LOAD GAME** browser manage save files (leaving a battle auto-saves). Campaign objectives, AI opponents and the exact deterministic match state resume at the saved tick.
 - **Help & Codex.** Interactive tech trees, guided build paths, browsable units and buildings with live rotating 3D models, lore, and a full field manual.
@@ -152,18 +152,18 @@ Every race also has attack, armor and vision upgrades, plus add-on-gated tier-2 
 
 ### Maps
 
-| Map | Players | Character |
-|---|---|---|
-| Hearthline Crossing | 1v1 | S-curved river, 4 bases per player, 2 watchtowers and 2 destructible rocks |
-| Twin Rivers | 1v1 | Twin diverging channels and 2 watchtowers |
-| Drowned Terrace | 1v1 | Deep bay, shallow shelf and crescent-island expansion |
-| Highland Canal | 1v1 | Multi-tier canal and reservoirs, with watchtowers and destructible rocks |
-| Glass Flats | 1v1 | Mirrored crescent pools and a diagonal causeway |
-| Ember Basin | 1v1 | Caldera rim, crater pools and ridge spines |
-| Fourfold Verge | 4 | Central lake with a four-way bridge hub; 3 bases per player, 4 watchtowers, 4 destructibles |
-| Ninefold Basin | up to 9 | Radial terraces around a central Monument island |
+| Map | Players | Style | Character |
+|---|---|---|---|
+| Hearthline Crossing | 1v1 · 80×52 | Origin Land (Earthans) | S-curved river, 6 bases per player, terraced highlands, 4 watchtowers and 4 destructible rocks |
+| Highland Canal | 1v1 · 80×52 | Origin Land (Earthans) | Twin curved aqueducts, lock bridges, 6 bases per player, 4 watchtowers and 4 destructibles |
+| Twin Rivers | 1v1 · 80×52 | Heartgrove (Choir) | Root-island lagoon, paired causeway bridges and satellite grove pools |
+| Drowned Terrace | 1v1 · 80×52 | Heartgrove (Choir) | Broad terraced lagoon, crescent islets, 6 bases per player |
+| Ember Basin | 1v1 · 80×52 | Chorus Sanctum (Rorgh) | Sanctum caldera, reliquary island and bronze processional causeways |
+| Glass Flats | 1v1 · 80×52 | Thin Margin (Unwritten) | Mirror-basins, crystalline cliff spines and straight precursor bridges |
+| Fourfold Verge | 4 · 96×96 | Ninefold Sanctum | Central Sanctuary lagoon and bridge hub; 5 bases per player, 8 watchtowers and 8 destructibles |
+| Ninefold Basin | up to 9 · 104×104 | Ninefold Sanctum | Nine radial capitals plus 2nd/3rd bases each around a central Sanctuary island |
 
-All maps feature multi-tier elevation, ramps and high-ground sightlines. The campaign adds 31 unique mission maps.
+All maps feature multi-tier elevation, ramps, high-ground sightlines and distinct race-styled terrain, water, sky and procedural dressing. The campaign adds 31 unique mission maps re-skinned to their race styles.
 
 ## Get started
 

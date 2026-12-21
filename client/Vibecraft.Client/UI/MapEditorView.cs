@@ -98,6 +98,10 @@ public partial class MapEditorView : Control
 {
     public static readonly string[] BiomeIds =
     {
+        "origin_land",
+        "heartgrove",
+        "chorus_sanctum",
+        "thin_margin",
         "hearthline_meadow",
         "drowned_terrace",
         "highland_canal",
@@ -108,11 +112,15 @@ public partial class MapEditorView : Control
 
     private static readonly string[] BiomeNames =
     {
-        "Hearthline Meadow",
-        "Drowned Terrace",
-        "Highland Canal",
-        "Glass Flats",
-        "Ember Basin",
+        "Origin Land (Earthans)",
+        "Heartgrove (Choir)",
+        "Chorus Sanctum (Rorgh)",
+        "Thin Margin (Unwritten)",
+        "Hearthline Meadow (legacy)",
+        "Drowned Terrace (legacy)",
+        "Highland Canal (legacy)",
+        "Glass Flats (legacy)",
+        "Ember Basin (legacy)",
         "Ninefold Sanctum"
     };
 
@@ -495,9 +503,9 @@ public partial class MapEditorView : Control
         var nameEdit = MakeLineEdit("New Map", _ => { }, "New Map");
         box.AddChild(LabeledRow("Name", nameEdit, ref _newMapNameEdit));
 
-        var widthSpin = MakeSpin(24, 96, 1, _newWidth, value => _newWidth = (int)value);
+        var widthSpin = MakeSpin(24, 128, 1, _newWidth, value => _newWidth = (int)value);
         box.AddChild(LabeledRow("Width", widthSpin));
-        var heightSpin = MakeSpin(24, 96, 1, _newHeight, value => _newHeight = (int)value);
+        var heightSpin = MakeSpin(24, 128, 1, _newHeight, value => _newHeight = (int)value);
         box.AddChild(LabeledRow("Height", heightSpin));
 
         var biomeOption = MakeOption(BiomeNames, Array.IndexOf(BiomeIds, _newBiome), index =>
@@ -521,8 +529,8 @@ public partial class MapEditorView : Control
         {
             var id = SanitizeMapId(_newMapIdEdit?.Text ?? "new_map");
             var name = string.IsNullOrWhiteSpace(_newMapNameEdit?.Text) ? id : _newMapNameEdit!.Text.Trim();
-            _newWidth = Math.Clamp(_newWidth, 24, 96);
-            _newHeight = Math.Clamp(_newHeight, 24, 96);
+            _newWidth = Math.Clamp(_newWidth, 24, 128);
+            _newHeight = Math.Clamp(_newHeight, 24, 128);
             CloseModal();
             OnNewMapConfirmed?.Invoke(new NewMapRequest(
                 id,

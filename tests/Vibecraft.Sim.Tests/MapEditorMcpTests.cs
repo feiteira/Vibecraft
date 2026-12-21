@@ -226,7 +226,7 @@ public class MapEditorMcpTests
             ["y"] = 10,
             ["tag"] = "scout"
         });
-        Assert.Equal(1, scout["units"]!.AsArray().Count);
+        Assert.Single(scout["units"]!.AsArray());
         Assert.Equal("scout", scout["units"]![0]!["tag"]!.GetValue<string>());
         Assert.Equal("idle", scout["units"]![0]!["initialOrder"]!.GetValue<string>());
 
@@ -853,21 +853,30 @@ public class MapEditorMcpTests
         public static McpTestClient Start()
         {
             var root = FindRepoRoot();
-            var script = Path.Combine(root, "scripts", "run_map_editor_mcp.sh");
-            if (!File.Exists(script))
+            var project = Path.Combine(root, "tools", "Vibecraft.MapEditor.Mcp", "Vibecraft.MapEditor.Mcp.csproj");
+            var serverDll = Path.Combine(
+                root,
+                "tools",
+                "Vibecraft.MapEditor.Mcp",
+                "bin",
+                "Release",
+                "net8.0",
+                "Vibecraft.MapEditor.Mcp.dll");
+            if (!File.Exists(serverDll))
             {
-                throw new InvalidOperationException($"MCP launcher script not found at '{script}'.");
+                var dotnetForBuild = ResolveDotnetHost();
+                BuildServer(root, dotnetForBuild, project);
             }
 
-            var customMapsDir = Path.Combine(
+            var customMapsDir = Path.GetFullPath(Path.Combine(
                 Path.GetTempPath(),
                 "vibecraft_map_editor_mcp_tests",
-                Guid.NewGuid().ToString("N"));
+                Guid.NewGuid().ToString("N")));
             Directory.CreateDirectory(customMapsDir);
 
             var info = new ProcessStartInfo
             {
-                FileName = "/bin/bash",
+                FileName = ResolveDotnetHost(),
                 WorkingDirectory = root,
                 RedirectStandardInput = true,
                 RedirectStandardOutput = true,
@@ -875,7 +884,7 @@ public class MapEditorMcpTests
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
-            info.ArgumentList.Add(script);
+            info.ArgumentList.Add(serverDll);
             info.ArgumentList.Add("--data");
             info.ArgumentList.Add(TestData.DataRoot);
             info.ArgumentList.Add("--custom-maps-dir");
@@ -888,6 +897,89 @@ public class MapEditorMcpTests
             }
 
             return new McpTestClient(process, customMapsDir);
+        }
+
+        private static string ResolveDotnetHost()
+        {
+            var hostPath = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH");
+            if (!string.IsNullOrWhiteSpace(hostPath) && File.Exists(hostPath))
+            {
+                return hostPath;
+            }
+
+            var executableName = OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet";
+            var dotnetRoot = Environment.GetEnvironmentVariable("DOTNET_ROOT");
+            if (!string.IsNullOrWhiteSpace(dotnetRoot))
+            {
+                var candidate = Path.Combine(dotnetRoot, executableName);
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            var path = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+            foreach (var entry in path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var directory = entry.Trim().Trim('"');
+                if (directory.Length == 0)
+                {
+                    continue;
+                }
+
+                var candidate = Path.Combine(directory, executableName);
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            return executableName;
+        }
+
+        private static void BuildServer(string root, string dotnet, string project)
+        {
+            var info = new ProcessStartInfo
+            {
+                FileName = dotnet,
+                WorkingDirectory = root,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            info.ArgumentList.Add("build");
+            info.ArgumentList.Add(project);
+            info.ArgumentList.Add("-c");
+            info.ArgumentList.Add("Release");
+            info.ArgumentList.Add("--nologo");
+            info.ArgumentList.Add("-v");
+            info.ArgumentList.Add("quiet");
+
+            using var build = Process.Start(info)
+                ?? throw new InvalidOperationException("Failed to start the map editor MCP server build.");
+            var stdoutTask = build.StandardOutput.ReadToEndAsync();
+            var stderrTask = build.StandardError.ReadToEndAsync();
+            if (!build.WaitForExit(180_000))
+            {
+                try
+                {
+                    build.Kill(entireProcessTree: true);
+                }
+                catch
+                {
+                    // Ignore kill failures during timeout cleanup.
+                }
+
+                throw new TimeoutException("Timed out building the map editor MCP server.");
+            }
+
+            var output = stdoutTask.GetAwaiter().GetResult() + stderrTask.GetAwaiter().GetResult();
+            if (build.ExitCode != 0)
+            {
+                throw new InvalidOperationException(
+                    $"Failed to build the map editor MCP server (exit code {build.ExitCode}).\n{output}");
+            }
         }
 
         public JsonNode? Call(string method, JsonObject? parameters = null)

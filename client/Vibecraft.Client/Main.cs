@@ -29,7 +29,7 @@ public partial class Main : Node2D
     private static readonly Rect2 InspectorPanelRect = BattleHudView.InspectorPanelRect;
     private static readonly Rect2 CommandPanelRect = BattleHudView.CommandPanelRect;
     private const float LeftPanelWidth = 212f;
-    private const float MinCellSize = 8f;
+    private const float MinCellSize = 4f;
     private const float MaxCellSize = 64f;
 
     private static Color PanelColor = new("121922");

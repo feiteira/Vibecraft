@@ -24,39 +24,39 @@ KEEP_MAP_FILES = {"test_water_crossing.txt"}
 
 
 def resolve_biome(scenario_id: str) -> str:
-    """Mirror of WorldShaders.ResolveBiomeId for migration-time biome selection."""
+    """Resolve a scenario id to its map style / biome."""
     sid = (scenario_id or "").lower()
-    if sid.startswith("coop_"):
-        if sid.startswith("coop_01") or sid.startswith("coop_07b"):
-            return "drowned_terrace"
-        if sid.startswith("coop_02") or sid.startswith("coop_06"):
-            return "glass_flats"
-        if sid.startswith("coop_03") or sid.startswith("coop_07a"):
-            return "highland_canal"
-        if sid.startswith("coop_04"):
-            return "ember_basin"
+    if sid == "hearthline_crossing" or sid == "highland_canal":
+        return "origin_land"
+    if sid == "twin_rivers" or sid == "drowned_terrace":
+        return "heartgrove"
+    if sid == "ember_basin":
+        return "chorus_sanctum"
+    if sid == "glass_flats":
+        return "thin_margin"
+    if sid in ("fourfold_verge", "ninefold_basin"):
         return "ninefold_sanctum"
-    if "drowned" in sid:
-        return "drowned_terrace"
-    if "highland" in sid:
-        return "highland_canal"
-    if "glass" in sid:
-        return "glass_flats"
-    if "ember" in sid:
-        return "ember_basin"
-    if "ninefold" in sid or "fourfold" in sid:
+    if sid.startswith("coop_"):
+        if sid.startswith(("coop_01", "coop_03", "coop_04a", "coop_07b")):
+            return "heartgrove"
+        if sid.startswith(("coop_02", "coop_06")):
+            return "thin_margin"
+        if sid.startswith(("coop_04b", "coop_05")):
+            return "chorus_sanctum"
+        if sid.startswith("coop_07a"):
+            return "origin_land"
         return "ninefold_sanctum"
     if sid.startswith("campaign_finale"):
         return "ninefold_sanctum"
     if sid.startswith("campaign_rorgh"):
-        return "ninefold_sanctum"
+        return "chorus_sanctum"
     if sid.startswith("campaign_unwritten"):
-        return "glass_flats"
+        return "thin_margin"
     if sid.startswith("campaign_choir"):
-        return "ember_basin" if (sid.endswith("_05b") or sid.endswith("_06")) else "drowned_terrace"
+        return "heartgrove"
     if sid.startswith("campaign_earthans"):
-        return "hearthline_meadow" if (sid.endswith("_01") or sid.endswith("_02")) else "highland_canal"
-    return "hearthline_meadow"
+        return "origin_land"
+    return "origin_land"
 
 
 def read_ascii_rows(path: Path) -> list[str]:

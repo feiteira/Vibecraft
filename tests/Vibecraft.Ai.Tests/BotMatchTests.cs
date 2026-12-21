@@ -21,12 +21,12 @@ public class BotMatchTests
             AiTestData.LoadMovementSettings(),
             race,
             race,
-            maxTicks: 24000);
+            maxTicks: 36000);
 
         Assert.Equal("winner", result.Outcome);
         Assert.Contains(result.WinnerSide, new int?[] { 0, 1 });
         Assert.Equal(race, result.WinnerRace);
-        Assert.InRange(result.Ticks, 1, 24000);
+        Assert.InRange(result.Ticks, 1, 36000);
         Assert.Equal(0, result.InvalidCommands);
         Assert.True(result.AcceptedCommands > 0);
         Assert.True(result.Player0.BuildingsCompleted > 0);
@@ -49,7 +49,7 @@ public class BotMatchTests
             settings,
             "earthans",
             "choir",
-            maxTicks: 24000);
+            maxTicks: 36000);
         var replay = BotMatchRunner.Run(
             content.Catalog,
             content.Scenario,
@@ -57,7 +57,7 @@ public class BotMatchTests
             settings,
             "earthans",
             "choir",
-            maxTicks: 24000);
+            maxTicks: 36000);
 
         Assert.Equal("winner", first.Outcome);
         Assert.Equal(0, first.InvalidCommands);

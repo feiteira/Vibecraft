@@ -106,9 +106,9 @@ public class MapFormatV2Tests
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
         var scenario = library.GetScenario("hearthline_crossing");
-        Assert.Equal("hearthline_meadow", scenario.Biome);
-        Assert.Equal(52, scenario.Grid.Width);
-        Assert.Equal(32, scenario.Grid.Height);
+        Assert.Equal("origin_land", scenario.Biome);
+        Assert.Equal(80, scenario.Grid.Width);
+        Assert.Equal(52, scenario.Grid.Height);
         Assert.True(scenario.Grid.HasElevation);
         Assert.True(scenario.BaseSites.Count > 0);
     }

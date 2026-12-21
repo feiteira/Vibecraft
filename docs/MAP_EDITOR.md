@@ -44,7 +44,7 @@ Saving a built-in map writes a custom copy into `user://maps/<map-id>.vcmap.json
 ### Modals
 
 - **Open Map**: categorized tabs `Skirmish / Campaign / Co-op / Custom` with counts, search filter, and every built-in map openable in one click.
-- **New Map**: ID, name, width/height (`24..96` are the wizard's recommended range), biome, symmetry preset, and optional `Auto-Stamp 2P Main Bases`.
+- **New Map**: ID, name, width/height (`24..128` supported range), biome, symmetry preset, and optional `Auto-Stamp 2P Main Bases`.
 - **Save As**: destination path for `.vcmap.json`.
 
 ### Editor Overlays
@@ -91,7 +91,7 @@ A v2 map is one self-contained JSON file (`formatVersion: 2`). Legacy v1 maps (`
   "formatVersion": 2,
   "id": "ambush_crossing",
   "name": "Ambush at Hearthline Crossing",
-  "biome": "hearthline_meadow", // hearthline_meadow | drowned_terrace | highland_canal | glass_flats | ember_basin | ninefold_sanctum
+  "biome": "origin_land", // origin_land | heartgrove | chorus_sanctum | thin_margin | hearthline_meadow | drowned_terrace | highland_canal | glass_flats | ember_basin | ninefold_sanctum
   "width": 40,
   "height": 20,
   "terrain": [

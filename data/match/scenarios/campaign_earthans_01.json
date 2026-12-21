@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "campaign_earthans_01",
   "name": "Ashfall Landing",
-  "biome": "hearthline_meadow",
+  "biome": "origin_land",
   "width": 34,
   "height": 18,
   "terrain": [

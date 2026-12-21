@@ -301,8 +301,8 @@ public class MapLayerTests
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
         var scenario = library.GetScenario("highland_canal");
         Assert.True(scenario.Grid.HasElevation);
-        Assert.Equal(2, scenario.Watchtowers.Count);
-        Assert.Equal(2, scenario.Destructibles.Count);
+        Assert.Equal(4, scenario.Watchtowers.Count);
+        Assert.Equal(4, scenario.Destructibles.Count);
         var highTiles = 0;
         var rampTiles = 0;
         for (var y = 0; y < scenario.Grid.Height; y++)
@@ -338,8 +338,8 @@ public class MapLayerTests
             scenario,
             "earthans",
             "choir");
-        Assert.Equal(2, match.Watchtowers.Count);
-        Assert.Equal(2, match.Destructibles.Count);
+        Assert.Equal(4, match.Watchtowers.Count);
+        Assert.Equal(4, match.Destructibles.Count);
         var hash = match.DeterminismHash();
         for (var tick = 0; tick < 5; tick++)
         {

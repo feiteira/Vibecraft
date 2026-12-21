@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_03_highland_quarantine",
   "name": "Quarantine of the Singing Root",
-  "biome": "highland_canal",
+  "biome": "heartgrove",
   "width": 48,
   "height": 32,
   "terrain": [

@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_02_glass_theta",
   "name": "Platform Theta",
-  "biome": "glass_flats",
+  "biome": "thin_margin",
   "width": 44,
   "height": 28,
   "terrain": [

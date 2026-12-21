@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_07b_drowned_threshold",
   "name": "The Unpruned Tide",
-  "biome": "drowned_terrace",
+  "biome": "heartgrove",
   "width": 46,
   "height": 30,
   "terrain": [

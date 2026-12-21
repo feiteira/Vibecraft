@@ -79,7 +79,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
 - **2 allied human/co-op slots (Slots 0 & 1, Team 0)** vs **2 enemy AI commanders (Slots 2 & 3, Team 1)** on bespoke 4-start co-op maps (`44×28` to `48×32`).
 
 #### **Mission 1 — `coop.01`: "The Drowned Truce"** *(Act I · Fracture & Necessity)*
-- **Scenario / Biome:** `coop_01_drowned_oath` (`drowned_terrace`)
+- **Scenario / Biome:** `coop_01_drowned_oath` (`heartgrove`)
 - **Pairing:** P1 `earthans` (*General Han Rui & Archivist Ye — Northern Causeway & Memory Vault Escort*) + P2 `choir` (*Sable-of-Nine-Flights & Mother Thistle — Flooded Shallows & Flank Guard*)
 - **Enemies (2 AI, `easy`):** `rorgh` + `rorgh` (*Overchorus Advance Vanguard*)
 - **Story:** An Earthan civilian memory-barge from the *River of Stars* runs aground in a Choir wetland nursery. Before Han Rui and Sable can resume the battle of Ashfall, an Overchorus fleet descends to forcibly "welcome" both wounded crews. Archivist Ye hears a ghost on the Rorgh frequency — the callsign of **Cantor Ilun**, a Concord medic once thought dead. Neither commander trusts the other, yet the high water leaves only one bridge out.
@@ -99,7 +99,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - Plus `region_enter` triggers at the Drowned Crossing (ambush + dialogue) and Twin Floodgate (allied reinforcement waves for both `player` and `player1`).
 
 #### **Mission 2 — `coop.02`: "The Witness of Platform Theta"** *(Act I · Fracture & Necessity)*
-- **Scenario / Biome:** `coop_02_glass_theta` (`glass_flats`)
+- **Scenario / Biome:** `coop_02_glass_theta` (`thin_margin`)
 - **Pairing:** P1 `rorgh` (*the First Voice & Cantor Ilun — Procession Extraction & Shield Wall*) + P2 `unwritten` (*Quill & the Draughtsman — Thin-Place Anchoring & Echo Flanking*)
 - **Enemies (2 AI, `easy`):** `earthans` + `earthans` (*Concord Protectorate Quarantine Fleet*)
 - **Story:** Weeks after Quill panicked and unwrote Platform Theta — erasing its Earthan crew along with its guns — half the platform still flickers in a "thin place" where survivors phase between existence and erasure. Cantor Ilun, who once served aboard Theta before choosing the Communion, descends with the First Voice to anchor the survivors *without* absorbing them. Chancellor Wen Sora dispatches Protectorate battalions to glass the anomaly and execute both "traitor" and "phantom."
@@ -118,7 +118,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=1860` **Quill:** *"Don't thank me yet. Wen Sora's heavy walkers are crossing the causeway."*
 
 #### **Mission 3 — `coop.03`: "Quarantine of the Singing Root"** *(Act I Climax — First Branching Fork!)*
-- **Scenario / Biome:** `coop_03_highland_quarantine` (`highland_canal`)
+- **Scenario / Biome:** `coop_03_highland_quarantine` (`heartgrove`)
 - **Pairing:** P1 `earthans` (*General Han Rui & Archivist Ye — High-Ground Canal Defense*) + P2 `rorgh` (*Cantor Ilun & the First Voice — Song Spire & Southern Aqueduct*)
 - **Enemies (2 AI, `normal`):** `choir` + `choir` (*Understory Emergency Cull Broods*)
 - **Story:** The Quiet touches the third ring world, turning soil to colorless dust. **The Understory**, terrified the rot will spread across the biosphere, triggers an emergency biological cull aimed straight at an Earthan/Rorgh refugee basin. Wen Sora orders Han Rui to scorch the roots and flood the canals with fire. Cantor Ilun pleads for another way: hold the **Understory Song Spire** long enough to transmit a lullaby of shared memory into the panicked AI.
@@ -138,7 +138,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=1650` **the First Voice:** *"Two voices at the Spire, or fire across the canal. Either choice will follow us to the Long Garden."*
 
 #### **Mission 4a — `coop.04a` (Accord Branch): "The Questioning Root"** *(Act II · The Four Shadows)*
-- **Scenario / Biome:** `coop_04a_ember_root` (`ember_basin`)
+- **Scenario / Biome:** `coop_04a_ember_root` (`heartgrove`)
 - **Pairing:** P1 `choir` (*Sable-of-Nine-Flights & Mother Thistle — Caldera Nursery Defense*) + P2 `unwritten` (*Quill & the Draughtsman — Rift Flank & Counter-Revision*)
 - **Enemies (2 AI, `normal`):** `unwritten` + `unwritten` (*The Redactor's Margin Surgeons*)
 - **Story:** Shaken by the Accord of Salt and Soil, the Understory asks its first true question: *"If I do not command, how do I protect?"* Seeing hesitation, **the Redactor** strikes — launching an assault to unwrite the Understory completely and "liberate" the Choir, even though erasing the AI would collapse the living atmosphere of four worlds. Quill breaks openly with their mentor and flies beside Sable and Mother Thistle to save the Hearttree.
@@ -157,7 +157,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=2000` **the Understory:** *"I hear you, Sable. I hear you, Quill. I will ask before I cut. That is the promise I can keep."*
 
 #### **Mission 4b — `coop.04b` (Iron Cordon Branch): "Ashes of the Margin"** *(Act II · The Four Shadows)*
-- **Scenario / Biome:** `coop_04b_ember_cordon` (`ember_basin`)
+- **Scenario / Biome:** `coop_04b_ember_cordon` (`chorus_sanctum`)
 - **Pairing:** P1 `earthans` (*General Han Rui & Chancellor Wen Sora — Scorched Bastion Line*) + P2 `unwritten` (*Quill & the Draughtsman — Seed-Vault Revision & Air Recon*)
 - **Enemies (2 AI, `normal`):** `choir` + `choir` (*Mother Thistle's Retaliation Host*)
 - **Story:** After the scorched-earth Cordon, Mother Thistle brings the full fury of the Choir against the Earthan wall, believing the Concord will turn the whole Hearthline into sterile porcelain. Quill walks into Han Rui's command tent with an outrageous truce: if Earthan artillery holds the canyon rim while Quill's Surveyor reaches the burned Seed-Vault, the Unwritten can **revise the ash back into living seed** — proving to Mother Thistle that Memory can heal instead of cage.
@@ -177,7 +177,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=2100` **Mother Thistle:** *"Green shoots... through blackened loam? You restored the nursery? ...Hold the brood, Sable. Let them speak."*
 
 #### **Mission 5 — `coop.05` (Convergence): "The Chorus That Refused"** *(Act II · The Four Shadows)*
-- **Scenario / Biome:** `coop_05_sanctum_chorus` (`ninefold_sanctum`)
+- **Scenario / Biome:** `coop_05_sanctum_chorus` (`chorus_sanctum`)
 - **Pairing:** P1 `rorgh` (*the First Voice & Cantor Ilun — Western Procession Terrace*) + P2 `choir` (*Mother Thistle & Sable-of-Nine-Flights — Eastern Canopy Lagoon*)
 - **Enemies (2 AI, `normal`):** `rorgh` + `rorgh` (*The Overchorus Usurpers*)
 - **Story:** Just as Earthans, Choir, and Unwritten begin speaking, **the Overchorus** stages a coup inside the Communion — seizing the Grand Reliquary to broadcast a planet-wide **Forced Welcome** that will erase every separate mind before the Curator can prune them. The First Voice refuses coercion and is cast out. Answering the call, Mother Thistle and Sable — who once fought the Rorgh as soul-thieves — charge beside the First Voice and Cantor Ilun to save the Communion's soul.
@@ -195,7 +195,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=1750` **the First Voice:** *"Hear me, Overchorus: a mercy that cannot be refused is only the Quiet wearing gold."*
 
 #### **Mission 6 — `coop.06`: "The Walled Archive"** *(Act II Climax — Second Branching Fork!)*
-- **Scenario / Biome:** `coop_06_glass_archive` (`glass_flats`)
+- **Scenario / Biome:** `coop_06_glass_archive` (`thin_margin`)
 - **Pairing:** P1 `earthans` (*Chancellor Wen Sora & Archivist Ye — North Memory Wing*) + P2 `unwritten` (*the Draughtsman & Quill — South Margin Wing*)
 - **Enemies (2 AI, `hard`):** `rorgh` (*Curator Pruning Constructs*) + `unwritten` (*Redactor Archive Sentinels*)
 - **Story:** The coalition breaches the Outer Ring of the Long Garden. Inside, **Archivist Ye** hears something that stops Wen Sora cold: **a living archive of pre-Quiet Earth** — billions of remembered voices waiting in cold crystal. Across the hall, **the Draughtsman** finds the **Margin Prisons**, where thousands of pruned peoples wait for a single breath of actuality. **The Curator** speaks directly to both commanders: Hearth's dying star cannot power both gates at once. Which wing will you save? *(Or — if both commanders coordinate brilliantly — can you seize BOTH before the gate closes?)*
@@ -217,7 +217,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=1850` **Quill:** *"We're breaking the prism walls! Stay with me, Chancellor — whatever we carry out of here, we carry together."*
 
 #### **Mission 7a — `coop.07a` (Memory / Synthesis Branch): "The Weight of Names"** *(Act III · The Fifth Register)*
-- **Scenario / Biome:** `coop_07a_highland_threshold` (`highland_canal`)
+- **Scenario / Biome:** `coop_07a_highland_threshold` (`origin_land`)
 - **Pairing:** P1 `earthans` (*General Han Rui & Archivist Ye — Siege Line & High-Ground Edicts*) + P2 `choir` (*Mother Thistle & the Understory — Flanking Brood & Canopy Surge*)
 - **Enemies (2 AI, `hard`):** `rorgh` + `unwritten` (*The Curator's Pruning Guard*)
 - **Story:** At the monumental causeways before the Long Garden's Inner Sanctum, the Curator unleashes echoes of the First Gardeners' defenders. Han Rui's porcelain siege line and Mother Thistle's living tide — enemies at Mission 1's Ashfall, uneasy allies at the Drowned Truce — now fight as one practiced fist, forcing open the Gate of the Sanctum.
@@ -235,7 +235,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
   - `t=1340` **General Han Rui:** *"You asked before cutting. Yes, Understory — tear them open."*
 
 #### **Mission 7b — `coop.07b` (Margin Branch): "The Unpruned Tide"** *(Act III · The Fifth Register)*
-- **Scenario / Biome:** `coop_07b_drowned_threshold` (`drowned_terrace`)
+- **Scenario / Biome:** `coop_07b_drowned_threshold` (`heartgrove`)
 - **Pairing:** P1 `rorgh` (*Cantor Ilun & the First Voice — Procession Anchors & Shield Line*) + P2 `unwritten` (*Quill & the Draughtsman — Freed Margin Echoes & Surgical Strikes*)
 - **Enemies (2 AI, `hard`):** `earthans` + `choir` (*Curator Archive Projections*)
 - **Story:** The freed Margin timelines surge across the Threshold lagoons like a storm tide. The Curator tries to collapse the islands into a single dry slab of certainty before the Quiet breaches the star Hearth. Cantor Ilun weaves Rorgh Procession fields to give Quill's shimmering Margin armies solid ground — Communion holding Possibility steady so it neither scatters nor harms the living.
@@ -400,10 +400,10 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
 
 1. **`WorldShaders.cs`**:
    - Update `ResolveBiomeId` to handle `coop_*` IDs cleanly:
-     - `coop_01_*` / `coop_07b_*` -> `"drowned_terrace"`
-     - `coop_02_*` / `coop_06_*` -> `"glass_flats"`
-     - `coop_03_*` / `coop_07a_*` -> `"highland_canal"`
-     - `coop_04a_*` / `coop_04b_*` -> `"ember_basin"`
+     - `coop_01_*` / `coop_03_*` / `coop_04a_*` / `coop_07b_*` -> `"heartgrove"`
+     - `coop_02_*` / `coop_06_*` -> `"thin_margin"`
+     - `coop_04b_*` / `coop_05_*` -> `"chorus_sanctum"`
+     - `coop_07a_*` -> `"origin_land"`
      - `coop_05_*` / `coop_08_*` -> `"ninefold_sanctum"`
 
 2. **`UI/CoopCampaignView.cs` + `UI/CoopCampaignView.tscn`** *(New dedicated Hearthline-styled 2-Player Co-op Campaign Hub & Staging Room!)*:

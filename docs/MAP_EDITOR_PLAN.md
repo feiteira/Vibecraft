@@ -24,7 +24,7 @@ A v2 map is a single self-contained, human-readable JSON file (`.vcmap.json` for
   "formatVersion": 2,
   "id": "ambush_crossing",
   "name": "Ambush at Hearthline Crossing",
-  "biome": "hearthline_meadow",          // hearthline_meadow | drowned_terrace | highland_canal | glass_flats | ember_basin | ninefold_sanctum
+  "biome": "origin_land",                // origin_land | heartgrove | chorus_sanctum | thin_margin | hearthline_meadow | drowned_terrace | highland_canal | glass_flats | ember_basin | ninefold_sanctum
   "width": 52,
   "height": 32,
   "terrain": [                           // height strings of length width ('.' land, 'b' bridge, 's' shallow, 'd' deep, '#' cliff)

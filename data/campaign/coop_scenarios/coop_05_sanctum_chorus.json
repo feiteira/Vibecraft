@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "id": "coop_05_sanctum_chorus",
   "name": "The Chorus That Refused",
-  "biome": "ninefold_sanctum",
+  "biome": "chorus_sanctum",
   "width": 48,
   "height": 32,
   "terrain": [

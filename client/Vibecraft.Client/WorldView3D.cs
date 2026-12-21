@@ -1708,12 +1708,16 @@ public partial class WorldView3D : Node2D
         };
         material.SetShaderParameter("fog_tex", _fogTexture!);
         material.SetShaderParameter("fog_world_size", new Vector2(grid.Width, grid.Height));
-        material.SetShaderParameter("fog_color", new Vector3(0.018f, 0.028f, 0.044f));
         material.SetShaderParameter("terrain_mask_tex", _terrainMaskTexture!);
         material.SetShaderParameter("mask_world_min", new Vector2(-TerrainField.SkirtTiles, -TerrainField.SkirtTiles));
         material.SetShaderParameter("mask_world_size", new Vector2(tilesX, tilesZ));
+        var fogColor = look.FogColor ?? new Color(0.018f, 0.028f, 0.044f);
         material.SetShaderParameter("playable_size", new Vector2(grid.Width, grid.Height));
         material.SetShaderParameter("water_level", TerrainField.WaterLevel);
+        material.SetShaderParameter("fog_color", ToVector3(fogColor));
+        material.SetShaderParameter("terrain_style", look.TerrainStyle);
+        material.SetShaderParameter("accent_color", ToVector3(look.AccentColor ?? look.Ramp));
+        material.SetShaderParameter("accent_strength", look.AccentStrength);
         material.SetShaderParameter("land_color", ToVector3(look.Land));
         material.SetShaderParameter("secondary_color", ToVector3(look.Land.Lerp(look.Ramp, 0.40f).Lightened(0.05f)));
         material.SetShaderParameter("cliff_color", ToVector3(look.Cliff));
@@ -1767,7 +1771,8 @@ public partial class WorldView3D : Node2D
         };
         material.SetShaderParameter("fog_tex", _fogTexture!);
         material.SetShaderParameter("fog_world_size", new Vector2(grid.Width, grid.Height));
-        material.SetShaderParameter("fog_color", new Vector3(0.018f, 0.028f, 0.044f));
+        var waterFog = look.FogColor ?? new Color(0.018f, 0.028f, 0.044f);
+        material.SetShaderParameter("fog_color", ToVector3(waterFog));
         material.SetShaderParameter("terrain_height_tex", _terrainHeightTexture);
         material.SetShaderParameter("terrain_mask_tex", _terrainMaskTexture);
         material.SetShaderParameter("mask_world_min", new Vector2(minX, minZ));
