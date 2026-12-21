@@ -36,6 +36,26 @@ public class BotMatchTests
     }
 
     [Fact]
+    public void BotMatch_UnwrittenVsEarthansFinishesWhenEarthansRelocates()
+    {
+        var content = AiTestData.LoadMatchContent();
+        var result = BotMatchRunner.Run(
+            content.Catalog,
+            content.Scenario,
+            AiTestData.LoadMovementTable(),
+            AiTestData.LoadMovementSettings(),
+            "unwritten",
+            "earthans",
+            maxTicks: 40000);
+
+        Assert.Equal("winner", result.Outcome);
+        Assert.Equal(0, result.WinnerSide);
+        Assert.Equal("unwritten", result.WinnerRace);
+        Assert.InRange(result.Ticks, 1, 40000);
+        Assert.Equal(0, result.InvalidCommands);
+    }
+
+    [Fact]
     public void BotMatch_IsDeterministicWithNoInvalidCommands()
     {
         var content = AiTestData.LoadMatchContent();

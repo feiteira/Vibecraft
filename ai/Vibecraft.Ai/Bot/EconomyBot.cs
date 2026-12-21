@@ -17,6 +17,9 @@ public sealed class EconomyBot : IBot
     private readonly Vec2 _enemyBaseHint;
     private readonly Vec2[] _hostileBaseHints;
     private readonly Vec2[] _patrolHints;
+    private Vec2[] _sweepHints;
+    private int _sweepHintNodeCount = -1;
+    private int _sweepHintFirstNodeId = -1;
     private readonly BotDifficulty _difficulty;
     private readonly int _decisionIntervalTicks;
     public int DecisionIntervalTicks => _decisionIntervalTicks;
@@ -164,6 +167,7 @@ public sealed class EconomyBot : IBot
         {
             _patrolHints = _hostileBaseHints;
         }
+        _sweepHints = _patrolHints;
         _difficulty = difficulty;
         switch (difficulty)
         {
@@ -310,6 +314,7 @@ public sealed class EconomyBot : IBot
 
         var anchor = completeHqs.FirstOrDefault() ?? ownBuildings.First();
         _homeBaseHint ??= anchor.Position;
+        EnsureSweepHints(nodes);
         var commands = new List<PlayerCommand>();
         var loam = economy.Loam;
         var lumen = economy.Lumen;
@@ -1146,9 +1151,9 @@ public sealed class EconomyBot : IBot
             var hasRecentBuildingTarget = context.Belief.KnownEnemies.Any(enemy =>
                 enemy.IsBuilding && enemy.LastSeenTick >= context.Tick - 900);
             var waveGoal = SelectAttackGoal(context);
-            if (_patrolHints.Length > 1 && !hasRecentBuildingTarget)
+            if (_sweepHints.Length > 1 && !hasRecentBuildingTarget)
             {
-                _attackHintIndex = (_attackHintIndex + 1) % _patrolHints.Length;
+                _attackHintIndex = (_attackHintIndex + 1) % _sweepHints.Length;
             }
             commands.Add(new AttackMoveCommand(context.PlayerId, idleCombat, waveGoal));
             _scoutUnitId = null;
@@ -1242,9 +1247,9 @@ public sealed class EconomyBot : IBot
         if (_scoutOrbitIndex >= ScoutOrbitOffsets.Length)
         {
             _scoutOrbitIndex = 0;
-            if (_patrolHints.Length > 1)
+            if (_sweepHints.Length > 1)
             {
-                _attackHintIndex = (_attackHintIndex + 1) % _patrolHints.Length;
+                _attackHintIndex = (_attackHintIndex + 1) % _sweepHints.Length;
             }
         }
     }
@@ -1600,31 +1605,100 @@ public sealed class EconomyBot : IBot
             Vec2.DistanceSquared(caster.Position, enemy.LastSeenPosition) <= radius * radius);
     }
 
-    private Vec2 SelectAttackGoal(BotContext context)
+    private void EnsureSweepHints(IReadOnlyList<BotResourceNode> nodes)
     {
-        if (_patrolHints.Length > 1)
+        var firstNodeId = nodes.Count == 0 ? -1 : nodes[0].NodeId;
+        if (_sweepHintNodeCount == nodes.Count && _sweepHintFirstNodeId == firstNodeId)
         {
-            var knownBuilding = context.Belief.KnownEnemies
-                .Where(enemy => enemy.IsBuilding && enemy.LastSeenTick >= context.Tick - 900)
-                .OrderByDescending(enemy => enemy.IsCurrentlyVisible ? 1 : 0)
-                .ThenByDescending(enemy => enemy.LastSeenTick)
-                .ThenBy(enemy => enemy.UnitId)
-                .FirstOrDefault();
-            if (knownBuilding is not null)
-            {
-                return knownBuilding.LastSeenPosition;
-            }
-
-            var index = _attackHintIndex % _patrolHints.Length;
-            if (index < 0)
-            {
-                index += _patrolHints.Length;
-            }
-
-            return _patrolHints[index];
+            return;
         }
 
-        return context.Team?.GetAttackGoal(context.Tick, _enemyBaseHint) ?? _enemyBaseHint;
+        _sweepHintNodeCount = nodes.Count;
+        _sweepHintFirstNodeId = firstNodeId;
+        if (nodes.Count == 0)
+        {
+            _sweepHints = _patrolHints;
+            return;
+        }
+
+        // Every base sits on a public resource cluster. Keep the known base hints
+        // and add each remaining cluster centroid as a deterministic hunt target
+        // so waves still find relocated or expanded enemy buildings.
+        var hints = new List<Vec2>(_patrolHints);
+        var visited = new bool[nodes.Count];
+        var queue = new Queue<int>();
+        var joinDistance = BaseLayoutRules.BaseClusterJoinDistance + 1e-4f;
+        var joinDistanceSquared = joinDistance * joinDistance;
+        for (var i = 0; i < nodes.Count; i++)
+        {
+            if (visited[i])
+            {
+                continue;
+            }
+
+            visited[i] = true;
+            queue.Enqueue(i);
+            float sumX = 0f;
+            float sumY = 0f;
+            var members = 0;
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+                sumX += nodes[current].Position.X;
+                sumY += nodes[current].Position.Y;
+                members++;
+                for (var next = 0; next < nodes.Count; next++)
+                {
+                    if (visited[next] ||
+                        Vec2.DistanceSquared(nodes[current].Position, nodes[next].Position) > joinDistanceSquared)
+                    {
+                        continue;
+                    }
+
+                    visited[next] = true;
+                    queue.Enqueue(next);
+                }
+            }
+
+            var centroid = new Vec2(sumX / members, sumY / members);
+            if ((_homeBaseHint is { } home &&
+                 Vec2.DistanceSquared(home, centroid) < 36f) ||
+                hints.Any(hint => Vec2.DistanceSquared(hint, centroid) < 36f))
+            {
+                continue;
+            }
+
+            hints.Add(centroid);
+        }
+
+        _sweepHints = hints.ToArray();
+    }
+
+    private Vec2 SelectAttackGoal(BotContext context)
+    {
+        var knownBuilding = context.Belief.KnownEnemies
+            .Where(enemy => enemy.IsBuilding && enemy.LastSeenTick >= context.Tick - 900)
+            .OrderByDescending(enemy => enemy.IsCurrentlyVisible ? 1 : 0)
+            .ThenByDescending(enemy => enemy.LastSeenTick)
+            .ThenBy(enemy => enemy.UnitId)
+            .FirstOrDefault();
+        if (knownBuilding is not null)
+        {
+            return knownBuilding.LastSeenPosition;
+        }
+
+        var index = _attackHintIndex % _sweepHints.Length;
+        if (index < 0)
+        {
+            index += _sweepHints.Length;
+        }
+
+        if (_sweepHints.Length > 1)
+        {
+            return _sweepHints[index];
+        }
+
+        return context.Team?.GetAttackGoal(context.Tick, _sweepHints[index]) ?? _sweepHints[index];
     }
 
     private RaceDefinition? ResolveRace(IReadOnlyList<OwnBuilding> ownBuildings)

@@ -4,7 +4,7 @@
 
 ![Vibecraft 3D skirmish battlefield](docs/images/vibecraft-3d.png)
 
-> **Status:** Early playable POC for local PvE — campaign, skirmish, mid-match saves, AI matches and replays. No accounts, networking or hosted servers.
+> **Status:** Early playable POC — campaign, skirmish, mid-match saves, AI matches, replays, and peer-to-peer online PvP/co-op. No accounts or central servers.
 
 ## Welcome to the Hearthline
 
