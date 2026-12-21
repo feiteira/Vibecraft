@@ -5,8 +5,72 @@ namespace Vibecraft.Sim.Match;
 
 public sealed partial class MatchSimulation
 {
+    private const int TargetGridCellSize = 5;
+    private List<MatchUnit>?[] _targetGrid = Array.Empty<List<MatchUnit>?>();
+    private readonly List<List<MatchUnit>> _targetGridPool = new();
+    private readonly List<int> _targetGridUsed = new();
+    private int _targetGridWidth;
+    private int _targetGridHeight;
+
+    private void RebuildTargetGrid()
+    {
+        for (var i = 0; i < _targetGridUsed.Count; i++)
+        {
+            var index = _targetGridUsed[i];
+            var bucket = _targetGrid[index];
+            if (bucket is not null)
+            {
+                bucket.Clear();
+                _targetGridPool.Add(bucket);
+                _targetGrid[index] = null;
+            }
+        }
+
+        _targetGridUsed.Clear();
+        var width = Math.Max(1, (_grid.Width + TargetGridCellSize - 1) / TargetGridCellSize);
+        var height = Math.Max(1, (_grid.Height + TargetGridCellSize - 1) / TargetGridCellSize);
+        if (_targetGrid.Length != width * height)
+        {
+            _targetGrid = new List<MatchUnit>?[width * height];
+        }
+
+        _targetGridWidth = width;
+        _targetGridHeight = height;
+        for (var i = 0; i < _units.Count; i++)
+        {
+            var unit = _units[i];
+            if (!unit.IsAlive)
+            {
+                continue;
+            }
+
+            var cellX = Math.Clamp((int)(unit.Body.Position.X / TargetGridCellSize), 0, width - 1);
+            var cellY = Math.Clamp((int)(unit.Body.Position.Y / TargetGridCellSize), 0, height - 1);
+            var index = cellY * width + cellX;
+            var bucket = _targetGrid[index];
+            if (bucket is null)
+            {
+                if (_targetGridPool.Count > 0)
+                {
+                    bucket = _targetGridPool[^1];
+                    _targetGridPool.RemoveAt(_targetGridPool.Count - 1);
+                }
+                else
+                {
+                    bucket = new List<MatchUnit>();
+                }
+
+                _targetGrid[index] = bucket;
+                _targetGridUsed.Add(index);
+            }
+
+            bucket.Add(unit);
+        }
+    }
+
     private void UpdateOrders()
     {
+        RebuildTargetGrid();
         var unitCount = _units.Count;
         for (var unitIndex = 0; unitIndex < unitCount; unitIndex++)
         {
@@ -809,54 +873,67 @@ public sealed partial class MatchSimulation
             return false;
         }
 
-        foreach (var teamEntry in _unitsByTeam)
+        var centerCellX = Math.Clamp((int)(position.X / TargetGridCellSize), 0, _targetGridWidth - 1);
+        var centerCellY = Math.Clamp((int)(position.Y / TargetGridCellSize), 0, _targetGridHeight - 1);
+        var cellRange = Math.Max(1, (int)MathF.Ceiling((vision + 4f) / TargetGridCellSize));
+        var minCellX = Math.Max(0, centerCellX - cellRange);
+        var maxCellX = Math.Min(_targetGridWidth - 1, centerCellX + cellRange);
+        var minCellY = Math.Max(0, centerCellY - cellRange);
+        var maxCellY = Math.Min(_targetGridHeight - 1, centerCellY + cellRange);
+        for (var cy = minCellY; cy <= maxCellY; cy++)
         {
-            if (teamEntry.Key == ownerTeamId)
+            var rowBase = cy * _targetGridWidth;
+            for (var cx = minCellX; cx <= maxCellX; cx++)
             {
-                continue;
-            }
-
-            foreach (var other in teamEntry.Value)
-            {
-                if (!other.IsAlive)
+                var bucket = _targetGrid[rowBase + cx];
+                if (bucket is null)
                 {
                     continue;
                 }
 
-                var dx = position.X - other.Body.Position.X;
-                var dy = position.Y - other.Body.Position.Y;
-                var distanceSquared = dx * dx + dy * dy;
-                var maxDistance = vision + other.Definition.Radius;
-                if (distanceSquared > maxDistance * maxDistance)
+                for (var i = 0; i < bucket.Count; i++)
                 {
-                    continue;
-                }
-
-                var normalVisibility = other.StatusEffects.Count == 0 &&
-                                       !other.IsStealthed &&
-                                       other.TypeId != "choir.scythe_mantis";
-                if (normalVisibility)
-                {
-                    var cellX = (int)MathF.Floor(other.Body.Position.X);
-                    var cellY = (int)MathF.Floor(other.Body.Position.Y);
-                    if ((uint)cellX >= (uint)gridWidth ||
-                        (uint)cellY >= (uint)gridHeight ||
-                        !visibility[cellY * gridWidth + cellX])
+                    var other = bucket[i];
+                    if (!other.IsAlive || !ArePlayersHostile(ownerId, other.OwnerId))
                     {
                         continue;
                     }
-                }
-                else if (!IsUnitVisibleTo(ownerId, other))
-                {
-                    continue;
-                }
 
-                var distance = MathF.Sqrt(distanceSquared);
-                if (distance < bestDistance - 1e-6f ||
-                    (MathF.Abs(distance - bestDistance) <= 1e-6f && (enemyId < 0 || other.Id < enemyId)))
-                {
-                    bestDistance = distance;
-                    enemyId = other.Id;
+                    var dx = position.X - other.Body.Position.X;
+                    var dy = position.Y - other.Body.Position.Y;
+                    var distanceSquared = dx * dx + dy * dy;
+                    var maxDistance = vision + other.Definition.Radius;
+                    if (distanceSquared > maxDistance * maxDistance)
+                    {
+                        continue;
+                    }
+
+                    var normalVisibility = other.StatusEffects.Count == 0 &&
+                                           !other.IsStealthed &&
+                                           other.TypeId != "choir.scythe_mantis";
+                    if (normalVisibility)
+                    {
+                        var cellX = (int)MathF.Floor(other.Body.Position.X);
+                        var cellY = (int)MathF.Floor(other.Body.Position.Y);
+                        if ((uint)cellX >= (uint)gridWidth ||
+                            (uint)cellY >= (uint)gridHeight ||
+                            !visibility[cellY * gridWidth + cellX])
+                        {
+                            continue;
+                        }
+                    }
+                    else if (!IsUnitVisibleTo(ownerId, other))
+                    {
+                        continue;
+                    }
+
+                    var distance = MathF.Sqrt(distanceSquared);
+                    if (distance < bestDistance - 1e-6f ||
+                        (MathF.Abs(distance - bestDistance) <= 1e-6f && (enemyId < 0 || other.Id < enemyId)))
+                    {
+                        bestDistance = distance;
+                        enemyId = other.Id;
+                    }
                 }
             }
         }
@@ -1534,7 +1611,12 @@ public sealed partial class MatchSimulation
         unit.ScriptedOrderLockUntilTick = lockTicks > 0 ? Tick + lockTicks : 0;
     }
 
-    public MatchUnit? SpawnScriptedUnitWithTag(int ownerId, string unitTypeId, Vec2 near, string? tag)
+    public MatchUnit? SpawnScriptedUnitWithTag(
+        int ownerId,
+        string unitTypeId,
+        Vec2 near,
+        string? tag,
+        float searchRadius = 0.85f)
     {
         if (!_playerById.TryGetValue(ownerId, out var player) ||
             !_catalog.Units.TryGetValue(unitTypeId, out var definition) ||
@@ -1543,7 +1625,7 @@ public sealed partial class MatchSimulation
             return null;
         }
 
-        var spawn = FindSpawnPoint(near, 0.85f, definition);
+        var spawn = FindSpawnPoint(near, MathF.Max(0.25f, searchRadius), definition);
         if (spawn is null)
         {
             return null;
@@ -1559,6 +1641,12 @@ public sealed partial class MatchSimulation
         if (!_playerById.TryGetValue(ownerId, out var player) ||
             !_catalog.Buildings.TryGetValue(buildingTypeId, out var definition) ||
             definition.RaceId != player.RaceId)
+        {
+            return null;
+        }
+
+        if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) ||
+            !CanPlaceBuilding(definition, position, null, null))
         {
             return null;
         }

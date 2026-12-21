@@ -21,4 +21,5 @@ public sealed record OwnUnit(
     bool IsObserved = false,
     IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
     string Reading = "A",
-    bool IsScriptedLocked = false);
+    bool IsScriptedLocked = false,
+    int? BuildTargetBuildingId = null);

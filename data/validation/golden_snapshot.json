@@ -145,21 +145,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 19,
+        "cliff": 15,
         "deepwater": 2,
-        "land": 576,
-        "shallowwater": 15
+        "land": 581,
+        "shallowwater": 14
       },
-      "gridSha256": "63923abf9dd798f0ef2a424570a9fbdd2718c6b20e6a8a1222ef0f83b4e995f7",
+      "gridSha256": "a5ecb2a984aa3e28a5af6270fc360708ee3ad704906236fb1af928010f7d3e78",
       "hasElevation": true,
-      "elevationSha256": "e4fffa9036a78ed8974fceea859f1e5f92b08529f4b2d005bcaa437c7b634e17",
+      "elevationSha256": "4ddbf72003396498b65326eac7bd94a8276cbcb6ce9a18e5d2e9d12acd5626e4",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -169,21 +169,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 14,
+        "cliff": 10,
         "deepwater": 8,
-        "land": 560,
-        "shallowwater": 28
+        "land": 566,
+        "shallowwater": 26
       },
-      "gridSha256": "1c917d8a994c9dde43639feb05141c823708d9630de9f1042c053d15fe7f1a6c",
+      "gridSha256": "584ca8bc1bbc4dcd2f04f66c70ab4d5b876183f4e5092271e2afee18ade543ef",
       "hasElevation": true,
-      "elevationSha256": "bf85d1c506fe6fe6be50daad11e8d4e6f58a33bd6365146e6900664fb1c75b00",
+      "elevationSha256": "f0f13df2afd8ace82b63fe1c748c3841f38e7176839c9998f2d2d3f1211f8b55",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -193,10 +193,10 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
@@ -207,7 +207,7 @@
       },
       "gridSha256": "1ada2c96cefa24e351320bf041600cc91de20736a8318a5737448b742a38fbd9",
       "hasElevation": true,
-      "elevationSha256": "4ddc78b3a6ff88953d1d865aebb7be5735d63c530fc33930046309ddf752ed3d",
+      "elevationSha256": "2574656cbfdd2ea26b91c46f1ab0decd3023bf772e0b577417d29dae260e9087",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -217,10 +217,10 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
@@ -231,7 +231,7 @@
       },
       "gridSha256": "790688b3c6521a8133cc7cb3b91c624e449214a5f160658f6e979446d8230275",
       "hasElevation": true,
-      "elevationSha256": "225a55c274ac26b02bff822f5129318c5c112e3c70a993d2122ccf1657abc2ef",
+      "elevationSha256": "d320f2130c139538b60d30c782246cb1d9b0abcb39a89b516d34e3760c70bc07",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -241,21 +241,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 15,
+        "cliff": 11,
         "deepwater": 15,
-        "land": 538,
-        "shallowwater": 44
+        "land": 544,
+        "shallowwater": 42
       },
-      "gridSha256": "f0a389bd52cf7a9b448c75443c247cfae6e87a24367458e2c1efa7e2d6dcab10",
+      "gridSha256": "3936b5cb299a859d2aff99a435be050d04fd385baa2cc7a25f39a346157e5fef",
       "hasElevation": true,
-      "elevationSha256": "fd773695bb9595249071a6fd33353e680f53198edd1d9f97f2be28c952bf05f9",
+      "elevationSha256": "ad59dcf6a34a27ea66741be4a93d0e7f3ac94c5a27d9a21e6a40aa3bc5eb5b5c",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -265,10 +265,10 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
@@ -279,7 +279,7 @@
       },
       "gridSha256": "5edb65ddc4f76321bcf86da299705c5141d868c2ea641be6ec80eb145157163e",
       "hasElevation": true,
-      "elevationSha256": "0099651cdde7524cad39e87d196a027560850187e8275ca3e5c78678f4d6952a",
+      "elevationSha256": "278805a044ca2eaa4915135226c1a3dd19fd551c3833d1eaaae4fef2c8f55e75",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -289,21 +289,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 15,
+        "cliff": 14,
         "deepwater": 14,
-        "land": 538,
-        "shallowwater": 45
+        "land": 541,
+        "shallowwater": 43
       },
-      "gridSha256": "4790da35e1b29656ab061a96676888c048b47c958e0ce64c4b5dd7b7ed6112c7",
+      "gridSha256": "f43968238e9bd5062729bde3a3dadcbc2259cf4520d56fd8ccefd30eb303ae87",
       "hasElevation": true,
-      "elevationSha256": "b6a6c7998374ee0e7f8534690e8c65eac4d4af15db43c614e16fc79e3d990d95",
+      "elevationSha256": "ca3249f0990ec8c3a3692d9c45559acc3e36dc8988d94bd9f241ae8cc9d3b06a",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -313,21 +313,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 16,
+        "cliff": 14,
         "deepwater": 9,
-        "land": 534,
-        "shallowwater": 51
+        "land": 538,
+        "shallowwater": 49
       },
-      "gridSha256": "1d5f0094fc0dfaa59c4590e54c361b146d4981434f74af2293fb62fa6f290d32",
+      "gridSha256": "badf5b88cef702c2f5a36e6878a22b479683c93dc8c38aea78c78ea45fd63917",
       "hasElevation": true,
-      "elevationSha256": "b06a327f573acbb83e64dc3ea6c65cdf969399513f103d38b2679df09f1bcaaf",
+      "elevationSha256": "21c4535b3d36d5d44b974632f3b5fce7a89bd2b1ddca54db7c18acc520e15f0d",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -337,21 +337,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 12,
+        "cliff": 10,
         "deepwater": 8,
-        "land": 555,
-        "shallowwater": 35
+        "land": 561,
+        "shallowwater": 31
       },
-      "gridSha256": "e765dd8381dba721d14518a5826beb0e9103485f3907aff2c215587c101499fc",
+      "gridSha256": "69fc150a6213921d8ff2fa32e9d506da75e2ed0e5d9ed67fe310a1539f07f5ee",
       "hasElevation": true,
-      "elevationSha256": "153d9254957698dae31fce3045d5cdbe23d30064b223a52bf3cd34eddf51bb4c",
+      "elevationSha256": "c44c840cb780a1037a832a71dfb08852ff4221aacc3b5a5cd32d38a3395430b1",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -361,21 +361,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 15,
+        "cliff": 10,
         "deepwater": 6,
-        "land": 564,
-        "shallowwater": 27
+        "land": 573,
+        "shallowwater": 23
       },
-      "gridSha256": "824ee22f0ec189d0f9369afef9b89d5036f5bd4cceed17264d651409365d3d99",
+      "gridSha256": "a064e7d90283dbd3a00251481bb84d409d4f2858896ee95bcba68b129467d5c0",
       "hasElevation": true,
-      "elevationSha256": "0e5398ba55b3eadee4f7a650b5c447f2d7b83ea8ee8732de95d125e0f71f8633",
+      "elevationSha256": "2095d6eb9320255db5bd035349c04bc469c978934112dacaa87747dde1013c4c",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -385,21 +385,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 8,
+        "cliff": 4,
         "deepwater": 41,
-        "land": 545,
-        "shallowwater": 18
+        "land": 551,
+        "shallowwater": 16
       },
-      "gridSha256": "a3874fc0a6d0781ba4b04a7046e9bc68ee280f49bbc915e38ff29b2b51904684",
+      "gridSha256": "1ee8ca354cd644cb74fc1729117a609ca438470e826504ce616a0a1f134de236",
       "hasElevation": true,
-      "elevationSha256": "b8797ee32cca8dc22d7363740f6b241ad37acb217b626fbd49bb5c983d87ab55",
+      "elevationSha256": "77d35e97e852829c7e6f9eb58e5dd9fcf4384b3cf8098f35c950ee4e41bbc345",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -409,21 +409,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 8,
+        "cliff": 3,
         "deepwater": 30,
-        "land": 562,
-        "shallowwater": 12
+        "land": 568,
+        "shallowwater": 11
       },
-      "gridSha256": "0cac6c9735d1b622f42ecfba14bc033b57afd47477874e2c8a48b06463976f82",
+      "gridSha256": "d5b5d208f2461726946f36681e232375044847ab8210208d5a339369c50ee382",
       "hasElevation": true,
-      "elevationSha256": "2ea8d03fe8c1b101e311804686584ce34d98999c77359c4ea9c53afa8479f57f",
+      "elevationSha256": "266346e74b18ce99d459e4c2b687d2332553c1c365a7e1c62791d9772588992c",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -433,21 +433,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 21,
+        "cliff": 17,
         "deepwater": 3,
-        "land": 586,
+        "land": 590,
         "shallowwater": 2
       },
-      "gridSha256": "6609ff431c86a55f9e8d69c5797471d1b37e823104744a02e91c88ca81c3ae83",
+      "gridSha256": "0a9ecfb1894ef1a05239fe43c065c8711dc580a69035663cbe1ad09b1fe1a1e8",
       "hasElevation": true,
-      "elevationSha256": "1d43fd30d61335eaffe813dc216574bd78772c0b908fcf9ad0ca6deb44dc3dfa",
+      "elevationSha256": "adb186876e21da2dac24d4f7e06b282d674bdc09e38cfe3058fb7a11dda6b84e",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -457,10 +457,10 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
@@ -471,7 +471,7 @@
       },
       "gridSha256": "f33d08b0ad3c5898f5e0529b20bbc3ddcba5ae6ecd7afa5da6c5fa363598de13",
       "hasElevation": true,
-      "elevationSha256": "a71c50016e2546470a6a3f9c78eaab243280ba684a31a7ab1cc584141e047a18",
+      "elevationSha256": "6f99a6681858d4d4d0ae4dbcd1630e07e12c3caf1f345d521346ff7e278611b2",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -481,21 +481,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 8,
+        "cliff": 4,
         "deepwater": 26,
-        "land": 556,
-        "shallowwater": 22
+        "land": 561,
+        "shallowwater": 21
       },
-      "gridSha256": "79da8cc177163b03b1e4f1f0ae810d371a593215acf9f0701af9c58d957dbe38",
+      "gridSha256": "48db5798ff2919d75f0bc9ed1e73a1d1f4cac79cb1bd7cb259f351977dd843f0",
       "hasElevation": true,
-      "elevationSha256": "a459d92bbf1e0032258140fe63730d7cd6d4a8aec9980e0889146aa23465f83a",
+      "elevationSha256": "97b8ad44764fc2b2d12f2e93a5688744888dbf81d0fae326c70856498a00de1f",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -505,21 +505,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
         "cliff": 8,
         "deepwater": 42,
-        "land": 542,
-        "shallowwater": 20
+        "land": 544,
+        "shallowwater": 18
       },
-      "gridSha256": "b46bfcfb5f1c37b3652d00b5f199d8bf08d622788ac82825df823b5a7dc912ca",
+      "gridSha256": "a2f2aa3a7d8fc20b564b75611d6d05f1e7c5ba29930796f2125b5574aa1ee0ae",
       "hasElevation": true,
-      "elevationSha256": "293af25a8c6be9bf0e09dfd21cc4a045b9705dbf8595a88dc359f140a9f973fa",
+      "elevationSha256": "0d24b89dff8ac1c741a99bed0a36567ed17132f1d7010f4e3d1b69d74d54ee3e",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -529,21 +529,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 24,
-        "deepwater": 9,
-        "land": 541,
-        "shallowwater": 38
+        "cliff": 22,
+        "deepwater": 7,
+        "land": 553,
+        "shallowwater": 30
       },
-      "gridSha256": "9e335a916ca4317de7c89657b7866878e9437a36bdee7d51065652991db2526b",
+      "gridSha256": "1dab27f24fd14891675f9817034e829ff4fcad956dd84123b6f60da6172f0068",
       "hasElevation": true,
-      "elevationSha256": "7d3c1340f36123dea39d0765dcde2838e7628ce06b40e339c09555f43ac19065",
+      "elevationSha256": "7575b65de35fe341c462fa4121764b678b9671f4e50dd74aa68c92990d0a1dce",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -553,21 +553,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 15,
+        "cliff": 10,
         "deepwater": 9,
-        "land": 543,
+        "land": 548,
         "shallowwater": 43
       },
-      "gridSha256": "3556fe55d844efcee653bbee183b9fdc916fe131eb0b607fcdd35a32c84e8e49",
+      "gridSha256": "ab141913acb6a5c82c9db2b3c3f7b0f08d8bb3a94d110adbb2cf6226e4c1aff9",
       "hasElevation": true,
-      "elevationSha256": "fa7fb8599e3c4a4e63c6ffde590b9232fcee66053fb9eb145af5808401693990",
+      "elevationSha256": "af28035fc28aa8ae811c4629a56a04fea6ccb9de447cadbe5e7b70a791024cf3",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -577,21 +577,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 19,
+        "cliff": 18,
         "deepwater": 2,
-        "land": 585,
-        "shallowwater": 6
+        "land": 590,
+        "shallowwater": 2
       },
-      "gridSha256": "940212fa82e5ce99c35dfbde8b47341f44c88d92691e5e52055efd76f197a67d",
+      "gridSha256": "9af2c2169a0d4a362b99a6e37d3e1fb673ee63b73412d76cefef9146b5763a66",
       "hasElevation": true,
-      "elevationSha256": "5ca1165170a5c131b14f81a7bf7798f2a22c3f15c55dbcdfd52a88092cdbebdc",
+      "elevationSha256": "ebfc06d5a18535016481a53f78fc5bafcae8569791c81fe56ce60194ff1c0f76",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -601,21 +601,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 8,
+        "cliff": 4,
         "deepwater": 28,
-        "land": 564,
+        "land": 568,
         "shallowwater": 12
       },
-      "gridSha256": "7bc7cd510a7fb9186b8e734aee4fcf64c9a8f1c4853e521517b7689141e58a7b",
+      "gridSha256": "a4f1b640efe46f016e11cfa93debc80ea6374cebee3ca73d38235ead4618a7fc",
       "hasElevation": true,
-      "elevationSha256": "6ad916e8ceed74f2e46ebb41569b8e35f619bceb2cc388c6478d1c441d148adc",
+      "elevationSha256": "15e179fe4d7adf95e586f25d7a6c3f5ca09079f94162209c707c1ff176a9d5e7",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -625,21 +625,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 13,
-        "deepwater": 8,
-        "land": 558,
-        "shallowwater": 33
+        "cliff": 11,
+        "deepwater": 7,
+        "land": 564,
+        "shallowwater": 30
       },
-      "gridSha256": "109d502fc0735deffc4860c5686c385e3e45584fb49ff0ba79ff081312755b1f",
+      "gridSha256": "3e041361b984dfdc0f105f19c904748facce62de208a42c9d50f54063320bb24",
       "hasElevation": true,
-      "elevationSha256": "839df71492590d38ff43b68f7c260aacf4dfe9f1fb922c90190c6f81299dd593",
+      "elevationSha256": "217626837ba9d8d2326c351e9dabe093eb57f19455672e7a74d174608fad1690",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -649,10 +649,10 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
@@ -663,7 +663,7 @@
       },
       "gridSha256": "c42252581edca5e7b989aa7b7bc4b0040ac5fe92221fd9e2553735fb7a74da8d",
       "hasElevation": true,
-      "elevationSha256": "bb0f4bdd64bf566c3d4044988d7ccd776cd869ddb3d9792012224103e0d4412f",
+      "elevationSha256": "9faf100cc65c5983bff193bcb65cb3f53c388673720fa5563f4386057d174ac0",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -673,21 +673,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 9,
+        "cliff": 8,
         "deepwater": 8,
-        "land": 557,
-        "shallowwater": 38
+        "land": 562,
+        "shallowwater": 34
       },
-      "gridSha256": "985e28bf9c539a479ca97a3817e7122d49151c51be0b15b1ea0214482fef74f2",
+      "gridSha256": "ee8e65a1de3135f4d5bd32a79457e7412717ad3d46c4dee5832d3d9d356fefd5",
       "hasElevation": true,
-      "elevationSha256": "7504ca003e94af7060d895eebbca751a76dad8c9647b77268a08d6f401c234fa",
+      "elevationSha256": "2202c5e6cdeb1bfe87ce4598f0e41f48fb936cf76fffe6a15dcf818b4f1d1d86",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -697,21 +697,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
         "cliff": 4,
         "deepwater": 23,
-        "land": 562,
-        "shallowwater": 23
+        "land": 563,
+        "shallowwater": 22
       },
-      "gridSha256": "ddc213bffc800dc1cdd82782ca6a291e6a63241f0b3c21e1a2d2eef7ed2ba0d3",
+      "gridSha256": "db0392cabfe24ccea7083f535a1d40155932e3985efeb1f7bb004f64f18b08f5",
       "hasElevation": true,
-      "elevationSha256": "47b3f29ede3b004a28dc20a596067062c0677d266c717b8f43da1076f3a4d922",
+      "elevationSha256": "054d30b9f6b627219b2758d2ea82153404afe7159e4246dffa0183ed6c88cd11",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -721,21 +721,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 24,
+        "cliff": 17,
         "deepwater": 8,
-        "land": 532,
-        "shallowwater": 46
+        "land": 541,
+        "shallowwater": 44
       },
-      "gridSha256": "85f5a0e1d278565fb1fe2b5c28ee2fb5abdd205ced2541a203b7869ed3247061",
+      "gridSha256": "4eb2eaced7f483f79be20bb99ff01ba2439158ab5ed7a4a93cbeeacdf61398a6",
       "hasElevation": true,
-      "elevationSha256": "2f3b5216525a1245bb538bbdde37776bfb3f22e979b1f00ab64ff6fb36ce46f5",
+      "elevationSha256": "77e2e1488ec016d9157e2c6a599aec6cf39f6d8d8ad30e1e2ef2e11d28ee0d67",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -745,21 +745,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 2,
-        "cliff": 12,
+        "cliff": 10,
         "deepwater": 8,
-        "land": 557,
-        "shallowwater": 33
+        "land": 561,
+        "shallowwater": 31
       },
-      "gridSha256": "7dbb88a92ebf24bea5802c653f77634f2f95cfe489ecf4a57d3f29e8948def93",
+      "gridSha256": "bca7b1753afbc95adc8e0b3e50c4c1a985adf744f0145e57f5d67d1f8a169ae6",
       "hasElevation": true,
-      "elevationSha256": "a719fdc516da0dc9583812b90129d7275f38e9b9a12fee49e8531f0955b7509f",
+      "elevationSha256": "15929058f4ffc4becf185b01259ac3c0ab3cd1e30b5921420d5af338ccfe7dad",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -769,21 +769,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 13,
-        "deepwater": 15,
-        "land": 541,
-        "shallowwater": 43
+        "cliff": 8,
+        "deepwater": 14,
+        "land": 551,
+        "shallowwater": 39
       },
-      "gridSha256": "a22fd454844a42a6af793cfa619b70fdbfe2c76068a03ca464c1a04e345ed291",
+      "gridSha256": "da46509d274acbbfd426bf8a9a2bf2596a80c13fcab233f327aaca14ac5a98b1",
       "hasElevation": true,
-      "elevationSha256": "41f57b531e8e19f1dbf841a45c20cf3aeef627c2eae38bed5ea29c5e0099f32d",
+      "elevationSha256": "5c99e62dedce2b93ad5b4e07e2a76102794519224b215fc9700dab6b25113e92",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -793,21 +793,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 18,
+        "cliff": 14,
         "deepwater": 10,
-        "land": 552,
-        "shallowwater": 32
+        "land": 559,
+        "shallowwater": 29
       },
-      "gridSha256": "9275e09e48cb906f17693f18423a2f527bea26aa5c9da660a718e149e40f3db1",
+      "gridSha256": "31ad565d36cef14ec41a994754d9def8da1d48fbbd928b08450f4acdbfa74afb",
       "hasElevation": true,
-      "elevationSha256": "6b9e041e12748fe42e9aaeac69869dca88047020099cf91761078ee0f256da92",
+      "elevationSha256": "51a500bc1c6710af01db003f55db0247f0b3068f979c9a8921529747e1c424ed",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -817,21 +817,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 19,
-        "deepwater": 7,
-        "land": 552,
-        "shallowwater": 34
+        "cliff": 18,
+        "deepwater": 5,
+        "land": 561,
+        "shallowwater": 28
       },
-      "gridSha256": "ad09bc13833fce7a33c8f6ea9d9bdd615a3b9e0d82d58e11f63a074275123e69",
+      "gridSha256": "6a594165b86b4464d2ea41457410576d51015b44aaaa390a6c8a43129c3ede34",
       "hasElevation": true,
-      "elevationSha256": "1c1846bcc9af9cf92684f76998baba43d0efe5c22f69e13f8f38c5f9ef5b987a",
+      "elevationSha256": "98b5d284a64d5ba5d63c07e9587bd6e2e99b44fa2fbefae1cccb11eda9e67425",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -841,21 +841,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
         "cliff": 16,
-        "deepwater": 7,
-        "land": 567,
-        "shallowwater": 22
+        "deepwater": 6,
+        "land": 573,
+        "shallowwater": 17
       },
-      "gridSha256": "f6e491bd2cbee9c7770a91a99bfce49d736780694bd56acbaf39aec603acc09f",
+      "gridSha256": "bc677fcf7547df103fa246b8c468cd2043c835c41e865ba6ed1eb3d5f9673e0b",
       "hasElevation": true,
-      "elevationSha256": "b7a6277f7fe6b00c5a1ea1c6dcf1fad82c96525df127e6479c9abe397350f871",
+      "elevationSha256": "f9730d3e0668a1b6515bd94e633223bf97e04595a77c623a09ca48db8febd361",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -865,21 +865,21 @@
       "width": 34,
       "height": 18,
       "starts": 2,
-      "nodes": 6,
+      "nodes": 20,
       "nodeKinds": {
-        "loam": 4,
-        "lumen": 2
+        "loam": 16,
+        "lumen": 4
       },
       "terrainCounts": {
         "bridge": 0,
-        "cliff": 19,
-        "deepwater": 17,
-        "land": 546,
-        "shallowwater": 30
+        "cliff": 17,
+        "deepwater": 15,
+        "land": 556,
+        "shallowwater": 24
       },
-      "gridSha256": "cd710319a6a4d272f1e28af77d95105f4ca951f8a8d542ef357a6c3fe0fae97c",
+      "gridSha256": "4efdaa80818bdf80aa23c68ab00eb107458a86036c4abc20cf25b97cd8ac6c6d",
       "hasElevation": true,
-      "elevationSha256": "c6f4dbbddd130c66bfe2f56a3c7eed0a52224448f6e746a3dad951858564de66",
+      "elevationSha256": "5aa695c48072d4c95cf483bc7b2a603c67afe5bedeb69371f3e8f41561ef64bc",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -889,21 +889,21 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
-        "bridge": 24,
+        "bridge": 10,
         "cliff": 72,
         "deepwater": 60,
-        "land": 3868,
-        "shallowwater": 136
+        "land": 3886,
+        "shallowwater": 132
       },
-      "gridSha256": "c9f96931f68e8050a3f652641b9d96f9db456365d7eb87840c4437281f431b88",
+      "gridSha256": "a9e09d5ae058ee5c4c9d49bd280d8dc6e34f9e9e91f7d59234b4a4ca86d33f62",
       "hasElevation": true,
-      "elevationSha256": "c2c9994b7528f9a54a9f4ae0990ed5fb031c09cb5e3d07f155265ec21a55affe",
+      "elevationSha256": "62a981f83ed4f503d7fa95a4e565110617439bacb077e587a8403d956c1155e3",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -913,21 +913,21 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
-        "bridge": 30,
+        "bridge": 24,
         "cliff": 36,
-        "deepwater": 80,
-        "land": 3916,
-        "shallowwater": 98
+        "deepwater": 58,
+        "land": 3964,
+        "shallowwater": 78
       },
-      "gridSha256": "4a57bb4cba8544e60ca0f9ed680a2134398c0e2020355a8155506153a6c7c8b7",
+      "gridSha256": "3ecf2b68d2f925622155620ee0a61a6bfe0926a02d355eee2fef071f83958869",
       "hasElevation": true,
-      "elevationSha256": "3e9a7b333c968c1291908613dfe941c60d20c96cfc29f6457273a1b977fcee28",
+      "elevationSha256": "e4257c5c11539e2ac4513c97c99a44f894a2584b4c7181e9da170d353406d337",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -937,10 +937,10 @@
       "width": 96,
       "height": 96,
       "starts": 4,
-      "nodes": 100,
+      "nodes": 220,
       "nodeKinds": {
-        "loam": 80,
-        "lumen": 20
+        "loam": 176,
+        "lumen": 44
       },
       "terrainCounts": {
         "bridge": 144,
@@ -951,7 +951,7 @@
       },
       "gridSha256": "fbd9ed137d52830820719115dd6d0d2e03178ab60e850bda6e5b1ce922489a49",
       "hasElevation": true,
-      "elevationSha256": "f7bf8ed51916b2ece93253722a7e6b66cfba68e26b808fbae3be85bdeefac93a",
+      "elevationSha256": "839f8d8a4a6b6c1e60047e8b3546b63183c1b77eeec678dfdc0e3244208369b3",
       "watchtowers": 8,
       "destructibles": 8
     },
@@ -961,21 +961,21 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
-        "bridge": 68,
+        "bridge": 58,
         "cliff": 58,
-        "deepwater": 20,
-        "land": 3952,
-        "shallowwater": 62
+        "deepwater": 18,
+        "land": 3968,
+        "shallowwater": 58
       },
-      "gridSha256": "5aab16a072ea8f47bfd0c33eef53e9338ca6dfb73348dcb61d6749dcd00b5446",
+      "gridSha256": "890fdfe11705e0235977137d920e0cacad8141f8e1ab4b14650943a186d8d3cf",
       "hasElevation": true,
-      "elevationSha256": "f3c554a6529312254efa4284f2f170d785f617f80ec67aa32e1a36a9d0ae3131",
+      "elevationSha256": "c03dd99821c69c909ab12a0efee8b19ed681ea3a4a173bf331ebe3fb74820d97",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -985,21 +985,21 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
-        "bridge": 52,
+        "bridge": 44,
         "cliff": 42,
-        "deepwater": 68,
-        "land": 3904,
-        "shallowwater": 94
+        "deepwater": 60,
+        "land": 3936,
+        "shallowwater": 78
       },
-      "gridSha256": "6bebc11804fd58d28bc6413dd715a9e73e8921febf12b16ae858d67a85ea5c80",
+      "gridSha256": "1d4bfaab53ee5ff5b3e12cf51f413d0b0b83291bf0a47b0db7b53ea963628287",
       "hasElevation": true,
-      "elevationSha256": "93f6e02846f0e065c421f07af34592a5719505dc7fb6848dbe117ea8b30823e4",
+      "elevationSha256": "54b993f160414a29c75854de06ea9e25f185df4f3bd50a2f17cdeb171ca1e1f8",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -1009,21 +1009,21 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
-        "bridge": 66,
+        "bridge": 54,
         "cliff": 42,
-        "deepwater": 170,
-        "land": 3688,
-        "shallowwater": 194
+        "deepwater": 160,
+        "land": 3718,
+        "shallowwater": 186
       },
-      "gridSha256": "36cc19c8a5082e044277c99645e495d0f864c022c5ee3bacc9044c7b229e69b6",
+      "gridSha256": "de262db8acabdbf88ae7b75400791f8d7cb89f51fa88fed9b2940d20d3bd1c89",
       "hasElevation": true,
-      "elevationSha256": "89c833e223d26998fe760437b8a2e0710973b5db08974f00595984392c538b43",
+      "elevationSha256": "7fb719508cfc4a2ddd908cbb043a4fda7e7c7ae22955c6109f98b19475ba5f3b",
       "watchtowers": 4,
       "destructibles": 4
     },
@@ -1033,10 +1033,10 @@
       "width": 104,
       "height": 104,
       "starts": 9,
-      "nodes": 117,
+      "nodes": 315,
       "nodeKinds": {
-        "loam": 90,
-        "lumen": 27
+        "loam": 252,
+        "lumen": 63
       },
       "terrainCounts": {
         "bridge": 156,
@@ -1047,7 +1047,7 @@
       },
       "gridSha256": "67c9312b5381a686dc40ba4abebc5226f9975b1fbbb4cc7c3c70a71cbfc5f6d9",
       "hasElevation": true,
-      "elevationSha256": "34801839a0b34099b3735aa672fa2e3fa49048b744589214a74079cadf6104a8",
+      "elevationSha256": "c341494cd935963fc61352309eea2db2c4d5bd9d437ce0758d6c62e97c9a3e65",
       "watchtowers": 0,
       "destructibles": 0
     },
@@ -1057,10 +1057,10 @@
       "width": 80,
       "height": 52,
       "starts": 2,
-      "nodes": 60,
+      "nodes": 130,
       "nodeKinds": {
-        "loam": 48,
-        "lumen": 12
+        "loam": 104,
+        "lumen": 26
       },
       "terrainCounts": {
         "bridge": 40,
@@ -1071,7 +1071,7 @@
       },
       "gridSha256": "9cd01d6f5606916489566f60e0476a3331b830c8cd9a367dad7b8f04284cabfd",
       "hasElevation": true,
-      "elevationSha256": "bdd64ec3097a5a64c4f5740c6a48f78474177ee76d7c6c9445d7285dcde2e29a",
+      "elevationSha256": "403ffbace69ea41480c85c4682c68178fe0df63b7605b994fd4035021f1752fd",
       "watchtowers": 4,
       "destructibles": 4
     }
@@ -5197,7 +5197,7 @@
     "lumen"
   ],
   "catalogSha256": "d69d1fb2f81ce8197326cf19eca3c6c140314291947e7914467037dbd7274da1",
-  "campaignFileSha256": "eb90af1519b486bcf98caa5b70fc48b8039d3d9fbc36e9c12f12ac38e787ae6d",
+  "campaignFileSha256": "440b25aface06adfb450f2f1e2d081680a8661e8bdf24f4ac72e3d83958e8eb4",
   "hotkeyActionsSha256": "74407daea1fe98657dbe21b07b6080526f80eddb86fc33c2f888030813237e4c",
   "assetManifestSha256": "57d12fdc8f48cdf7dc7ec641d7faaa9b91e8eb4c4cc9fe15aa77957c3c1ed719"
 }

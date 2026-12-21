@@ -580,6 +580,8 @@ internal static class Program
             $"buildings={result.Player0.Buildings} loam={result.Player0.Loam} lumen={result.Player0.Lumen}] " +
             $"p1[units={result.Player1.Units} workers={result.Player1.Workers} " +
             $"buildings={result.Player1.Buildings} loam={result.Player1.Loam} lumen={result.Player1.Lumen}] " +
+            $"lastRejected={(result.LastRejectedCommandType ?? "none")}@{result.LastRejectedCommandTick?.ToString(CultureInfo.InvariantCulture) ?? "none"}" +
+            $"{(result.LastRejectedCommandDetail is null ? string.Empty : ":" + result.LastRejectedCommandDetail)} " +
             $"hash={result.Hash}");
     }
 

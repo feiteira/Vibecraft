@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Generate deterministic large race-styled skirmish and PvE maps/scenarios.
 
+Every base follows the shared resource rules: 8-12 Loam beds and 2-3
+Hearthwells proportional at 4:1 (only legal profiles 8/2 and 12/3), with main
+bases always exactly one of those profiles. Competitive maps use a 12/3 main
+and five 8/2 expansions per player (65 nodes / side); Fourfold Verge uses a
+12/3 main + four 8/2 expansions (55 nodes / player); Ninefold Basin uses a
+12/3 main + two 8/2 expansions (35 nodes / player).
+
 Produces six 80x52 two-player 180-degree rotationally symmetric competitive
-maps (6 bases / 60 nodes per player side, multi-tier elevation 0..3, 2-wide
+maps (6 bases / 65 nodes per player side, multi-tier elevation 0..3, 2-wide
 ramps, bridges, fords, 4 watchtowers and 4 destructibles each, styled to the
 Origin Land, Heartgrove, Chorus Sanctum and Thin Margin race themes), one
 96x96 four-player 90-degree rotationally symmetric PvE map with 5 bases per
@@ -537,7 +544,7 @@ class MapBuilder:
                 range(-180, 180, angle_step),
                 key=lambda angle: (
                     abs(base_layout.normalize_angle(math.radians(angle - preferred))), angle))
-            if request.n_lumen == 1:
+            if request.n_lumen in (1, 3):
                 sides = ((request.preferred_side, -request.preferred_side)
                          if request.preferred_side in (1, -1) else (1, -1))
             else:
@@ -1075,8 +1082,11 @@ def validate_layout(
         side_totals[owner]["clusters"] += 1
         loam = sum(node["amount"] for node in cluster if node["kind"] == "loam")
         lumen = sum(node["amount"] for node in cluster if node["kind"] == "lumen")
-        if sum(1 for node in cluster if node["kind"] == "loam") < 3:
-            raise ValueError(f"Cluster near {cx:.1f},{cy:.1f} has too few Loam nodes")
+        profile_issue = base_layout.validate_base_profile(
+            sum(1 for node in cluster if node["kind"] == "loam"),
+            sum(1 for node in cluster if node["kind"] == "lumen"))
+        if profile_issue is not None:
+            raise ValueError(f"Cluster near {cx:.1f},{cy:.1f}: {profile_issue}")
         side_totals[owner]["loam"] += loam
         side_totals[owner]["lumen"] += lumen
     if side_totals[0] != side_totals[1]:
@@ -1155,8 +1165,10 @@ def validate_pve_layout(
         cy = sum(node["position"][1] for node in cluster) / len(cluster)
         owner = min(range(4), key=lambda slot: (math.dist((cx, cy), start_points[slot]), slot))
         loam_nodes = sum(1 for node in cluster if node["kind"] == "loam")
-        if loam_nodes < 3 or not any(node["kind"] == "lumen" for node in cluster):
-            raise ValueError(f"Cluster near {cx:.1f},{cy:.1f} lacks Loam/Lumen nodes")
+        lumen_nodes = sum(1 for node in cluster if node["kind"] == "lumen")
+        profile_issue = base_layout.validate_base_profile(loam_nodes, lumen_nodes)
+        if profile_issue is not None:
+            raise ValueError(f"Cluster near {cx:.1f},{cy:.1f}: {profile_issue}")
         totals[owner]["clusters"] += 1
         totals[owner]["loam"] += sum(node["amount"] for node in cluster if node["kind"] == "loam")
         totals[owner]["lumen"] += sum(node["amount"] for node in cluster if node["kind"] == "lumen")
@@ -1228,15 +1240,22 @@ def mirrored_entities(builder: MapBuilder, entities: list[dict]) -> list[dict]:
 
 
 def base_requests(anchors: list[tuple[float, float]]) -> list[BaseRequest]:
-    """Six symmetric base requests per player: main first, then five expansions."""
+    """Six symmetric base requests per player: 12/3 main, then five 8/2 expansions."""
     return [
-        BaseRequest(anchors[0], fixed=True, main=True),
-        *[BaseRequest(anchor, fixed=True) for anchor in anchors[1:]],
+        BaseRequest(
+            anchors[0], fixed=True, main=True,
+            n_loam=12, n_lumen=3, loam_amount=300, lumen_amount=400),
+        *[
+            BaseRequest(
+                anchor, fixed=True,
+                n_loam=8, n_lumen=2, loam_amount=450, lumen_amount=600)
+            for anchor in anchors[1:]
+        ],
     ]
 
 
 def clear_base_land(builder: MapBuilder, anchors: list[tuple[float, float]],
-                    main_radius: float = 5.8, expansion_radius: float = 3.5) -> None:
+                    main_radius: float = 6.8, expansion_radius: float = 4.8) -> None:
     for index, (x, y) in enumerate(anchors):
         builder.clear_land_footprint_sym(
             x, y, main_radius if index == 0 else expansion_radius)
@@ -1382,11 +1401,11 @@ def build_hearthline_crossing(title: str):
     builder.ellipse_elev_sym(start0[0], start0[1], 7.3, 6.9, "2")
     for anchor in anchors[2:]:
         builder.ellipse_elev_sym(anchor[0], anchor[1], 4.9, 4.6, "^")
-    builder.ellipse_elev_sym(40.0, 26.0, 5.6, 4.2, "^")
-
+    # Keep the twin bridge rows clear of the central tier-1 bluff so both bridge
+    # ends transition cleanly to the low court (no one-cell cliff pockets).
     return finish_competitive_map(
         builder, anchors, watchtowers, destructibles,
-        "hearthline_crossing", title, extra_ramp_centers=[(40.0, 26.0)])
+        "hearthline_crossing", title)
 
 
 def build_highland_canal(title: str):
@@ -1704,8 +1723,8 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
         for offset in (-9.0, 9.0):
             exp_angle = math.radians(angle_deg + offset)
             expansion_centers.append((
-                round(center + 28.5 * math.cos(exp_angle), 3),
-                round(center + 28.5 * math.sin(exp_angle), 3)))
+                round(center + 31.0 * math.cos(exp_angle), 3),
+                round(center + 31.0 * math.sin(exp_angle), 3)))
 
     grid = [[LAND for _ in range(width)] for _ in range(height)]
     for y in range(height):
@@ -1758,30 +1777,41 @@ def build_ninefold_basin(title: str, current_scenario: dict | None) -> tuple[str
         requests.append(BaseRequest(
             main_centers[slot], fixed=True, main=True,
             preferred_angle=angle_deg, preferred_side=1 if slot % 2 == 0 else -1,
-            n_loam=4, n_lumen=1, loam_amount=900, lumen_amount=1200))
+            n_loam=12, n_lumen=3, loam_amount=300, lumen_amount=400))
     for slot in range(9):
         angle_deg = -90.0 + 40.0 * slot
         for offset in (-9.0, 9.0):
             exp_angle_deg = angle_deg + offset
             exp = (
-                round(center + 28.5 * math.cos(math.radians(exp_angle_deg)), 3),
-                round(center + 28.5 * math.sin(math.radians(exp_angle_deg)), 3))
+                round(center + 31.0 * math.cos(math.radians(exp_angle_deg)), 3),
+                round(center + 31.0 * math.sin(math.radians(exp_angle_deg)), 3))
             requests.append(BaseRequest(
                 exp, fixed=True,
                 preferred_angle=exp_angle_deg, preferred_side=1,
-                n_loam=3, n_lumen=1, loam_amount=900, lumen_amount=1200))
+                n_loam=8, n_lumen=2, loam_amount=450, lumen_amount=600))
     nodes, base_sites = builder.build_nodes(requests)
-    # Interleave each commander's 13 nodes round-robin so FFA bot node-order ownership
-    # (node index % player count) matches every player's own main + 2nd + 3rd bases.
+    # Group each start slot's 35 nodes (12/3 main + two 8/2 expansions) by nearest
+    # own base site, then interleave round-robin by start slot so node index % 9
+    # equals the owning start slot. FFA bots use their assigned start slot to claim
+    # only their own base clusters for expansion.
     per_player = len(nodes) // 9
     if len(nodes) % 9 != 0 or per_player * 9 != len(nodes):
         raise ValueError(f"Ninefold node pool must divide evenly across 9 players, got {len(nodes)}")
-    buckets = [
-        nodes[slot * per_player:(slot + 1) * per_player]
-        for slot in range(9)
-    ]
+    site_centers = [tuple(site["center"]) for site in base_sites]
+    slot_buckets: list[list[dict]] = [[] for _ in range(9)]
+    for node in nodes:
+        nearest_site = min(
+            range(len(site_centers)),
+            key=lambda index: (
+                math.dist(node["position"], site_centers[index]), index))
+        slot = nearest_site if nearest_site < 9 else (nearest_site - 9) // 2
+        slot_buckets[slot].append(node)
+    if any(len(bucket) != per_player for bucket in slot_buckets):
+        raise ValueError(
+            f"Ninefold slot node pools must each have {per_player} nodes, "
+            f"got {[len(bucket) for bucket in slot_buckets]}")
     nodes = [
-        buckets[slot][index]
+        slot_buckets[slot][index]
         for index in range(per_player)
         for slot in range(9)
     ]

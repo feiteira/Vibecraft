@@ -111,6 +111,16 @@ public sealed partial class McpToolRegistry
 
     public (string MimeType, string Text) ReadResource(string uri)
     {
+        if (_bridge.IsConnected && uri is "vibecraft://map/current" or "vibecraft://map/validation")
+        {
+            var toolName = uri == "vibecraft://map/current" ? "get_map_summary" : "validate_map";
+            var forwarded = _bridge.ForwardToolCall(toolName, null);
+            if (forwarded is not null)
+            {
+                return ("application/json", forwarded.Text);
+            }
+        }
+
         object payload;
         switch (uri)
         {
@@ -515,9 +525,9 @@ public sealed partial class McpToolRegistry
                     ["y"] = Num("Base center Y in world units."),
                     ["isMainBase"] = Bool("True for a main base pad (r=5.4), false for an expansion (r=2.7). Default true."),
                     ["arcAngleDeg"] = Num("Facing direction of the Loam arc in degrees."),
-                    ["loamCount"] = Int("Number of Loam nodes in the arc, 2..8 (default 4)."),
-                    ["lumenCount"] = Int("Number of Lumen nodes, 1..2 (default 1)."),
-                    ["addStartSlot"] = Bool("Add a start location at the base center (default false)."),
+                    ["loamCount"] = Int("Number of Loam nodes: 8 or 12 (default 8; must pair 8/2 or 12/3)."),
+                    ["lumenCount"] = Int("Number of Lumen Hearthwells: 2 or 3 (default 2; proportional 4:1 with Loam)."),
+                    ["addStartSlot"] = Bool("Add a start location at the main building position (default false)."),
                     ["symmetry"] = Bool("Apply the active map symmetry mode (default true).")
                 }, "x", "y")),
             new(

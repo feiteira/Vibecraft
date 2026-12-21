@@ -333,7 +333,7 @@ Each mission in `data/campaign/coop_campaign.json` MUST include:
 
 2. **Bespoke Co-op Maps & Data (`data/campaign/`)**:
    - `data/campaign/coop_campaign.json` — All 10 missions (`coop.01`, `coop.02`, `coop.03`, `coop.04a`, `coop.04b`, `coop.05`, `coop.06`, `coop.07a`, `coop.07b`, `coop.08`) with rich briefings, recaps, commander roles, 6–10 dialogue beats each, objectives, triggers, and branching outcomes!
-   - `data/campaign/coop_scenarios/coop_01_drowned_oath.json` .. `coop_08_long_garden_heart.json` (10 unified v2 files with inline terrain + elevation, dimensions `44×28` to `48×32`, 4 clean land starts for P1, P2, Enemy 1, Enemy 2, plenty of Loam/Lumen nodes per base + central expansions, watchtowers, destructible rocks, water/bridge/elevation terrain, named areas, pre-placed units/buildings and conditions/tasks triggers).
+   - `data/campaign/coop_scenarios/coop_01_drowned_oath.json` .. `coop_08_long_garden_heart.json` (10 unified v2 files with inline terrain + elevation, dimensions `44×28` to `48×32`, 4 clean land starts for P1, P2, Enemy 1, Enemy 2, each a legal 8-Loam + 2-Hearthwell main base with a 5.4-tile pad and offset HQ = 40 nodes/map, watchtowers, destructible rocks, water/bridge/elevation terrain, named areas, pre-placed units/buildings and conditions/tasks triggers).
    - **Map Validity Checklist (CRITICAL — test automatically in `CoopCampaignTests`):**
      - Every start location sits on flat same-elevation `Land` (`.`) with enough clear 5×5 land around it for Headquarters + starting workers + starting forces (`CanPlaceBuilding` succeeds and `FindSpawnPoint` succeeds for every starting unit!).
      - Every resource node, watchtower, and destructible sits on `Land` (`.`) and is Terrestrial-reachable from `starts[0]`.

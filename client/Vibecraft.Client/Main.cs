@@ -143,6 +143,13 @@ public partial class Main : Node2D
     private readonly Dictionary<int, KnownOwnHealth> _knownOwnHealth = new();
     private readonly HashSet<string> _knownOwnUpgrades = new(StringComparer.Ordinal);
     private readonly HashSet<int> _visibleProjectileIds = new();
+    private readonly HashSet<int> _projectileIdsScratch = new();
+    private readonly HashSet<int> _alertIdsScratch = new();
+    private readonly List<int> _alertRemoveScratch = new();
+    private MatchSimulation? _observedMatch;
+    private int _lastObservedTick = -1;
+    private int _lastObservedPlayerId = -1;
+    private bool _hudNeedsRefresh = true;
     private ulong _lastAttackAlertMsec;
     private ulong _lastProjectileImpactCueMsec;
     private const int AttackPingDurationTicks = 60;
@@ -182,6 +189,13 @@ public partial class Main : Node2D
     private int _selectedCampaignIndex;
     private string _campaignGroupId = string.Empty;
     private readonly ClientPerformanceTracker _performanceTracker = new();
+    private bool _renderBenchmark;
+    private int _renderBenchmarkUnits;
+    private int _renderBenchmarkWarmupFrames = 180;
+    private int _renderBenchmarkMeasureFrames = 360;
+    private int _renderBenchmarkFrames;
+    private readonly List<double> _renderBenchmarkFrameMs = new();
+    private double _renderBenchmarkLogicMsTotal;
     private bool _showPerformanceOverlay;
     private BotDifficulty _currentBotDifficulty = BotDifficulty.Normal;
     private MatchContent? _content;
@@ -315,6 +329,31 @@ public partial class Main : Node2D
     private byte[]? _minimapBasePixels;
     private int _minimapBaseWidth;
     private int _minimapBaseHeight;
+    private MultiMesh? _minimapDotMultiMesh;
+    private Texture2D? _minimapDotTexture;
+    private Mesh? _minimapDotMesh;
+    private int _minimapDotCapacity;
+    private int _minimapDotTick = -1;
+    private MatchSimulation? _minimapDotMatch;
+    private Rect2 _minimapDotRect;
+    private int? _minimapLastViewer;
+    private readonly Dictionary<int, (Vec2 Position, float Height)> _overlayUnitGroundCache = new();
+    private readonly Dictionary<string, (float Radius, float HeadTop)> _unitOverlayMetricCache = new(StringComparer.Ordinal);
+    private MatchSimulation? _unitOverlayCacheMatch;
+    private MultiMesh? _projectileOverlayMultiMesh;
+    private int _projectileOverlayCapacity;
+    private readonly HashSet<int> _visibleEnemyUnitsScratch = new();
+    private readonly HashSet<int> _visibleEnemyBuildingsScratch = new();
+    private MatchObservation? _visibleEnemyObservation;
+    private MatchSimulation? _visibleEnemyMatch;
+    private bool _overlayDirty = true;
+    private bool _lastOverlayVisible;
+    private int _lastOverlayTick = -1;
+    private MatchSimulation? _lastOverlayMatch;
+    private MatchObservation? _lastOverlayObservation;
+    private Vec2 _lastOverlayCameraCenter;
+    private float _lastOverlayCellSize;
+    private float _lastOverlayYaw;
     private bool[]? _minimapVisibilityScratch;
     private const float TiltProjection = 0.57735027f;
     private float _cellSize = 26f;
@@ -752,6 +791,19 @@ public partial class Main : Node2D
             {
                 _showPerformanceOverlay = true;
             }
+            else if (argument == "--render-benchmark" ||
+                     argument.StartsWith("--render-benchmark=", StringComparison.Ordinal))
+            {
+                _renderBenchmark = true;
+                _renderBenchmarkUnits = 420;
+                if (argument.StartsWith("--render-benchmark=", StringComparison.Ordinal) &&
+                    int.TryParse(argument["--render-benchmark=".Length..], out var benchmarkUnits))
+                {
+                    _renderBenchmarkUnits = Math.Clamp(benchmarkUnits, 1, 900);
+                }
+
+                directStart = true;
+            }
             else if (argument.StartsWith("--ui-scale=", StringComparison.Ordinal) &&
                      int.TryParse(argument["--ui-scale=".Length..], out var uiScalePercent))
             {
@@ -1084,6 +1136,10 @@ public partial class Main : Node2D
                 GD.Print(
                     $"Vibecraft demo: {match.Units.Count} units, {match.Nodes.Count} nodes, " +
                     $"{match.Players.Count} players on {match.Grid.Width}x{match.Grid.Height} map ({match.Catalog.TickRate} Hz)");
+                if (_renderBenchmark && _match is not null)
+                {
+                    SetupRenderBenchmark(_match);
+                }
             }
             else
             {
@@ -1143,6 +1199,7 @@ public partial class Main : Node2D
             if (_statusTimer <= 0)
             {
                 _statusMessage = "Ready.";
+                _hudNeedsRefresh = true;
             }
         }
 
@@ -1214,11 +1271,22 @@ public partial class Main : Node2D
             }
         }
 
-        PruneSelection();
-        _lastObservation = _match.Observe(_localPlayerId);
-        UpdateMatchAlerts();
-        UpdateProjectileAudio();
-        _world?.UpdateView(_match, _lastObservation, _cellSize, _cameraCenter, delta);
+        var observationChanged = _lastObservation is null ||
+                                 !ReferenceEquals(_observedMatch, _match) ||
+                                 _lastObservedTick != _match.Tick ||
+                                 _lastObservedPlayerId != _localPlayerId;
+        if (observationChanged)
+        {
+            PruneSelection();
+            _lastObservation = _match.Observe(_localPlayerId);
+            _observedMatch = _match;
+            _lastObservedTick = _match.Tick;
+            _lastObservedPlayerId = _localPlayerId;
+            UpdateMatchAlerts();
+            UpdateProjectileAudio();
+        }
+
+        _world?.UpdateView(_match, _lastObservation!, _cellSize, _cameraCenter, delta);
         if (!_outcomeSoundPlayed &&
             (_match.Outcome != MatchOutcome.Ongoing || _campaignState?.IsDecided == true))
         {
@@ -1234,14 +1302,71 @@ public partial class Main : Node2D
                 _audio?.PlayMusic("victory");
             }
         }
-        BuildHudButtons();
-        UpdateBattleHudView();
+
+        if (observationChanged || _hudNeedsRefresh)
+        {
+            _hudNeedsRefresh = false;
+            BuildHudButtons();
+            UpdateBattleHudView();
+        }
+
         RequestRedraw();
         _performanceTracker.AddFrame(delta, performanceScope.ElapsedMs);
+        RecordRenderBenchmarkFrame(delta, performanceScope.ElapsedMs);
+    }
+
+    private void RecordRenderBenchmarkFrame(double delta, double logicMs)
+    {
+        if (!_renderBenchmark)
+        {
+            return;
+        }
+
+        _renderBenchmarkFrames++;
+        if (_renderBenchmarkFrames <= _renderBenchmarkWarmupFrames)
+        {
+            return;
+        }
+
+        _renderBenchmarkFrameMs.Add(delta * 1000.0);
+        _renderBenchmarkLogicMsTotal += logicMs;
+        if (_renderBenchmarkFrameMs.Count < _renderBenchmarkMeasureFrames)
+        {
+            return;
+        }
+
+        var samples = _renderBenchmarkFrameMs.Count;
+        var sum = 0.0;
+        for (var i = 0; i < samples; i++)
+        {
+            sum += _renderBenchmarkFrameMs[i];
+        }
+
+        var averageFrameMs = sum / samples;
+        var averageFps = averageFrameMs > 0.0 ? 1000.0 / averageFrameMs : 0.0;
+        var sorted = _renderBenchmarkFrameMs.OrderBy(value => value).ToArray();
+        var p99Index = Math.Clamp((int)Math.Ceiling(0.99 * sorted.Length) - 1, 0, sorted.Length - 1);
+        var p99FrameMs = sorted[p99Index];
+        var averageLogicMs = _renderBenchmarkLogicMsTotal / samples;
+        var drawCalls = Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame);
+        var primitives = Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame);
+        var liveUnits = _match?.Units.Count(unit => unit.IsAlive) ?? 0;
+        var liveProjectiles = _match?.Projectiles.Count ?? 0;
+        var passed = averageFps >= 60.0;
+        GD.Print(
+            $"Vibecraft render benchmark: {(passed ? "ok" : "FAILED")} samples={samples} avgFps={averageFps:0.0} " +
+            $"frameAvgMs={averageFrameMs:0.00} frameP99Ms={p99FrameMs:0.00} logicAvgMs={averageLogicMs:0.00} " +
+            $"liveUnits={liveUnits} liveProjectiles={liveProjectiles} drawCalls={drawCalls:0} primitives={primitives:0} " +
+            $"targetFps=60");
+        _renderBenchmark = false;
+        _renderBenchmarkFrameMs.Clear();
+        GetTree().Quit(passed ? 0 : 1);
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        _hudNeedsRefresh = true;
+        _overlayDirty = true;
         if (_screen == ScreenMode.Title)
         {
             if (@event is InputEventKey titleKey && titleKey.Pressed && !titleKey.Echo &&
@@ -1633,7 +1758,48 @@ public partial class Main : Node2D
     private void RequestRedraw()
     {
         QueueRedraw();
-        _worldOverlayCanvas?.QueueRedraw();
+        if (_worldOverlayCanvas is null)
+        {
+            return;
+        }
+
+        if (_screen == ScreenMode.MapEditor)
+        {
+            _worldOverlayCanvas.QueueRedraw();
+            return;
+        }
+
+        var overlayVisible = _worldOverlayCanvas.IsVisibleInTree();
+        if (!overlayVisible)
+        {
+            _lastOverlayVisible = false;
+            return;
+        }
+
+        var yaw = _world?.YawDegrees ?? 0f;
+        var cameraMoved = _lastOverlayCameraCenter != _cameraCenter ||
+                          !Mathf.IsEqualApprox(_lastOverlayCellSize, _cellSize) ||
+                          !Mathf.IsEqualApprox(_lastOverlayYaw, yaw);
+        var transient = _dragSelecting || _cameraDragging || _targetHint is not null || _minimapPings.Count > 0 ||
+                        _pendingWarpUnitTypeId is not null || _pendingBuildTypeId is not null ||
+                        _attackMovePending || _patrolPending || _pendingSurvey ||
+                        _pendingDecampBuildingId is not null || _pendingIntegrateCasterId is not null ||
+                        _pendingAbilityId is not null;
+        var stateChanged = !ReferenceEquals(_lastOverlayMatch, _match) ||
+                           !ReferenceEquals(_lastOverlayObservation, _lastObservation) ||
+                           _lastOverlayTick != (_match?.Tick ?? -1);
+        if (_overlayDirty || !_lastOverlayVisible || cameraMoved || transient || stateChanged)
+        {
+            _overlayDirty = false;
+            _lastOverlayVisible = true;
+            _lastOverlayMatch = _match;
+            _lastOverlayObservation = _lastObservation;
+            _lastOverlayTick = _match?.Tick ?? -1;
+            _lastOverlayCameraCenter = _cameraCenter;
+            _lastOverlayCellSize = _cellSize;
+            _lastOverlayYaw = yaw;
+            _worldOverlayCanvas.QueueRedraw();
+        }
     }
 
     private void DrawWorldOverlays()
@@ -1696,6 +1862,13 @@ public partial class Main : Node2D
         float width = -1f,
         bool antialiased = false) =>
         DrawSurface.DrawLine(from, to, color, width, antialiased);
+
+    private new void DrawMultiline(
+        Vector2[] points,
+        Color color,
+        float width = -1f,
+        bool antialiased = false) =>
+        DrawSurface.DrawMultiline(points, color, width, antialiased);
 
     private new void DrawCircle(
         Vector2 position,
@@ -2399,6 +2572,11 @@ public partial class Main : Node2D
     private void StepBot(int playerId, EconomyBot bot, BeliefState belief)
     {
         if (_match is null)
+        {
+            return;
+        }
+
+        if (_match.Tick % bot.DecisionIntervalTicks != 0)
         {
             return;
         }
@@ -7055,6 +7233,41 @@ public partial class Main : Node2D
             snapshot.Passed ? MutedText : new Color("ff8d7e"));
     }
 
+    private void SetupRenderBenchmark(MatchSimulation match)
+    {
+        var players = match.Players.OrderBy(player => player.Id).ToArray();
+        var spawned = 0;
+        for (var i = 0; i < players.Length; i++)
+        {
+            var count = _renderBenchmarkUnits / players.Length + (i < _renderBenchmarkUnits % players.Length ? 1 : 0);
+            spawned += BenchmarkArmySpawner.SpawnArmy(match, players[i].Id, count, 4242 + i * 101);
+        }
+
+        var center = new Vec2(match.Grid.Width * 0.5f, match.Grid.Height * 0.5f);
+        foreach (var player in players)
+        {
+            var ids = match.Units
+                .Where(unit => unit.IsAlive && unit.OwnerId == player.Id && !unit.Definition.IsWorker)
+                .OrderBy(unit => unit.Id)
+                .Select(unit => unit.Id)
+                .ToArray();
+            for (var offset = 0; offset < ids.Length; offset += 36)
+            {
+                SubmitLocalCommand(new AttackMoveCommand(player.Id, ids.Skip(offset).Take(36).ToArray(), center));
+            }
+        }
+
+        _cellSize = 14f;
+        _cameraCenter = center;
+        ClampCamera();
+        _lastObservation = match.Observe(_localPlayerId);
+        _world?.UpdateView(match, _lastObservation, _cellSize, _cameraCenter, 0);
+        _renderBenchmarkFrames = 0;
+        _renderBenchmarkFrameMs.Clear();
+        _renderBenchmarkLogicMsTotal = 0.0;
+        GD.Print($"Vibecraft render benchmark: started units={match.Units.Count(unit => unit.IsAlive)} spawned={spawned} warmupFrames={_renderBenchmarkWarmupFrames} measureFrames={_renderBenchmarkMeasureFrames}");
+    }
+
     private void RunPerformanceSelfTest()
     {
         var thresholds = ClientPerformanceThresholds.Default;
@@ -10399,7 +10612,8 @@ public partial class Main : Node2D
             return;
         }
 
-        var currentIds = new HashSet<int>();
+        var currentIds = _projectileIdsScratch;
+        currentIds.Clear();
         foreach (var projectile in _match.Projectiles)
         {
             if (projectile.OwnerId != _localPlayerId && !IsPositionVisibleToViewer(projectile.Position))
@@ -10436,7 +10650,8 @@ public partial class Main : Node2D
 
         var tick = _match.Tick;
         _minimapPings.RemoveAll(ping => ping.ExpiresAtTick <= tick);
-        var currentIds = new HashSet<int>();
+        var currentIds = _alertIdsScratch;
+        currentIds.Clear();
         foreach (var unit in _lastObservation.OwnUnits)
         {
             currentIds.Add(unit.UnitId);
@@ -10449,17 +10664,26 @@ public partial class Main : Node2D
             ObserveOwnHealth(building.BuildingId, building.Position, building.Hp);
         }
 
-        foreach (var pair in _knownOwnHealth.Where(pair => !currentIds.Contains(pair.Key)).ToArray())
+        _alertRemoveScratch.Clear();
+        foreach (var pair in _knownOwnHealth)
         {
-            var stillExists = _match.Units.Any(unit => unit.Id == pair.Key && unit.IsAlive) ||
-                              _match.Buildings.Any(building => building.Id == pair.Key && building.IsAlive);
+            if (!currentIds.Contains(pair.Key))
+            {
+                _alertRemoveScratch.Add(pair.Key);
+            }
+        }
+
+        foreach (var id in _alertRemoveScratch)
+        {
+            var stillExists = _match.Units.Any(unit => unit.Id == id && unit.IsAlive) ||
+                              _match.Buildings.Any(building => building.Id == id && building.IsAlive);
             if (!stillExists)
             {
-                AddOrRefreshMinimapPing(pair.Value.Position, MinimapPingKind.Attack, AttackPingDurationTicks);
+                AddOrRefreshMinimapPing(_knownOwnHealth[id].Position, MinimapPingKind.Attack, AttackPingDurationTicks);
                 PlayAttackAlert();
             }
 
-            _knownOwnHealth.Remove(pair.Key);
+            _knownOwnHealth.Remove(id);
         }
 
         var human = _match.Players.FirstOrDefault(player => player.Id == _localPlayerId);
@@ -10680,18 +10904,6 @@ public partial class Main : Node2D
             DrawTextureRect(_minimapTexture, rect, false, Colors.White);
         }
 
-        var grid = _match.Grid;
-        foreach (var node in _match.Nodes)
-        {
-            if (node.Remaining <= 0)
-            {
-                continue;
-            }
-
-            var point = WorldToMinimap(rect, node.Position);
-            DrawCircle(point, 1.7f, node.Kind == ResourceKind.Loam ? new Color("a7c97a") : new Color("ffe39a"));
-        }
-
         var visibleBuildings = VisibleEnemyIds(isBuilding: true);
         foreach (var building in _match.Buildings)
         {
@@ -10704,18 +10916,13 @@ public partial class Main : Node2D
             DrawRect(new Rect2(point - new Vector2(2f, 2f), new Vector2(4f, 4f)), ColorForPlayer(building.OwnerId));
         }
 
-        var visibleUnits = VisibleEnemyIds(isBuilding: false);
-        foreach (var unit in _match.Units)
+        UpdateMinimapDots(rect);
+        if (_minimapDotMultiMesh is not null && _minimapDotTexture is not null)
         {
-            if (!unit.IsAlive || (_match.ArePlayersHostile(_localPlayerId, unit.OwnerId) && !visibleUnits.Contains(unit.Id)))
-            {
-                continue;
-            }
-
-            var point = WorldToMinimap(rect, unit.Body.Position);
-            DrawCircle(point, 1.35f, ColorForPlayer(unit.OwnerId));
+            DrawSurface.DrawMultimesh(_minimapDotMultiMesh, _minimapDotTexture);
         }
 
+        var grid = _match.Grid;
         var observedBuildings = _lastObservation.OwnBuildings.ToDictionary(candidate => candidate.BuildingId);
         foreach (var building in _match.Buildings)
         {
@@ -10805,7 +11012,7 @@ public partial class Main : Node2D
 
     private void UpdateMinimapTexture()
     {
-        if (_match is null || (_minimapTexture is not null && _minimapTextureTick == _match.Tick))
+        if (_match is null)
         {
             return;
         }
@@ -10819,20 +11026,9 @@ public partial class Main : Node2D
         const int scale = 4;
         var scenario = _match.Scenario;
         var look = _world!.CurrentBiome;
-        if (_minimapTopographicField != field || _minimapBasePixels is null || _minimapBaseWidth != field.Width * scale)
-        {
-            _minimapTopographicField = field;
-            _minimapBasePixels = field.BuildTopographicBasePixels(
-                look,
-                scenario,
-                scale,
-                includeMarkers: false,
-                startColors: null);
-            _minimapBaseWidth = field.Width * scale;
-            _minimapBaseHeight = field.Height * scale;
-        }
-
-        var grid = _match.Grid;
+        var needsBase = _minimapTopographicField != field ||
+                        _minimapBasePixels is null ||
+                        _minimapBaseWidth != field.Width * scale;
         int? viewerId = null;
         if (_replayPlayer is null)
         {
@@ -10846,6 +11042,34 @@ public partial class Main : Node2D
             viewerId = _replayPerspectivePlayerId;
         }
 
+        if (!needsBase && _minimapTexture is not null && _minimapLastViewer == viewerId)
+        {
+            if (viewerId is null)
+            {
+                return;
+            }
+
+            if (_minimapTextureTick >= 0 && _match.Tick - _minimapTextureTick < 2)
+            {
+                return;
+            }
+        }
+
+        if (needsBase)
+        {
+            _minimapTopographicField = field;
+            _minimapBasePixels = field.BuildTopographicBasePixels(
+                look,
+                scenario,
+                scale,
+                includeMarkers: false,
+                startColors: null);
+            _minimapBaseWidth = field.Width * scale;
+            _minimapBaseHeight = field.Height * scale;
+            _minimapLastViewer = null;
+        }
+
+        var grid = _match.Grid;
         var pixels = (byte[])_minimapBasePixels!.Clone();
         if (viewerId is int viewer && _match.Players.Any(player => player.Id == viewer))
         {
@@ -10896,8 +11120,143 @@ public partial class Main : Node2D
             false,
             Image.Format.Rgba8,
             pixels);
-        _minimapTexture = ImageTexture.CreateFromImage(image);
+        if (_minimapTexture is null ||
+            _minimapTexture.GetWidth() != _minimapBaseWidth ||
+            _minimapTexture.GetHeight() != _minimapBaseHeight)
+        {
+            _minimapTexture = ImageTexture.CreateFromImage(image);
+        }
+        else
+        {
+            _minimapTexture.Update(image);
+        }
+
+        _minimapLastViewer = viewerId;
         _minimapTextureTick = _match.Tick;
+    }
+
+    private void EnsureOverlayDotTexture()
+    {
+        if (_minimapDotTexture is not null)
+        {
+            return;
+        }
+
+        const int dotSize = 16;
+        var dotPixels = new byte[dotSize * dotSize * 4];
+        for (var y = 0; y < dotSize; y++)
+        {
+            for (var x = 0; x < dotSize; x++)
+            {
+                var dx = x + 0.5f - dotSize * 0.5f;
+                var dy = y + 0.5f - dotSize * 0.5f;
+                var distance = MathF.Sqrt(dx * dx + dy * dy);
+                var coverage = Math.Clamp((dotSize * 0.5f - 0.5f) - distance + 0.5f, 0f, 1f);
+                var offset = (y * dotSize + x) * 4;
+                dotPixels[offset] = 255;
+                dotPixels[offset + 1] = 255;
+                dotPixels[offset + 2] = 255;
+                dotPixels[offset + 3] = (byte)Math.Clamp((int)MathF.Round(coverage * 255f), 0, 255);
+            }
+        }
+
+        var dotImage = Image.CreateFromData(dotSize, dotSize, false, Image.Format.Rgba8, dotPixels);
+        _minimapDotTexture = ImageTexture.CreateFromImage(dotImage);
+    }
+
+    private void UpdateMinimapDots(Rect2 rect)
+    {
+        if (_match is null || _lastObservation is null)
+        {
+            return;
+        }
+
+        if (ReferenceEquals(_minimapDotMatch, _match) &&
+            _minimapDotTick == _match.Tick &&
+            _minimapDotRect == rect)
+        {
+            return;
+        }
+
+        var visibleUnits = VisibleEnemyIds(isBuilding: false);
+        var count = 0;
+        foreach (var node in _match.Nodes)
+        {
+            if (node.Remaining > 0)
+            {
+                count++;
+            }
+        }
+
+        foreach (var unit in _match.Units)
+        {
+            if (unit.IsAlive &&
+                (!_match.ArePlayersHostile(_localPlayerId, unit.OwnerId) || visibleUnits.Contains(unit.Id)))
+            {
+                count++;
+            }
+        }
+
+        if (_minimapDotMesh is null || _minimapDotTexture is null)
+        {
+            _minimapDotMesh = new QuadMesh { Size = new Vector2(1f, 1f) };
+            EnsureOverlayDotTexture();
+            _minimapDotCapacity = 0;
+        }
+
+        if (count > _minimapDotCapacity || _minimapDotMultiMesh is null)
+        {
+            _minimapDotCapacity = Math.Max(count, Math.Max(64, _minimapDotCapacity * 2));
+            _minimapDotMultiMesh = new MultiMesh
+            {
+                TransformFormat = MultiMesh.TransformFormatEnum.Transform2D,
+                UseColors = true,
+                Mesh = _minimapDotMesh,
+                InstanceCount = _minimapDotCapacity,
+                VisibleInstanceCount = 0
+            };
+        }
+
+        var slot = 0;
+        var gridWidth = _match.Grid.Width;
+        var gridHeight = _match.Grid.Height;
+        foreach (var node in _match.Nodes)
+        {
+            if (node.Remaining <= 0)
+            {
+                continue;
+            }
+
+            var point = rect.Position + new Vector2(
+                Math.Clamp(node.Position.X / gridWidth, 0f, 1f) * rect.Size.X,
+                Math.Clamp(node.Position.Y / gridHeight, 0f, 1f) * rect.Size.Y);
+            var size = 3.4f;
+            _minimapDotMultiMesh.SetInstanceTransform2D(slot, new Transform2D(new Vector2(size, 0f), new Vector2(0f, size), point));
+            _minimapDotMultiMesh.SetInstanceColor(slot, node.Kind == ResourceKind.Loam ? new Color("a7c97a") : new Color("ffe39a"));
+            slot++;
+        }
+
+        foreach (var unit in _match.Units)
+        {
+            if (!unit.IsAlive ||
+                (_match.ArePlayersHostile(_localPlayerId, unit.OwnerId) && !visibleUnits.Contains(unit.Id)))
+            {
+                continue;
+            }
+
+            var point = rect.Position + new Vector2(
+                Math.Clamp(unit.Body.Position.X / gridWidth, 0f, 1f) * rect.Size.X,
+                Math.Clamp(unit.Body.Position.Y / gridHeight, 0f, 1f) * rect.Size.Y);
+            var size = 2.7f;
+            _minimapDotMultiMesh.SetInstanceTransform2D(slot, new Transform2D(new Vector2(size, 0f), new Vector2(0f, size), point));
+            _minimapDotMultiMesh.SetInstanceColor(slot, ColorForPlayer(unit.OwnerId));
+            slot++;
+        }
+
+        _minimapDotMultiMesh.VisibleInstanceCount = slot;
+        _minimapDotTick = _match.Tick;
+        _minimapDotMatch = _match;
+        _minimapDotRect = rect;
     }
 
     private void HandleLeftClick(Vector2 position, bool shift)
@@ -12009,23 +12368,56 @@ public partial class Main : Node2D
 
     private HashSet<int> VisibleEnemyIds(bool isBuilding)
     {
-        if (_aiOnlyMatch && _match is not null)
+        if (_match is not null &&
+            ReferenceEquals(_visibleEnemyMatch, _match) &&
+            ReferenceEquals(_visibleEnemyObservation, _lastObservation))
         {
-            return isBuilding
-                ? _match.Buildings
-                    .Where(building => building.IsAlive && building.OwnerId != _localPlayerId)
-                    .Select(building => building.Id)
-                    .ToHashSet()
-                : _match.Units
-                    .Where(unit => unit.IsAlive && unit.OwnerId != _localPlayerId)
-                    .Select(unit => unit.Id)
-                    .ToHashSet();
+            return isBuilding ? _visibleEnemyBuildingsScratch : _visibleEnemyUnitsScratch;
         }
 
-        return _lastObservation?.VisibleEnemies
-            .Where(enemy => enemy.IsBuilding == isBuilding)
-            .Select(enemy => enemy.EntityId)
-            .ToHashSet() ?? new HashSet<int>();
+        _visibleEnemyMatch = _match;
+        _visibleEnemyObservation = _lastObservation;
+        _visibleEnemyUnitsScratch.Clear();
+        _visibleEnemyBuildingsScratch.Clear();
+        if (_match is null || _lastObservation is null)
+        {
+            return isBuilding ? _visibleEnemyBuildingsScratch : _visibleEnemyUnitsScratch;
+        }
+
+        if (_aiOnlyMatch)
+        {
+            foreach (var unit in _match.Units)
+            {
+                if (unit.IsAlive && unit.OwnerId != _localPlayerId)
+                {
+                    _visibleEnemyUnitsScratch.Add(unit.Id);
+                }
+            }
+
+            foreach (var building in _match.Buildings)
+            {
+                if (building.IsAlive && building.OwnerId != _localPlayerId)
+                {
+                    _visibleEnemyBuildingsScratch.Add(building.Id);
+                }
+            }
+        }
+        else
+        {
+            foreach (var enemy in _lastObservation.VisibleEnemies)
+            {
+                if (enemy.IsBuilding)
+                {
+                    _visibleEnemyBuildingsScratch.Add(enemy.EntityId);
+                }
+                else
+                {
+                    _visibleEnemyUnitsScratch.Add(enemy.EntityId);
+                }
+            }
+        }
+
+        return isBuilding ? _visibleEnemyBuildingsScratch : _visibleEnemyUnitsScratch;
     }
 
     private IEnumerable<VisibleEntity> VisibleEnemyEntitiesForViewer()
@@ -13604,11 +13996,24 @@ public partial class Main : Node2D
         }
     }
 
-    private void DrawGroundTacticalRing(Vec2 worldPosition, float worldRadius, Color color, float width = 2.4f)
+    private void DrawGroundTacticalRing(
+        Vec2 worldPosition,
+        float worldRadius,
+        Color color,
+        float width = 2.4f,
+        float? groundHeight = null)
     {
         if (worldRadius <= 0.01f)
         {
             return;
+        }
+
+        var height = groundHeight ?? (_world?.TerrainHeightAtPosition(worldPosition) ?? 0f);
+        Vector2 Project(Vec2 world)
+        {
+            return _world is not null
+                ? _world.ProjectWorldToScreen(world, height, 0.01f)
+                : WorldToScreen(world, 0.01f);
         }
 
         const int segments = 32;
@@ -13617,7 +14022,7 @@ public partial class Main : Node2D
         {
             var angle = MathF.Tau * i / segments;
             var offset = new Vec2(MathF.Cos(angle) * worldRadius, MathF.Sin(angle) * worldRadius);
-            outline[i] = WorldToScreen(worldPosition + offset, 0.01f);
+            outline[i] = Project(worldPosition + offset);
         }
 
         DrawColoredPolygon(outline, new Color(color, 0.10f));
@@ -13632,29 +14037,35 @@ public partial class Main : Node2D
         for (var i = 0; i < segments; i++)
         {
             var angle = MathF.Tau * i / segments;
-            inner[i] = WorldToScreen(
-                worldPosition + new Vec2(MathF.Cos(angle) * innerRadius, MathF.Sin(angle) * innerRadius),
-                0.01f);
+            inner[i] = Project(worldPosition + new Vec2(MathF.Cos(angle) * innerRadius, MathF.Sin(angle) * innerRadius));
         }
 
         inner[segments] = inner[0];
         DrawPolyline(inner, new Color(color, 0.42f), MathF.Max(1f, width * 0.5f));
 
         const int markerCount = 8;
+        var markerLines = new Vector2[markerCount * 2];
+        var chevronLines = new Vector2[markerCount * 4];
         for (var i = 0; i < markerCount; i++)
         {
             var angle = MathF.PI * 0.25f + i * MathF.Tau / markerCount;
             var dir = new Vec2(MathF.Cos(angle), MathF.Sin(angle));
             var perp = new Vec2(-dir.Y, dir.X);
-            var innerPoint = WorldToScreen(worldPosition + dir * (worldRadius * 0.86f), 0.01f);
-            var outerPoint = WorldToScreen(worldPosition + dir * (worldRadius * 1.12f), 0.01f);
-            DrawLine(innerPoint, outerPoint, color, width * 0.85f);
+            var innerPoint = Project(worldPosition + dir * (worldRadius * 0.86f));
+            var outerPoint = Project(worldPosition + dir * (worldRadius * 1.12f));
+            markerLines[i * 2] = innerPoint;
+            markerLines[i * 2 + 1] = outerPoint;
             var chevronBack = worldPosition + dir * (worldRadius * 0.98f);
-            var chevronLeft = WorldToScreen(chevronBack + perp * (worldRadius * 0.11f), 0.01f);
-            var chevronRight = WorldToScreen(chevronBack - perp * (worldRadius * 0.11f), 0.01f);
-            DrawLine(outerPoint, chevronLeft, new Color(color, 0.85f), width * 0.7f);
-            DrawLine(outerPoint, chevronRight, new Color(color, 0.85f), width * 0.7f);
+            var chevronLeft = Project(chevronBack + perp * (worldRadius * 0.11f));
+            var chevronRight = Project(chevronBack - perp * (worldRadius * 0.11f));
+            chevronLines[i * 4] = outerPoint;
+            chevronLines[i * 4 + 1] = chevronLeft;
+            chevronLines[i * 4 + 2] = outerPoint;
+            chevronLines[i * 4 + 3] = chevronRight;
         }
+
+        DrawMultiline(markerLines, color, width * 0.85f);
+        DrawMultiline(chevronLines, new Color(color, 0.85f), width * 0.7f);
     }
 
     private void DrawUnitOverlays()
@@ -13664,19 +14075,57 @@ public partial class Main : Node2D
             return;
         }
 
+        if (!ReferenceEquals(_unitOverlayCacheMatch, _match))
+        {
+            _unitOverlayCacheMatch = _match;
+            _overlayUnitGroundCache.Clear();
+            _unitOverlayMetricCache.Clear();
+        }
+
         var visibleIds = VisibleEnemyIds(isBuilding: false);
+        var replayActive = _replayPlayer is not null;
+        var world = _world;
         foreach (var unit in _match.Units)
         {
             if (!unit.IsAlive ||
                 (_match.ArePlayersHostile(_localPlayerId, unit.OwnerId) && !visibleIds.Contains(unit.Id)) ||
-                !IsReplayPerspectiveVisible(unit.OwnerId, unit.Body.Position, unit))
+                (replayActive && !IsReplayPerspectiveVisible(unit.OwnerId, unit.Body.Position, unit)))
             {
                 continue;
             }
 
-            var groundCenter = WorldToScreen(unit.Body.Position, 0.02f);
-            var headTop = WorldToScreen(unit.Body.Position, UnitHeadTopHeight(unit));
-            var groundRadius = UnitGroundRadius(unit);
+            if (!_unitOverlayMetricCache.TryGetValue(unit.TypeId, out var overlayMetrics))
+            {
+                overlayMetrics = (UnitGroundRadius(unit), UnitHeadTopHeight(unit));
+                _unitOverlayMetricCache[unit.TypeId] = overlayMetrics;
+            }
+
+            float unitGround;
+            if (_overlayUnitGroundCache.TryGetValue(unit.Id, out var cachedGround) &&
+                cachedGround.Position == unit.Body.Position)
+            {
+                unitGround = cachedGround.Height;
+            }
+            else
+            {
+                unitGround = world?.TerrainHeightAtPosition(unit.Body.Position) ?? 0f;
+                _overlayUnitGroundCache[unit.Id] = (unit.Body.Position, unitGround);
+            }
+
+            Vector2 groundCenter;
+            Vector2 headTop;
+            if (world is not null)
+            {
+                groundCenter = world.ProjectWorldToScreen(unit.Body.Position, unitGround, 0.02f);
+                headTop = world.ProjectWorldToScreen(unit.Body.Position, unitGround, overlayMetrics.HeadTop);
+            }
+            else
+            {
+                groundCenter = WorldToScreen(unit.Body.Position, 0.02f);
+                headTop = WorldToScreen(unit.Body.Position, overlayMetrics.HeadTop);
+            }
+
+            var groundRadius = overlayMetrics.Radius;
             var ringRadiusPx = MathF.Max(groundRadius * _cellSize, 4.5f);
             if (!IsOnScreen(groundCenter, ringRadiusPx + 12f) && !IsOnScreen(headTop, ringRadiusPx + 18f))
             {
@@ -13692,7 +14141,8 @@ public partial class Main : Node2D
                     unit.Body.Position,
                     groundRadius,
                     OwnerAccent(unit.OwnerId),
-                    2.4f);
+                    2.4f,
+                    unitGround);
             }
 
             var barWidth = Math.Clamp(groundRadius * 2f * _cellSize * 0.95f, 18f, 44f);
@@ -13711,9 +14161,9 @@ public partial class Main : Node2D
             {
                 var progress = 1f - Math.Clamp(unit.ChannelTicksRemaining / (float)unit.ChannelTotalTicks, 0f, 1f);
                 var channelColor = new Color("9fe8ff");
-                var bodyCenter = WorldToScreen(
-                    unit.Body.Position,
-                    MathF.Max(0.25f, UnitHeadTopHeight(unit) * 0.5f));
+                var bodyCenter = world is not null
+                    ? world.ProjectWorldToScreen(unit.Body.Position, unitGround, MathF.Max(0.25f, overlayMetrics.HeadTop * 0.5f))
+                    : WorldToScreen(unit.Body.Position, MathF.Max(0.25f, overlayMetrics.HeadTop * 0.5f));
                 var channelRadius = MathF.Max(ringRadiusPx + 6f, 9f);
                 DrawArc(bodyCenter, channelRadius, 0f, MathF.Tau, 24, new Color(channelColor, 0.28f), 1.4f);
                 DrawArc(
@@ -13794,6 +14244,39 @@ public partial class Main : Node2D
             return;
         }
 
+        var projectileCount = _match.Projectiles.Count;
+        if (projectileCount == 0)
+        {
+            if (_projectileOverlayMultiMesh is not null)
+            {
+                _projectileOverlayMultiMesh.VisibleInstanceCount = 0;
+            }
+
+            return;
+        }
+
+        EnsureOverlayDotTexture();
+        if (_minimapDotMesh is null || _minimapDotTexture is null)
+        {
+            return;
+        }
+
+        var capacityNeeded = projectileCount * 2;
+        if (_projectileOverlayMultiMesh is null || capacityNeeded > _projectileOverlayCapacity)
+        {
+            _projectileOverlayCapacity = Math.Max(capacityNeeded, Math.Max(64, _projectileOverlayCapacity * 2));
+            _projectileOverlayMultiMesh = new MultiMesh
+            {
+                TransformFormat = MultiMesh.TransformFormatEnum.Transform2D,
+                UseColors = true,
+                Mesh = _minimapDotMesh,
+                InstanceCount = _projectileOverlayCapacity,
+                VisibleInstanceCount = 0
+            };
+        }
+
+        var slot = 0;
+        var world = _world;
         foreach (var projectile in _match.Projectiles)
         {
             if (_replayPlayer is null && projectile.OwnerId != _localPlayerId && !IsPositionVisibleToViewer(projectile.Position))
@@ -13801,15 +14284,30 @@ public partial class Main : Node2D
                 continue;
             }
 
-            var center = WorldToScreen(projectile.Position, 0.55f);
+            var center = world is not null
+                ? world.ProjectWorldToScreen(
+                    projectile.Position,
+                    world.TerrainHeightAtPosition(projectile.Position),
+                    0.55f)
+                : WorldToScreen(projectile.Position, 0.55f);
             if (!IsOnScreen(center, 8f))
             {
                 continue;
             }
 
             var color = ColorForPlayer(projectile.OwnerId);
-            DrawCircle(center, 4.5f, new Color(color, 0.28f));
-            DrawCircle(center, 2.2f, color.Lightened(0.45f));
+            _projectileOverlayMultiMesh.SetInstanceTransform2D(slot, new Transform2D(new Vector2(9f, 0f), new Vector2(0f, 9f), center));
+            _projectileOverlayMultiMesh.SetInstanceColor(slot, new Color(color, 0.28f));
+            slot++;
+            _projectileOverlayMultiMesh.SetInstanceTransform2D(slot, new Transform2D(new Vector2(4.4f, 0f), new Vector2(0f, 4.4f), center));
+            _projectileOverlayMultiMesh.SetInstanceColor(slot, color.Lightened(0.45f));
+            slot++;
+        }
+
+        _projectileOverlayMultiMesh.VisibleInstanceCount = slot;
+        if (slot > 0)
+        {
+            DrawSurface.DrawMultimesh(_projectileOverlayMultiMesh, _minimapDotTexture);
         }
     }
 
@@ -13832,7 +14330,20 @@ public partial class Main : Node2D
 
     private void DrawPlacementGhost()
     {
-        if (_match is null || _content is null || !TryScreenToWorld(_mousePosition, out var world))
+        if (_match is null || _content is null)
+        {
+            return;
+        }
+
+        if (_pendingWarpUnitTypeId is null && _pendingBuildTypeId is null &&
+            !_attackMovePending && !_patrolPending && !_pendingSurvey &&
+            _pendingDecampBuildingId is null && _pendingIntegrateCasterId is null &&
+            _pendingAbilityId is null)
+        {
+            return;
+        }
+
+        if (!TryScreenToWorld(_mousePosition, out var world))
         {
             return;
         }

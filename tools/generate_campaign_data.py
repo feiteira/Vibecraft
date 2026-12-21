@@ -43,12 +43,13 @@ BASE_NAME_OVERRIDES = {
 RACES = ["earthans", "choir", "rorgh", "unwritten"]
 
 # Campaign maps keep their 18-tile-tall corridor but widen to 34 tiles so two
-# radius-5.4 main-base pads and their resource rings fit without compressing
+# radius-5.4 main-base pads and their 8/2 resource rings fit without compressing
 # the contested center.
 CAMPAIGN_WIDTH = 34
 CAMPAIGN_HEIGHT = 18
-CAMPAIGN_START_LEFT = 5.5
-CAMPAIGN_START_RIGHT = 28.5
+# Base pad/resource-arc centers; layout_campaign_bases derives offset main-building starts.
+CAMPAIGN_START_LEFT = 7.0
+CAMPAIGN_START_RIGHT = 27.0
 
 # Campaign balance pass (headless playtest tuning): every generated mission is a
 # 1v1 scripted mission with a stronger starting expedition force, added economy,
@@ -74,7 +75,8 @@ BALANCE_OVERRIDES = {
                                "earthans.banner_guard", "earthans.banner_guard",
                                "earthans.artisan", "earthans.artisan"]},
     "earthans.06": {"aiCount": 1, "difficulty": "normal", "loam": 200, "lumen": 75,
-                    "units": ["earthans.jade_ox", "earthans.repeater_crossbow", "earthans.banner_guard"]},
+                    "units": ["earthans.jade_ox", "earthans.repeater_crossbow",
+                              "earthans.banner_guard", "earthans.banner_guard"]},
     "choir.03": {"aiCount": 1, "difficulty": "easy", "loam": 150, "lumen": 50,
                  "units": ["choir.spitter", "choir.wolfpack", "choir.quillback"]},
     "choir.04": {"aiCount": 1, "difficulty": "easy", "loam": 200, "lumen": 75,
@@ -280,6 +282,18 @@ def apply_balance_override(data: dict, mission_id: str, ai_count: int) -> int:
     resources["lumen"] = resources.get("lumen", 0) + override.get("lumen", 0)
     data["startingForces"]["player"].extend(override.get("units", []))
     return ai_count
+
+
+def balance_override_already_applied(data: dict, mission_id: str) -> bool:
+    """True when additive override units already occupy the tail (idempotent reload)."""
+    override = BALANCE_OVERRIDES.get(mission_id)
+    if not override:
+        return False
+    extra_units = override.get("units", [])
+    if not extra_units:
+        return False
+    player_units = data.get("startingForces", {}).get("player", [])
+    return len(player_units) >= len(extra_units) and player_units[-len(extra_units):] == extra_units
 
 
 def new_mission(
@@ -998,6 +1012,15 @@ def canonical_starts(starts: list[dict]) -> list[dict]:
     raise ValueError(f"Unsupported campaign start count {len(starts)}")
 
 
+CAMPAIGN_BASE_PROFILE = (8, 2)  # 8 Loam + 2 Hearthwells, compact 8/2 main base on 34x18 maps.
+
+
+def _split_amount(total: int, count: int) -> list[int]:
+    """Split an integer node budget as evenly as possible while preserving the total."""
+    base, remainder = divmod(int(total), count)
+    return [base + (1 if index < remainder else 0) for index in range(count)]
+
+
 def layout_campaign_bases(
         starts: list[dict],
         cluster_specs: list[list[dict]],
@@ -1005,38 +1028,34 @@ def layout_campaign_bases(
         height: int = CAMPAIGN_HEIGHT):
     nodes: list[dict] = []
     base_sites: list[dict] = []
+    n_loam, n_lumen = CAMPAIGN_BASE_PROFILE
     for index, start in enumerate(starts):
         cx, cy = float(start["center"][0]), float(start["center"][1])
         center = (round(cx, 3), round(cy, 3))
-        if cx <= width / 2.0:
-            # Player bases face north so their resource arc stays off the central ridges.
-            facing = -90.0
-            side = -1
-        elif len(starts) >= 3:
-            # Extra enemy starts face west with Hearthwells on their outer side.
-            facing = 180.0
-            side = 1 if cy < height / 2.0 else -1
-        else:
-            # Single enemy base faces south with its Hearthwell toward the outer map corner.
-            facing = 90.0
-            side = -1
+        # Bases angle outward toward their top/bottom corners (180-degree
+        # rotational pair) so the 8/2 resource arc stays inside the 34x18 map
+        # and leaves the x=12 crossing/trigger region clear of the starting camp.
+        facing = -120.0 if cx <= width / 2.0 else 60.0
         specs = cluster_specs[index]
         loams = [node for node in specs if node["kind"] == "loam"]
         lumens = [node for node in specs if node["kind"] == "lumen"]
         if not loams or not lumens:
             raise ValueError(f"Campaign base slot {index} needs Loam and Lumen nodes")
+        loam_total = sum(int(node["amount"]) for node in loams)
+        lumen_total = sum(int(node["amount"]) for node in lumens)
+        loam_amounts = _split_amount(loam_total, n_loam)
+        lumen_amounts = _split_amount(lumen_total, n_lumen)
         layout = base_node_layout(
-            center, facing, len(loams), len(lumens), side, main_base=True)
+            center, facing, n_loam, n_lumen, main_base=True)
         building = main_building_position(center, facing, layout)
         start["center"] = [building[0], building[1]]
         loam_index = 0
         lumen_index = 0
         for kind, position in layout:
+            amount = loam_amounts[loam_index] if kind == "loam" else lumen_amounts[lumen_index]
             if kind == "loam":
-                amount = int(loams[loam_index]["amount"])
                 loam_index += 1
             else:
-                amount = int(lumens[lumen_index]["amount"])
                 lumen_index += 1
             nodes.append({"kind": kind, "position": [position[0], position[1]], "amount": amount})
         base_sites.append({"center": [center[0], center[1]]})
@@ -1155,8 +1174,10 @@ def _template_level(template: str, x: int, y: int, width: int, height: int) -> i
     left_base = x <= CAMPAIGN_BASE_LEFT_EDGE
     right_base = x >= width - (CAMPAIGN_BASE_LEFT_EDGE + 1)
     if template == "highland_siege":
+        # Keep the widened 8/2 resource apron on tier 1 so one-cell ramps still
+        # bridge cleanly into the low central corridor and river crossings.
         if left_base or right_base:
-            return 2
+            return 1
         if x <= 12 or x >= width - 13:
             return 1
         return 0
@@ -1399,7 +1420,7 @@ def main():
     for mission_id, name in BASE_NAME_OVERRIDES.items():
         base_by_id[mission_id]["name"] = name
     for mission_id, mission in base_by_id.items():
-        if mission_id in BALANCE_OVERRIDES:
+        if mission_id in BALANCE_OVERRIDES and not balance_override_already_applied(mission, mission_id):
             apply_balance_override(mission, mission_id, mission.get("enemyAiCount", 1))
     # Base-mission balance nudge: the new multi-tier elevation layer made choir.02's
     # starting line slightly fragile; swap one spitter for a second mammoth anchor.

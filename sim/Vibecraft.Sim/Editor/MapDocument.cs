@@ -133,17 +133,20 @@ public sealed class MapDocument
     }
 
     /// <summary>
-    /// Builds a <see cref="MatchScenario"/> from this document. Safe preview
-    /// fallbacks are supplied when the map is still blank (no starts/nodes);
-    /// call <see cref="MapValidator"/> to surface those authoring errors.
+    /// Builds a <see cref="MatchScenario"/> from this document. When
+    /// <paramref name="relaxEmptyStartNodeChecks"/> is true (editor preview mode),
+    /// safe fallbacks are supplied for blank maps and watchtowers/destructibles
+    /// temporarily sitting on non-Land tiles during brush painting are skipped so
+    /// 3D terrain previews never crash; call <see cref="MapValidator"/> to surface
+    /// all authoring errors.
     /// </summary>
-    public MatchScenario ToScenario(bool relaxEmptyStartNodeChecks = false)
+    public MatchScenario ToScenario(bool relaxEmptyStartNodeChecks = true)
     {
         var grid = BuildGrid();
-        var starts = Starts.Count > 0
+        var starts = Starts.Count > 0 || !relaxEmptyStartNodeChecks
             ? Starts.OrderBy(start => start.Slot).ToArray()
             : new[] { new StartLocation(0, new Vec2(Width * 0.5f, Height * 0.5f)) };
-        var nodes = Nodes.Count > 0
+        var nodes = Nodes.Count > 0 || !relaxEmptyStartNodeChecks
             ? Nodes.ToArray()
             : new[]
             {
@@ -152,14 +155,44 @@ public sealed class MapDocument
                     new Vec2(MathF.Max(0.5f, Width * 0.5f - 1f), MathF.Max(0.5f, Height * 0.5f)),
                     900)
             };
+        IEnumerable<WatchtowerDefinition> watchtowers = relaxEmptyStartNodeChecks
+            ? Watchtowers.Where(tower =>
+            {
+                if (string.IsNullOrWhiteSpace(tower.Id) ||
+                    !float.IsFinite(tower.Position.X) || !float.IsFinite(tower.Position.Y) ||
+                    !double.IsFinite(tower.Vision) || tower.Vision <= 0.0 ||
+                    !float.IsFinite(tower.CaptureRadius) || tower.CaptureRadius <= 0f)
+                {
+                    return false;
+                }
+
+                var cell = GridGeometry.CellOf(tower.Position);
+                return grid.InBounds(cell) && grid[cell] == TerrainKind.Land;
+            })
+            : Watchtowers;
+        IEnumerable<DestructibleDefinition> destructibles = relaxEmptyStartNodeChecks
+            ? Destructibles.Where(destructible =>
+            {
+                if (string.IsNullOrWhiteSpace(destructible.Id) ||
+                    !float.IsFinite(destructible.Position.X) || !float.IsFinite(destructible.Position.Y) ||
+                    !float.IsFinite(destructible.Radius) || destructible.Radius <= 0f ||
+                    destructible.MaxHp <= 0)
+                {
+                    return false;
+                }
+
+                var cell = GridGeometry.CellOf(destructible.Position);
+                return grid.InBounds(cell) && grid[cell] == TerrainKind.Land;
+            })
+            : Destructibles;
         return new MatchScenario(
             grid,
             starts,
             nodes,
             Id,
             Name,
-            Watchtowers,
-            Destructibles,
+            watchtowers,
+            destructibles,
             formatVersion: MatchScenario.CurrentFormatVersion,
             biome: Biome,
             baseSites: BaseSites,

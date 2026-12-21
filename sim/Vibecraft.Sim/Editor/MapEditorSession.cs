@@ -569,8 +569,8 @@ public sealed class MapEditorSession
         Vec2 center,
         bool isMainBase,
         float arcAngleDegrees = 0f,
-        int loamCount = 4,
-        int lumenCount = 1,
+        int loamCount = 8,
+        int lumenCount = 2,
         bool addStartSlot = false,
         bool applySymmetry = true)
     {
@@ -581,15 +581,22 @@ public sealed class MapEditorSession
             throw new ArgumentOutOfRangeException(nameof(center), "Base center must be inside the map.");
         }
 
-        var loamTotal = Math.Clamp(loamCount, 2, 8);
-        var lumenTotal = Math.Clamp(lumenCount, 1, 2);
-        var padRadius = isMainBase ? 5.4f : 2.7f;
-        var generatedNodes = BuildBaseNodes(
+        var profileViolation = BaseLayoutRules.ValidateResourceProfile(loamCount, lumenCount, isMainBase);
+        if (profileViolation is not null)
+        {
+            throw new ArgumentException(profileViolation, nameof(loamCount));
+        }
+
+        var padRadius = isMainBase ? BaseLayoutRules.MainBasePadRadius : BaseLayoutRules.BasePadRadius;
+        var generatedNodes = BaseLayoutRules.BuildBaseNodes(
             center,
             arcAngleDegrees,
-            loamTotal,
-            lumenTotal,
+            loamCount,
+            lumenCount,
             isMainBase);
+        var mainBuilding = isMainBase
+            ? BaseLayoutRules.MainBuildingPosition(center, arcAngleDegrees, generatedNodes)
+            : center;
 
         ExecuteMutation(() =>
         {
@@ -669,7 +676,10 @@ public sealed class MapEditorSession
                 var nextSlot = _document.Starts.Count == 0
                     ? 0
                     : _document.Starts.Max(start => start.Slot) + 1;
-                foreach (var startCenter in baseCenters)
+                var startCenters = applySymmetry
+                    ? MapSymmetry.ExpandPoint(mainBuilding, _document.Width, _document.Height, _symmetry)
+                    : new[] { mainBuilding };
+                foreach (var startCenter in startCenters)
                 {
                     if (_document.Starts.Any(existing =>
                             Vec2.Distance(existing.Center, startCenter) <= 0.05f))
@@ -1209,56 +1219,4 @@ public sealed class MapEditorSession
         return cells;
     }
 
-    private static IReadOnlyList<ResourceNodeDefinition> BuildBaseNodes(
-        Vec2 center,
-        float arcAngleDegrees,
-        int loamCount,
-        int lumenCount,
-        bool isMainBase)
-    {
-        var loamRadius = isMainBase ? 6.2f : 4.0f;
-        var lumenRadius = isMainBase ? 6.3f : 4.25f;
-        var effectiveLoamCount = Math.Max(2, loamCount);
-        var span = effectiveLoamCount == 2 ? 20f : 10f + 10f * effectiveLoamCount;
-        var loamAngles = new float[effectiveLoamCount];
-        for (var i = 0; i < effectiveLoamCount; i++)
-        {
-            loamAngles[i] = -span * 0.5f + span * i / (effectiveLoamCount - 1);
-        }
-
-        var outer = loamAngles.Max(MathF.Abs);
-        var lumenAngles = lumenCount >= 2
-            ? new[] { -(outer + 20f), outer + 20f }
-            : new[] { outer + 20f };
-
-        var nodes = new List<ResourceNodeDefinition>();
-        foreach (var angle in loamAngles)
-        {
-            nodes.Add(new ResourceNodeDefinition(
-                ResourceKind.Loam,
-                OrbitPoint(center, arcAngleDegrees, angle, loamRadius),
-                900));
-        }
-
-        foreach (var angle in lumenAngles)
-        {
-            nodes.Add(new ResourceNodeDefinition(
-                ResourceKind.Lumen,
-                OrbitPoint(center, arcAngleDegrees, angle, lumenRadius),
-                1200));
-        }
-
-        return nodes;
-    }
-
-    private static Vec2 OrbitPoint(Vec2 center, float facingDegrees, float relativeDegrees, float radius)
-    {
-        var facing = facingDegrees * MathF.PI / 180f;
-        var angle = relativeDegrees * MathF.PI / 180f;
-        var x = radius * MathF.Cos(angle);
-        var y = radius * MathF.Sin(angle);
-        var worldX = center.X + x * MathF.Cos(facing) - y * MathF.Sin(facing);
-        var worldY = center.Y + x * MathF.Sin(facing) + y * MathF.Cos(facing);
-        return new Vec2(MathF.Round(worldX, 3), MathF.Round(worldY, 3));
-    }
 }

@@ -157,25 +157,6 @@ public static class DataValidator
     public const int SnapshotVersion = 1;
     public const int MaxModelTriangles = 10000;
 
-    // Shared base-layout rules. Keep in sync with tools/base_layout.py.
-    private const float BasePadRadius = 2.7f;
-    private const float MainBasePadRadius = 5.4f;
-    private const float HqFootprintRadius = 1.35f;
-    private const float MinMainToExpansionFreeAreaRatio = 5.0f;
-    private const float MaxMainToExpansionFreeAreaRatio = 5.0f;
-    private const float LoamFootprintRadius = 0.55f;
-    private const float LumenFootprintRadius = 0.60f;
-    private const float MinBaseNodeDistance = 3.5f;
-    private const float MaxBaseNodeDistance = 5.4f;
-    private const float MainMaxBaseNodeDistance = 6.5f;
-    private const float MinMainBuildingNodeDistance = 3.5f;
-    private const float MaxMainBuildingNodeDistance = 5.4f;
-    private const float MinNodeSpacing = 1.1f;
-    private const float MaxLoamArcSpanDegrees = 110.0f;
-    private const float LumenEndMinGapDegrees = 5.0f;
-    private const float LumenEndMaxGapDegrees = 50.0f;
-    private const float BaseClusterJoinDistance = 3.0f;
-
     private const uint GlbMagic = 0x46546C67; // "glTF"
     private const uint GlbJsonChunkType = 0x4E4F534A; // "JSON"
     private const uint GlbBinChunkType = 0x004E4942; // "BIN\0"
@@ -713,10 +694,11 @@ public static class DataValidator
 
             var loamCount = cluster.Count(node => node.Kind == ResourceKind.Loam);
             var lumenCount = cluster.Count(node => node.Kind == ResourceKind.Lumen);
-            if (loamCount < 3 || lumenCount < 1)
+            var profileIssue = BaseLayoutRules.ValidateResourceProfile(loamCount, lumenCount);
+            if (profileIssue is not null)
             {
                 throw new FormatException(
-                    $"Expansion cluster at {cluster[0].Position} must contain at least 3 Loam and 1 Lumen node.");
+                    $"Base cluster at {cluster[0].Position}: {profileIssue}");
             }
 
             var centroidX = cluster.Average(node => node.Position.X);
@@ -1132,10 +1114,11 @@ public static class DataValidator
 
             var loamCount = cluster.Count(node => node.Kind == ResourceKind.Loam);
             var lumenCount = cluster.Count(node => node.Kind == ResourceKind.Lumen);
-            if (loamCount < 3 || lumenCount < 1)
+            var profileIssue = BaseLayoutRules.ValidateResourceProfile(loamCount, lumenCount);
+            if (profileIssue is not null)
             {
                 throw new FormatException(
-                    $"Expansion cluster at {cluster[0].Position} must contain at least 3 Loam and 1 Lumen node.");
+                    $"Base cluster at {cluster[0].Position}: {profileIssue}");
             }
 
             var centroidX = cluster.Average(node => node.Position.X);
@@ -1519,421 +1502,18 @@ public static class DataValidator
                 throw new FormatException("Base site centers must be finite.");
             }
 
-            var center = new Vec2(x, y);
-            if (centers.Any(existing => Vec2.Distance(existing, center) <= 0.05f))
-            {
-                throw new FormatException($"Duplicate base site center at {center}.");
-            }
-
-            centers.Add(center);
+            centers.Add(new Vec2(x, y));
         }
 
-        // Main buildings sit inside the main-base pad, offset toward their
-        // resource arc; map each start to the base site whose pad contains it.
-        var mainBuildingBySite = new Dictionary<int, Vec2>();
-        foreach (var start in scenario.Starts)
+        var violations = BaseLayoutRules.Validate(
+            scenario.Starts,
+            centers,
+            scenario.Nodes,
+            scenario.Grid);
+        if (violations.Count > 0)
         {
-            var nearestIndex = -1;
-            var nearestDistance = float.MaxValue;
-            for (var index = 0; index < centers.Count; index++)
-            {
-                var distance = Vec2.Distance(centers[index], start.Center);
-                if (distance < nearestDistance - 1e-4f)
-                {
-                    nearestDistance = distance;
-                    nearestIndex = index;
-                }
-            }
-
-            if (nearestIndex < 0 || nearestDistance + HqFootprintRadius > MainBasePadRadius + 1e-3f)
-            {
-                throw new FormatException(
-                    $"Start slot {start.Slot} main building at {start.Center} is not inside a " +
-                    $"{MainBasePadRadius:0.0}-tile main base build pad.");
-            }
-
-            if (mainBuildingBySite.ContainsKey(nearestIndex))
-            {
-                throw new FormatException(
-                    $"Base site {centers[nearestIndex]} has more than one start/main building.");
-            }
-
-            mainBuildingBySite[nearestIndex] = start.Center;
+            throw new FormatException(string.Join(" ", violations.Select(violation => violation.Message)));
         }
-
-        // Single-linkage clustering matches the map tooling's resource-cluster join distance.
-        var nodes = scenario.Nodes;
-        var visited = new bool[nodes.Count];
-        var clusters = new List<List<ResourceNodeDefinition>>();
-        for (var i = 0; i < nodes.Count; i++)
-        {
-            if (visited[i])
-            {
-                continue;
-            }
-
-            var cluster = new List<ResourceNodeDefinition>();
-            var queue = new Queue<int>();
-            visited[i] = true;
-            queue.Enqueue(i);
-            while (queue.Count > 0)
-            {
-                var current = queue.Dequeue();
-                cluster.Add(nodes[current]);
-                for (var next = 0; next < nodes.Count; next++)
-                {
-                    if (visited[next])
-                    {
-                        continue;
-                    }
-
-                    var distance = Vec2.Distance(nodes[current].Position, nodes[next].Position);
-                    if (distance <= BaseClusterJoinDistance + 1e-4f)
-                    {
-                        visited[next] = true;
-                        queue.Enqueue(next);
-                    }
-                }
-            }
-
-            clusters.Add(cluster);
-        }
-
-        if (clusters.Count != centers.Count)
-        {
-            // Continue with structured assignment so duplicate/missing pairs report precisely.
-        }
-
-        var unassigned = Enumerable.Range(0, centers.Count).ToList();
-        var mainCount = 0;
-        var expansionCount = 0;
-        foreach (var cluster in clusters)
-        {
-            if (unassigned.Count == 0)
-            {
-                var centroidXEarly = cluster.Average(node => node.Position.X);
-                var centroidYEarly = cluster.Average(node => node.Position.Y);
-                throw new FormatException(
-                    $"Resource cluster near ({centroidXEarly:0.0},{centroidYEarly:0.0}) has no base site.");
-            }
-
-            var selectedIndex = unassigned
-                .OrderBy(index => cluster.Sum(node => Vec2.Distance(centers[index], node.Position)))
-                .ThenBy(index => index)
-                .First();
-            var baseCenter = centers[selectedIndex];
-            unassigned.Remove(selectedIndex);
-            var centroid = new Vec2(
-                cluster.Average(node => node.Position.X),
-                cluster.Average(node => node.Position.Y));
-            var mainBase = mainBuildingBySite.ContainsKey(selectedIndex);
-            var maxNodeDistance = mainBase ? MainMaxBaseNodeDistance : MaxBaseNodeDistance;
-            if (Vec2.Distance(centroid, baseCenter) > maxNodeDistance + 1.0f)
-            {
-                throw new FormatException(
-                    $"Resource cluster near ({centroid.X:0.0},{centroid.Y:0.0}) is too far from base site {baseCenter}.");
-            }
-            if (mainBase)
-            {
-                mainCount++;
-            }
-            else
-            {
-                expansionCount++;
-            }
-
-            ValidateBaseGeometry(
-                baseCenter,
-                cluster,
-                mainBase,
-                scenario.Grid,
-                mainBase ? mainBuildingBySite[selectedIndex] : null);
-        }
-
-        if (unassigned.Count > 0)
-        {
-            throw new FormatException($"Base site {centers[unassigned[0]]} has no nearby resource cluster.");
-        }
-
-        if (mainCount > 0 && expansionCount > 0)
-        {
-            static double FreeArea(float padRadius) =>
-                Math.PI * Math.Max(padRadius * padRadius - HqFootprintRadius * HqFootprintRadius, 0.0);
-            var ratio = FreeArea(MainBasePadRadius) / FreeArea(BasePadRadius);
-            if (ratio < MinMainToExpansionFreeAreaRatio - 1e-4 ||
-                ratio > MaxMainToExpansionFreeAreaRatio + 1e-4)
-            {
-                throw new FormatException(
-                    $"Main base free build space is {ratio:0.00}x an expansion pad " +
-                    $"(expected {MinMainToExpansionFreeAreaRatio:0.0}x-{MaxMainToExpansionFreeAreaRatio:0.0}x).");
-            }
-        }
-    }
-
-    private static void ValidateBaseGeometry(
-        Vec2 center,
-        IReadOnlyList<ResourceNodeDefinition> cluster,
-        bool mainBase,
-        TerrainGrid grid,
-        Vec2? mainBuilding = null)
-    {
-        var padRadius = mainBase ? MainBasePadRadius : BasePadRadius;
-        var centerCell = GridGeometry.CellOf(center);
-        if (!grid.InBounds(centerCell) || grid[centerCell] != TerrainKind.Land || grid.IsRamp(centerCell))
-        {
-            throw new FormatException(
-                $"Base at {center} lacks a flat same-elevation {padRadius:0.0}-tile buildable pad.");
-        }
-
-        var baseLevel = grid.GetElevation(centerCell);
-        if (!IsLandFootprint(grid, center, padRadius, baseLevel))
-        {
-            throw new FormatException(
-                $"Base at {center} lacks a flat same-elevation {padRadius:0.0}-tile buildable pad.");
-        }
-
-        if (mainBase)
-        {
-            if (mainBuilding is not Vec2 buildingCenter)
-            {
-                throw new FormatException($"Main base at {center} is missing its main building position.");
-            }
-
-            if (Vec2.Distance(center, buildingCenter) + HqFootprintRadius > padRadius + 1e-3f)
-            {
-                throw new FormatException(
-                    $"Main building at {buildingCenter} must sit inside the {padRadius:0.0}-tile main base pad at {center}.");
-            }
-
-            if (!IsLandFootprint(grid, buildingCenter, HqFootprintRadius, baseLevel))
-            {
-                throw new FormatException(
-                    $"Main building at {buildingCenter} must sit on flat same-elevation buildable land at base {center}.");
-            }
-        }
-
-        var loamPositions = new List<Vec2>();
-        var lumenPositions = new List<Vec2>();
-        foreach (var node in cluster)
-        {
-            float footprintRadius;
-            if (node.Kind == ResourceKind.Loam)
-            {
-                footprintRadius = LoamFootprintRadius;
-                loamPositions.Add(node.Position);
-            }
-            else if (node.Kind == ResourceKind.Lumen)
-            {
-                footprintRadius = LumenFootprintRadius;
-                lumenPositions.Add(node.Position);
-            }
-            else
-            {
-                throw new FormatException($"Unknown resource node kind '{node.Kind}' in base cluster at {center}.");
-            }
-
-            if (!IsLandFootprint(grid, node.Position, footprintRadius, baseLevel))
-            {
-                throw new FormatException(
-                    $"{node.Kind} node at {node.Position} must sit on flat same-elevation buildable land near base {center}.");
-            }
-
-            var distance = Vec2.Distance(center, node.Position);
-            var maxNodeDistance = mainBase ? MainMaxBaseNodeDistance : MaxBaseNodeDistance;
-            if (distance < MinBaseNodeDistance - 1e-3f || distance > maxNodeDistance + 1e-3f)
-            {
-                throw new FormatException(
-                    $"{node.Kind} node at {node.Position} is {distance:0.00} tiles from base {center} " +
-                    $"(expected {MinBaseNodeDistance:0.0}-{maxNodeDistance:0.0}).");
-            }
-
-            if (mainBase && mainBuilding is Vec2 buildingForDistance)
-            {
-                var buildingDistance = Vec2.Distance(buildingForDistance, node.Position);
-                if (buildingDistance < MinMainBuildingNodeDistance - 1e-3f ||
-                    buildingDistance > MaxMainBuildingNodeDistance + 1e-3f)
-                {
-                    throw new FormatException(
-                        $"{node.Kind} node at {node.Position} is {buildingDistance:0.00} tiles from " +
-                        $"main building {buildingForDistance} (expected " +
-                        $"{MinMainBuildingNodeDistance:0.0}-{MaxMainBuildingNodeDistance:0.0}).");
-                }
-            }
-        }
-
-        if (loamPositions.Count < 2)
-        {
-            throw new FormatException($"Base at {center} needs at least two Loam beds.");
-        }
-
-        if (lumenPositions.Count == 0)
-        {
-            throw new FormatException($"Base at {center} needs at least one Lumen Hearthwell.");
-        }
-
-        var normalizedLoamAngles = loamPositions
-            .Select(position => NormalizePositiveRadians(
-                Math.Atan2(position.Y - center.Y, position.X - center.X)))
-            .OrderBy(angle => angle)
-            .ToArray();
-        double span;
-        double arcCenter;
-        if (normalizedLoamAngles.Length == 1)
-        {
-            span = 0.0;
-            arcCenter = normalizedLoamAngles[0];
-        }
-        else
-        {
-            var largestGap = 0.0;
-            var gapIndex = 0;
-            for (var index = 0; index < normalizedLoamAngles.Length; index++)
-            {
-                var next = index == normalizedLoamAngles.Length - 1
-                    ? normalizedLoamAngles[0] + 2.0 * Math.PI
-                    : normalizedLoamAngles[index + 1];
-                var gap = next - normalizedLoamAngles[index];
-                if (gap > largestGap)
-                {
-                    largestGap = gap;
-                    gapIndex = index;
-                }
-            }
-
-            span = 2.0 * Math.PI - largestGap;
-            var arcStart = normalizedLoamAngles[(gapIndex + 1) % normalizedLoamAngles.Length];
-            arcCenter = NormalizePositiveRadians(arcStart + span / 2.0);
-        }
-
-        var spanDegrees = span * 180.0 / Math.PI;
-        if (spanDegrees > MaxLoamArcSpanDegrees + 1e-3)
-        {
-            throw new FormatException(
-                $"Loam beds around base {center} span {spanDegrees:0.0} degrees instead of a compact arc " +
-                $"(max {MaxLoamArcSpanDegrees:0} degrees).");
-        }
-
-        var halfSpan = span / 2.0;
-        var lumenSides = new List<int>();
-        foreach (var position in lumenPositions)
-        {
-            var angle = Math.Atan2(position.Y - center.Y, position.X - center.X);
-            var signedDelta = NormalizeSignedRadians(angle - arcCenter);
-            var delta = Math.Abs(signedDelta);
-            if (delta <= halfSpan + LumenEndMinGapDegrees * Math.PI / 180.0 + 1e-4)
-            {
-                throw new FormatException(
-                    $"Lumen node at {position} sits inside/too close to the Loam arc around base {center} " +
-                    "(Hearthwell must sit beyond an end of the Loam line, never between base and Loam).");
-            }
-
-            if (delta > halfSpan + LumenEndMaxGapDegrees * Math.PI / 180.0 + 1e-4)
-            {
-                throw new FormatException(
-                    $"Lumen node at {position} is detached from the ends of the Loam line around base {center}.");
-            }
-
-            lumenSides.Add(signedDelta >= 0 ? 1 : -1);
-        }
-
-        if (lumenSides.Count == 2 && lumenSides[0] == lumenSides[1])
-        {
-            throw new FormatException(
-                $"Two-Lumen base at {center} must place one Hearthwell at each end of the Loam line.");
-        }
-
-        var allPositions = loamPositions.Concat(lumenPositions).ToArray();
-        for (var i = 0; i < allPositions.Length; i++)
-        {
-            for (var j = i + 1; j < allPositions.Length; j++)
-            {
-                var spacing = Vec2.Distance(allPositions[i], allPositions[j]);
-                if (spacing < MinNodeSpacing - 1e-3f)
-                {
-                    throw new FormatException(
-                        $"Resource nodes at {allPositions[i]} and {allPositions[j]} overlap near base {center} (spacing {spacing:0.00}).");
-                }
-            }
-        }
-
-        foreach (var node in cluster)
-        {
-            var footprintRadius = node.Kind == ResourceKind.Lumen ? LumenFootprintRadius : LoamFootprintRadius;
-            var distance = Vec2.Distance(center, node.Position);
-            if (distance < padRadius + footprintRadius + 0.1f - 1e-3f)
-            {
-                throw new FormatException(
-                    $"{node.Kind} node at {node.Position} intrudes on the {padRadius:0.0}-tile buildable pad at {center}.");
-            }
-        }
-    }
-
-    private static double NormalizePositiveRadians(double radians)
-    {
-        var value = radians % (2.0 * Math.PI);
-        return value < 0 ? value + 2.0 * Math.PI : value;
-    }
-
-    private static double NormalizeSignedRadians(double radians)
-    {
-        var value = (radians + Math.PI) % (2.0 * Math.PI);
-        if (value < 0)
-        {
-            value += 2.0 * Math.PI;
-        }
-
-        return value - Math.PI;
-    }
-
-    private static bool IsLandFootprint(TerrainGrid grid, Vec2 center, float radius, int expectedLevel)
-    {
-        if (!float.IsFinite(center.X) || !float.IsFinite(center.Y))
-        {
-            return false;
-        }
-
-        var minX = (int)MathF.Floor(center.X - radius);
-        var maxX = (int)MathF.Floor(center.X + radius);
-        var minY = (int)MathF.Floor(center.Y - radius);
-        var maxY = (int)MathF.Floor(center.Y + radius);
-        if (minX < 0 || minY < 0 || maxX >= grid.Width || maxY >= grid.Height)
-        {
-            return false;
-        }
-
-        var centerCell = GridGeometry.CellOf(center);
-        if (!grid.InBounds(centerCell) || grid[centerCell] != TerrainKind.Land || grid.IsRamp(centerCell))
-        {
-            return false;
-        }
-
-        if (grid.GetElevation(centerCell) != expectedLevel)
-        {
-            return false;
-        }
-
-        var radiusSquared = radius * radius;
-        for (var y = minY; y <= maxY; y++)
-        {
-            for (var x = minX; x <= maxX; x++)
-            {
-                var closestX = Math.Clamp(center.X, x, x + 1f);
-                var closestY = Math.Clamp(center.Y, y, y + 1f);
-                var dx = center.X - closestX;
-                var dy = center.Y - closestY;
-                if (dx * dx + dy * dy < radiusSquared - 1e-6f)
-                {
-                    var cell = new GridPos(x, y);
-                    if (grid[cell] != TerrainKind.Land || grid.IsRamp(cell) ||
-                        grid.GetElevation(cell) != expectedLevel)
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
     }
 
     private static int ComputeTerrestrialDistance(

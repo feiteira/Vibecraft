@@ -229,7 +229,7 @@ dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --campaign-playtest --
 dotnet run --project tools/Vibecraft.DataValidator -c Release -- --data data
 
 # Release packaging (requires Godot 4.7.2 mono export templates) + staging self-test
-bash scripts/export_release.sh --platform all --version 0.1.1 --output dist --godot <godot-mono>
+bash scripts/export_release.sh --platform all --version 0.2.0 --output dist --godot <godot-mono>
 bash scripts/test_release_packaging.sh
 bash scripts/headless_smoke.sh --godot <godot-mono>
 

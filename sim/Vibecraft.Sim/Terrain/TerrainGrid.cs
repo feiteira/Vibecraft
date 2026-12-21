@@ -68,6 +68,8 @@ public sealed class TerrainGrid
 
     public byte GetElevation(GridPos position) => GetElevation(position.X, position.Y);
 
+    internal byte[] ElevationCells => _elevation;
+
     public byte GetElevation(int x, int y)
     {
         var index = Index(x, y);

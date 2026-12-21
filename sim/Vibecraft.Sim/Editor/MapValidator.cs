@@ -184,6 +184,22 @@ public static class MapValidator
             }
         }
 
+        if (document.BaseSites.Count > 0)
+        {
+            foreach (var violation in BaseLayoutRules.Validate(
+                         document.Starts,
+                         document.BaseSites,
+                         document.Nodes,
+                         grid))
+            {
+                issues.Add(new MapValidationIssue(
+                    MapValidationSeverity.Error,
+                    violation.Code,
+                    violation.Message,
+                    violation.Focus));
+            }
+        }
+
         // Watchtowers and destructibles.
         var watchtowerIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var tower in document.Watchtowers)

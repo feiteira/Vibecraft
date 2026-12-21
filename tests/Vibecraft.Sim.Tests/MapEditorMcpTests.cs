@@ -156,7 +156,7 @@ public class MapEditorMcpTests
             ["addStartSlot"] = true
         });
         Assert.Single(baseOne["starts"]!.AsArray());
-        Assert.Equal(5, baseOne["nodes"]!.AsArray().Count);
+        Assert.Equal(10, baseOne["nodes"]!.AsArray().Count);
         Assert.Single(baseOne["baseSites"]!.AsArray());
 
         var baseTwo = client.CallTool("stamp_base", new JsonObject
@@ -171,7 +171,7 @@ public class MapEditorMcpTests
         Assert.Equal(2, starts.Count);
         Assert.Equal(0, starts[0]!["slot"]!.GetValue<int>());
         Assert.Equal(1, starts[1]!["slot"]!.GetValue<int>());
-        Assert.Equal(10, baseTwo["nodes"]!.AsArray().Count);
+        Assert.Equal(20, baseTwo["nodes"]!.AsArray().Count);
 
         var configured = client.CallTool("configure_players", new JsonObject
         {

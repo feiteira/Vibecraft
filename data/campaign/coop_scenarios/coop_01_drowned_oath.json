@@ -31,9 +31,9 @@
     "....................ssdddddss.................",
     "...................ssdddddss..................",
     "..................bb..bbbbbbb.................",
-    ".................bb....bbbbb...###............",
-    ".................s......dss....###............",
-    ".................s......ss.....###............",
+    ".................bb....bbbbb..................",
+    ".................s......dss....#..............",
+    ".................s......ss.....##.............",
     "..............................................",
     ".............................................."
   ],
@@ -110,28 +110,28 @@
       "slot": 0,
       "center": [
         8.5,
-        8.5
+        7.084
       ]
     },
     {
       "slot": 1,
       "center": [
         8.5,
-        21.5
+        22.916
       ]
     },
     {
       "slot": 2,
       "center": [
         37.5,
-        8.5
+        7.084
       ]
     },
     {
       "slot": 3,
       "center": [
         37.5,
-        21.5
+        22.916
       ]
     }
   ],
@@ -165,130 +165,322 @@
     {
       "kind": "loam",
       "position": [
-        5.8,
-        6.0
+        4.045,
+        4.045
       ],
-      "amount": 3000
+      "amount": 1125
     },
     {
       "kind": "loam",
       "position": [
-        8.5,
-        4.9
+        5.148,
+        3.166
       ],
-      "amount": 3000
+      "amount": 1125
     },
     {
       "kind": "loam",
       "position": [
-        11.2,
-        6.0
+        6.419,
+        2.554
       ],
-      "amount": 3000
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.795,
+        2.24
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.205,
+        2.24
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        10.581,
+        2.554
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.852,
+        3.166
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.955,
+        4.045
+      ],
+      "amount": 1125
     },
     {
       "kind": "lumen",
       "position": [
-        11.8,
-        10.8
+        3.3,
+        5.123
       ],
-      "amount": 2500
-    },
-    {
-      "kind": "loam",
-      "position": [
-        5.8,
-        19.0
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        8.5,
-        17.9
-      ],
-      "amount": 3000
-    },
-    {
-      "kind": "loam",
-      "position": [
-        11.2,
-        19.0
-      ],
-      "amount": 3000
+      "amount": 1250
     },
     {
       "kind": "lumen",
       "position": [
-        11.8,
-        23.8
+        13.7,
+        5.123
       ],
-      "amount": 2500
+      "amount": 1250
     },
     {
       "kind": "loam",
       "position": [
-        40.2,
-        11.0
+        12.955,
+        25.955
       ],
-      "amount": 900
+      "amount": 1125
     },
     {
       "kind": "loam",
       "position": [
-        37.5,
-        12.1
+        11.852,
+        26.834
       ],
-      "amount": 900
+      "amount": 1125
     },
     {
       "kind": "loam",
       "position": [
-        34.8,
-        11.0
+        10.581,
+        27.446
       ],
-      "amount": 900
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        9.205,
+        27.76
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        7.795,
+        27.76
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        6.419,
+        27.446
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        5.148,
+        26.834
+      ],
+      "amount": 1125
+    },
+    {
+      "kind": "loam",
+      "position": [
+        4.045,
+        25.955
+      ],
+      "amount": 1125
     },
     {
       "kind": "lumen",
       "position": [
-        34.2,
-        6.2
+        13.7,
+        24.877
       ],
-      "amount": 1200
-    },
-    {
-      "kind": "loam",
-      "position": [
-        40.2,
-        24.0
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        37.5,
-        25.1
-      ],
-      "amount": 900
-    },
-    {
-      "kind": "loam",
-      "position": [
-        34.8,
-        24.0
-      ],
-      "amount": 900
+      "amount": 1250
     },
     {
       "kind": "lumen",
       "position": [
-        34.2,
-        19.2
+        3.3,
+        24.877
       ],
-      "amount": 1200
+      "amount": 1250
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        4.045
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.148,
+        3.166
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.419,
+        2.554
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.795,
+        2.24
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.205,
+        2.24
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        39.581,
+        2.554
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.852,
+        3.166
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        41.955,
+        4.045
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.3,
+        5.123
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        42.7,
+        5.123
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        41.955,
+        25.955
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        40.852,
+        26.834
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        39.581,
+        27.446
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.205,
+        27.76
+      ],
+      "amount": 338
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.795,
+        27.76
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.419,
+        27.446
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.148,
+        26.834
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        25.955
+      ],
+      "amount": 337
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        42.7,
+        24.877
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.3,
+        24.877
+      ],
+      "amount": 600
     }
   ],
   "watchtowers": [

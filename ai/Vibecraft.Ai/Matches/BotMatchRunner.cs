@@ -34,7 +34,10 @@ public sealed record BotMatchResult(
     long InvalidCommands,
     string Hash,
     PlayerMatchSummary Player0,
-    PlayerMatchSummary Player1);
+    PlayerMatchSummary Player1,
+    string? LastRejectedCommandType = null,
+    int? LastRejectedCommandTick = null,
+    string? LastRejectedCommandDetail = null);
 
 public static class BotMatchRunner
 {
@@ -182,7 +185,10 @@ public static class BotMatchRunner
             match.RejectedCommands,
             match.DeterminismHash(),
             summaries[0],
-            summaries[1]);
+            summaries[1],
+            match.LastRejectedCommand?.GetType().Name,
+            match.LastRejectedCommand is null ? null : match.LastRejectedCommandTick,
+            match.LastRejectedCommandDetail);
     }
 
     private static PlayerMatchSummary SummarizeMatch(

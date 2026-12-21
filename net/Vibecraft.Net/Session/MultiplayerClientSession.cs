@@ -127,7 +127,7 @@ public sealed class MultiplayerClientSession : IAsyncDisposable
 
         await connection.SendAsync(NetEnvelope.Create(NetMessageKinds.Hello, new HelloMessage(
             NetConstants.ProtocolVersion,
-            "0.1.1",
+            "0.2.0",
             _displayName,
             target.RoomId ?? string.Empty,
             target.RoomSecret ?? string.Empty,

@@ -30,7 +30,16 @@ public partial class WorldView3D : Node2D
     private readonly HashSet<int> _visibleEnemyScratch = new();
     private readonly HashSet<int> _aliveIdScratch = new();
     private readonly List<int> _removeIdScratch = new();
+    private readonly HashSet<string> _aliveStringScratch = new(StringComparer.Ordinal);
+    private readonly List<string> _removeStringScratch = new();
+    private readonly HashSet<int> _projectileAliveScratch = new();
+    private readonly List<MatchUnit> _rorghUnitScratch = new();
     private bool _latticeHasContent;
+    private int _latticeLastTick = -1;
+    private MatchSimulation? _latticeLastMatch;
+    private MatchSimulation? _lastSyncedMatch;
+    private MatchObservation? _lastSyncedObservation;
+    private int _lastSyncedTick = -1;
     private bool[]? _fogVisibilityScratch;
     private bool _fogNeedsFullUpdate = true;
     private int _animationFrame;
@@ -38,16 +47,54 @@ public partial class WorldView3D : Node2D
     private string? _assetRoot;
     private readonly Dictionary<int, Node3D> _resourceViews = new();
     private readonly Dictionary<int, ResourceView> _resourceAnimated = new();
+    private readonly Dictionary<int, BatchedResourceState> _batchedResourceStates = new();
     private readonly Dictionary<int, BuildingView> _buildingViews = new();
     private readonly Dictionary<int, UnitView> _unitViews = new();
+    private readonly Dictionary<string, BatchModelTemplate?> _batchTemplates = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, UnitBatchRuntime> _unitBatches = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, BuildingBatchRuntime> _buildingBatches = new(StringComparer.Ordinal);
+    private MultiMeshInstance3D? _standardSharedNode;
+    private MultiMeshInstance3D? _standardOwnerStripNode;
+    private MultiMeshInstance3D? _standardBannerNode;
+    private MultiMesh? _standardSharedMultiMesh;
+    private MultiMesh? _standardOwnerStripMultiMesh;
+    private MultiMesh? _standardBannerMultiMesh;
+    private ArrayMesh? _standardSharedMesh;
+    private BoxMesh? _standardOwnerStripMesh;
+    private BoxMesh? _standardBannerMesh;
+    private StandardMaterial3D? _standardOwnerMaterial;
+    private int _standardBatchCapacity;
+    private MeshInstance3D? _destructibleBatchNode;
+    private int _destructibleBatchAliveCount = -1;
+    private MeshInstance3D? _watchtowerStaticNode;
+    private MultiMeshInstance3D? _watchtowerRingANode;
+    private MultiMeshInstance3D? _watchtowerRingBNode;
+    private MultiMesh? _watchtowerRingAMultiMesh;
+    private MultiMesh? _watchtowerRingBMultiMesh;
+    private int _watchtowerBatchCapacity;
+    private float _watchtowerSpinAngle;
+    private bool _watchtowerStaticBuilt;
+    private MultiMeshInstance3D? _contactShadowBatchNode;
+    private MultiMesh? _contactShadowMultiMesh;
+    private int _contactShadowBatchCapacity;
+    private static readonly Aabb WorldBatchAabb = new(new Vector3(-16f, -8f, -16f), new Vector3(160f, 24f, 160f));
+    private static readonly Basis ContactShadowBasis = Basis.FromEuler(new Vector3(-MathF.PI * 0.5f, 0f, 0f));
     private readonly Dictionary<int, StandardView> _standardViews = new();
     private readonly Dictionary<int, ProjectileView> _projectileViews = new();
+    private readonly Dictionary<string, ProjectileBatchRuntime> _projectileBatches = new(StringComparer.Ordinal);
     private readonly Dictionary<int, SuppressionView> _suppressionViews = new();
     private readonly Dictionary<int, ProcessionFieldView> _processionFieldViews = new();
     private readonly Dictionary<string, WatchtowerView> _watchtowerViews = new(StringComparer.Ordinal);
     private readonly Dictionary<int, Node3D> _destructibleViews = new();
     private readonly List<EffectDisc> _effectDiscs = new();
     private readonly List<EffectFlash> _effectFlashes = new();
+    private MultiMeshInstance3D? _flashBatchNode;
+    private MultiMesh? _flashBatchMultiMesh;
+    private ShaderMaterial? _flashBatchMaterial;
+    private int _flashBatchCapacity;
+    private Vector3[]? _flashTransformBuffer;
+    private Color[]? _flashColorBuffer;
+    private readonly Dictionary<(AuraPattern Pattern, int RadiusKey), Stack<PooledAuraDisc>> _effectDiscPools = new();
     private readonly Dictionary<int, double> _nextMuzzleFx = new();
     private readonly Dictionary<Color, StandardMaterial3D> _trailMaterials = new();
 
@@ -86,6 +133,9 @@ public partial class WorldView3D : Node2D
     private bool _cameraCalibrated;
     private float _calibratedSize;
     private float _calibratedCellSize;
+    private float _projXX, _projXY, _projXZ, _projXO;
+    private float _projYX, _projYY, _projYZ, _projYO;
+    private bool _projectionValid;
     private float _yawDegrees;
     private bool _spectator;
     private int? _spectatorPerspectivePlayerId;
@@ -456,9 +506,47 @@ public partial class WorldView3D : Node2D
         // finalizers racing shutdown (notably in headless --quit-after runs).
         FreeImportedModelTemplates();
         _materials.Clear();
+        _batchedResourceStates.Clear();
+        _batchTemplates.Clear();
+        _unitBatches.Clear();
+        _buildingBatches.Clear();
+        _standardSharedNode = null;
+        _standardOwnerStripNode = null;
+        _standardBannerNode = null;
+        _standardSharedMultiMesh = null;
+        _standardOwnerStripMultiMesh = null;
+        _standardBannerMultiMesh = null;
+        _standardSharedMesh = null;
+        _standardOwnerStripMesh = null;
+        _standardBannerMesh = null;
+        _standardOwnerMaterial = null;
+        _standardBatchCapacity = 0;
+        _destructibleBatchNode = null;
+        _destructibleBatchAliveCount = -1;
+        _watchtowerStaticNode = null;
+        _watchtowerRingANode = null;
+        _watchtowerRingBNode = null;
+        _watchtowerRingAMultiMesh = null;
+        _watchtowerRingBMultiMesh = null;
+        _watchtowerBatchCapacity = 0;
+        _watchtowerSpinAngle = 0f;
+        _watchtowerStaticBuilt = false;
+        _lastSyncedMatch = null;
+        _lastSyncedObservation = null;
+        _lastSyncedTick = -1;
+        _latticeLastMatch = null;
+        _latticeLastTick = -1;
+        _contactShadowBatchNode = null;
+        _contactShadowMultiMesh = null;
+        _projectileBatches.Clear();
         _patternTextures.Clear();
         _trailMaterials.Clear();
         _effectFlashes.Clear();
+        _flashBatchNode = null;
+        _flashBatchMultiMesh = null;
+        _flashBatchCapacity = 0;
+        _flashTransformBuffer = null;
+        _flashColorBuffer = null;
         _flashMesh = null;
         _latticeMesh = null;
         _latticeMaterial = null;
@@ -494,6 +582,9 @@ public partial class WorldView3D : Node2D
 
         _gltfTemplates.Clear();
         _modelFilesById.Clear();
+        _batchTemplates.Clear();
+        _unitBatches.Clear();
+        BatchMaterials.ResetCaches();
     }
 
     public int ImportedModelCount => _gltfTemplates.Values.Count(template => template is not null);
@@ -689,6 +780,7 @@ public partial class WorldView3D : Node2D
         }
         _fogNeedsFullUpdate = true;
         _fogLastTick = -1;
+        _lastSyncedTick = -1;
     }
 
     public int? SpectatorPerspectivePlayerId => _spectatorPerspectivePlayerId;
@@ -709,6 +801,7 @@ public partial class WorldView3D : Node2D
 
         _fogNeedsFullUpdate = true;
         _fogLastTick = -1;
+        _lastSyncedTick = -1;
     }
 
     public int LocalPlayerId => _localPlayerId;
@@ -757,18 +850,57 @@ public partial class WorldView3D : Node2D
         _buildingViews.Clear();
         _buildingBoundsByType.Clear();
         _unitViews.Clear();
+        _unitBatches.Clear();
+        _buildingBatches.Clear();
+        _standardSharedNode = null;
+        _standardOwnerStripNode = null;
+        _standardBannerNode = null;
+        _standardSharedMultiMesh = null;
+        _standardOwnerStripMultiMesh = null;
+        _standardBannerMultiMesh = null;
+        _standardSharedMesh = null;
+        _standardOwnerStripMesh = null;
+        _standardBannerMesh = null;
+        _standardOwnerMaterial = null;
+        _standardBatchCapacity = 0;
+        _destructibleBatchNode = null;
+        _destructibleBatchAliveCount = -1;
+        _watchtowerStaticNode = null;
+        _watchtowerRingANode = null;
+        _watchtowerRingBNode = null;
+        _watchtowerRingAMultiMesh = null;
+        _watchtowerRingBMultiMesh = null;
+        _watchtowerBatchCapacity = 0;
+        _watchtowerSpinAngle = 0f;
+        _watchtowerStaticBuilt = false;
+        _lastSyncedMatch = null;
+        _lastSyncedObservation = null;
+        _lastSyncedTick = -1;
+        _latticeLastMatch = null;
+        _latticeLastTick = -1;
+        _contactShadowBatchNode = null;
+        _contactShadowMultiMesh = null;
+        _contactShadowBatchCapacity = 0;
         _standardViews.Clear();
         _projectileViews.Clear();
+        _projectileBatches.Clear();
         _suppressionViews.Clear();
         _processionFieldViews.Clear();
         _watchtowerViews.Clear();
         _destructibleViews.Clear();
         _effectDiscs.Clear();
+        _effectDiscPools.Clear();
         _effectFlashes.Clear();
+        _flashBatchNode = null;
+        _flashBatchMultiMesh = null;
+        _flashBatchCapacity = 0;
+        _flashTransformBuffer = null;
+        _flashColorBuffer = null;
         _nextMuzzleFx.Clear();
         _trailMaterials.Clear();
         _resourceViews.Clear();
         _resourceAnimated.Clear();
+        _batchedResourceStates.Clear();
         _materials.Clear();
 
         _root = new Node3D();
@@ -837,16 +969,26 @@ public partial class WorldView3D : Node2D
         }
 
         UpdateCamera(cellSize, cameraCenter);
-        UpdateFog(match);
-        SyncBuildings(match, observation, cellSize);
-        SyncUnits(match, observation, cellSize);
-        SyncStandards(match);
-        SyncProcessionFields(match);
-        SyncWatchtowers(match);
-        SyncDestructibles(match);
+        var syncNeeded = !ReferenceEquals(_lastSyncedMatch, match) ||
+                         _lastSyncedTick != match.Tick ||
+                         !ReferenceEquals(_lastSyncedObservation, observation);
+        if (syncNeeded)
+        {
+            UpdateFog(match);
+            SyncBuildings(match, observation, cellSize);
+            SyncUnits(match, observation, cellSize);
+            SyncStandards(match);
+            SyncProcessionFields(match);
+            SyncWatchtowers(match);
+            SyncDestructibles(match);
+            SyncSuppression(match);
+            SyncLatticeThreads(match);
+            _lastSyncedMatch = match;
+            _lastSyncedObservation = observation;
+            _lastSyncedTick = match.Tick;
+        }
+
         SyncProjectiles(match);
-        SyncSuppression(match);
-        SyncLatticeThreads(match);
         if (detailFrame)
         {
             AnimateResources(match);
@@ -855,9 +997,13 @@ public partial class WorldView3D : Node2D
             AnimateProcessionFields(detailDelta);
             AnimateSuppression(detailDelta);
             AnimateEffects(detailDelta);
+            RenderBatchedBuildings();
+            RenderStandards();
         }
 
-        AnimateUnits(match, detailDelta);
+        AnimateUnits(match, detailDelta, delta);
+        RenderWatchtowers(delta);
+        RenderEffectFlashes();
     }
 
     public void SpawnPulse(Vec2 position, Color color, float radius = 2.4f, float duration = 0.55f)
@@ -868,10 +1014,10 @@ public partial class WorldView3D : Node2D
         }
 
         var ground = TerrainHeightAt(position);
-        var (disc, material) = AddAuraDisc(_root, radius, color, 0.09f, 0.5f);
+        var (disc, material) = AcquireAuraDisc(AuraPattern.None, radius, color, 0.09f, 0.5f);
         disc.Position = new Vector3(position.X, ground + 0.09f, position.Y);
         disc.Scale = new Vector3(0.25f, 1f, 0.25f);
-        _effectDiscs.Add(new EffectDisc(disc, material, color, 0f, MathF.Max(0.1f, duration), radius));
+        _effectDiscs.Add(new EffectDisc(disc, material, color, 0f, MathF.Max(0.1f, duration), radius, AuraPattern.None));
         var flashStart = Math.Clamp(radius * 0.10f, 0.10f, 0.42f);
         SpawnFlash(
             new Vector3(position.X, ground + 0.40f, position.Y),
@@ -889,10 +1035,11 @@ public partial class WorldView3D : Node2D
         }
 
         var ground = TerrainHeightAt(position) + 0.085f;
-        var (disc, material) = AddAuraDisc(_root, radius * 1.15f, color, 0.08f, 0.34f, AuraPattern.Mandala);
+        var portalRadius = radius * 1.15f;
+        var (disc, material) = AcquireAuraDisc(AuraPattern.Mandala, portalRadius, color, 0.08f, 0.34f);
         disc.Position = new Vector3(position.X, ground, position.Y);
         disc.Scale = new Vector3(0.3f, 1f, 0.3f);
-        _effectDiscs.Add(new EffectDisc(disc, material, color, 0f, MathF.Max(0.2f, duration), radius * 1.15f));
+        _effectDiscs.Add(new EffectDisc(disc, material, color, 0f, MathF.Max(0.2f, duration), portalRadius, AuraPattern.Mandala));
         SpawnPulse(position, color, radius, duration);
         SpawnFlash(
             new Vector3(position.X, ground + 0.55f, position.Y),
@@ -909,17 +1056,119 @@ public partial class WorldView3D : Node2D
             return;
         }
 
-        var instance = new MeshInstance3D
-        {
-            Mesh = _flashMesh,
-            Position = position,
-            MaterialOverride = MaterialFor(color, emission: true),
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            Scale = Vector3.One * startScale
-        };
-        _root.AddChild(instance);
-        _effectFlashes.Add(new EffectFlash(instance, startScale, endScale, MathF.Max(0.05f, duration)));
+        _effectFlashes.Add(new EffectFlash(
+            position,
+            color,
+            startScale,
+            endScale,
+            MathF.Max(0.05f, duration)));
     }
+
+    private const string FlashShaderCode = """
+        shader_type spatial;
+        varying vec3 v_color;
+        vec3 srgb_to_linear(vec3 c) {
+            vec3 low = c / 12.92;
+            vec3 high = pow((c + 0.055) / 1.055, vec3(2.4));
+            return mix(high, low, step(c, vec3(0.04045)));
+        }
+        void vertex() {
+            v_color = INSTANCE_CUSTOM.rgb;
+        }
+        void fragment() {
+            vec3 c = srgb_to_linear(v_color);
+            ALBEDO = c;
+            EMISSION = c * 1.25;
+            ROUGHNESS = 0.45;
+            METALLIC = 0.15;
+            SPECULAR = 0.5;
+        }
+        """;
+
+    private void EnsureFlashBatch(int count)
+    {
+        if (_root is null || _flashMesh is null)
+        {
+            return;
+        }
+
+        if (_flashBatchNode is null || !IsInstanceValid(_flashBatchNode))
+        {
+            _flashBatchMaterial ??= new ShaderMaterial
+            {
+                Shader = new Shader { Code = FlashShaderCode }
+            };
+            _flashBatchNode = new MultiMeshInstance3D
+            {
+                Name = "EffectFlashBatch",
+                MaterialOverride = _flashBatchMaterial,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            };
+            _root.AddChild(_flashBatchNode);
+            _flashBatchMultiMesh = null;
+            _flashBatchCapacity = 0;
+        }
+
+        if (_flashBatchMultiMesh is not null && count <= _flashBatchCapacity)
+        {
+            return;
+        }
+
+        _flashBatchCapacity = Math.Max(count, Math.Max(64, _flashBatchCapacity * 2));
+        _flashBatchMultiMesh = new MultiMesh
+        {
+            TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+            UseColors = false,
+            UseCustomData = true,
+            Mesh = _flashMesh,
+            InstanceCount = _flashBatchCapacity,
+            VisibleInstanceCount = 0,
+            CustomAabb = WorldBatchAabb
+        };
+        _flashBatchNode.Multimesh = _flashBatchMultiMesh;
+        _flashTransformBuffer = new Vector3[_flashBatchCapacity * 4];
+        _flashColorBuffer = new Color[_flashBatchCapacity];
+    }
+
+#pragma warning disable CS0618 // Bulk instance arrays avoid per-flash native calls.
+    private void RenderEffectFlashes()
+    {
+        if (_effectFlashes.Count == 0)
+        {
+            if (_flashBatchMultiMesh is not null)
+            {
+                _flashBatchMultiMesh.VisibleInstanceCount = 0;
+            }
+
+            return;
+        }
+
+        EnsureFlashBatch(_effectFlashes.Count);
+        if (_flashBatchMultiMesh is null || _flashTransformBuffer is null || _flashColorBuffer is null)
+        {
+            return;
+        }
+
+        var count = _effectFlashes.Count;
+        var transforms = _flashTransformBuffer;
+        var colors = _flashColorBuffer;
+        for (var i = 0; i < count; i++)
+        {
+            var flash = _effectFlashes[i];
+            var scale = flash.CurrentScale;
+            var offset = i * 4;
+            transforms[offset] = new Vector3(scale, 0f, 0f);
+            transforms[offset + 1] = new Vector3(0f, scale, 0f);
+            transforms[offset + 2] = new Vector3(0f, 0f, scale);
+            transforms[offset + 3] = flash.Position;
+            colors[i] = new Color(flash.Color.R, flash.Color.G, flash.Color.B, 1f);
+        }
+
+        _flashBatchMultiMesh.TransformArray = transforms;
+        _flashBatchMultiMesh.CustomDataArray = colors;
+        _flashBatchMultiMesh.VisibleInstanceCount = count;
+    }
+#pragma warning restore CS0618
 
     private void SpawnDeathBurst(Vector3 position, Color color, float scale = 1f)
     {
@@ -1010,6 +1259,46 @@ public partial class WorldView3D : Node2D
         {
             _camera.Size = _calibratedSize * _calibratedCellSize / cellSize;
         }
+
+        UpdateProjectionCoefficients();
+    }
+
+    private void UpdateProjectionCoefficients()
+    {
+        if (_camera is null)
+        {
+            _projectionValid = false;
+            return;
+        }
+
+        var origin = _camera.UnprojectPosition(Vector3.Zero);
+        var alongX = _camera.UnprojectPosition(Vector3.Right);
+        var alongY = _camera.UnprojectPosition(Vector3.Up);
+        var alongZ = _camera.UnprojectPosition(Vector3.Back);
+        _projXX = alongX.X - origin.X;
+        _projXY = alongY.X - origin.X;
+        _projXZ = alongZ.X - origin.X;
+        _projXO = origin.X;
+        _projYX = alongX.Y - origin.Y;
+        _projYY = alongY.Y - origin.Y;
+        _projYZ = alongZ.Y - origin.Y;
+        _projYO = origin.Y;
+        _projectionValid = true;
+    }
+
+    public float TerrainHeightAtPosition(Vec2 position) => TerrainHeightAt(position);
+
+    public Vector2 ProjectWorldToScreen(Vec2 world, float groundHeight, float height)
+    {
+        if (!_projectionValid)
+        {
+            return WorldToScreen(world, height);
+        }
+
+        var y = groundHeight + height;
+        return new Vector2(
+            _projXX * world.X + _projXY * y + _projXZ * world.Y + _projXO + WorldMapOrigin.X,
+            _projYX * world.X + _projYY * y + _projYZ * world.Y + _projYO + WorldMapOrigin.Y);
     }
 
     public Vector2 WorldToScreen(Vec2 world, float height = 0f)
@@ -1022,9 +1311,7 @@ public partial class WorldView3D : Node2D
         // Heights in overlays/hit-testing are relative to the terrain surface; projecting
         // world X/Z at a raw height ignored raised terraces and slid selection rings and
         // health bars downhill relative to their units.
-        var groundHeight = TerrainHeightAt(world);
-        var projected = _camera.UnprojectPosition(new Vector3(world.X, groundHeight + height, world.Y));
-        return new Vector2(projected.X + WorldMapOrigin.X, projected.Y + WorldMapOrigin.Y);
+        return ProjectWorldToScreen(world, TerrainHeightAt(world), height);
     }
 
     public bool TryScreenToWorld(Vector2 screen, out Vec2 world)
@@ -1099,18 +1386,57 @@ public partial class WorldView3D : Node2D
         _buildingViews.Clear();
         _buildingBoundsByType.Clear();
         _unitViews.Clear();
+        _unitBatches.Clear();
+        _buildingBatches.Clear();
+        _standardSharedNode = null;
+        _standardOwnerStripNode = null;
+        _standardBannerNode = null;
+        _standardSharedMultiMesh = null;
+        _standardOwnerStripMultiMesh = null;
+        _standardBannerMultiMesh = null;
+        _standardSharedMesh = null;
+        _standardOwnerStripMesh = null;
+        _standardBannerMesh = null;
+        _standardOwnerMaterial = null;
+        _standardBatchCapacity = 0;
+        _destructibleBatchNode = null;
+        _destructibleBatchAliveCount = -1;
+        _watchtowerStaticNode = null;
+        _watchtowerRingANode = null;
+        _watchtowerRingBNode = null;
+        _watchtowerRingAMultiMesh = null;
+        _watchtowerRingBMultiMesh = null;
+        _watchtowerBatchCapacity = 0;
+        _watchtowerSpinAngle = 0f;
+        _watchtowerStaticBuilt = false;
+        _lastSyncedMatch = null;
+        _lastSyncedObservation = null;
+        _lastSyncedTick = -1;
+        _latticeLastMatch = null;
+        _latticeLastTick = -1;
+        _contactShadowBatchNode = null;
+        _contactShadowMultiMesh = null;
+        _contactShadowBatchCapacity = 0;
         _standardViews.Clear();
         _projectileViews.Clear();
+        _projectileBatches.Clear();
         _suppressionViews.Clear();
         _processionFieldViews.Clear();
         _watchtowerViews.Clear();
         _destructibleViews.Clear();
         _effectDiscs.Clear();
+        _effectDiscPools.Clear();
         _effectFlashes.Clear();
+        _flashBatchNode = null;
+        _flashBatchMultiMesh = null;
+        _flashBatchCapacity = 0;
+        _flashTransformBuffer = null;
+        _flashColorBuffer = null;
         _nextMuzzleFx.Clear();
         _trailMaterials.Clear();
         _resourceViews.Clear();
         _resourceAnimated.Clear();
+        _batchedResourceStates.Clear();
         _materials.Clear();
 
         _root = new Node3D();
@@ -1525,6 +1851,7 @@ public partial class WorldView3D : Node2D
             LightEnergy = look.SunEnergy * 0.86f,
             LightSpecular = 0.85f,
             ShadowEnabled = true,
+            DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,
             DirectionalShadowMaxDistance = 90f,
             DirectionalShadowFadeStart = 0.9f,
             ShadowBias = 0.035f,
@@ -1804,27 +2131,44 @@ public partial class WorldView3D : Node2D
         var stone = new Color("8a7e6d");
         var iron = new Color("3f4650");
         var lanternGlow = new Color("ffd27a");
-        QuadMesh? foamQuad = null;
-        ShaderMaterial? foamMaterial = null;
+        var solidParts = new List<(PrimitiveMesh, Material?, Transform3D)>();
+        var foamTransforms = new List<Transform3D>();
+
+        void AddBoxPart(Vector3 size, Vector3 position, Color color)
+        {
+            solidParts.Add((new BoxMesh { Size = size }, MaterialFor(color), new Transform3D(Basis.Identity, position)));
+        }
+
+        void AddCylinderPart(float topRadius, float bottomRadius, float height, Vector3 position, Color color, int radialSegments)
+        {
+            var mesh = new CylinderMesh
+            {
+                TopRadius = topRadius,
+                BottomRadius = bottomRadius,
+                Height = height,
+                RadialSegments = radialSegments,
+                Rings = 1
+            };
+            solidParts.Add((mesh, MaterialFor(color), new Transform3D(Basis.Identity, position)));
+        }
+
+        void AddSpherePart(float radius, Vector3 position, Color color, bool emission)
+        {
+            var mesh = new SphereMesh
+            {
+                Radius = radius,
+                Height = radius * 2f,
+                RadialSegments = 10,
+                Rings = 5
+            };
+            solidParts.Add((mesh, MaterialFor(color, emission), new Transform3D(Basis.Identity, position)));
+        }
 
         void AddFoamRing(Vector3 position, float scale)
         {
-            foamQuad ??= new QuadMesh { Size = new Vector2(1f, 1f) };
-            foamMaterial ??= new ShaderMaterial
-            {
-                Shader = new Shader { Code = WorldShaders.FoamRing },
-                RenderPriority = 2
-            };
-            var ring = new MeshInstance3D
-            {
-                Mesh = foamQuad,
-                MaterialOverride = foamMaterial,
-                Position = new Vector3(position.X, TerrainField.WaterLevel + 0.012f, position.Z),
-                RotationDegrees = new Vector3(-90f, 0f, 0f),
-                Scale = Vector3.One * scale,
-                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-            };
-            (_terrainRoot ?? _root!).AddChild(ring);
+            foamTransforms.Add(new Transform3D(
+                Basis.FromEuler(new Vector3(-MathF.PI * 0.5f, 0f, 0f)).Scaled(Vector3.One * scale),
+                new Vector3(position.X, TerrainField.WaterLevel + 0.012f, position.Z)));
         }
 
         foreach (var span in _terrainField.BridgeSpans)
@@ -1858,7 +2202,7 @@ public partial class WorldView3D : Node2D
                 var size = horizontal
                     ? new Vector3(alongSize, 0.085f, acrossWidth)
                     : new Vector3(acrossWidth, 0.085f, alongSize);
-                AddBox(terrainRoot, size, new Vector3(x, deckY - 0.045f, z),
+                AddBoxPart(size, new Vector3(x, deckY - 0.045f, z),
                     seg % 2 == 0 ? deckWood : deckWoodDark);
 
                 // Raised parapet rails along both edges.
@@ -1870,7 +2214,7 @@ public partial class WorldView3D : Node2D
                     var railSize = horizontal
                         ? new Vector3(alongSize + 0.02f, 0.16f, 0.055f)
                         : new Vector3(0.055f, 0.16f, alongSize + 0.02f);
-                    AddBox(terrainRoot, railSize, new Vector3(px, deckY + 0.10f, pz), stone);
+                    AddBoxPart(railSize, new Vector3(px, deckY + 0.10f, pz), stone);
                 }
             }
 
@@ -1898,8 +2242,8 @@ public partial class WorldView3D : Node2D
                         continue;
                     }
 
-                    AddCylinder(terrainRoot, 0.11f, 0.14f, pierHeight, new Vector3(px, topY - pierHeight * 0.5f, pz), stone, 7);
-                    AddCylinder(terrainRoot, 0.135f, 0.15f, 0.07f, new Vector3(px, topY - 0.035f, pz), iron, 7);
+                    AddCylinderPart(0.11f, 0.14f, pierHeight, new Vector3(px, topY - pierHeight * 0.5f, pz), stone, 7);
+                    AddCylinderPart(0.135f, 0.15f, 0.07f, new Vector3(px, topY - 0.035f, pz), iron, 7);
                     AddFoamRing(new Vector3(px, 0f, pz), 0.62f + 0.10f * (k % 3));
                 }
             }
@@ -1919,17 +2263,69 @@ public partial class WorldView3D : Node2D
                         continue;
                     }
 
-                    AddCylinder(terrainRoot, 0.05f, 0.075f, 0.34f, new Vector3(px, ground + 0.17f, pz), iron, 6);
-                    AddSphere(terrainRoot, 0.075f, new Vector3(px, ground + 0.40f, pz), lanternGlow, emission: true);
+                    AddCylinderPart(0.05f, 0.075f, 0.34f, new Vector3(px, ground + 0.17f, pz), iron, 6);
+                    AddSpherePart(0.075f, new Vector3(px, ground + 0.40f, pz), lanternGlow, emission: true);
                 }
             }
+        }
+
+        var merged = StaticMeshMerger.ComposeMergedByMaterial(solidParts);
+        if (merged is not null)
+        {
+            terrainRoot.AddChild(new MeshInstance3D
+            {
+                Name = "BridgePropsSolid",
+                Mesh = merged,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+            });
+        }
+
+        if (foamTransforms.Count > 0)
+        {
+            var foamMesh = new QuadMesh { Size = new Vector2(1f, 1f) };
+            var foamMaterial = new ShaderMaterial
+            {
+                Shader = new Shader { Code = WorldShaders.FoamRing },
+                RenderPriority = 2
+            };
+            var foamMultiMesh = new MultiMesh
+            {
+                TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+                Mesh = foamMesh,
+                InstanceCount = foamTransforms.Count,
+                VisibleInstanceCount = foamTransforms.Count,
+                CustomAabb = WorldBatchAabb
+            };
+            for (var i = 0; i < foamTransforms.Count; i++)
+            {
+                foamMultiMesh.SetInstanceTransform(i, foamTransforms[i]);
+            }
+
+            terrainRoot.AddChild(new MultiMeshInstance3D
+            {
+                Name = "BridgePropsFoam",
+                Multimesh = foamMultiMesh,
+                MaterialOverride = foamMaterial,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            });
         }
     }
 
     private void BuildResourceNodes(MatchSimulation match)
     {
+        var loamNodes = match.Nodes.Where(node => node.Kind == ResourceKind.Loam).ToList();
+        var wellNodes = match.Nodes.Where(node => node.Kind == ResourceKind.Lumen).ToList();
+        var loamRuntime = TryCreateResourceBatchRuntime(ResourceKind.Loam, loamNodes, "loam_bed", "ResourceBatch_Loam");
+        var wellRuntime = TryCreateResourceBatchRuntime(ResourceKind.Lumen, wellNodes, "hearthwell", "ResourceBatch_Hearthwell");
         foreach (var node in match.Nodes)
         {
+            var runtime = node.Kind == ResourceKind.Loam ? loamRuntime : wellRuntime;
+            if (runtime is not null)
+            {
+                AddBatchedResourceNode(runtime, node);
+                continue;
+            }
+
             var view = node.Kind == ResourceKind.Loam
                 ? CreateLoamNode(node.Id, node.Position)
                 : CreateHearthwellNode(node.Id, node.Position);
@@ -1937,6 +2333,318 @@ public partial class WorldView3D : Node2D
             _resourceViews.Add(node.Id, view.Root);
             _resourceAnimated.Add(node.Id, view);
         }
+    }
+
+    private ResourceBatchRuntime? TryCreateResourceBatchRuntime(
+        ResourceKind kind,
+        IReadOnlyList<ResourceNode> nodes,
+        string modelName,
+        string debugPrefix)
+    {
+        if (nodes.Count == 0)
+        {
+            return null;
+        }
+
+        var file = ResolveResourceModelFile(modelName);
+        var template = GetBatchModelTemplate(file, requireAllClips: false, BatchMaterials.EmissiveStyleResource);
+        if (template is null)
+        {
+            return null;
+        }
+
+        var spinGroupIndex = -1;
+        if (kind == ResourceKind.Loam)
+        {
+            if (!template.TryGetGroup("Spin", out spinGroupIndex))
+            {
+                return null;
+            }
+        }
+        else
+        {
+            if (!template.TryGetGroup("SpinShards", out spinGroupIndex))
+            {
+                spinGroupIndex = template.TryGetGroup("Spin", out var fallbackSpin) ? fallbackSpin : -1;
+            }
+        }
+
+        var glowGroupIndex = template.TryGetGroup("Glow", out var glowIndex) ? glowIndex : -1;
+        var spinGroup = spinGroupIndex >= 0 ? template.Groups[spinGroupIndex] : null;
+        var glowGroup = glowGroupIndex >= 0 ? template.Groups[glowGroupIndex] : null;
+        var set = new ModelMultiMeshSet(
+            template,
+            _root!,
+            debugPrefix,
+            WorldBatchAabb,
+            initialCapacity: nodes.Count,
+            castShadow: true);
+        set.ClearDirty();
+        var identity = new FastTransform(
+            new Vector3(1f, 0f, 0f),
+            new Vector3(0f, 1f, 0f),
+            new Vector3(0f, 0f, 1f),
+            Vector3.Zero);
+        var parentRest = new FastTransform[template.Groups.Count];
+        for (var i = 0; i < template.Groups.Count; i++)
+        {
+            var parent = template.Groups[i].ParentIndex;
+            parentRest[i] = parent >= 0 ? template.RestRootTransforms[parent] : identity;
+        }
+
+        var runtime = new ResourceBatchRuntime
+        {
+            Set = set,
+            Kind = kind,
+            SpinGroupIndex = spinGroupIndex,
+            GlowGroupIndex = glowGroupIndex,
+            SpinBaseY = spinGroup?.RestPosition.Y ?? 0f,
+            GlowRestScale = glowGroup?.RestScale ?? Vector3.One,
+            RestRootTransforms = template.RestRootTransforms,
+            ParentRestRoot = parentRest
+        };
+        AddResourceExtras(kind, template, set);
+        return runtime;
+    }
+
+    private void AddBatchedResourceNode(ResourceBatchRuntime runtime, ResourceNode node)
+    {
+        var slot = runtime.NextSlot++;
+        runtime.Set.EnsureCapacity(slot + 1);
+        var state = new BatchedResourceState
+        {
+            Runtime = runtime,
+            Slot = slot,
+            NodeId = node.Id,
+            Position = node.Position,
+            GroundY = TerrainHeightAt(node.Position),
+            Transforms = new FastTransform[runtime.Set.Template.Groups.Count],
+            SpinAngle = 0f,
+            SpinBob = 0f
+        };
+        runtime.Set.SetCustomData(slot, new Color(0f, 0f, 0f, node.Id * 0.6f));
+        RefreshBatchedResourceTransforms(state, node.Remaining <= 0, advanceSpin: false, updateBob: false, fullWrite: true);
+        runtime.Set.SetCount(runtime.NextSlot);
+        _batchedResourceStates[node.Id] = state;
+    }
+
+    private void AddResourceExtras(ResourceKind kind, BatchModelTemplate template, ModelMultiMeshSet set)
+    {
+        if (template.Groups.Count == 0)
+        {
+            return;
+        }
+
+        var rootGroup = template.Groups[0];
+        if (kind == ResourceKind.Loam)
+        {
+            var soilA = new SphereMesh { Radius = 0.27f, Height = 0.54f, RadialSegments = 10, Rings = 5 };
+            var soilB = new SphereMesh { Radius = 0.22f, Height = 0.44f, RadialSegments = 10, Rings = 5 };
+            var stemA = new CylinderMesh { TopRadius = 0.018f, BottomRadius = 0.028f, Height = 0.24f, RadialSegments = 5, Rings = 1 };
+            var stemB = new CylinderMesh { TopRadius = 0.016f, BottomRadius = 0.026f, Height = 0.21f, RadialSegments = 5, Rings = 1 };
+            var stemC = new CylinderMesh { TopRadius = 0.014f, BottomRadius = 0.024f, Height = 0.19f, RadialSegments = 5, Rings = 1 };
+            var tip = new SphereMesh { Radius = 0.05f, Height = 0.10f, RadialSegments = 10, Rings = 5 };
+            var parts = new List<(PrimitiveMesh, Material?, Transform3D)>
+            {
+                (soilA, MaterialFor(new Color("4d3d2f")),
+                    new Transform3D(Basis.Identity.Scaled(new Vector3(1.25f, 0.5f, 1.05f)), new Vector3(0.26f, 0.06f, -0.18f))),
+                (soilB, MaterialFor(new Color("46382b")),
+                    new Transform3D(Basis.Identity.Scaled(new Vector3(1.2f, 0.48f, 1.1f)), new Vector3(-0.24f, 0.05f, 0.20f))),
+                (stemA, MaterialFor(new Color("527a3e")), new Transform3D(Basis.Identity, new Vector3(0.30f, 0.20f, 0.10f))),
+                (stemB, MaterialFor(new Color("456c36")), new Transform3D(Basis.Identity, new Vector3(-0.27f, 0.18f, -0.12f))),
+                (stemC, MaterialFor(new Color("5c8445")), new Transform3D(Basis.Identity, new Vector3(0.05f, 0.16f, 0.32f))),
+                (tip, MaterialFor(new Color("6f9850")), new Transform3D(Basis.Identity, new Vector3(0.31f, 0.33f, 0.10f)))
+            };
+            var extrasMesh = StaticMeshComposer.Compose(parts);
+            if (extrasMesh is not null)
+            {
+                set.AddExtraEntry(rootGroup, "ResourceBatch_LoamExtras", extrasMesh, castShadow: true);
+            }
+
+            return;
+        }
+
+        var pad = new CylinderMesh { TopRadius = 0.42f, BottomRadius = 0.48f, Height = 0.05f, RadialSegments = 10, Rings = 1 };
+        var mote = new SphereMesh { Radius = 0.032f, Height = 0.064f, RadialSegments = 10, Rings = 5 };
+        var moteMaterial = MaterialFor(new Color("fff0b5"), emission: true);
+        var solidParts = new List<(PrimitiveMesh, Material?, Transform3D)>
+        {
+            (pad, MaterialFor(new Color("5a5348")), new Transform3D(Basis.Identity, new Vector3(0f, 0.025f, 0f)))
+        };
+        for (var i = 0; i < 4; i++)
+        {
+            var angle = i * MathF.PI * 0.5f + 0.4f;
+            solidParts.Add((mote, moteMaterial, new Transform3D(
+                Basis.Identity,
+                new Vector3(MathF.Cos(angle) * 0.36f, 0.26f + i * 0.05f, MathF.Sin(angle) * 0.36f))));
+        }
+
+        var solidMesh = StaticMeshComposer.Compose(solidParts);
+        if (solidMesh is not null)
+        {
+            set.AddExtraEntry(rootGroup, "ResourceBatch_WellExtras", solidMesh, castShadow: true);
+        }
+
+        var auraColor = new Color("f4d98b");
+        var auraMaterial = new StandardMaterial3D
+        {
+            AlbedoColor = new Color(auraColor.R, auraColor.G, auraColor.B, 0.16f),
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            EmissionEnabled = true,
+            Emission = auraColor,
+            EmissionEnergyMultiplier = 0.5f,
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+            TextureFilter = BaseMaterial3D.TextureFilterEnum.Linear,
+            AlbedoTexture = GetPatternTexture(AuraPattern.Calligraphy)
+        };
+        var auraPlane = new PlaneMesh { Size = new Vector2(1.16f, 1.16f) };
+        var auraMesh = StaticMeshComposer.Compose(new List<(PrimitiveMesh, Material?, Transform3D)>
+        {
+            (auraPlane, auraMaterial, new Transform3D(Basis.Identity, new Vector3(0f, 0.055f, 0f)))
+        });
+        if (auraMesh is not null)
+        {
+            set.AddExtraEntry(rootGroup, "ResourceBatch_WellAura", auraMesh, castShadow: false);
+        }
+    }
+
+    private void RefreshBatchedResourceTransforms(
+        BatchedResourceState state,
+        bool depleted,
+        bool advanceSpin,
+        bool updateBob,
+        bool fullWrite = false)
+    {
+        var runtime = state.Runtime;
+        var template = runtime.Set.Template;
+        var groups = template.Groups;
+        if (state.Transforms.Length != groups.Count)
+        {
+            state.Transforms = new FastTransform[groups.Count];
+        }
+
+        var depletionChanged = state.Depleted != depleted;
+        state.Depleted = depleted;
+        if (!depleted)
+        {
+            if (advanceSpin)
+            {
+                state.SpinAngle = Mathf.PosMod(state.SpinAngle + 0.011f, MathF.Tau);
+            }
+
+            if (updateBob)
+            {
+                state.SpinBob = MathF.Sin(_time * 1.6f + state.NodeId) * 0.02f;
+            }
+        }
+
+        var rootScale = depleted ? 0.62f : 1f;
+        var rootTransform = new FastTransform(
+            new Vector3(rootScale, 0f, 0f),
+            new Vector3(0f, rootScale, 0f),
+            new Vector3(0f, 0f, rootScale),
+            new Vector3(state.Position.X, state.GroundY, state.Position.Y));
+        if (fullWrite || depletionChanged)
+        {
+            for (var i = 0; i < groups.Count; i++)
+            {
+                state.Transforms[i] = FastTransform.Multiply(
+                    rootTransform,
+                    ComputeResourceModelTransform(runtime, state, i, depleted, _time));
+            }
+
+            foreach (var entry in runtime.Set.Entries)
+            {
+                entry.MultiMesh.SetInstanceTransform(state.Slot, state.Transforms[entry.Group.Index].ToGodot());
+            }
+
+            return;
+        }
+
+        if (depleted)
+        {
+            return;
+        }
+
+        var wrote = false;
+        if (runtime.SpinGroupIndex >= 0)
+        {
+            var spinModel = FastTransform.Multiply(runtime.ParentRestRoot[runtime.SpinGroupIndex], ResourceSpinLocal(runtime, state));
+            state.Transforms[runtime.SpinGroupIndex] = FastTransform.Multiply(rootTransform, spinModel);
+            wrote = true;
+        }
+
+        if (runtime.GlowGroupIndex >= 0)
+        {
+            var glowModel = FastTransform.Multiply(
+                runtime.ParentRestRoot[runtime.GlowGroupIndex],
+                ResourceGlowLocal(runtime, state, _time));
+            state.Transforms[runtime.GlowGroupIndex] = FastTransform.Multiply(rootTransform, glowModel);
+            wrote = true;
+        }
+
+        if (!wrote)
+        {
+            return;
+        }
+
+        foreach (var entry in runtime.Set.Entries)
+        {
+            var groupIndex = entry.Group.Index;
+            if (groupIndex == runtime.SpinGroupIndex || groupIndex == runtime.GlowGroupIndex)
+            {
+                entry.MultiMesh.SetInstanceTransform(state.Slot, state.Transforms[groupIndex].ToGodot());
+            }
+        }
+    }
+
+    private static FastTransform ComputeResourceModelTransform(
+        ResourceBatchRuntime runtime,
+        BatchedResourceState state,
+        int groupIndex,
+        bool depleted,
+        float time)
+    {
+        if (groupIndex == runtime.SpinGroupIndex)
+        {
+            return FastTransform.Multiply(runtime.ParentRestRoot[groupIndex], ResourceSpinLocal(runtime, state));
+        }
+
+        if (groupIndex == runtime.GlowGroupIndex)
+        {
+            return depleted
+                ? ZeroScaleGlow(runtime)
+                : FastTransform.Multiply(runtime.ParentRestRoot[groupIndex], ResourceGlowLocal(runtime, state, time));
+        }
+
+        return runtime.RestRootTransforms[groupIndex];
+    }
+
+    private static FastTransform ResourceSpinLocal(ResourceBatchRuntime runtime, BatchedResourceState state)
+    {
+        var group = runtime.Set.Template.Groups[runtime.SpinGroupIndex];
+        var rest = FastTransform.FromGodot(group.RestLocal);
+        var rotated = RotateLocalY(rest, state.SpinAngle);
+        return new FastTransform(
+            rotated.X,
+            rotated.Y,
+            rotated.Z,
+            new Vector3(0f, runtime.SpinBaseY + state.SpinBob, 0f));
+    }
+
+    private static FastTransform ResourceGlowLocal(ResourceBatchRuntime runtime, BatchedResourceState state, float time)
+    {
+        var group = runtime.Set.Template.Groups[runtime.GlowGroupIndex];
+        var rest = FastTransform.FromGodot(group.RestLocal);
+        var pulse = 1f + MathF.Sin(time * 2.6f + state.NodeId * 0.7f) * 0.08f;
+        return new FastTransform(rest.X * pulse, rest.Y * pulse, rest.Z * pulse, rest.O);
+    }
+
+    private static FastTransform ZeroScaleGlow(ResourceBatchRuntime runtime)
+    {
+        var group = runtime.Set.Template.Groups[runtime.GlowGroupIndex];
+        return new FastTransform(Vector3.Zero, Vector3.Zero, Vector3.Zero, group.RestPosition);
     }
 
     private Node3D? TryGetImportedModelTemplate(string fileName)
@@ -2200,6 +2908,331 @@ public partial class WorldView3D : Node2D
     {
         var pulses = CollectEmissivePulseMaterials(root);
         return pulses.Count == 0 ? null : pulses;
+    }
+
+    private BuildingBatchRuntime? GetOrCreateBuildingBatchRuntime(string typeId)
+    {
+        if (_buildingBatches.TryGetValue(typeId, out var existing))
+        {
+            return existing;
+        }
+
+        var file = ResolveImportedModelFile(typeId, building: true);
+        if (file is null)
+        {
+            return null;
+        }
+
+        var template = GetBatchModelTemplate(file, requireAllClips: false, BatchMaterials.EmissiveStyleBuilding);
+        if (template is null)
+        {
+            return null;
+        }
+
+        var spinIndex = template.TryGetGroup("Spin", out var spin) ? spin : -1;
+        var spinInnerIndex = template.TryGetGroup("SpinInner", out var spinInner) ? spinInner : -1;
+        var glowIndex = template.TryGetGroup("Glow", out var glow) ? glow : -1;
+        var set = new ModelMultiMeshSet(
+            template,
+            _root!,
+            $"BuildingBatch_{typeId.Replace('.', '_')}",
+            WorldBatchAabb,
+            initialCapacity: 4,
+            castShadow: true);
+        if (set.Entries.Count == 0)
+        {
+            return null;
+        }
+
+        set.ClearDirty();
+        var parentRest = new FastTransform[template.Groups.Count];
+        var identity = new FastTransform(new Vector3(1f, 0f, 0f), new Vector3(0f, 1f, 0f), new Vector3(0f, 0f, 1f), Vector3.Zero);
+        for (var i = 0; i < template.Groups.Count; i++)
+        {
+            var parent = template.Groups[i].ParentIndex;
+            parentRest[i] = parent >= 0 ? template.RestRootTransforms[parent] : identity;
+        }
+
+        var runtime = new BuildingBatchRuntime
+        {
+            Set = set,
+            Template = template,
+            SpinGroupIndex = spinIndex,
+            SpinInnerGroupIndex = spinInnerIndex,
+            GlowGroupIndex = glowIndex,
+            GlowBaseScale = glowIndex >= 0 ? template.Groups[glowIndex].RestScale : Vector3.One,
+            ParentRestRoot = parentRest
+        };
+        _buildingBatches[typeId] = runtime;
+        return runtime;
+    }
+
+    private BuildingView? TryCreateBatchedBuilding(MatchBuilding building, Color owner)
+    {
+        var runtime = GetOrCreateBuildingBatchRuntime(building.TypeId);
+        if (runtime is null)
+        {
+            return null;
+        }
+
+        var root = new Node3D
+        {
+            Position = new Vector3(building.Position.X, TerrainHeightAt(building.Position), building.Position.Y)
+        };
+        MeshInstance3D? canopyRing = null;
+        StandardMaterial3D? canopyMaterial = null;
+        MeshInstance3D? processionRing = null;
+        StandardMaterial3D? processionMaterial = null;
+        MeshInstance3D? frameRing = null;
+        StandardMaterial3D? frameMaterial = null;
+        if (building.TypeId == "earthans.standards_hall")
+        {
+            var (auraDisc, _) = AddAuraDisc(root, MathF.Max(2.4f, building.Definition.AuraRadius), RaceAccent("earthans"), 0.055f, 0.12f, AuraPattern.Calligraphy);
+            auraDisc.Scale = Vector3.One;
+        }
+        else if (building.Definition.CanopyRadius > 0f)
+        {
+            (canopyRing, canopyMaterial) = AddAuraDisc(root, building.Definition.CanopyRadius, new Color("6fbf8b"), 0.04f, 0.12f, AuraPattern.Canopy);
+            canopyRing.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        }
+        else if (building.Definition.ProcessionRadius > 0f)
+        {
+            (processionRing, processionMaterial) = AddAuraDisc(root, building.Definition.ProcessionRadius, new Color("ffd98a"), 0.045f, 0.14f, AuraPattern.Mandala);
+            processionRing.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        }
+        else if (building.Definition.FrameRadius > 0f)
+        {
+            (frameRing, frameMaterial) = AddAuraDisc(root, building.Definition.FrameRadius, new Color("8fe6ff"), 0.04f, 0.13f, AuraPattern.Blueprint);
+            frameRing.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        }
+
+        var slot = runtime.Active.Count;
+        runtime.Set.EnsureCapacity(slot + 1);
+        if (runtime.Set.Dirty)
+        {
+            foreach (var active in runtime.Active)
+            {
+                active.CustomDirty = true;
+            }
+
+            runtime.Set.ClearDirty();
+        }
+
+        var phase = (building.Id % 7) * 0.4f;
+        var state = new BatchedBuildingState
+        {
+            Runtime = runtime,
+            Slot = slot,
+            BuildingId = building.Id,
+            OwnerColor = owner,
+            Phase = phase,
+            CustomData = new Color(owner.R, owner.G, owner.B, phase * 1.7f),
+            Position = building.Position,
+            GroundY = root.Position.Y,
+            HeightScale = 1f,
+            Transforms = new Transform3D[runtime.Template.Groups.Count]
+        };
+        runtime.Active.Add(state);
+        runtime.Set.SetCount(runtime.Active.Count);
+        RenderBatchedBuildingState(state, updateCustom: true);
+        return new BuildingView(
+            root,
+            null,
+            building.Definition.Role,
+            phase,
+            building.Id,
+            canopyRing,
+            canopyMaterial,
+            processionRing,
+            processionMaterial,
+            frameRing,
+            frameMaterial,
+            null,
+            null,
+            null,
+            null,
+            state);
+    }
+
+    private void ReleaseBatchedBuilding(BatchedBuildingState state)
+    {
+        var runtime = state.Runtime;
+        var lastIndex = runtime.Active.Count - 1;
+        if (lastIndex < 0 || state.Slot < 0 || state.Slot > lastIndex)
+        {
+            return;
+        }
+
+        if (state.Slot != lastIndex)
+        {
+            var moved = runtime.Active[lastIndex];
+            runtime.Active[state.Slot] = moved;
+            moved.Slot = state.Slot;
+            moved.CustomDirty = true;
+        }
+
+        runtime.Active.RemoveAt(lastIndex);
+        runtime.Set.SetCount(runtime.Active.Count);
+        state.Slot = -1;
+    }
+
+    private void RenderBatchedBuildings()
+    {
+        if (_buildingBatches.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var batch in _buildingBatches.Values)
+        {
+            if (batch.Set.Dirty)
+            {
+                foreach (var state in batch.Active)
+                {
+                    state.CustomDirty = true;
+                }
+
+                batch.Set.ClearDirty();
+            }
+
+            for (var i = 0; i < batch.Active.Count; i++)
+            {
+                RenderBatchedBuildingState(batch.Active[i], updateCustom: false);
+            }
+        }
+    }
+
+    private void RenderBatchedBuildingState(BatchedBuildingState state, bool updateCustom)
+    {
+        var runtime = state.Runtime;
+        var template = runtime.Template;
+        var groups = template.Groups;
+        if (state.Transforms.Length != groups.Count)
+        {
+            state.Transforms = new Transform3D[groups.Count];
+        }
+
+        var rootTransform = new FastTransform(
+            new Vector3(1f, 0f, 0f),
+            new Vector3(0f, state.HeightScale, 0f),
+            new Vector3(0f, 0f, 1f),
+            new Vector3(state.Position.X, state.GroundY, state.Position.Y));
+        for (var i = 0; i < groups.Count; i++)
+        {
+            if (!groups[i].HasMesh)
+            {
+                continue;
+            }
+
+            var group = groups[i];
+            FastTransform model;
+            if (i == runtime.SpinGroupIndex)
+            {
+                model = FastTransform.Multiply(
+                    runtime.ParentRestRoot[i],
+                    RotateLocalY(FastTransform.FromGodot(group.RestLocal), state.SpinAngle));
+            }
+            else if (i == runtime.SpinInnerGroupIndex)
+            {
+                model = FastTransform.Multiply(
+                    runtime.ParentRestRoot[i],
+                    RotateLocalY(FastTransform.FromGodot(group.RestLocal), state.SpinInnerAngle));
+            }
+            else if (i == runtime.GlowGroupIndex)
+            {
+                var pulse = 1f + MathF.Sin(_time * 2.4f + state.Phase * 1.7f) * 0.08f;
+                var rest = FastTransform.FromGodot(group.RestLocal);
+                var local = new FastTransform(rest.X * pulse, rest.Y * pulse, rest.Z * pulse, rest.O);
+                model = FastTransform.Multiply(runtime.ParentRestRoot[i], local);
+            }
+            else
+            {
+                model = template.RestRootTransforms[i];
+            }
+
+            state.Transforms[i] = FastTransform.Multiply(rootTransform, model).ToGodot();
+        }
+
+        var writeCustom = updateCustom || state.CustomDirty;
+        var slot = state.Slot;
+        foreach (var entry in runtime.Set.Entries)
+        {
+            var multiMesh = entry.MultiMesh;
+            multiMesh.SetInstanceTransform(slot, state.Transforms[entry.Group.Index]);
+            if (writeCustom && entry.NeedsCustomData)
+            {
+                multiMesh.SetInstanceCustomData(slot, state.CustomData);
+            }
+        }
+
+        if (writeCustom)
+        {
+            state.CustomDirty = false;
+        }
+    }
+
+    private static FastTransform RotateLocalY(in FastTransform rest, float angle)
+    {
+        var cos = MathF.Cos(angle);
+        var sin = MathF.Sin(angle);
+        static Vector3 Rotate(in FastTransform t, in Vector3 v, float c, float s) => new(
+            c * v.X + s * v.Z,
+            v.Y,
+            -s * v.X + c * v.Z);
+        return new FastTransform(
+            Rotate(rest, rest.X, cos, sin),
+            Rotate(rest, rest.Y, cos, sin),
+            Rotate(rest, rest.Z, cos, sin),
+            rest.O);
+    }
+
+    private void CacheBuildingBoundsFromTemplate(string typeId, BatchModelTemplate template)
+    {
+        if (_buildingBoundsByType.ContainsKey(typeId))
+        {
+            return;
+        }
+
+        var min = new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
+        var max = new Vector3(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity);
+        var any = false;
+        foreach (var group in template.Groups)
+        {
+            if (group.RestMesh is null)
+            {
+                continue;
+            }
+
+            var aabb = group.RestMesh.GetAabb();
+            var model = template.RestRootTransforms[group.Index];
+            for (var corner = 0; corner < 8; corner++)
+            {
+                var local = aabb.Position + new Vector3(
+                    (corner & 1) != 0 ? aabb.Size.X : 0f,
+                    (corner & 2) != 0 ? aabb.Size.Y : 0f,
+                    (corner & 4) != 0 ? aabb.Size.Z : 0f);
+                var point = new Vector3(
+                    model.X.X * local.X + model.Y.X * local.Y + model.Z.X * local.Z + model.O.X,
+                    model.X.Y * local.X + model.Y.Y * local.Y + model.Z.Y * local.Z + model.O.Y,
+                    model.X.Z * local.X + model.Y.Z * local.Y + model.Z.Z * local.Z + model.O.Z);
+                min = new Vector3(MathF.Min(min.X, point.X), MathF.Min(min.Y, point.Y), MathF.Min(min.Z, point.Z));
+                max = new Vector3(MathF.Max(max.X, point.X), MathF.Max(max.Y, point.Y), MathF.Max(max.Z, point.Z));
+                any = true;
+            }
+        }
+
+        if (!any || !float.IsFinite(max.Y) || max.Y <= 0.1f)
+        {
+            return;
+        }
+
+        var footprint = MathF.Max(MathF.Max(MathF.Abs(min.X), MathF.Abs(max.X)), MathF.Max(MathF.Abs(min.Z), MathF.Abs(max.Z)));
+        if (!float.IsFinite(footprint) || footprint <= 0.05f)
+        {
+            footprint = 0.5f;
+        }
+
+        _buildingBoundsByType[typeId] = new UnitModelBounds(max.Y, footprint);
     }
 
     private BuildingView? TryCreateImportedBuilding(MatchBuilding building, Color owner)
@@ -2488,7 +3521,15 @@ public partial class WorldView3D : Node2D
             if (!_buildingViews.ContainsKey(building.Id))
             {
                 var view = CreateBuilding(building, cellSize);
-                CacheBuildingBounds(building.TypeId, view.Root);
+                if (view.Batched is not null)
+                {
+                    CacheBuildingBoundsFromTemplate(building.TypeId, view.Batched.Runtime.Template);
+                }
+                else
+                {
+                    CacheBuildingBounds(building.TypeId, view.Root);
+                }
+
                 _root!.AddChild(view.Root);
                 _buildingViews.Add(building.Id, view);
             }
@@ -2518,11 +3559,23 @@ public partial class WorldView3D : Node2D
                 ? 1f
                 : Math.Clamp((float)building.BuildProgressTicks / Math.Max(1, building.BuildTicksRequired), 0f, 1f);
             view.Root.Scale = new Vector3(1f, MathF.Max(0.22f, 0.25f + 0.75f * progress), 1f);
+            if (view.Batched is { } batchedBuilding)
+            {
+                batchedBuilding.Position = building.Position;
+                batchedBuilding.GroundY = view.Root.Position.Y;
+                batchedBuilding.HeightScale = view.Root.Scale.Y;
+            }
         }
     }
 
     private BuildingView CreateBuilding(MatchBuilding building, float cellSize)
     {
+        var batchedView = TryCreateBatchedBuilding(building, ColorForPlayer(building.OwnerId));
+        if (batchedView is not null)
+        {
+            return batchedView;
+        }
+
         var root = new Node3D
         {
             Position = new Vector3(building.Position.X, TerrainHeightAt(building.Position), building.Position.Y)
@@ -2630,7 +3683,8 @@ public partial class WorldView3D : Node2D
 
     private void SyncStandards(MatchSimulation match)
     {
-        var aliveIds = new HashSet<int>();
+        var aliveIds = _aliveIdScratch;
+        aliveIds.Clear();
         foreach (var standard in match.Standards)
         {
             if (!standard.IsAlive)
@@ -2664,7 +3718,16 @@ public partial class WorldView3D : Node2D
                 standard.Position.Y);
         }
 
-        foreach (var id in _standardViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        _removeIdScratch.Clear();
+        foreach (var id in _standardViews.Keys)
+        {
+            if (!aliveIds.Contains(id))
+            {
+                _removeIdScratch.Add(id);
+            }
+        }
+
+        foreach (var id in _removeIdScratch)
         {
             RemoveView(_standardViews, id);
         }
@@ -2672,23 +3735,20 @@ public partial class WorldView3D : Node2D
 
     private StandardView CreateStandard(MatchStandard standard)
     {
-        var root = new Node3D();
-        var owner = ColorForPlayer(standard.OwnerId);
+        var root = new Node3D
+        {
+            Position = new Vector3(
+                standard.Position.X,
+                TerrainHeightAt(standard.Position),
+                standard.Position.Y)
+        };
         var accent = RaceAccent("earthans");
-        var wood = new Color("c8b68f");
         var (ring, ringMaterial) = AddAuraDisc(root, standard.AuraRadius, accent, 0.045f, 0.24f, AuraPattern.Calligraphy);
-        AddCylinder(root, 0.22f, 0.28f, 0.10f, new Vector3(0f, 0.05f, 0f), new Color("6f6a5e"), 8);
-        AddCylinder(root, 0.035f, 0.05f, 1.55f, new Vector3(0f, 0.82f, 0f), wood, 6);
-        AddSphere(root, 0.065f, new Vector3(0f, 1.64f, 0f), accent, emission: true);
-        var banner = AddBox(root, new Vector3(0.44f, 0.56f, 0.035f), new Vector3(0.24f, 1.26f, 0f), owner);
-        AddBox(root, new Vector3(0.18f, 0.46f, 0.028f), new Vector3(0.51f, 1.16f, 0.005f), accent);
-        AddBox(root, new Vector3(0.12f, 0.30f, 0.024f), new Vector3(0.59f, 1.02f, 0.01f), owner.Lightened(0.26f));
-        AddCylinder(root, 0.018f, 0.024f, 0.34f, new Vector3(-0.32f, 0.76f, 0.18f), accent, 5, emission: true);
         return new StandardView(
             root,
-            banner,
             ring,
             ringMaterial,
+            standard.OwnerId,
             (standard.Id % 9) * 0.41f,
             standard.AuraRadius);
     }
@@ -2710,22 +3770,176 @@ public partial class WorldView3D : Node2D
                 view.RingMaterial.AlbedoColor.G,
                 view.RingMaterial.AlbedoColor.B,
                 Math.Clamp(alpha, 0.06f, 0.32f));
-            if (view.Banner is not null)
+            var gust = MathF.Sin((_time + view.Phase) * 2.3f) * 0.55f +
+                       MathF.Sin((_time + view.Phase) * 5.1f) * 0.20f;
+            view.BannerRotation = new Vector3(
+                MathF.Sin((_time + view.Phase) * 3.4f) * 4.5f,
+                gust * 14f,
+                MathF.Sin((_time + view.Phase) * 1.7f) * 4.0f);
+            view.BannerScaleX = 1f + 0.07f * MathF.Sin((_time + view.Phase) * 4.6f);
+        }
+    }
+
+    private void EnsureStandardBatch()
+    {
+        if (_standardSharedMesh is null)
+        {
+            var accent = RaceAccent("earthans");
+            var wood = new Color("c8b68f");
+            var parts = new List<(PrimitiveMesh, Material?, Transform3D)>
             {
-                var gust = MathF.Sin((_time + view.Phase) * 2.3f) * 0.55f +
-                           MathF.Sin((_time + view.Phase) * 5.1f) * 0.20f;
-                view.Banner.RotationDegrees = new Vector3(
-                    MathF.Sin((_time + view.Phase) * 3.4f) * 4.5f,
-                    gust * 14f,
-                    MathF.Sin((_time + view.Phase) * 1.7f) * 4.0f);
-                view.Banner.Scale = new Vector3(1f + 0.07f * MathF.Sin((_time + view.Phase) * 4.6f), 1f, 1f);
+                (new CylinderMesh { TopRadius = 0.22f, BottomRadius = 0.28f, Height = 0.10f, RadialSegments = 8, Rings = 1 },
+                    MaterialFor(new Color("6f6a5e")), new Transform3D(Basis.Identity, new Vector3(0f, 0.05f, 0f))),
+                (new CylinderMesh { TopRadius = 0.035f, BottomRadius = 0.05f, Height = 1.55f, RadialSegments = 6, Rings = 1 },
+                    MaterialFor(wood), new Transform3D(Basis.Identity, new Vector3(0f, 0.82f, 0f))),
+                (new SphereMesh { Radius = 0.065f, Height = 0.13f, RadialSegments = 10, Rings = 5 },
+                    MaterialFor(accent, emission: true), new Transform3D(Basis.Identity, new Vector3(0f, 1.64f, 0f))),
+                (new BoxMesh { Size = new Vector3(0.18f, 0.46f, 0.028f) },
+                    MaterialFor(accent), new Transform3D(Basis.Identity, new Vector3(0.51f, 1.16f, 0.005f))),
+                (new CylinderMesh { TopRadius = 0.018f, BottomRadius = 0.024f, Height = 0.34f, RadialSegments = 5, Rings = 1 },
+                    MaterialFor(accent, emission: true), new Transform3D(Basis.Identity, new Vector3(-0.32f, 0.76f, 0.18f)))
+            };
+            _standardSharedMesh = StaticMeshMerger.ComposeMergedByMaterial(parts);
+            _standardOwnerStripMesh = new BoxMesh { Size = new Vector3(0.12f, 0.30f, 0.024f) };
+            _standardBannerMesh = new BoxMesh { Size = new Vector3(0.44f, 0.56f, 0.035f) };
+            _standardOwnerMaterial = new StandardMaterial3D
+            {
+                AlbedoColor = Colors.White,
+                VertexColorUseAsAlbedo = true,
+                VertexColorIsSrgb = true,
+                Roughness = 0.84f,
+                Metallic = 0.02f
+            };
+            _standardBatchCapacity = 0;
+        }
+    }
+
+    private void RenderStandards()
+    {
+        var count = 0;
+        foreach (var standard in _standardViews.Values)
+        {
+            if (standard.Root.Visible)
+            {
+                count++;
+                break;
             }
         }
+
+        if (count == 0)
+        {
+            if (_standardSharedMultiMesh is not null) _standardSharedMultiMesh.VisibleInstanceCount = 0;
+            if (_standardOwnerStripMultiMesh is not null) _standardOwnerStripMultiMesh.VisibleInstanceCount = 0;
+            if (_standardBannerMultiMesh is not null) _standardBannerMultiMesh.VisibleInstanceCount = 0;
+            return;
+        }
+
+        EnsureStandardBatch();
+        if (_standardSharedMesh is null || _standardOwnerStripMesh is null ||
+            _standardBannerMesh is null || _standardOwnerMaterial is null || _root is null)
+        {
+            return;
+        }
+
+        var capacity = _standardBatchCapacity;
+        if (capacity < _standardViews.Count)
+        {
+            capacity = Math.Max(_standardViews.Count, Math.Max(8, _standardBatchCapacity * 2));
+            _standardBatchCapacity = capacity;
+            if (_standardSharedNode is null || !IsInstanceValid(_standardSharedNode))
+            {
+                _standardSharedNode = new MultiMeshInstance3D
+                {
+                    Name = "StandardSharedBatch",
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+                };
+                _root.AddChild(_standardSharedNode);
+            }
+
+            if (_standardOwnerStripNode is null || !IsInstanceValid(_standardOwnerStripNode))
+            {
+                _standardOwnerStripNode = new MultiMeshInstance3D
+                {
+                    Name = "StandardOwnerStripBatch",
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+                };
+                _root.AddChild(_standardOwnerStripNode);
+            }
+
+            if (_standardBannerNode is null || !IsInstanceValid(_standardBannerNode))
+            {
+                _standardBannerNode = new MultiMeshInstance3D
+                {
+                    Name = "StandardBannerBatch",
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+                };
+                _root.AddChild(_standardBannerNode);
+            }
+
+            _standardSharedMultiMesh = CreateStandardMultiMesh(_standardSharedMesh, capacity, useColors: false);
+            _standardOwnerStripMultiMesh = CreateStandardMultiMesh(_standardOwnerStripMesh, capacity, useColors: true);
+            _standardBannerMultiMesh = CreateStandardMultiMesh(_standardBannerMesh, capacity, useColors: true);
+            _standardSharedNode.Multimesh = _standardSharedMultiMesh;
+            _standardSharedNode.MaterialOverride = null;
+            _standardOwnerStripNode.Multimesh = _standardOwnerStripMultiMesh;
+            _standardOwnerStripNode.MaterialOverride = _standardOwnerMaterial;
+            _standardBannerNode.Multimesh = _standardBannerMultiMesh;
+            _standardBannerNode.MaterialOverride = _standardOwnerMaterial;
+        }
+
+        if (_standardSharedMultiMesh is null || _standardOwnerStripMultiMesh is null || _standardBannerMultiMesh is null)
+        {
+            return;
+        }
+
+        var slot = 0;
+        foreach (var standard in _standardViews.Values)
+        {
+            if (!standard.Root.Visible)
+            {
+                continue;
+            }
+
+            var position = standard.Root.Position;
+            var rootTransform = new Transform3D(Basis.Identity, position);
+            _standardSharedMultiMesh.SetInstanceTransform(slot, rootTransform);
+            _standardOwnerStripMultiMesh.SetInstanceTransform(
+                slot,
+                new Transform3D(Basis.Identity, position + new Vector3(0.59f, 1.02f, 0.01f)));
+            var ownerColor = ColorForPlayer(standard.OwnerId);
+            _standardOwnerStripMultiMesh.SetInstanceColor(slot, ownerColor.Lightened(0.26f));
+
+            var rotation = standard.BannerRotation * (MathF.PI / 180f);
+            var bannerBasis = Basis.FromEuler(rotation).Scaled(new Vector3(standard.BannerScaleX, 1f, 1f));
+            _standardBannerMultiMesh.SetInstanceTransform(
+                slot,
+                new Transform3D(bannerBasis, position + new Vector3(0.24f, 1.26f, 0f)));
+            _standardBannerMultiMesh.SetInstanceColor(slot, ownerColor);
+            slot++;
+        }
+
+        _standardSharedMultiMesh.VisibleInstanceCount = slot;
+        _standardOwnerStripMultiMesh.VisibleInstanceCount = slot;
+        _standardBannerMultiMesh.VisibleInstanceCount = slot;
+    }
+
+    private static MultiMesh CreateStandardMultiMesh(Mesh mesh, int capacity, bool useColors)
+    {
+        return new MultiMesh
+        {
+            TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+            UseColors = useColors,
+            Mesh = mesh,
+            InstanceCount = capacity,
+            VisibleInstanceCount = 0,
+            CustomAabb = WorldBatchAabb
+        };
     }
 
     private void SyncProcessionFields(MatchSimulation match)
     {
-        var aliveIds = new HashSet<int>();
+        var aliveIds = _aliveIdScratch;
+        aliveIds.Clear();
         foreach (var field in match.ProcessionFields)
         {
             if (field.RemainingTicks <= 0)
@@ -2767,7 +3981,16 @@ public partial class WorldView3D : Node2D
                 field.Position.Y);
         }
 
-        foreach (var id in _processionFieldViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        _removeIdScratch.Clear();
+        foreach (var id in _processionFieldViews.Keys)
+        {
+            if (!aliveIds.Contains(id))
+            {
+                _removeIdScratch.Add(id);
+            }
+        }
+
+        foreach (var id in _removeIdScratch)
         {
             var view = _processionFieldViews[id];
             _processionFieldViews.Remove(id);
@@ -2796,13 +4019,15 @@ public partial class WorldView3D : Node2D
 
     private void SyncWatchtowers(MatchSimulation match)
     {
-        var aliveIds = new HashSet<string>(StringComparer.Ordinal);
+        var aliveIds = _aliveStringScratch;
+        aliveIds.Clear();
+        EnsureWatchtowerStaticBatch(match);
         foreach (var tower in match.Watchtowers)
         {
             aliveIds.Add(tower.Id);
             if (!_watchtowerViews.TryGetValue(tower.Id, out var view))
             {
-                view = CreateWatchtowerView(tower.Position);
+                view = CreateBatchedWatchtowerView(tower.Position);
                 _root!.AddChild(view.Root);
                 _watchtowerViews.Add(tower.Id, view);
             }
@@ -2818,15 +4043,154 @@ public partial class WorldView3D : Node2D
             view.GlowMaterial.Emission = color;
             var pulse = 1f + MathF.Sin(_time * 2.1f + tower.Position.X * 0.3f) * 0.04f;
             view.Disc.Scale = new Vector3(pulse, 1f, pulse);
-            view.Spin?.RotateY(0.021f);
         }
 
-        foreach (var id in _watchtowerViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        _removeStringScratch.Clear();
+        foreach (var id in _watchtowerViews.Keys)
+        {
+            if (!aliveIds.Contains(id))
+            {
+                _removeStringScratch.Add(id);
+            }
+        }
+
+        foreach (var id in _removeStringScratch)
         {
             var view = _watchtowerViews[id];
             _watchtowerViews.Remove(id);
             view.Root.QueueFree();
         }
+    }
+
+    private WatchtowerView CreateBatchedWatchtowerView(Vec2 position)
+    {
+        var root = new Node3D
+        {
+            Position = new Vector3(position.X, TerrainHeightAt(position), position.Y)
+        };
+        var accent = new Color("cfd6df");
+        var (disc, ringMaterial) = AddAuraDisc(root, 1.18f, accent, 0.06f, 0.24f, AuraPattern.Mandala);
+        var glowMaterial = MaterialFor(accent, emission: true);
+        return new WatchtowerView(root, disc, ringMaterial, glowMaterial);
+    }
+
+    private void EnsureWatchtowerStaticBatch(MatchSimulation match)
+    {
+        if (_watchtowerStaticBuilt)
+        {
+            return;
+        }
+
+        _watchtowerStaticBuilt = true;
+        if (_root is null || match.Watchtowers.Count == 0)
+        {
+            return;
+        }
+
+        var stone = new Color("6f7278");
+        var bronze = new Color("9c845b");
+        var accent = new Color("cfd6df");
+        var parts = new List<(PrimitiveMesh, Material?, Transform3D)>();
+        foreach (var tower in match.Watchtowers)
+        {
+            var rootTransform = new Transform3D(
+                Basis.Identity,
+                new Vector3(tower.Position.X, TerrainHeightAt(tower.Position), tower.Position.Y));
+            void AddCylinderPart(float topRadius, float bottomRadius, float height, Vector3 position, Color color, int segments)
+            {
+                parts.Add((
+                    new CylinderMesh { TopRadius = topRadius, BottomRadius = bottomRadius, Height = height, RadialSegments = segments, Rings = 1 },
+                    MaterialFor(color),
+                    new Transform3D(Basis.Identity, rootTransform * position)));
+            }
+
+            AddCylinderPart(0.62f, 0.78f, 0.16f, new Vector3(0f, 0.08f, 0f), stone.Darkened(0.12f), 10);
+            AddCylinderPart(0.46f, 0.58f, 0.10f, new Vector3(0f, 0.20f, 0f), stone, 10);
+            AddCylinderPart(0.22f, 0.32f, 1.26f, new Vector3(0f, 0.82f, 0f), stone.Darkened(0.18f), 8);
+            AddCylinderPart(0.28f, 0.22f, 0.08f, new Vector3(0f, 1.44f, 0f), bronze, 8);
+            AddCylinderPart(0.18f, 0.24f, 0.10f, new Vector3(0f, 1.52f, 0f), accent, 8);
+            parts.Add((
+                new SphereMesh { Radius = 0.18f, Height = 0.36f, RadialSegments = 10, Rings = 5 },
+                MaterialFor(accent, emission: true),
+                new Transform3D(Basis.Identity, rootTransform * new Vector3(0f, 1.82f, 0f))));
+        }
+
+        var merged = StaticMeshMerger.ComposeMergedByMaterial(parts);
+        if (merged is not null)
+        {
+            _watchtowerStaticNode = new MeshInstance3D
+            {
+                Name = "WatchtowerStaticBatch",
+                Mesh = merged,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+            };
+            _root.AddChild(_watchtowerStaticNode);
+        }
+    }
+
+    private void RenderWatchtowers(double delta)
+    {
+        if (_watchtowerViews.Count == 0)
+        {
+            return;
+        }
+
+        if (_watchtowerRingAMultiMesh is null || _watchtowerRingBMultiMesh is null ||
+            _watchtowerBatchCapacity < _watchtowerViews.Count)
+        {
+            var capacity = Math.Max(_watchtowerViews.Count, Math.Max(8, _watchtowerBatchCapacity * 2));
+            _watchtowerBatchCapacity = capacity;
+            var ringMesh = new TorusMesh
+            {
+                InnerRadius = 0.38f,
+                OuterRadius = 0.44f,
+                Rings = 20,
+                RingSegments = 8
+            };
+            var bronze = new Color("9c845b");
+            if (_watchtowerRingANode is null || !IsInstanceValid(_watchtowerRingANode))
+            {
+                _watchtowerRingANode = new MultiMeshInstance3D
+                {
+                    Name = "WatchtowerRingABatch",
+                    MaterialOverride = MaterialFor(bronze),
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+                };
+                _root!.AddChild(_watchtowerRingANode);
+            }
+
+            if (_watchtowerRingBNode is null || !IsInstanceValid(_watchtowerRingBNode))
+            {
+                _watchtowerRingBNode = new MultiMeshInstance3D
+                {
+                    Name = "WatchtowerRingBBatch",
+                    MaterialOverride = MaterialFor(bronze.Lightened(0.12f)),
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+                };
+                _root!.AddChild(_watchtowerRingBNode);
+            }
+
+            _watchtowerRingAMultiMesh = CreateStandardMultiMesh(ringMesh, capacity, useColors: false);
+            _watchtowerRingBMultiMesh = CreateStandardMultiMesh(ringMesh, capacity, useColors: false);
+            _watchtowerRingANode.Multimesh = _watchtowerRingAMultiMesh;
+            _watchtowerRingBNode.Multimesh = _watchtowerRingBMultiMesh;
+        }
+
+        _watchtowerSpinAngle = Mathf.PosMod(_watchtowerSpinAngle + (float)delta * 1.26f, MathF.Tau);
+        var spin = Basis.FromEuler(new Vector3(0f, _watchtowerSpinAngle, 0f));
+        var ringABasis = spin * Basis.FromEuler(new Vector3(72f, 0f, 0f) * (MathF.PI / 180f));
+        var ringBBasis = (spin * Basis.FromEuler(new Vector3(-58f, 42f, 0f) * (MathF.PI / 180f))).Scaled(new Vector3(0.86f, 0.86f, 0.86f));
+        var slot = 0;
+        foreach (var view in _watchtowerViews.Values)
+        {
+            var origin = view.Root.Position + new Vector3(0f, 1.82f, 0f);
+            _watchtowerRingAMultiMesh.SetInstanceTransform(slot, new Transform3D(ringABasis, origin));
+            _watchtowerRingBMultiMesh.SetInstanceTransform(slot, new Transform3D(ringBBasis, origin));
+            slot++;
+        }
+
+        _watchtowerRingAMultiMesh.VisibleInstanceCount = slot;
+        _watchtowerRingBMultiMesh.VisibleInstanceCount = slot;
     }
 
     private WatchtowerView CreateWatchtowerView(Vec2 position)
@@ -2875,7 +4239,40 @@ public partial class WorldView3D : Node2D
 
     private void SyncDestructibles(MatchSimulation match)
     {
-        var aliveIds = new HashSet<int>();
+        var aliveCount = 0;
+        foreach (var destructible in match.Destructibles)
+        {
+            if (destructible.IsAlive)
+            {
+                aliveCount++;
+            }
+        }
+
+        if (_destructibleBatchNode is not null &&
+            IsInstanceValid(_destructibleBatchNode) &&
+            _destructibleBatchNode.GetParent() == _root &&
+            _destructibleBatchAliveCount == aliveCount)
+        {
+            return;
+        }
+
+        _destructibleBatchAliveCount = aliveCount;
+        if (_root is null)
+        {
+            return;
+        }
+
+        if (aliveCount == 0)
+        {
+            if (_destructibleBatchNode is not null && IsInstanceValid(_destructibleBatchNode))
+            {
+                _destructibleBatchNode.Mesh = null;
+            }
+
+            return;
+        }
+
+        var parts = new List<(PrimitiveMesh, Material?, Transform3D)>();
         foreach (var destructible in match.Destructibles)
         {
             if (!destructible.IsAlive)
@@ -2883,21 +4280,75 @@ public partial class WorldView3D : Node2D
                 continue;
             }
 
-            aliveIds.Add(destructible.Id);
-            if (!_destructibleViews.TryGetValue(destructible.Id, out var root))
+            var radius = destructible.Radius;
+            var rootTransform = new Transform3D(
+                Basis.Identity,
+                new Vector3(destructible.Position.X, TerrainHeightAt(destructible.Position), destructible.Position.Y));
+            var rock = new Color("5f5e60");
+            var moss = new Color("56654f");
+            var bronze = new Color("9c845b");
+            void AddSpherePart(float sphereRadius, Vector3 localPosition, Color color, Vector3? scale = null)
             {
-                root = CreateDestructibleVisual(destructible.Position, destructible.Radius);
-                _root!.AddChild(root);
-                _destructibleViews.Add(destructible.Id, root);
+                var local = new Transform3D(
+                    Basis.Identity.Scaled(scale ?? Vector3.One),
+                    localPosition);
+                parts.Add((
+                    new SphereMesh { Radius = sphereRadius, Height = sphereRadius * 2f, RadialSegments = 10, Rings = 5 },
+                    MaterialFor(color),
+                    new Transform3D(rootTransform.Basis * local.Basis, rootTransform * local.Origin)));
             }
+
+            void AddBoxPart(Vector3 size, Vector3 localPosition, Color color, Vector3 rotationDegrees)
+            {
+                var basis = Basis.FromEuler(rotationDegrees * (MathF.PI / 180f));
+                parts.Add((
+                    new BoxMesh { Size = size },
+                    MaterialFor(color),
+                    new Transform3D(rootTransform.Basis * basis, rootTransform * localPosition)));
+            }
+
+            AddSpherePart(radius * 0.9f, new Vector3(0f, radius * 0.55f, 0f), rock, new Vector3(1.1f, 0.8f, 1.0f));
+            AddSpherePart(radius * 0.55f, new Vector3(radius * 0.5f, radius * 0.38f, radius * 0.25f), rock.Lightened(0.08f));
+            AddSpherePart(radius * 0.4f, new Vector3(-radius * 0.45f, radius * 0.32f, -radius * 0.3f), moss);
+            AddBoxPart(
+                new Vector3(radius * 1.15f, radius * 0.72f, radius * 0.95f),
+                new Vector3(-radius * 0.25f, radius * 0.34f, radius * 0.22f),
+                rock.Darkened(0.10f),
+                new Vector3(8f, 24f, -12f));
+            AddBoxPart(
+                new Vector3(radius * 0.72f, radius * 0.88f, radius * 0.66f),
+                new Vector3(radius * 0.30f, radius * 0.42f, -radius * 0.28f),
+                rock.Lightened(0.05f),
+                new Vector3(-10f, -18f, 14f));
+            var cylinderBasis = Basis.FromEuler(new Vector3(18f, 0f, -22f) * (MathF.PI / 180f));
+            parts.Add((
+                new CylinderMesh
+                {
+                    TopRadius = 0.024f,
+                    BottomRadius = 0.036f,
+                    Height = radius * 1.35f,
+                    RadialSegments = 5,
+                    Rings = 1
+                },
+                MaterialFor(bronze),
+                new Transform3D(
+                    rootTransform.Basis * cylinderBasis,
+                    rootTransform * new Vector3(radius * 0.42f, radius * 0.95f, radius * 0.30f))));
+            AddSpherePart(radius * 0.22f, new Vector3(-radius * 0.1f, radius * 0.96f, 0f), moss.Lightened(0.12f));
         }
 
-        foreach (var id in _destructibleViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        var merged = StaticMeshMerger.ComposeMergedByMaterial(parts);
+        if (_destructibleBatchNode is null || !IsInstanceValid(_destructibleBatchNode) || _destructibleBatchNode.GetParent() != _root)
         {
-            var view = _destructibleViews[id];
-            _destructibleViews.Remove(id);
-            view.QueueFree();
+            _destructibleBatchNode = new MeshInstance3D
+            {
+                Name = "DestructibleBatch",
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+            };
+            _root.AddChild(_destructibleBatchNode);
         }
+
+        _destructibleBatchNode.Mesh = merged;
     }
 
     private Node3D CreateDestructibleVisual(Vec2 position, float radius)
@@ -2939,7 +4390,12 @@ public partial class WorldView3D : Node2D
 
     private void SyncProjectiles(MatchSimulation match)
     {
-        var aliveIds = new HashSet<int>();
+        foreach (var batch in _projectileBatches.Values)
+        {
+            batch.FrameCount = 0;
+        }
+
+        _projectileAliveScratch.Clear();
         foreach (var projectile in match.Projectiles)
         {
             if (HideEnemy(match, projectile.OwnerId, projectile.Id, projectile.Position))
@@ -2947,91 +4403,23 @@ public partial class WorldView3D : Node2D
                 continue;
             }
 
-            aliveIds.Add(projectile.Id);
-            var race = match.Units.FirstOrDefault(unit => unit.Id == projectile.SourceUnitId)?.Definition.RaceId
-                       ?? match.Players.FirstOrDefault(player => player.Id == projectile.OwnerId)?.RaceId
-                       ?? "earthans";
+            _projectileAliveScratch.Add(projectile.Id);
             var worldPosition = new Vector3(
                 projectile.Position.X,
                 TerrainHeightAt(projectile.Position) + 0.58f,
                 projectile.Position.Y);
             if (!_projectileViews.TryGetValue(projectile.Id, out var view))
             {
+                var race = match.Units.FirstOrDefault(unit => unit.Id == projectile.SourceUnitId)?.Definition.RaceId
+                           ?? match.Players.FirstOrDefault(player => player.Id == projectile.OwnerId)?.RaceId
+                           ?? "earthans";
                 var (coreColor, trailColor) = ProjectileColors(race);
-                var root = new Node3D();
-                var trail = new MeshInstance3D
-                {
-                    Mesh = new CylinderMesh
-                    {
-                        TopRadius = 0.008f,
-                        BottomRadius = 0.040f,
-                        Height = 0.42f,
-                        RadialSegments = 6,
-                        Rings = 1
-                    },
-                    Position = new Vector3(0f, 0f, 0.21f),
-                    RotationDegrees = new Vector3(90f, 0f, 0f),
-                    MaterialOverride = TrailMaterialFor(trailColor),
-                    CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-                };
-                root.AddChild(trail);
-                var core = new MeshInstance3D
-                {
-                    Mesh = _flashMesh,
-                    MaterialOverride = MaterialFor(coreColor, emission: true),
-                    Scale = Vector3.One * 0.075f,
-                    CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-                };
-                root.AddChild(core);
-                if (race == "rorgh")
-                {
-                    var halo = new MeshInstance3D
-                    {
-                        Mesh = new TorusMesh
-                        {
-                            InnerRadius = 0.075f,
-                            OuterRadius = 0.095f,
-                            Rings = 12,
-                            RingSegments = 5
-                        },
-                        MaterialOverride = MaterialFor(new Color("e5b95c"), emission: true),
-                        CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-                    };
-                    root.AddChild(halo);
-                }
-                else if (race == "unwritten")
-                {
-                    var stinger = new MeshInstance3D
-                    {
-                        Mesh = _flashMesh,
-                        Position = new Vector3(0f, 0f, 0.11f),
-                        Scale = Vector3.One * 0.034f,
-                        MaterialOverride = MaterialFor(new Color("f04e37"), emission: true),
-                        CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-                    };
-                    root.AddChild(stinger);
-                }
-                else if (race == "choir")
-                {
-                    var spore = new MeshInstance3D
-                    {
-                        Mesh = _flashMesh,
-                        Position = new Vector3(0.055f, 0.025f, 0.06f),
-                        Scale = Vector3.One * 0.040f,
-                        MaterialOverride = MaterialFor(new Color("d7ff9a"), emission: true),
-                        CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-                    };
-                    root.AddChild(spore);
-                }
-
-                _root!.AddChild(root);
                 view = new ProjectileView
                 {
-                    Root = root,
-                    Core = core,
-                    Trail = trail,
+                    RaceId = race,
                     LastPosition = worldPosition,
-                    CoreScale = 0.075f,
+                    CoreColor = coreColor,
+                    TrailColor = trailColor,
                     Color = coreColor
                 };
                 _projectileViews.Add(projectile.Id, view);
@@ -3042,27 +4430,96 @@ public partial class WorldView3D : Node2D
             {
                 var direction = deltaPosition.Normalized();
                 view.Direction = direction;
-                view.Root.Basis = Basis.LookingAt(direction, Vector3.Up);
+                view.Basis = Basis.LookingAt(direction, Vector3.Up);
             }
             else if (view.Direction != Vector3.Zero)
             {
-                view.Root.Basis = Basis.LookingAt(view.Direction, Vector3.Up);
+                view.Basis = Basis.LookingAt(view.Direction, Vector3.Up);
             }
 
             view.LastPosition = worldPosition;
-            view.Root.Position = worldPosition;
+            view.Basis *= new Basis(Vector3.Back, 0.05f);
+
+            var batch = GetOrCreateProjectileBatch(view.RaceId, view.TrailColor, view.CoreColor);
+            var slot = batch.FrameCount++;
+            batch.EnsureCapacity(slot + 1);
             var pulse = 1f + MathF.Sin((_time + projectile.Id) * 16f) * 0.12f;
-            view.Core.Scale = Vector3.One * view.CoreScale * pulse;
-            view.Root.RotateObjectLocal(Vector3.Back, 0.05f);
+            batch.Write(slot, new Transform3D(view.Basis, worldPosition), pulse);
         }
 
-        foreach (var id in _projectileViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        _removeIdScratch.Clear();
+        foreach (var pair in _projectileViews)
+        {
+            if (!_projectileAliveScratch.Contains(pair.Key))
+            {
+                _removeIdScratch.Add(pair.Key);
+            }
+        }
+
+        foreach (var id in _removeIdScratch)
         {
             var view = _projectileViews[id];
             _projectileViews.Remove(id);
             SpawnFlash(view.LastPosition, view.Color, 0.07f, 0.26f, 0.22f);
-            view.Root.QueueFree();
         }
+
+        foreach (var batch in _projectileBatches.Values)
+        {
+            batch.SetVisibleCount(batch.FrameCount);
+        }
+    }
+
+    private ProjectileBatchRuntime GetOrCreateProjectileBatch(string raceId, Color trailColor, Color coreColor)
+    {
+        if (_projectileBatches.TryGetValue(raceId, out var existing))
+        {
+            return existing;
+        }
+
+        var trailMesh = new CylinderMesh
+        {
+            TopRadius = 0.008f,
+            BottomRadius = 0.040f,
+            Height = 0.42f,
+            RadialSegments = 6,
+            Rings = 1
+        };
+        var trailMaterial = TrailMaterialFor(trailColor);
+        var coreMaterial = MaterialFor(coreColor, emission: true);
+        PrimitiveMesh? extraMesh = null;
+        Material? extraMaterial = null;
+        Transform3D extraLocal = Transform3D.Identity;
+        if (raceId == "rorgh")
+        {
+            extraMesh = new TorusMesh { InnerRadius = 0.075f, OuterRadius = 0.095f, Rings = 12, RingSegments = 5 };
+            extraMaterial = MaterialFor(new Color("e5b95c"), emission: true);
+        }
+        else if (raceId == "unwritten")
+        {
+            extraMesh = _flashMesh;
+            extraMaterial = MaterialFor(new Color("f04e37"), emission: true);
+            extraLocal = new Transform3D(Basis.Identity.Scaled(Vector3.One * 0.034f), new Vector3(0f, 0f, 0.11f));
+        }
+        else if (raceId == "choir")
+        {
+            extraMesh = _flashMesh;
+            extraMaterial = MaterialFor(new Color("d7ff9a"), emission: true);
+            extraLocal = new Transform3D(Basis.Identity.Scaled(Vector3.One * 0.040f), new Vector3(0.055f, 0.025f, 0.06f));
+        }
+
+        var batch = new ProjectileBatchRuntime(
+            _root!,
+            raceId,
+            trailMesh,
+            trailMaterial,
+            _flashMesh!,
+            coreMaterial,
+            extraMesh,
+            extraMaterial,
+            extraLocal,
+            WorldBatchAabb);
+        _projectileBatches[raceId] = batch;
+        return batch;
     }
 
     private static (Color Core, Color Trail) ProjectileColors(string raceId) => raceId switch
@@ -3075,7 +4532,8 @@ public partial class WorldView3D : Node2D
 
     private void SyncSuppression(MatchSimulation match)
     {
-        var aliveIds = new HashSet<int>();
+        var aliveIds = _aliveIdScratch;
+        aliveIds.Clear();
         foreach (var zone in match.CanopyClearZones)
         {
             if (zone.RemainingTicks <= 0)
@@ -3108,7 +4566,16 @@ public partial class WorldView3D : Node2D
             }
         }
 
-        foreach (var id in _suppressionViews.Keys.Where(id => !aliveIds.Contains(id)).ToArray())
+        _removeIdScratch.Clear();
+        foreach (var id in _suppressionViews.Keys)
+        {
+            if (!aliveIds.Contains(id))
+            {
+                _removeIdScratch.Add(id);
+            }
+        }
+
+        foreach (var id in _removeIdScratch)
         {
             var view = _suppressionViews[id];
             _suppressionViews.Remove(id);
@@ -3140,11 +4607,9 @@ public partial class WorldView3D : Node2D
                 flash.Age += (float)delta;
                 var progress = Math.Clamp(flash.Age / flash.Duration, 0f, 1f);
                 var eased = 1f - (1f - progress) * (1f - progress);
-                var scale = flash.StartScale + (flash.EndScale - flash.StartScale) * eased;
-                flash.Mesh.Scale = new Vector3(scale, scale, scale);
+                flash.CurrentScale = flash.StartScale + (flash.EndScale - flash.StartScale) * eased;
                 if (flash.Age >= flash.Duration)
                 {
-                    flash.Mesh.QueueFree();
                     _effectFlashes.RemoveAt(i);
                 }
             }
@@ -3165,10 +4630,42 @@ public partial class WorldView3D : Node2D
                 (1f - progress) * 0.55f);
             if (effect.Age >= effect.Duration)
             {
-                effect.Disc.QueueFree();
+                effect.Disc.Visible = false;
+                var key = (effect.Pattern, Mathf.RoundToInt(effect.Radius * 100f));
+                if (!_effectDiscPools.TryGetValue(key, out var pool))
+                {
+                    pool = new Stack<PooledAuraDisc>();
+                    _effectDiscPools[key] = pool;
+                }
+
+                pool.Push(new PooledAuraDisc(effect.Disc, effect.Material));
                 _effectDiscs.RemoveAt(i);
             }
         }
+    }
+
+    private (MeshInstance3D Disc, StandardMaterial3D Material) AcquireAuraDisc(
+        AuraPattern pattern,
+        float radius,
+        Color color,
+        float y,
+        float alpha)
+    {
+        var key = (pattern, Mathf.RoundToInt(radius * 100f));
+        if (_effectDiscPools.TryGetValue(key, out var pool) && pool.Count > 0)
+        {
+            var pooled = pool.Pop();
+            pooled.Disc.Visible = true;
+            pooled.Disc.Position = new Vector3(0f, y, 0f);
+            pooled.Material.AlbedoColor = new Color(color.R, color.G, color.B, alpha);
+            pooled.Material.Emission = color;
+            pooled.Material.EmissionEnergyMultiplier = 0.32f;
+            pooled.Material.AlbedoTexture = pattern == AuraPattern.None ? null : GetPatternTexture(pattern);
+            return (pooled.Disc, pooled.Material);
+        }
+
+        var created = AddAuraDisc(_root!, radius, color, y, alpha, pattern);
+        return created;
     }
 
     private (MeshInstance3D Disc, StandardMaterial3D Material) AddAuraDisc(
@@ -4106,6 +5603,13 @@ public partial class WorldView3D : Node2D
             return;
         }
 
+        if (ReferenceEquals(_latticeLastMatch, match) && _latticeLastTick == match.Tick)
+        {
+            return;
+        }
+
+        _latticeLastMatch = match;
+        _latticeLastTick = match.Tick;
         var hasRorghPlayer = false;
         foreach (var player in match.Players)
         {
@@ -4129,17 +5633,24 @@ public partial class WorldView3D : Node2D
 
         _latticeMesh.ClearSurfaces();
         _latticeHasContent = false;
-        var rorghUnits = match.Units
-            .Where(unit => unit.IsAlive && _unitViews.ContainsKey(unit.Id) && match.IsRorghUnit(unit))
-            .OrderBy(unit => unit.Id)
-            .ToArray();
+        _rorghUnitScratch.Clear();
+        foreach (var unit in match.Units)
+        {
+            if (unit.IsAlive && _unitViews.ContainsKey(unit.Id) && match.IsRorghUnit(unit))
+            {
+                _rorghUnitScratch.Add(unit);
+            }
+        }
+
+        _rorghUnitScratch.Sort(static (a, b) => a.Id.CompareTo(b.Id));
+        var rorghUnits = _rorghUnitScratch;
         var wroteSurface = false;
-        for (var i = 0; i < rorghUnits.Length; i++)
+        for (var i = 0; i < rorghUnits.Count; i++)
         {
             var first = rorghUnits[i];
             var radius = match.GetLatticeRadius(first.OwnerId);
             var radiusSquared = radius * radius;
-            for (var j = i + 1; j < rorghUnits.Length; j++)
+            for (var j = i + 1; j < rorghUnits.Count; j++)
             {
                 var second = rorghUnits[j];
                 if (second.OwnerId != first.OwnerId ||
@@ -4364,6 +5875,15 @@ public partial class WorldView3D : Node2D
 
     private void AnimateBuildings(MatchSimulation match, double delta)
     {
+        foreach (var batch in _buildingBatches.Values)
+        {
+            foreach (var state in batch.Active)
+            {
+                state.SpinAngle = Mathf.PosMod(state.SpinAngle + (float)delta * 0.9f, MathF.Tau);
+                state.SpinInnerAngle = Mathf.PosMod(state.SpinInnerAngle - (float)delta * 1.55f, MathF.Tau);
+            }
+        }
+
         foreach (var view in _buildingViews.Values)
         {
             view.Spin?.RotateY((float)delta * 0.9f);
@@ -4450,7 +5970,11 @@ public partial class WorldView3D : Node2D
             if (!_unitViews.ContainsKey(unit.Id))
             {
                 var view = CreateUnit(unit, cellSize);
-                _root!.AddChild(view.Root);
+                if (view.Root is not null)
+                {
+                    _root!.AddChild(view.Root);
+                }
+
                 _unitViews.Add(unit.Id, view);
             }
         }
@@ -4461,7 +5985,7 @@ public partial class WorldView3D : Node2D
             {
                 var race = pair.Value.Unit.Definition.RaceId;
                 var color = RaceFxColor(race).Lerp(ColorForPlayer(pair.Value.Unit.OwnerId), 0.35f);
-                SpawnDeathBurst(pair.Value.Root.Position, color, pair.Value.Kind == VisualKind.Air ? 1.15f : 1f);
+                SpawnDeathBurst(UnitVisualPosition(pair.Value), color, pair.Value.Kind == VisualKind.Air ? 1.15f : 1f);
                 _nextMuzzleFx.Remove(pair.Key);
             }
         }
@@ -4500,6 +6024,12 @@ public partial class WorldView3D : Node2D
         };
         var visualScale = UnitVisualScale(unit.Definition);
         UnitModelBounds? modelBounds = TryGetUnitModelBounds(unit.TypeId, out var unitBounds) ? unitBounds : null;
+        var batchedView = TryCreateBatchedUnitView(unit, owner, visualScale, kind, modelBounds);
+        if (batchedView is not null)
+        {
+            return batchedView;
+        }
+
         var shadow = AttachContactShadow(root, unit.Definition, kind, visualScale, modelBounds);
         var importedUnit = TryInstantiateImportedOwnedModel(unit.TypeId, building: false, owner);
         if (importedUnit is not null)
@@ -5926,8 +7456,34 @@ public partial class WorldView3D : Node2D
         animator.SpeedScale = moveSpeed;
     }
 
-    private void AnimateUnits(MatchSimulation match, double delta)
+    private void AnimateUnits(MatchSimulation match, double delta, double frameDelta)
     {
+        var batchedCount = 0;
+        foreach (var batch in _unitBatches.Values)
+        {
+            if (batch.Set.Dirty)
+            {
+                foreach (var state in batch.Active)
+                {
+                    state.CustomDirty = true;
+                }
+
+                batch.Set.ClearDirty();
+            }
+
+            batchedCount += batch.Active.Count;
+        }
+
+        if (batchedCount > 0)
+        {
+            EnsureContactShadowBatch(batchedCount);
+        }
+        else if (_contactShadowMultiMesh is not null)
+        {
+            _contactShadowMultiMesh.VisibleInstanceCount = 0;
+        }
+
+        var shadowSlot = 0;
         foreach (var view in _unitViews.Values)
         {
             var unit = view.Unit;
@@ -5939,7 +7495,27 @@ public partial class WorldView3D : Node2D
             var position = unit.Body.Position;
             var speed = unit.Body.Velocity.Length;
             var attacking = unit.AttackTargetId.HasValue;
-            var y = TerrainHeightAt(position);
+            float groundY;
+            if (view.Batched is { } terrainCache)
+            {
+                if (terrainCache.HasTerrainCache && terrainCache.LastTerrainPosition == position)
+                {
+                    groundY = terrainCache.CachedGroundY;
+                }
+                else
+                {
+                    groundY = TerrainHeightAt(position);
+                    terrainCache.LastTerrainPosition = position;
+                    terrainCache.CachedGroundY = groundY;
+                    terrainCache.HasTerrainCache = true;
+                }
+            }
+            else
+            {
+                groundY = TerrainHeightAt(position);
+            }
+
+            var y = groundY;
             if (view.Kind == VisualKind.Air)
             {
                 y += 0.62f + MathF.Sin((_time + view.Phase) * 2.3f) * 0.05f;
@@ -5966,15 +7542,57 @@ public partial class WorldView3D : Node2D
                 y += MathF.Abs(MathF.Sin((_time + view.Phase) * 7.5f)) * 0.025f;
             }
 
-            if (speed > 0.08f)
+            var worldPosition = new Vector3(position.X, y, position.Y);
+
+            if (view.Batched is { } batched)
             {
-                view.Root.Rotation = new Vector3(0f, MathF.Atan2(unit.Body.Velocity.X, unit.Body.Velocity.Y), 0f);
+                if (speed > 0.08f)
+                {
+                    batched.Yaw = MathF.Atan2(unit.Body.Velocity.X, unit.Body.Velocity.Y);
+                }
+
+                UpdateBatchedUnit(batched, view, worldPosition, speed, attacking, (float)frameDelta);
+
+                if (attacking)
+                {
+                    if (!_nextMuzzleFx.TryGetValue(unit.Id, out var nextMuzzle) || _time >= nextMuzzle)
+                    {
+                        _nextMuzzleFx[unit.Id] = _time + 0.30f;
+                        var forward = new Vector3(MathF.Sin(batched.Yaw), 0f, MathF.Cos(batched.Yaw));
+                        var muzzleColor = RaceFxColor(unit.Definition.RaceId).Lerp(ColorForPlayer(unit.OwnerId), 0.30f);
+                        SpawnFlash(
+                            new Vector3(position.X, y + 0.55f, position.Y) + forward * 0.36f,
+                            muzzleColor,
+                            0.055f,
+                            0.19f,
+                            0.14f);
+                    }
+                }
+                else
+                {
+                    _nextMuzzleFx.Remove(unit.Id);
+                }
+
+                if (_contactShadowMultiMesh is not null && shadowSlot < _contactShadowBatchCapacity)
+                {
+                    var shadowTransform = new Transform3D(
+                        ContactShadowBasis.Scaled(new Vector3(batched.ShadowSize, batched.ShadowSize, 1f)),
+                        new Vector3(position.X, groundY + 0.03f, position.Y));
+                    _contactShadowMultiMesh.SetInstanceTransform(shadowSlot++, shadowTransform);
+                }
+
+                continue;
             }
 
-            view.Root.Position = new Vector3(position.X, y, position.Y);
+            var root = view.Root!;
+            if (speed > 0.08f)
+            {
+                root.Rotation = new Vector3(0f, MathF.Atan2(unit.Body.Velocity.X, unit.Body.Velocity.Y), 0f);
+            }
+
+            root.Position = worldPosition;
             if (view.Shadow is not null)
             {
-                var groundY = TerrainHeightAt(position);
                 view.Shadow.Position = new Vector3(0f, groundY - y + 0.03f, 0f);
             }
 
@@ -5988,7 +7606,7 @@ public partial class WorldView3D : Node2D
                 if (!_nextMuzzleFx.TryGetValue(unit.Id, out var nextMuzzle) || _time >= nextMuzzle)
                 {
                     _nextMuzzleFx[unit.Id] = _time + 0.30f;
-                    var yaw = view.Root.Rotation.Y;
+                    var yaw = root.Rotation.Y;
                     var forward = new Vector3(MathF.Sin(yaw), 0f, MathF.Cos(yaw));
                     var muzzleColor = RaceFxColor(unit.Definition.RaceId).Lerp(ColorForPlayer(unit.OwnerId), 0.30f);
                     SpawnFlash(
@@ -6063,12 +7681,409 @@ public partial class WorldView3D : Node2D
                 view.WingRight.Rotation = new Vector3(0f, 0f, -wingFlap);
             }
         }
+
+        WriteBatchedUnitTransforms();
+
+        if (_contactShadowMultiMesh is not null)
+        {
+            _contactShadowMultiMesh.VisibleInstanceCount = shadowSlot;
+        }
+    }
+
+#pragma warning disable CS0618 // Bulk TransformArray avoids thousands of per-instance native calls.
+    private void WriteBatchedUnitTransforms()
+    {
+        foreach (var batch in _unitBatches.Values)
+        {
+            var active = batch.Active;
+            var count = active.Count;
+            if (count == 0)
+            {
+                continue;
+            }
+
+            var set = batch.Set;
+            var capacity = set.Capacity;
+            foreach (var entry in set.Entries)
+            {
+                var buffer = entry.TransformBuffer;
+                if (buffer is null || buffer.Length != capacity * 4)
+                {
+                    buffer = new Vector3[capacity * 4];
+                    entry.TransformBuffer = buffer;
+                }
+
+                for (var i = 0; i < count; i++)
+                {
+                    var state = active[i];
+                    var transform = state.FastTransforms[entry.Group.Index];
+                    var offset = state.Slot * 4;
+                    buffer[offset] = transform.X;
+                    buffer[offset + 1] = transform.Y;
+                    buffer[offset + 2] = transform.Z;
+                    buffer[offset + 3] = transform.O;
+                }
+
+                entry.MultiMesh.TransformArray = buffer;
+                if (entry.NeedsCustomData)
+                {
+                    for (var i = 0; i < count; i++)
+                    {
+                        var state = active[i];
+                        if (state.CustomDirty)
+                        {
+                            entry.MultiMesh.SetInstanceCustomData(state.Slot, state.CustomData);
+                        }
+                    }
+                }
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                active[i].CustomDirty = false;
+            }
+        }
+    }
+#pragma warning restore CS0618
+
+    private static readonly string[] UnitClipNames = { "idle", "move", "attack", "cast", "death" };
+
+    private UnitView? TryCreateBatchedUnitView(
+        MatchUnit unit,
+        Color owner,
+        float visualScale,
+        VisualKind kind,
+        UnitModelBounds? bounds)
+    {
+        var file = ResolveImportedModelFile(unit.TypeId, building: false);
+        if (file is null)
+        {
+            return null;
+        }
+
+        var batchTemplate = GetBatchModelTemplate(file, requireAllClips: true, BatchMaterials.EmissiveStyleUnit);
+        if (batchTemplate is null)
+        {
+            return null;
+        }
+
+        if (!_unitBatches.TryGetValue(unit.TypeId, out var runtime))
+        {
+            var clips = new BatchClipTemplate[UnitClipNames.Length];
+            for (var i = 0; i < UnitClipNames.Length; i++)
+            {
+                if (!batchTemplate.Clips.TryGetValue(UnitClipNames[i], out var clip))
+                {
+                    return null;
+                }
+
+                clips[i] = clip;
+            }
+
+            var set = new ModelMultiMeshSet(
+                batchTemplate,
+                _root!,
+                $"UnitBatch_{unit.TypeId.Replace('.', '_')}",
+                WorldBatchAabb,
+                initialCapacity: 8);
+            if (set.Entries.Count == 0)
+            {
+                return null;
+            }
+
+            runtime = new UnitBatchRuntime { Set = set, Clips = clips };
+            _unitBatches[unit.TypeId] = runtime;
+        }
+
+        var slot = runtime.Active.Count;
+        runtime.Set.EnsureCapacity(slot + 1);
+        var phase = (unit.Id % 11) * 0.57f;
+        var state = new BatchedUnitState
+        {
+            Runtime = runtime,
+            TypeId = unit.TypeId,
+            Kind = kind,
+            UnitId = unit.Id,
+            Phase = phase,
+            PulsePhase = phase * 2.6f,
+            OwnerColor = owner,
+            VisualScale = visualScale,
+            ShadowSize = ComputeContactShadowSize(unit.Definition, kind, visualScale, bounds),
+            Slot = slot
+        };
+        runtime.Active.Add(state);
+        runtime.Set.SetCount(runtime.Active.Count);
+        return new UnitView(
+            null,
+            unit,
+            null,
+            null,
+            kind,
+            phase,
+            unit.Definition.IsWorker,
+            unit.Definition.Mass,
+            unit.TypeId,
+            Batched: state);
+    }
+
+    private BatchModelTemplate? GetBatchModelTemplate(string file, bool requireAllClips, int emissiveStyle)
+    {
+        var key = $"{file}|{(requireAllClips ? 1 : 0)}|{emissiveStyle}";
+        if (_batchTemplates.TryGetValue(key, out var cached))
+        {
+            return cached;
+        }
+
+        var template = TryGetImportedModelTemplate(file);
+        var batch = template is null ? null : BatchModelTemplate.Extract(template, requireAllClips, emissiveStyle);
+        _batchTemplates[key] = batch;
+        return batch;
+    }
+
+    private static float ComputeContactShadowSize(
+        UnitDefinition definition,
+        VisualKind kind,
+        float visualScale,
+        UnitModelBounds? bounds)
+    {
+        var size = bounds is { FootprintRadius: > 0.01f } modelBounds
+            ? MathF.Max(0.42f, modelBounds.FootprintRadius * 2f * visualScale * 1.18f)
+            : MathF.Max(0.42f, definition.Radius * 1.9f);
+        if (kind == VisualKind.Air)
+        {
+            size *= 1.12f;
+        }
+
+        return size;
+    }
+
+    private Vector3 UnitVisualPosition(UnitView view)
+    {
+        if (view.Root is not null)
+        {
+            return view.Root.Position;
+        }
+
+        var body = view.Unit.Body.Position;
+        return new Vector3(body.X, TerrainHeightAt(body), body.Y);
+    }
+
+    private void ReleaseBatchedUnit(BatchedUnitState state)
+    {
+        var runtime = state.Runtime;
+        var lastIndex = runtime.Active.Count - 1;
+        if (lastIndex < 0 || state.Slot < 0 || state.Slot > lastIndex)
+        {
+            return;
+        }
+
+        if (state.Slot != lastIndex)
+        {
+            var moved = runtime.Active[lastIndex];
+            runtime.Active[state.Slot] = moved;
+            moved.Slot = state.Slot;
+            moved.CustomDirty = true;
+        }
+
+        runtime.Active.RemoveAt(lastIndex);
+        runtime.Set.SetCount(runtime.Active.Count);
+        state.Slot = -1;
+    }
+
+    private void EnsureContactShadowBatch(int count)
+    {
+        if (_contactShadowMesh is null || _contactShadowMaterial is null || _root is null)
+        {
+            return;
+        }
+
+        if (_contactShadowBatchNode is not null &&
+            IsInstanceValid(_contactShadowBatchNode) &&
+            _contactShadowMultiMesh is not null &&
+            count <= _contactShadowBatchCapacity)
+        {
+            return;
+        }
+
+        var capacity = Math.Max(count, Math.Max(64, _contactShadowBatchCapacity * 2));
+        _contactShadowMultiMesh = new MultiMesh
+        {
+            TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+            Mesh = _contactShadowMesh,
+            InstanceCount = capacity,
+            VisibleInstanceCount = 0,
+            CustomAabb = WorldBatchAabb
+        };
+        _contactShadowBatchCapacity = capacity;
+        if (_contactShadowBatchNode is null || !IsInstanceValid(_contactShadowBatchNode))
+        {
+            _contactShadowBatchNode = new MultiMeshInstance3D
+            {
+                Name = "ContactShadowBatch",
+                MaterialOverride = _contactShadowMaterial,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+                Multimesh = _contactShadowMultiMesh
+            };
+            _root.AddChild(_contactShadowBatchNode);
+        }
+        else
+        {
+            _contactShadowBatchNode.Multimesh = _contactShadowMultiMesh;
+        }
+    }
+
+    private static float AdvanceBatchedClipTime(BatchClipTemplate clip, float time)
+    {
+        if (clip.Loop)
+        {
+            return Mathf.PosMod(time, clip.Length);
+        }
+
+        return MathF.Min(time, clip.Length);
+    }
+
+    private static void UpdateBatchedUnit(
+        BatchedUnitState state,
+        UnitView view,
+        Vector3 worldPosition,
+        float speed,
+        bool attacking,
+        float frameDelta)
+    {
+        var unit = view.Unit;
+        var clipIndex = !unit.IsAlive
+            ? 4
+            : unit.Order == UnitOrderKind.Channel
+                ? 3
+                : attacking
+                    ? 2
+                    : speed > 0.08f
+                        ? 1
+                        : 0;
+        var moveSpeed = clipIndex == 1
+            ? Math.Clamp(0.6f + speed * 0.4f, 0.75f, 1.7f)
+            : 1f;
+        if (state.ClipIndex != clipIndex)
+        {
+            if (state.ClipIndex >= 0)
+            {
+                state.PreviousClipIndex = state.ClipIndex;
+                state.PreviousClipTime = state.ClipTime;
+                state.PreviousSpeedScale = state.SpeedScale;
+                state.BlendRemaining = 0.12f;
+            }
+
+            state.ClipIndex = clipIndex;
+            state.ClipTime = 0f;
+        }
+
+        state.SpeedScale = moveSpeed;
+        if (frameDelta > 0f)
+        {
+            var currentClip = state.Runtime.Clips[state.ClipIndex];
+            state.ClipTime = AdvanceBatchedClipTime(currentClip, state.ClipTime + frameDelta * state.SpeedScale);
+            if (state.PreviousClipIndex >= 0 && state.BlendRemaining > 0f)
+            {
+                var previousClip = state.Runtime.Clips[state.PreviousClipIndex];
+                state.PreviousClipTime = AdvanceBatchedClipTime(previousClip, state.PreviousClipTime + frameDelta * state.PreviousSpeedScale);
+                state.BlendRemaining = MathF.Max(0f, state.BlendRemaining - frameDelta);
+                if (state.BlendRemaining <= 0f)
+                {
+                    state.PreviousClipIndex = -1;
+                }
+            }
+        }
+
+        if (state.Attacking != attacking)
+        {
+            state.Attacking = attacking;
+            state.CustomDirty = true;
+        }
+
+        if (state.CustomDirty)
+        {
+            state.CustomData = new Color(
+                state.OwnerColor.R,
+                state.OwnerColor.G,
+                state.OwnerColor.B,
+                state.PulsePhase + (attacking ? 1000f : 0f));
+        }
+
+        var template = state.Runtime.Set.Template;
+        var groups = template.Groups;
+        if (state.FastTransforms.Length != groups.Count)
+        {
+            state.FastTransforms = new FastTransform[groups.Count];
+        }
+
+        var cos = MathF.Cos(state.Yaw) * state.VisualScale;
+        var sin = MathF.Sin(state.Yaw) * state.VisualScale;
+        var scale = state.VisualScale;
+        var current = state.Runtime.Clips[state.ClipIndex];
+        var blending = state.PreviousClipIndex >= 0 && state.BlendRemaining > 0f;
+        var blendAlpha = blending ? 1f - state.BlendRemaining / 0.12f : 1f;
+        var previous = blending ? state.Runtime.Clips[state.PreviousClipIndex] : current;
+        var currentAnimated = current.GroupAnimated;
+        var previousAnimated = blending ? previous.GroupAnimated : null;
+        var restRoot = template.RestRootTransforms;
+        for (var i = 0; i < groups.Count; i++)
+        {
+            if (!groups[i].HasMesh)
+            {
+                continue;
+            }
+
+            var animated = currentAnimated[i] || (previousAnimated is not null && previousAnimated[i]);
+            FastTransform model;
+            if (!animated)
+            {
+                model = restRoot[i];
+            }
+            else
+            {
+                model = BatchModelTemplate.SampleModelTransform(current, i, state.ClipTime);
+                if (blending)
+                {
+                    var oldPose = BatchModelTemplate.SampleModelTransform(previous, i, state.PreviousClipTime);
+                    model = FastTransform.Lerp(oldPose, model, blendAlpha);
+                }
+            }
+
+            state.FastTransforms[i] = ApplyUnitRoot(model, cos, sin, scale, worldPosition);
+        }
+    }
+
+    private static FastTransform ApplyUnitRoot(
+        in FastTransform model,
+        float cosScaled,
+        float sinScaled,
+        float scale,
+        Vector3 position)
+    {
+        static Vector3 TransformColumn(in Vector3 v, float c, float s, float uniformScale) => new(
+            c * v.X + s * v.Z,
+            uniformScale * v.Y,
+            -s * v.X + c * v.Z);
+        var ox = cosScaled * model.O.X + sinScaled * model.O.Z + position.X;
+        var oy = scale * model.O.Y + position.Y;
+        var oz = -sinScaled * model.O.X + cosScaled * model.O.Z + position.Z;
+        return new FastTransform(
+            TransformColumn(model.X, cosScaled, sinScaled, scale),
+            TransformColumn(model.Y, cosScaled, sinScaled, scale),
+            TransformColumn(model.Z, cosScaled, sinScaled, scale),
+            new Vector3(ox, oy, oz));
     }
 
     private void AnimateResources(MatchSimulation match)
     {
         foreach (var node in match.Nodes)
         {
+            if (_batchedResourceStates.TryGetValue(node.Id, out var batched))
+            {
+                RefreshBatchedResourceTransforms(batched, node.Remaining <= 0, advanceSpin: true, updateBob: true);
+                continue;
+            }
+
             if (!_resourceAnimated.TryGetValue(node.Id, out var view))
             {
                 continue;
@@ -6304,7 +8319,7 @@ public partial class WorldView3D : Node2D
         }
     }
 
-    private static void RemoveView<T>(Dictionary<int, T> views, int id) where T : class
+    private void RemoveView<T>(Dictionary<int, T> views, int id) where T : class
     {
         if (!views.TryGetValue(id, out var view))
         {
@@ -6314,11 +8329,24 @@ public partial class WorldView3D : Node2D
         views.Remove(id);
         if (view is BuildingView building)
         {
+            if (building.Batched is not null)
+            {
+                ReleaseBatchedBuilding(building.Batched);
+            }
+
             building.Root.QueueFree();
         }
         else if (view is UnitView unit)
         {
-            unit.Root.QueueFree();
+            if (unit.Batched is not null)
+            {
+                ReleaseBatchedUnit(unit.Batched);
+            }
+
+            if (unit.Root is not null)
+            {
+                unit.Root.QueueFree();
+            }
         }
         else if (view is StandardView standard)
         {
@@ -6354,10 +8382,102 @@ public partial class WorldView3D : Node2D
         Node3D? SpinInner = null,
         Node3D? Glow = null,
         Vector3? GlowBaseScale = null,
-        List<PulsingMaterial>? PulseMaterials = null);
+        List<PulsingMaterial>? PulseMaterials = null,
+        BatchedBuildingState? Batched = null);
+
+    private sealed class BuildingBatchRuntime
+    {
+        public required ModelMultiMeshSet Set { get; init; }
+        public required BatchModelTemplate Template { get; init; }
+        public required int SpinGroupIndex { get; init; }
+        public required int SpinInnerGroupIndex { get; init; }
+        public required int GlowGroupIndex { get; init; }
+        public required Vector3 GlowBaseScale { get; init; }
+        public required FastTransform[] ParentRestRoot { get; init; }
+        public List<BatchedBuildingState> Active { get; } = new();
+    }
+
+    private sealed class BatchedBuildingState
+    {
+        public required BuildingBatchRuntime Runtime { get; init; }
+        public required int Slot { get; set; }
+        public required int BuildingId { get; init; }
+        public required Color OwnerColor { get; init; }
+        public required float Phase { get; init; }
+        public required Color CustomData { get; init; }
+        public Vec2 Position { get; set; }
+        public float GroundY { get; set; }
+        public float HeightScale { get; set; } = 1f;
+        public float SpinAngle;
+        public float SpinInnerAngle;
+        public bool CustomDirty = true;
+        public Transform3D[] Transforms { get; set; } = Array.Empty<Transform3D>();
+    }
+
+    private sealed class ResourceBatchRuntime
+    {
+        public required ModelMultiMeshSet Set { get; init; }
+        public required ResourceKind Kind { get; init; }
+        public required int SpinGroupIndex { get; init; }
+        public required int GlowGroupIndex { get; init; }
+        public required float SpinBaseY { get; init; }
+        public required Vector3 GlowRestScale { get; init; }
+        public required FastTransform[] RestRootTransforms { get; init; }
+        public required FastTransform[] ParentRestRoot { get; init; }
+        public int NextSlot;
+    }
+
+    private sealed class BatchedResourceState
+    {
+        public required ResourceBatchRuntime Runtime { get; init; }
+        public required int Slot { get; init; }
+        public required int NodeId { get; init; }
+        public required Vec2 Position { get; init; }
+        public required float GroundY { get; init; }
+        public required float SpinAngle { get; set; }
+        public required float SpinBob { get; set; }
+        public bool Depleted { get; set; }
+        public FastTransform[] Transforms { get; set; } = Array.Empty<FastTransform>();
+    }
+
+    private sealed class UnitBatchRuntime
+    {
+        public required ModelMultiMeshSet Set { get; init; }
+        public required BatchClipTemplate[] Clips { get; init; }
+        public List<BatchedUnitState> Active { get; } = new();
+    }
+
+    private sealed class BatchedUnitState
+    {
+        public required UnitBatchRuntime Runtime { get; init; }
+        public required string TypeId { get; init; }
+        public required VisualKind Kind { get; init; }
+        public required int UnitId { get; init; }
+        public required float Phase { get; init; }
+        public required float PulsePhase { get; init; }
+        public required Color OwnerColor { get; init; }
+        public required float VisualScale { get; init; }
+        public required float ShadowSize { get; init; }
+        public int Slot { get; set; }
+        public float Yaw;
+        public int ClipIndex = -1;
+        public int PreviousClipIndex = -1;
+        public float ClipTime;
+        public float PreviousClipTime;
+        public float PreviousSpeedScale = 1f;
+        public float BlendRemaining;
+        public float SpeedScale = 1f;
+        public bool Attacking;
+        public bool CustomDirty = true;
+        public Color CustomData;
+        public FastTransform[] FastTransforms = Array.Empty<FastTransform>();
+        public Vec2 LastTerrainPosition;
+        public float CachedGroundY;
+        public bool HasTerrainCache;
+    }
 
     private sealed record UnitView(
-        Node3D Root,
+        Node3D? Root,
         MatchUnit Unit,
         Node3D? LeftLeg,
         Node3D? RightLeg,
@@ -6376,7 +8496,8 @@ public partial class WorldView3D : Node2D
         Node3D? WingRight = null,
         List<PulsingMaterial>? PulseMaterials = null,
         MeshInstance3D? Shadow = null,
-        AnimationPlayer? Animator = null);
+        AnimationPlayer? Animator = null,
+        BatchedUnitState? Batched = null);
 
     private sealed record SuppressionView(
         Node3D Root,
@@ -6397,36 +8518,169 @@ public partial class WorldView3D : Node2D
         StandardMaterial3D GlowMaterial,
         Node3D? Spin = null);
 
-    private sealed record StandardView(
-        Node3D Root,
-        MeshInstance3D? Banner,
-        MeshInstance3D Ring,
-        StandardMaterial3D RingMaterial,
-        float Phase,
-        float AuraRadius);
+    private sealed class StandardView
+    {
+        public StandardView(
+            Node3D root,
+            MeshInstance3D ring,
+            StandardMaterial3D ringMaterial,
+            int ownerId,
+            float phase,
+            float auraRadius)
+        {
+            Root = root;
+            Ring = ring;
+            RingMaterial = ringMaterial;
+            OwnerId = ownerId;
+            Phase = phase;
+            AuraRadius = auraRadius;
+        }
+
+        public Node3D Root { get; }
+        public MeshInstance3D Ring { get; }
+        public StandardMaterial3D RingMaterial { get; }
+        public int OwnerId { get; }
+        public float Phase { get; }
+        public float AuraRadius { get; }
+        public Vector3 BannerRotation;
+        public float BannerScaleX = 1f;
+    }
 
     private sealed class ProjectileView
     {
-        public Node3D Root { get; init; } = null!;
-        public MeshInstance3D Core { get; init; } = null!;
-        public MeshInstance3D Trail { get; init; } = null!;
+        public string RaceId { get; init; } = "earthans";
         public Vector3 LastPosition { get; set; }
         public Vector3 Direction { get; set; }
-        public float CoreScale { get; init; }
+        public Basis Basis { get; set; } = Basis.Identity;
+        public Color CoreColor { get; init; }
+        public Color TrailColor { get; init; }
         public Color Color { get; init; }
+    }
+
+    private sealed class ProjectileBatchRuntime
+    {
+        private MultiMesh _trail;
+        private MultiMesh _core;
+        private MultiMesh? _extra;
+        private readonly Transform3D _trailLocal;
+        private readonly Transform3D _extraLocal;
+        private readonly MultiMeshInstance3D _trailNode;
+        private readonly MultiMeshInstance3D _coreNode;
+        private readonly MultiMeshInstance3D? _extraNode;
+        private int _capacity;
+
+        public ProjectileBatchRuntime(
+            Node3D parent,
+            string raceId,
+            PrimitiveMesh trailMesh,
+            Material trailMaterial,
+            PrimitiveMesh coreMesh,
+            Material coreMaterial,
+            PrimitiveMesh? extraMesh,
+            Material? extraMaterial,
+            Transform3D extraLocal,
+            Aabb aabb)
+        {
+            _trailLocal = new Transform3D(Basis.FromEuler(new Vector3(MathF.PI * 0.5f, 0f, 0f)), new Vector3(0f, 0f, 0.21f));
+            _extraLocal = extraLocal;
+            _trailNode = CreateNode(parent, $"ProjectileTrail_{raceId}", trailMesh, trailMaterial, aabb, out _trail);
+            _coreNode = CreateNode(parent, $"ProjectileCore_{raceId}", coreMesh, coreMaterial, aabb, out _core);
+            if (extraMesh is not null && extraMaterial is not null)
+            {
+                _extraNode = CreateNode(parent, $"ProjectileExtra_{raceId}", extraMesh, extraMaterial, aabb, out _extra);
+            }
+        }
+
+        public int FrameCount;
+
+        private static MultiMeshInstance3D CreateNode(
+            Node3D parent,
+            string name,
+            Mesh mesh,
+            Material material,
+            Aabb aabb,
+            out MultiMesh multiMesh)
+        {
+            multiMesh = new MultiMesh
+            {
+                TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+                Mesh = mesh,
+                InstanceCount = 0,
+                CustomAabb = aabb
+            };
+            var node = new MultiMeshInstance3D
+            {
+                Name = name,
+                Multimesh = multiMesh,
+                MaterialOverride = material,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            };
+            parent.AddChild(node);
+            return node;
+        }
+
+        public void EnsureCapacity(int count)
+        {
+            if (count <= _capacity)
+            {
+                return;
+            }
+
+            _capacity = Math.Max(count, Math.Max(32, _capacity * 2));
+            Recreate(_trailNode, _trail.Mesh, _capacity, out _trail);
+            Recreate(_coreNode, _core.Mesh, _capacity, out _core);
+            if (_extraNode is not null && _extra is not null)
+            {
+                Recreate(_extraNode, _extra.Mesh, _capacity, out _extra);
+            }
+        }
+
+        private static void Recreate(MultiMeshInstance3D node, Mesh mesh, int capacity, out MultiMesh multiMesh)
+        {
+            multiMesh = new MultiMesh
+            {
+                TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+                Mesh = mesh,
+                InstanceCount = capacity,
+                VisibleInstanceCount = 0,
+                CustomAabb = WorldBatchAabb
+            };
+            node.Multimesh = multiMesh;
+        }
+
+        public void Write(int slot, Transform3D rootTransform, float pulse)
+        {
+            _trail.SetInstanceTransform(slot, rootTransform * _trailLocal);
+            _core.SetInstanceTransform(slot, rootTransform * new Transform3D(Basis.Identity.Scaled(Vector3.One * (0.075f * pulse)), Vector3.Zero));
+            _extra?.SetInstanceTransform(slot, rootTransform * _extraLocal);
+        }
+
+        public void SetVisibleCount(int count)
+        {
+            _trail.VisibleInstanceCount = count;
+            _core.VisibleInstanceCount = count;
+            if (_extra is not null)
+            {
+                _extra.VisibleInstanceCount = count;
+            }
+        }
     }
 
     private sealed class EffectFlash
     {
-        public EffectFlash(MeshInstance3D mesh, float startScale, float endScale, float duration)
+        public EffectFlash(Vector3 position, Color color, float startScale, float endScale, float duration)
         {
-            Mesh = mesh;
+            Position = position;
+            Color = color;
             StartScale = startScale;
             EndScale = endScale;
             Duration = duration;
+            CurrentScale = startScale;
         }
 
-        public MeshInstance3D Mesh { get; }
+        public Vector3 Position { get; }
+
+        public Color Color { get; }
 
         public float StartScale { get; }
 
@@ -6435,6 +8689,8 @@ public partial class WorldView3D : Node2D
         public float Duration { get; }
 
         public float Age { get; set; }
+
+        public float CurrentScale { get; set; }
     }
 
     private sealed class EffectDisc
@@ -6445,7 +8701,8 @@ public partial class WorldView3D : Node2D
             Color color,
             float age,
             float duration,
-            float radius)
+            float radius,
+            AuraPattern pattern)
         {
             Disc = disc;
             Material = material;
@@ -6453,6 +8710,7 @@ public partial class WorldView3D : Node2D
             Age = age;
             Duration = duration;
             Radius = radius;
+            Pattern = pattern;
         }
 
         public MeshInstance3D Disc { get; }
@@ -6466,7 +8724,10 @@ public partial class WorldView3D : Node2D
         public float Duration { get; }
 
         public float Radius { get; }
+        public AuraPattern Pattern { get; }
     }
+
+    private sealed record PooledAuraDisc(MeshInstance3D Disc, StandardMaterial3D Material);
 
     private enum VisualKind
     {

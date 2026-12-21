@@ -727,8 +727,8 @@ public partial class Main
                 var y = height * 0.5f;
                 var left = MathF.Max(6f, width * 0.22f);
                 var right = MathF.Max(left + 8f, width - left);
-                _editorSession.StampBase(new Vec2(left, y), true, 0f, 4, 1, addStartSlot: true, applySymmetry: false);
-                _editorSession.StampBase(new Vec2(MathF.Min(right, width - 6f), y), true, 180f, 4, 1, addStartSlot: true, applySymmetry: false);
+                _editorSession.StampBase(new Vec2(left, y), true, 0f, 8, 2, addStartSlot: true, applySymmetry: false);
+                _editorSession.StampBase(new Vec2(MathF.Min(right, width - 6f), y), true, 180f, 8, 2, addStartSlot: true, applySymmetry: false);
             }
 
             _editorSelection = EditorSelection.None;
@@ -758,7 +758,11 @@ public partial class Main
             return;
         }
 
-        if (_mapEditorView is not null && !_mapEditorView.IsTextInputFocused && !_mapEditorView.IsModalOpen)
+        if (_mapEditorView is not null &&
+            !_mapEditorView.IsTextInputFocused &&
+            !_mapEditorView.IsModalOpen &&
+            !Input.IsKeyPressed(Key.Ctrl) &&
+            !Input.IsKeyPressed(Key.Meta))
         {
             if (Input.IsKeyPressed(Key.Q))
             {
@@ -1491,12 +1495,12 @@ public partial class Main
                 HandleEditorDocumentMutation(MapEditorChangeKind.Objects);
                 break;
             case EditorObjectTool.StampMainBase:
-                _editorSession.StampBase(ClampToDocument(world), true, 0f, 4, 1, addStartSlot: false, applySymmetry: true);
+                _editorSession.StampBase(ClampToDocument(world), true, 0f, 8, 2, addStartSlot: false, applySymmetry: true);
                 HandleEditorDocumentMutation(MapEditorChangeKind.Terrain | MapEditorChangeKind.Objects);
                 ShowEditorStatus("Main base stamped.");
                 break;
             case EditorObjectTool.StampExpansion:
-                _editorSession.StampBase(ClampToDocument(world), false, 0f, 4, 1, addStartSlot: false, applySymmetry: true);
+                _editorSession.StampBase(ClampToDocument(world), false, 0f, 8, 2, addStartSlot: false, applySymmetry: true);
                 HandleEditorDocumentMutation(MapEditorChangeKind.Terrain | MapEditorChangeKind.Objects);
                 ShowEditorStatus("Expansion stamped.");
                 break;
@@ -2137,7 +2141,7 @@ public partial class Main
         MatchScenario scenario;
         try
         {
-            scenario = document.ToScenario();
+            scenario = document.ToScenario(relaxEmptyStartNodeChecks: false);
         }
         catch (Exception exception)
         {
@@ -2808,8 +2812,8 @@ public partial class Main
 
             _editorSession.NewMap("editor_selftest", "Editor Self Test", 40, 20, "hearthline_meadow");
             _editorSelection = EditorSelection.None;
-            _editorSession.StampBase(new Vec2(6f, 10f), true, 0f, 4, 1, addStartSlot: true, applySymmetry: false);
-            _editorSession.StampBase(new Vec2(33f, 10f), true, 180f, 4, 1, addStartSlot: true, applySymmetry: false);
+            _editorSession.StampBase(new Vec2(6f, 10f), true, 0f, 8, 2, addStartSlot: true, applySymmetry: false);
+            _editorSession.StampBase(new Vec2(33f, 10f), true, 180f, 8, 2, addStartSlot: true, applySymmetry: false);
             _editorSession.PaintTerrainRect(new GridPos(18, 8), new GridPos(22, 12), TerrainKind.ShallowWater, applySymmetry: false);
             _editorSession.PaintTerrainLine(new GridPos(18, 10), new GridPos(22, 10), 0, TerrainKind.Bridge, applySymmetry: false);
             _editorSession.PaintElevation(new[] { new GridPos(16, 4) }, ElevationEditOp.SetTier, 1, applySymmetry: false);

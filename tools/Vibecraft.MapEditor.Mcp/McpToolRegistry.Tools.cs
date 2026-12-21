@@ -523,8 +523,8 @@ public sealed partial class McpToolRegistry
         var y = args.RequireFloat("y");
         var isMainBase = args.GetBool("isMainBase", true);
         var arcAngle = args.GetFloat("arcAngleDeg", 0f);
-        var loamCount = args.GetInt("loamCount", 4);
-        var lumenCount = args.GetInt("lumenCount", 1);
+        var loamCount = args.GetInt("loamCount", 8);
+        var lumenCount = args.GetInt("lumenCount", 2);
         var addStartSlot = args.GetBool("addStartSlot", false);
         var symmetry = args.GetBool("symmetry", true);
         _session.StampBase(

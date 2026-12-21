@@ -51,7 +51,8 @@ public sealed record ObservedUnit(
     bool IsSilenced = false,
     bool IsObserved = false,
     IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
-    bool IsScriptedLocked = false);
+    bool IsScriptedLocked = false,
+    int? BuildTargetBuildingId = null);
 
 public sealed record ObservedBuilding(
     int BuildingId,

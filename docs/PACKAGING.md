@@ -30,7 +30,7 @@ Run:
 ```bash
 bash scripts/export_release.sh \
   --platform all \
-  --version 0.1.1 \
+  --version 0.2.0 \
   --output dist \
   --godot /path/to/Godot_v4.7.2-stable_mono_linux.x86_64
 ```

@@ -546,4 +546,113 @@ public class MapTriggerEngineTests
         Assert.All(ambushUnits, unit => Assert.True(unit.IsAlive));
         Assert.True(minDistance < 3f, $"EconomyBot prevented ambush units from reaching Area Z (closest {minDistance}).");
     }
+
+    [Fact]
+    public void MissingAreaReference_DoesNotMatchWholeMap()
+    {
+        var scenario = BuildSimpleScenario(
+            triggers: new[]
+            {
+                new MapTriggerDefinition(
+                    "bad_area_cond",
+                    "Missing Area Condition",
+                    Conditions: new[]
+                    {
+                        new TriggerConditionDefinition(
+                            TriggerConditionKind.UnitInArea,
+                            Owner: "any",
+                            AreaId: "does_not_exist",
+                            Operator: ComparisonOperator.GreaterOrEqual,
+                            Count: 1)
+                    },
+                    Tasks: new[]
+                    {
+                        new TriggerTaskDefinition(TriggerTaskKind.ShowMessage, Speaker: "Bad", Text: "Should not fire")
+                    }),
+                new MapTriggerDefinition(
+                    "bad_area_task",
+                    "Missing Source Area Task",
+                    Conditions: new[]
+                    {
+                        new TriggerConditionDefinition(TriggerConditionKind.ElapsedTicks, Ticks: 1)
+                    },
+                    Tasks: new[]
+                    {
+                        new TriggerTaskDefinition(
+                            TriggerTaskKind.OrderUnitsMove,
+                            Owner: "player",
+                            SourceAreaId: "does_not_exist",
+                            TargetPosition: new Vec2(12f, 7f))
+                    })
+            });
+
+        var match = CreateMatch(scenario);
+        for (var i = 0; i < 5; i++)
+        {
+            match.Step();
+        }
+
+        Assert.DoesNotContain(match.TriggerRuntime!.ExecutionLog, e => e.TriggerId == "bad_area_cond");
+        Assert.Empty(match.TriggerRuntime!.Messages);
+        var taskLog = Assert.Single(match.TriggerRuntime!.ExecutionLog, e => e.TriggerId == "bad_area_task");
+        Assert.Empty(taskLog.TasksExecuted);
+    }
+
+    [Fact]
+    public void RevealArea_DerivesRadiusFromReferencedArea()
+    {
+        var bigArea = new MapAreaDefinition("big_zone", "Big Zone", MapAreaShape.Circle, Vec2.Zero, Vec2.Zero, new Vec2(12f, 7f), 9.5f);
+        var scenario = BuildSimpleScenario(
+            areas: new[] { bigArea },
+            triggers: new[]
+            {
+                new MapTriggerDefinition(
+                    "reveal_big",
+                    "Reveal Big Zone",
+                    Conditions: new[]
+                    {
+                        new TriggerConditionDefinition(TriggerConditionKind.ElapsedTicks, Ticks: 1)
+                    },
+                    Tasks: new[]
+                    {
+                        new TriggerTaskDefinition(
+                            TriggerTaskKind.RevealArea,
+                            Owner: "player",
+                            TargetAreaId: "big_zone",
+                            DurationTicks: 40,
+                            Radius: 0f)
+                    })
+            });
+
+        var match = CreateMatch(scenario);
+        match.Step();
+
+        var reveal = Assert.Single(match.TriggerRuntime!.ActiveReveals);
+        Assert.Equal(9.5f, reveal.Radius, precision: 3);
+    }
+
+    [Fact]
+    public void SpawnScriptedBuilding_OnInvalidTerrain_ReturnsNullSafely()
+    {
+        const int width = 24;
+        const int height = 14;
+        var cells = Enumerable.Repeat(TerrainKind.Land, width * height).ToArray();
+        cells[7 * width + 12] = TerrainKind.DeepWater;
+        var grid = new TerrainGrid(width, height, cells);
+        var scenario = new MatchScenario(
+            grid,
+            new[] { new StartLocation(0, new Vec2(2.5f, 7f)), new StartLocation(1, new Vec2(21.5f, 7f)) },
+            new[]
+            {
+                new ResourceNodeDefinition(ResourceKind.Loam, new Vec2(1.5f, 1.5f), 900),
+                new ResourceNodeDefinition(ResourceKind.Loam, new Vec2(22.5f, 1.5f), 900)
+            },
+            "water_spawn",
+            "Water Spawn",
+            formatVersion: 2);
+
+        var match = CreateMatch(scenario);
+        var building = match.SpawnScriptedBuilding(0, "earthans.banner_fort", new Vec2(12.5f, 7.5f), true, "bad_loc");
+        Assert.Null(building);
+    }
 }

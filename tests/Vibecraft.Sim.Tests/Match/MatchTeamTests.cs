@@ -139,7 +139,7 @@ public class MatchTeamTests
         Assert.Equal("Ninefold Basin", scenario.Name);
         Assert.Equal(9, scenario.MaxPlayers);
         Assert.Equal(9, scenario.Starts.Count);
-        Assert.Equal(117, scenario.Nodes.Count);
+        Assert.Equal(315, scenario.Nodes.Count);
 
         var races = library.Catalog.Races.Keys.OrderBy(id => id).ToArray();
         var setups = Enumerable.Range(0, 9)

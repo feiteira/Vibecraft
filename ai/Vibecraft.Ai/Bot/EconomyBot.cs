@@ -19,6 +19,7 @@ public sealed class EconomyBot : IBot
     private readonly Vec2[] _patrolHints;
     private readonly BotDifficulty _difficulty;
     private readonly int _decisionIntervalTicks;
+    public int DecisionIntervalTicks => _decisionIntervalTicks;
     private readonly int _workerTarget;
     private readonly int _waveSize;
     private readonly int _maxCommandsPerDecision;
@@ -111,6 +112,7 @@ public sealed class EconomyBot : IBot
     private Vec2? _homeBaseHint;
     private int _ffaPlayerCount;
     private int _ffaPlayerId;
+    private readonly int? _ffaOwnershipSlot;
     private Dictionary<int, int>? _nodeOrderById;
     private int _attackHintIndex;
     private readonly List<PendingBuild> _pendingBuilds = new();
@@ -134,8 +136,10 @@ public sealed class EconomyBot : IBot
         bool enableRetreat = true,
         bool enableAbilities = true,
         bool enableOpeningTemplates = true,
-        bool enableResearch = true)
+        bool enableResearch = true,
+        int? ffaOwnershipSlot = null)
     {
+        _ffaOwnershipSlot = ffaOwnershipSlot;
         _allowGathererConstruction = allowGathererConstruction;
         _enableFocusFire = enableFocusFire;
         _enableRetreat = enableRetreat;
@@ -279,6 +283,15 @@ public sealed class EconomyBot : IBot
         var combatUnits = ownUnits
             .Where(unit => unit.UnitTypeId != race.WorkerUnitId && !unit.IsScriptedLocked)
             .ToArray();
+        var activeBuilderTargets = ownUnits
+            .Where(unit => unit.BuildTargetBuildingId is int)
+            .Select(unit => unit.BuildTargetBuildingId!.Value)
+            .ToHashSet();
+        bool IsBuildInProgress(OwnBuilding building) =>
+            !building.IsComplete &&
+            (building.BuildingId < 0 || activeBuilderTargets.Contains(building.BuildingId));
+        bool IsOperationalOrBuilding(OwnBuilding building) =>
+            building.IsComplete || IsBuildInProgress(building);
         var completeHqs = ownBuildings
             .Where(building => building.Role == BuildingRole.Headquarters && building.IsComplete)
             .OrderBy(building => building.BuildingId)
@@ -425,7 +438,7 @@ public sealed class EconomyBot : IBot
 
         // 1) Supply: never float at the supply cap while a worker is available.
         var supplyInProgress = ownBuildings.Any(building =>
-            building.Role == BuildingRole.Supply && !building.IsComplete);
+            building.Role == BuildingRole.Supply && IsBuildInProgress(building));
         if (CanAddCommand() &&
             supplyCap < _catalog.MaxSupply &&
             supplyCap - supplyUsed <= 2 &&
@@ -468,8 +481,19 @@ public sealed class EconomyBot : IBot
         }
 
         // 2) Hearthtaps open the Lumen economy at every established base.
-        var tappedLumen = ownBuildings.Count(building => building.Role == BuildingRole.Hearthtap);
-        var maxTaps = Math.Max(1, completeHqs.Length);
+        var tappedLumen = ownBuildings.Count(building =>
+            building.Role == BuildingRole.Hearthtap && IsOperationalOrBuilding(building));
+        // Every base now carries 2-3 Hearthwells. Open one tap per HQ first; only
+        // expand to additional wells once a completed tap has actually been drained
+        // (or all existing taps are gone), preserving worker tempo for expansion.
+        var activeTappedWell = nodes.Any(node =>
+            node.Kind == ResourceKind.Lumen && node.HasOwnHearthtap && node.Remaining > 0);
+        var completedTaps = ownBuildings.Count(building =>
+            building.Role == BuildingRole.Hearthtap && building.IsComplete);
+        var extraTapBudget = activeTappedWell || completedTaps == 0
+            ? completeHqs.Length
+            : completeHqs.Length * BaseLayoutRules.MaxHearthwellNodes;
+        var maxTaps = Math.Max(1, extraTapBudget);
         if (CanAddCommand() &&
             tappedLumen < maxTaps &&
             workers.Length >= opening.HearthtapWorkers &&
@@ -498,11 +522,21 @@ public sealed class EconomyBot : IBot
                     new[] { worker.UnitId },
                     tapDefinition.Id,
                     lumenNode.Position));
+                plannedBuildings.Add(new OwnBuilding(
+                    -1,
+                    tapDefinition.Id,
+                    tapDefinition.Role,
+                    lumenNode.Position,
+                    tapDefinition.Radius,
+                    false,
+                    0,
+                    false));
                 _teamCoordinator?.ClaimBuildSite(
                     context.PlayerId,
                     lumenNode.Position,
                     tapDefinition.Radius,
                     context.Tick);
+                RecordPendingBuild(tapDefinition, lumenNode.Position, context.Tick);
                 Spend(tapDefinition.Loam, tapDefinition.Lumen);
             }
             else if (worker is not null)
@@ -512,13 +546,14 @@ public sealed class EconomyBot : IBot
         }
 
         // 3) Production: one early hall, a second once the economy is established.
-        var productionCount = ownBuildings.Count(building => building.Role == BuildingRole.Production);
+        var productionCount = ownBuildings.Count(building =>
+            building.Role == BuildingRole.Production && IsOperationalOrBuilding(building));
         var secondProductionWorkers = _secondProductionWorkers == int.MaxValue
             ? int.MaxValue
             : Math.Max(4, _secondProductionWorkers + opening.SecondProductionOffset);
         var desiredProduction = workers.Length >= secondProductionWorkers && loam >= _secondProductionLoam ? 2 : 1;
         var productionInProgress = ownBuildings.Any(building =>
-            building.Role == BuildingRole.Production && !building.IsComplete);
+            building.Role == BuildingRole.Production && IsBuildInProgress(building));
         var buildProductionDefinition = productionCount >= 1 && race.Id == "rorgh"
             ? _catalog.GetBuilding("rorgh.procession_gate")
             : productionCount >= 1 && race.Id == "unwritten"
@@ -566,9 +601,10 @@ public sealed class EconomyBot : IBot
         }
 
         // 3a) Expansion: claim a distant resource cluster with a second headquarters.
-        var hqCount = ownBuildings.Count(building => building.Role == BuildingRole.Headquarters);
+        var hqCount = ownBuildings.Count(building =>
+            building.Role == BuildingRole.Headquarters && IsOperationalOrBuilding(building));
         var expansionInProgress = ownBuildings.Any(building =>
-            building.Role == BuildingRole.Headquarters && !building.IsComplete);
+            building.Role == BuildingRole.Headquarters && IsBuildInProgress(building));
         if (CanAddCommand() &&
             hqCount < _maxHqCount &&
             !expansionInProgress &&
@@ -617,7 +653,8 @@ public sealed class EconomyBot : IBot
             workers.Length >= opening.TechWorkers &&
             productionCount >= 1 &&
             HasBuildingPrerequisite(techDefinition) &&
-            !ownBuildings.Any(building => building.BuildingTypeId == techDefinition.Id) &&
+            !ownBuildings.Any(building =>
+                building.BuildingTypeId == techDefinition.Id && IsOperationalOrBuilding(building)) &&
             CanAfford(techDefinition.Loam, techDefinition.Lumen))
         {
             var worker = TakeIdleWorker();
@@ -669,7 +706,8 @@ public sealed class EconomyBot : IBot
             productionCount >= 2 &&
             workers.Length >= Math.Max(10, _workerTarget - 2) &&
             !plannedBuildings.Any(building =>
-                building.Role == BuildingRole.Production && !building.IsComplete) &&
+                building.Role == BuildingRole.Production &&
+                (building.BuildingId < 0 || activeBuilderTargets.Contains(building.BuildingId))) &&
             !plannedBuildings.Any(building => building.BuildingTypeId == launchProductionId))
         {
             var launchProductionDefinition = _catalog.GetBuilding(launchProductionId);
@@ -1731,9 +1769,10 @@ public sealed class EconomyBot : IBot
             return true;
         }
 
+        var ownerSlot = _ffaOwnershipSlot ?? _ffaPlayerId;
         return _nodeOrderById is not null &&
                _nodeOrderById.TryGetValue(node.NodeId, out var index) &&
-               index % _ffaPlayerCount == _ffaPlayerId;
+               index % _ffaPlayerCount == ownerSlot;
     }
 
     private bool IsFarFromHostileBases(Vec2 position)

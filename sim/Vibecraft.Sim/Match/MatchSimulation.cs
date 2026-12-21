@@ -54,6 +54,9 @@ public sealed partial class MatchSimulation : ICommandSink
     private readonly List<Action> _postTickHooks = new();
     private Replays.IReplayRecorder? _replayRecorder;
     private readonly Dictionary<int, bool[]> _visibilityByPlayer = new();
+    private readonly Dictionary<int, List<bool[]>> _teamVisibilityScratch = new();
+    private int[][][]? _revealRuns;
+    private TerrainGrid? _revealRunsGrid;
     private readonly MapTriggerRuntime? _triggerRuntime;
     private readonly bool _allowUnitOnlySurvival;
     private int _nextEntityId;
@@ -1468,6 +1471,27 @@ public sealed partial class MatchSimulation : ICommandSink
             return;
         }
 
+        foreach (var list in _teamVisibilityScratch.Values)
+        {
+            list.Clear();
+        }
+
+        foreach (var player in _players)
+        {
+            if (!_visibilityByPlayer.TryGetValue(player.Id, out var playerVisible))
+            {
+                continue;
+            }
+
+            if (!_teamVisibilityScratch.TryGetValue(player.TeamId, out var teamList))
+            {
+                teamList = new List<bool[]>();
+                _teamVisibilityScratch[player.TeamId] = teamList;
+            }
+
+            teamList.Add(playerVisible);
+        }
+
         foreach (var unit in _units)
         {
             if (!unit.IsAlive)
@@ -1545,6 +1569,16 @@ public sealed partial class MatchSimulation : ICommandSink
             return;
         }
 
+        if (_teamVisibilityScratch.TryGetValue(owner.TeamId, out var teamVisible))
+        {
+            for (var i = 0; i < teamVisible.Count; i++)
+            {
+                Reveal(teamVisible[i], position, radius, maxElevation);
+            }
+
+            return;
+        }
+
         foreach (var player in _players)
         {
             if (player.TeamId == owner.TeamId &&
@@ -1553,6 +1587,65 @@ public sealed partial class MatchSimulation : ICommandSink
                 Reveal(visible, position, radius, maxElevation);
             }
         }
+    }
+
+    private void EnsureRevealRuns()
+    {
+        if (ReferenceEquals(_revealRunsGrid, _grid) && _revealRuns is not null)
+        {
+            return;
+        }
+
+        _revealRunsGrid = _grid;
+        var width = _grid.Width;
+        var height = _grid.Height;
+        var elevations = _grid.ElevationCells;
+        var runs = new int[3][][];
+        for (var threshold = 0; threshold < 3; threshold++)
+        {
+            var rows = new int[height][];
+            var row = new int[Math.Max(1, width) * 2];
+            for (var y = 0; y < height; y++)
+            {
+                var count = 0;
+                var x = 0;
+                var rowOffset = y * width;
+                while (x < width)
+                {
+                    while (x < width && elevations[rowOffset + x] > threshold)
+                    {
+                        x++;
+                    }
+
+                    if (x >= width)
+                    {
+                        break;
+                    }
+
+                    var start = x;
+                    while (x < width && elevations[rowOffset + x] <= threshold)
+                    {
+                        x++;
+                    }
+
+                    if (count + 2 > row.Length)
+                    {
+                        Array.Resize(ref row, row.Length * 2);
+                    }
+
+                    row[count++] = start;
+                    row[count++] = x - 1;
+                }
+
+                var rowRuns = new int[count];
+                Array.Copy(row, rowRuns, count);
+                rows[y] = rowRuns;
+            }
+
+            runs[threshold] = rows;
+        }
+
+        _revealRuns = runs;
     }
 
     /// <summary>
@@ -1603,6 +1696,8 @@ public sealed partial class MatchSimulation : ICommandSink
         var minY = Math.Max(0, (int)Math.Floor(position.Y - radius));
         var maxY = Math.Min(_grid.Height - 1, (int)Math.Floor(position.Y + radius));
         var width = _grid.Width;
+        var checkElevation = _grid.HasElevation && maxElevation < 3;
+        var maxElevationByte = (byte)Math.Clamp(maxElevation, 0, 3);
 
         for (var y = minY; y <= maxY; y++)
         {
@@ -1648,15 +1743,29 @@ public sealed partial class MatchSimulation : ICommandSink
                 xEnd = width - 1;
             }
 
-            var row = y * width;
-            for (var x = xStart; x <= xEnd; x++)
+            if (xStart > xEnd)
             {
-                if (_grid.HasElevation && maxElevation < 3 && _grid.GetElevation(x, y) > maxElevation)
-                {
-                    continue;
-                }
+                continue;
+            }
 
-                visible[row + x] = true;
+            var row = y * width;
+            if (!checkElevation)
+            {
+                Array.Fill(visible, true, row + xStart, xEnd - xStart + 1);
+            }
+            else
+            {
+                EnsureRevealRuns();
+                var rowRuns = _revealRuns![maxElevationByte][y];
+                for (var r = 0; r < rowRuns.Length; r += 2)
+                {
+                    var lo = Math.Max(xStart, rowRuns[r]);
+                    var hi = Math.Min(xEnd, rowRuns[r + 1]);
+                    if (lo <= hi)
+                    {
+                        Array.Fill(visible, true, row + lo, hi - lo + 1);
+                    }
+                }
             }
         }
     }

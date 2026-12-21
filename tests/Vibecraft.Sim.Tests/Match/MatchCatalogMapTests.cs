@@ -71,9 +71,9 @@ public class MatchCatalogMapTests
         Assert.Equal(2, scenario.Starts.Count);
         Assert.Equal(12, scenario.BaseSites.Count);
         Assert.Equal(6, scenario.Metadata!.BasesPerPlayer);
-        Assert.Equal(60, scenario.Nodes.Count);
-        Assert.Equal(48, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
-        Assert.Equal(12, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        Assert.Equal(130, scenario.Nodes.Count);
+        Assert.Equal(104, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(26, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
         Assert.True(scenario.Grid.HasElevation);
         Assert.Equal(4, scenario.Watchtowers.Count);
         Assert.Equal(4, scenario.Destructibles.Count);
@@ -141,7 +141,7 @@ public class MatchCatalogMapTests
             Assert.Equal(expectedBiomes[id], scenario.Biome);
             Assert.Equal(12, scenario.BaseSites.Count);
             Assert.Equal(6, scenario.Metadata!.BasesPerPlayer);
-            Assert.True(scenario.Nodes.Count >= 60, $"{id} should include six bases per player");
+            Assert.Equal(130, scenario.Nodes.Count);
             Assert.Equal(4, scenario.Watchtowers.Count);
             Assert.Equal(4, scenario.Destructibles.Count);
             Assert.Contains(scenario.Nodes, node => node.Kind == ResourceKind.Loam);
@@ -178,7 +178,7 @@ public class MatchCatalogMapTests
         Assert.Equal(104, ninefold.Grid.Width);
         Assert.Equal(104, ninefold.Grid.Height);
         Assert.Equal(27, ninefold.BaseSites.Count);
-        Assert.Equal(117, ninefold.Nodes.Count);
+        Assert.Equal(315, ninefold.Nodes.Count);
         Assert.True(ninefold.Grid.HasElevation);
     }
 
@@ -195,9 +195,9 @@ public class MatchCatalogMapTests
         Assert.Equal(96, scenario.Grid.Height);
         Assert.Equal(20, scenario.BaseSites.Count);
         Assert.Equal(5, scenario.Metadata!.BasesPerPlayer);
-        Assert.Equal(100, scenario.Nodes.Count);
-        Assert.Equal(80, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
-        Assert.Equal(20, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        Assert.Equal(220, scenario.Nodes.Count);
+        Assert.Equal(176, scenario.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(44, scenario.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
         Assert.Equal(8, scenario.Watchtowers.Count);
         Assert.Equal(8, scenario.Destructibles.Count);
 

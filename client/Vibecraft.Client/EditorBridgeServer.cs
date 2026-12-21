@@ -20,6 +20,7 @@ public sealed class EditorBridgeServer : IDisposable
 {
     public const string DefaultHost = "127.0.0.1";
     public const int DefaultPort = 47710;
+    private const int MaxLineLength = 2 * 1024 * 1024;
 
     private sealed class BridgeRequest
     {
@@ -263,7 +264,13 @@ public sealed class EditorBridgeServer : IDisposable
 
                 while (!cancellationToken.IsCancellationRequested)
                 {
-                    var line = reader.ReadLine();
+                    var line = ReadBoundedLine(reader, MaxLineLength, out var tooLong);
+                    if (tooLong)
+                    {
+                        writer.WriteLine(BuildErrorResponse(null, -32600, "Invalid Request: line exceeds 2 MiB limit."));
+                        break;
+                    }
+
                     if (line is null)
                     {
                         break;
@@ -276,7 +283,7 @@ public sealed class EditorBridgeServer : IDisposable
 
                     var request = new BridgeRequest { Line = line };
                     _queue.Enqueue(request);
-                    var response = request.Completion.Task.GetAwaiter().GetResult();
+                    var response = request.Completion.Task.WaitAsync(cancellationToken).GetAwaiter().GetResult();
                     if (response is not null)
                     {
                         writer.WriteLine(response);
@@ -527,6 +534,11 @@ public sealed class EditorBridgeServer : IDisposable
                 }
 
                 File.WriteAllText(file, payload);
+                if (!OperatingSystem.IsWindows())
+                {
+                    File.SetUnixFileMode(file, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                }
+
                 _discoveryFiles.Add(Path.GetFullPath(file));
             }
             catch
@@ -578,5 +590,39 @@ public sealed class EditorBridgeServer : IDisposable
         }
 
         _discoveryFiles.Clear();
+    }
+
+    private static string? ReadBoundedLine(StreamReader reader, int maxChars, out bool exceeded)
+    {
+        exceeded = false;
+        var sb = new StringBuilder(256);
+        var sawAny = false;
+        while (true)
+        {
+            var next = reader.Read();
+            if (next < 0)
+            {
+                return sawAny ? sb.ToString() : null;
+            }
+
+            sawAny = true;
+            if (next == '\n')
+            {
+                if (sb.Length > 0 && sb[^1] == '\r')
+                {
+                    sb.Length--;
+                }
+
+                return sb.ToString();
+            }
+
+            if (sb.Length >= maxChars)
+            {
+                exceeded = true;
+                return null;
+            }
+
+            sb.Append((char)next);
+        }
     }
 }

@@ -8,16 +8,39 @@ public sealed partial class MatchSimulation
 {
     private void ApplyCommands()
     {
+        var commands = new List<PlayerCommand>();
         while (_commands.TryDequeue(out var command))
         {
-            if (command is null)
+            if (command is not null)
             {
-                continue;
+                commands.Add(command);
             }
+        }
 
+        // Commands submitted in the same tick were chosen from the same observation.
+        // Snapshot which attack targets were visible before any queued command can
+        // transpose/reposition a scout, so a valid same-tick AttackCommand is not
+        // rejected merely because an earlier command changed vision.
+        HashSet<(int PlayerId, int TargetId)>? visibleAttackTargets = null;
+        foreach (var command in commands)
+        {
+            if (command is AttackCommand attack &&
+                (visibleAttackTargets is null || !visibleAttackTargets.Contains((attack.PlayerId, attack.TargetId))) &&
+                IsEntityVisibleTo(attack.PlayerId, attack.TargetId))
+            {
+                visibleAttackTargets ??= new HashSet<(int, int)>();
+                visibleAttackTargets.Add((attack.PlayerId, attack.TargetId));
+            }
+        }
+
+        foreach (var command in commands)
+        {
             var priorDetail = LastRejectedCommandDetail;
             LastRejectedCommandDetail = null;
-            if (ApplyCommand(command))
+            var wasVisibleAtTickStart = command is AttackCommand attack &&
+                visibleAttackTargets is not null &&
+                visibleAttackTargets.Contains((attack.PlayerId, attack.TargetId));
+            if (ApplyCommand(command, wasVisibleAtTickStart))
             {
                 AcceptedCommands++;
                 LastRejectedCommandDetail = priorDetail;
@@ -31,7 +54,7 @@ public sealed partial class MatchSimulation
         }
     }
 
-    private bool ApplyCommand(PlayerCommand command)
+    private bool ApplyCommand(PlayerCommand command, bool attackTargetVisibleAtTickStart = false)
     {
         return command switch
         {
@@ -43,7 +66,7 @@ public sealed partial class MatchSimulation
             GatherCommand gather => ApplyGather(gather),
             BuildCommand build => ApplyBuild(build),
             TrainUnitCommand train => ApplyTrain(train),
-            AttackCommand attack => ApplyAttack(attack),
+            AttackCommand attack => ApplyAttack(attack, attackTargetVisibleAtTickStart),
             AttackMoveCommand attackMove => ApplyAttackMove(attackMove),
             ResearchUpgradeCommand research => ApplyResearch(research),
             CastAbilityCommand cast => ApplyCastAbility(cast),
@@ -1222,7 +1245,23 @@ public sealed partial class MatchSimulation
 
         if (!CanPlaceBuilding(definition, center, boundNode, null))
         {
-            LastRejectedCommandDetail = "placement blocked";
+            if (!IsLandFootprint(center, definition.Radius))
+            {
+                LastRejectedCommandDetail = "placement blocked: land";
+            }
+            else if (_buildings.FirstOrDefault(building =>
+                         building.IsAlive &&
+                         Vec2.DistanceSquared(center, building.Position) <
+                         (definition.Radius + building.Radius + 0.1f) *
+                         (definition.Radius + building.Radius + 0.1f)) is { } blocker)
+            {
+                LastRejectedCommandDetail =
+                    $"placement blocked: building {blocker.TypeId}@{blocker.Position} owner={blocker.OwnerId} target={center}";
+            }
+            else
+            {
+                LastRejectedCommandDetail = "placement blocked: resource";
+            }
             return false;
         }
 
@@ -1278,14 +1317,35 @@ public sealed partial class MatchSimulation
         return true;
     }
 
-    private bool ApplyAttack(AttackCommand command)
+    private bool ApplyAttack(AttackCommand command, bool targetVisibleAtTickStart = false)
     {
-        if (!TryGetActivePlayer(command.PlayerId, out var player) ||
-            !TryGetOwnedUnits(command.PlayerId, command.UnitIds, out var units) ||
-            !TryGetEntityInfo(command.TargetId, out var targetInfo) ||
-            (targetInfo.Kind != EntityKind.Destructible && !ArePlayersHostile(player.Id, targetInfo.OwnerId)) ||
-            !IsEntityVisibleTo(player.Id, command.TargetId))
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
         {
+            LastRejectedCommandDetail = "inactive player";
+            return false;
+        }
+
+        if (!TryGetOwnedUnits(command.PlayerId, command.UnitIds, out var units))
+        {
+            LastRejectedCommandDetail = "missing units";
+            return false;
+        }
+
+        if (!TryGetEntityInfo(command.TargetId, out var targetInfo))
+        {
+            LastRejectedCommandDetail = "target missing";
+            return false;
+        }
+
+        if (targetInfo.Kind != EntityKind.Destructible && !ArePlayersHostile(player.Id, targetInfo.OwnerId))
+        {
+            LastRejectedCommandDetail = "target not hostile";
+            return false;
+        }
+
+        if (!targetVisibleAtTickStart && !IsEntityVisibleTo(player.Id, command.TargetId))
+        {
+            LastRejectedCommandDetail = "target not visible";
             return false;
         }
 

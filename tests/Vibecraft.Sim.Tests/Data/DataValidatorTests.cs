@@ -2,8 +2,10 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
+using Vibecraft.Sim;
 using Vibecraft.Sim.Data;
 using Vibecraft.Sim.Input;
+using Vibecraft.Sim.Match;
 
 namespace Vibecraft.Sim.Tests.Data;
 
@@ -572,6 +574,114 @@ public class DataValidatorTests
     }
 
     [Fact]
+    public void BaseResourceRules_ApplyToEveryMapAndRejectInvalidProfiles()
+    {
+        // Every built-in scenario (skirmish, PvE, Ninefold, campaign and co-op)
+        // obeys the shared base profile and geometry rules.
+        var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
+        var coop = CoopCampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
+        var allScenarios = library.Scenarios.Concat(coop.Scenarios.Values).ToArray();
+        var profilesSeen = new HashSet<(int Loam, int Lumen)>();
+        foreach (var scenario in allScenarios)
+        {
+            var violations = BaseLayoutRules.Validate(
+                scenario.Starts,
+                scenario.BaseSites,
+                scenario.Nodes,
+                scenario.Grid);
+            Assert.True(
+                violations.Count == 0,
+                $"{scenario.Id}: {string.Join("; ", violations.Select(violation => violation.Message))}");
+
+            var groups = scenario.BaseSites
+                .Select(_ => new List<ResourceNodeDefinition>())
+                .ToArray();
+            foreach (var node in scenario.Nodes)
+            {
+                var nearest = Enumerable.Range(0, scenario.BaseSites.Count)
+                    .OrderBy(index => Vec2.Distance(scenario.BaseSites[index], node.Position))
+                    .ThenBy(index => index)
+                    .First();
+                groups[nearest].Add(node);
+            }
+
+            for (var index = 0; index < groups.Length; index++)
+            {
+                var loam = groups[index].Count(node => node.Kind == ResourceKind.Loam);
+                var lumen = groups[index].Count(node => node.Kind == ResourceKind.Lumen);
+                var profile = (loam, lumen);
+                Assert.True(profile is (8, 2) or (12, 3), $"{scenario.Id} base {index} has {loam}/{lumen}");
+                profilesSeen.Add(profile);
+                var isMain = scenario.Starts.Any(start =>
+                    Vec2.Distance(start.Center, scenario.BaseSites[index]) + BaseLayoutRules.HqFootprintRadius <=
+                    BaseLayoutRules.MainBasePadRadius + 1e-3f);
+                Assert.Null(BaseLayoutRules.ValidateResourceProfile(loam, lumen, mainBase: isMain));
+            }
+        }
+
+        Assert.Contains((8, 2), profilesSeen);
+        Assert.Contains((12, 3), profilesSeen);
+
+        // Targeted rejections on a real campaign map (8/2 player base, 8/2 enemy base).
+        using var copy = new TempDataCopy();
+        var scenarioRelative = "match/scenarios/campaign_earthans_01.json";
+        var originalScenario = File.ReadAllText(Path.Combine(copy.Root, scenarioRelative));
+
+        JsonObject ScenarioWithMutation(Action<JsonArray> mutate)
+        {
+            var node = JsonNode.Parse(originalScenario)!.AsObject();
+            var nodes = node["nodes"]!.AsArray();
+            mutate(nodes);
+            copy.Write(scenarioRelative, node.ToJsonString());
+            return node;
+        }
+
+        void AssertProfileError(string expectedFragment, params string[] expectedFragments)
+        {
+            var report = DataValidator.ValidateDataRoot(copy.Root);
+            Assert.False(report.Ok);
+            Assert.Contains(report.Issues, issue =>
+                issue.Code == "scenario:campaign_earthans_01" &&
+                issue.Message.Contains(expectedFragment, StringComparison.OrdinalIgnoreCase) &&
+                expectedFragments.All(fragment =>
+                    issue.Message.Contains(fragment, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        // 7 Loam + 2 Hearthwells is below the 8-12 Loam range.
+        ScenarioWithMutation(nodes =>
+        {
+            var firstLoam = nodes
+                .OfType<JsonObject>()
+                .First(node => node["kind"]!.GetValue<string>() == "loam");
+            nodes.Remove(firstLoam);
+        });
+        AssertProfileError("8-12 Loam", "Hearthwells");
+        copy.Write(scenarioRelative, originalScenario);
+
+        // 10 Loam + 2 Hearthwells / 9 Loam + 2 Hearthwells stay in range but fail 4:1.
+        var proportionalIssue = BaseLayoutRules.ValidateResourceProfile(10, 2);
+        Assert.NotNull(proportionalIssue);
+        Assert.Contains("proportionally at 4 Loam per Hearthwell", proportionalIssue);
+        Assert.NotNull(BaseLayoutRules.ValidateResourceProfile(9, 2));
+        Assert.Null(BaseLayoutRules.ValidateResourceProfile(12, 3));
+
+        // Main bases must be exactly 8/2 or 12/3 (8/3 is rejected).
+        ScenarioWithMutation(nodes =>
+        {
+            var firstLumen = nodes
+                .OfType<JsonObject>()
+                .First(node => node["kind"]!.GetValue<string>() == "lumen");
+            nodes.Add(firstLumen.DeepClone());
+        });
+        AssertProfileError("Main base", "8 Loam + 2 Hearthwells or 12 Loam + 3 Hearthwells");
+        copy.Write(scenarioRelative, originalScenario);
+
+        var restored = DataValidator.ValidateDataRoot(copy.Root);
+        Assert.True(restored.Ok, FormatIssues(restored));
+        Assert.Empty(restored.Issues);
+    }
+
+    [Fact]
     public void ScenarioBaseLayout_ValidatesPadsLumenPlacementAndBaseSites()
     {
         using var copy = new TempDataCopy();
@@ -606,21 +716,29 @@ public class DataValidatorTests
             issue.Message.Contains("baseSites", StringComparison.OrdinalIgnoreCase));
         copy.Write(scenarioRelative, originalScenario);
 
-        // Main buildings must stay within 3.5-5.4 tiles of their main-base resources.
+        // Main buildings must stay within 3.5-6.3 tiles of their main-base resources.
         scenarioNode = JsonNode.Parse(originalScenario)!.AsObject();
         var baseSiteCenter = scenarioNode["baseSites"]![0]!["center"]!;
         var siteX = baseSiteCenter[0]!.GetValue<double>();
         var siteY = baseSiteCenter[1]!.GetValue<double>();
-        scenarioNode["starts"]![0]!["center"] = new JsonArray(siteX, siteY);
-        scenarioNode["starts"]![1]!["center"] = new JsonArray(80.0 - siteX, 52.0 - siteY);
-        scenarioNode["metadata"]!["pathingTiles"] = 98;
+        var originalStart0 = scenarioNode["starts"]![0]!["center"]!;
+        var offsetX = originalStart0[0]!.GetValue<double>() - siteX;
+        var offsetY = originalStart0[1]!.GetValue<double>() - siteY;
+        var offsetLength = Math.Sqrt(offsetX * offsetX + offsetY * offsetY);
+        // Put the HQ on the wrong side of the pad center (still inside the pad)
+        // so the far arc nodes exceed the 6.3-tile main-building distance limit.
+        var shiftedStartX = Math.Round(siteX - offsetX / offsetLength * 0.3, 3);
+        var shiftedStartY = Math.Round(siteY - offsetY / offsetLength * 0.3, 3);
+        scenarioNode["starts"]![0]!["center"] = new JsonArray(shiftedStartX, shiftedStartY);
+        scenarioNode["starts"]![1]!["center"] = new JsonArray(80.0 - shiftedStartX, 52.0 - shiftedStartY);
+        scenarioNode["metadata"]!["pathingTiles"] = 112;
         copy.Write(scenarioRelative, scenarioNode.ToJsonString());
         var mainBuildingDistanceReport = DataValidator.ValidateDataRoot(copy.Root);
         Assert.False(mainBuildingDistanceReport.Ok);
         Assert.Contains(mainBuildingDistanceReport.Issues, issue =>
             issue.Code == "scenario:twin_rivers" &&
             issue.Message.Contains("main building", StringComparison.OrdinalIgnoreCase) &&
-            issue.Message.Contains("3.5-5.4", StringComparison.OrdinalIgnoreCase));
+            issue.Message.Contains("3.5-6.3", StringComparison.OrdinalIgnoreCase));
         copy.Write(scenarioRelative, originalScenario);
 
         // Moving the symmetric Lumen pair between the base and its Loam arc is rejected.

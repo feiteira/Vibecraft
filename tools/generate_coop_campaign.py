@@ -4,7 +4,9 @@
 This deterministically regenerates all ten bespoke co-op battlefields using the unified
 v2 map format (inline terrain/elevation, named areas, preplaced units/buildings, and
 conditions/tasks triggers) and revisits `data/campaign/coop_campaign.json` with distinct
-level kinds, new objective types, and map-aware objectives/scripting.
+level kinds, new objective types, and map-aware objectives/scripting. Each of the four
+main bases per map follows the shared base rules with the legal 8 Loam + 2 Hearthwell
+profile (pads 5.4, HQ offset toward the resource arc).
 
 Run: python3 tools/generate_coop_campaign.py --data data
 """
@@ -14,6 +16,9 @@ import argparse
 import json
 import math
 from pathlib import Path
+
+import base_layout
+from base_layout import MAIN_BASE_PAD_RADIUS, main_building_position, node_footprint_radius
 
 WATER_GLYPHS = {"s", "d", "#"}
 
@@ -95,6 +100,20 @@ class Canvas:
                     self.elev[y][x] = 0
                     self.ramp[y][x] = False
 
+    def clear_footprint(self, cx: float, cy: float, radius: float) -> None:
+        """Clear every cell touched by a circular footprint (matches validator semantics)."""
+        radius_squared = radius * radius
+        for y in range(self.h):
+            for x in range(self.w):
+                closest_x = min(max(cx, x), x + 1)
+                closest_y = min(max(cy, y), y + 1)
+                dx = cx - closest_x
+                dy = cy - closest_y
+                if dx * dx + dy * dy < radius_squared - 1e-6:
+                    self.terrain[y][x] = "."
+                    self.elev[y][x] = 0
+                    self.ramp[y][x] = False
+
     def clear_rect_land(self, x0: int, y0: int, x1: int, y1: int) -> None:
         for y in range(max(0, y0), min(self.h - 1, y1) + 1):
             for x in range(max(0, x0), min(self.w - 1, x1) + 1):
@@ -130,23 +149,39 @@ class Canvas:
         return rows
 
 
+COOP_BASE_PROFILE = (8, 2)  # 8 Loam + 2 Hearthwells (proportional 4:1 main base).
+
+
+def _split_amount(total: int, count: int) -> list[int]:
+    base, remainder = divmod(int(total), count)
+    return [base + (1 if index < remainder else 0) for index in range(count)]
+
+
 def base_nodes(cx: float, cy: float, facing_deg: float, player_side: bool) -> list[dict]:
-    """Four resource nodes (3 Loam, 1 Lumen) inside the cleared base circle."""
-    angle = math.radians(facing_deg)
-    ca, sa = math.cos(angle), math.sin(angle)
-    offsets = [
-        ("loam", -2.7, -2.5),
-        ("loam", 0.0, -3.6),
-        ("loam", 2.7, -2.5),
-        ("lumen", 3.3, 2.3),
-    ]
-    loam = 3000 if player_side else 900
-    lumen = 2500 if player_side else 1200
+    """Build the legal 8/2 main-base resource cluster for one co-op base.
+
+    Per-base total yields are preserved from the old 3/1 layouts (player-side
+    9000 Loam / 2500 Lumen, enemy-side 2700 Loam / 1200 Lumen) by spreading
+    them across the new 8 Loam + 2 Hearthwell profile.
+    """
+    n_loam, n_lumen = COOP_BASE_PROFILE
+    loam_total = 9000 if player_side else 2700
+    lumen_total = 2500 if player_side else 1200
+    loam_amounts = _split_amount(loam_total, n_loam)
+    lumen_amounts = _split_amount(lumen_total, n_lumen)
+    layout = base_layout.base_node_layout(
+        (cx, cy), facing_deg, n_loam, n_lumen, lumen_side=1, main_base=True)
     nodes = []
-    for kind, dx, dy in offsets:
-        x = round(cx + dx * ca - dy * sa, 3)
-        y = round(cy + dx * sa + dy * ca, 3)
-        nodes.append({"kind": kind, "position": [x, y], "amount": loam if kind == "loam" else lumen})
+    loam_index = 0
+    lumen_index = 0
+    for kind, (x, y) in layout:
+        if kind == "loam":
+            amount = loam_amounts[loam_index]
+            loam_index += 1
+        else:
+            amount = lumen_amounts[lumen_index]
+            lumen_index += 1
+        nodes.append({"kind": kind, "position": [x, y], "amount": amount})
     return nodes
 
 
@@ -214,9 +249,30 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
                    destructibles: list[dict] | None = None, preplaced_units: list[dict] | None = None,
                    preplaced_buildings: list[dict] | None = None, areas: list[dict] | None = None,
                    triggers: list[dict] | None = None, extra_clear: list[tuple[float, float, float]] | None = None) -> dict:
-    # Clear base discs and objective/preplaced pads, then verify terrain/elevation safety.
-    for _, sx, sy in starts:
-        canvas.clear_land(sx, sy, 5.5)
+    if len(starts) != len(node_specs):
+        raise ValueError(f"{mission_id}: starts/node_specs mismatch")
+
+    nodes: list[dict] = []
+    start_entries: list[dict] = []
+    base_sites: list[dict] = []
+    for start, (cx, cy, facing, player_side) in zip(starts, node_specs):
+        slot, sx, sy = start
+        if math.dist((sx, sy), (cx, cy)) > 0.01:
+            raise ValueError(f"{mission_id}: start {slot} and node spec disagree on base center")
+        # Clear the exact main-base pad footprint (r=5.4 + margin) at the base site center.
+        canvas.clear_footprint(cx, cy, MAIN_BASE_PAD_RADIUS + 0.05)
+        layout = base_layout.base_node_layout(
+            (cx, cy), facing, COOP_BASE_PROFILE[0], COOP_BASE_PROFILE[1],
+            lumen_side=1, main_base=True)
+        building = main_building_position((cx, cy), facing, layout)
+        start_entries.append({"slot": slot, "center": [building[0], building[1]]})
+        base_sites.append({"center": [cx, cy]})
+        base_members = base_nodes(cx, cy, facing, player_side)
+        nodes.extend(base_members)
+        for node in base_members:
+            nx, ny = node["position"]
+            canvas.clear_footprint(nx, ny, node_footprint_radius(node["kind"]) + 0.05)
+
     for cx, cy, radius in extra_clear or []:
         canvas.clear_land(cx, cy, radius)
     for building in preplaced_buildings or []:
@@ -230,10 +286,6 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
             cx, cy = area["center"]
             if canvas.terrain[int(cy)][int(cx)] != ".":
                 canvas.clear_land(cx, cy, min(1.4, max(0.8, area["radius"] - 0.3)))
-
-    nodes: list[dict] = []
-    for cx, cy, facing, player_side in node_specs:
-        nodes.extend(base_nodes(cx, cy, facing, player_side))
 
     for node in nodes:
         nx, ny = node["position"]
@@ -257,8 +309,8 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
             "description": f"The Two-Voice Register co-op battlefield: {name}",
         },
         "players": players_for(mission_id),
-        "starts": [{"slot": slot, "center": [x, y]} for slot, x, y in starts],
-        "baseSites": [{"center": [x, y]} for _, x, y in starts],
+        "starts": start_entries,
+        "baseSites": base_sites,
         "nodes": nodes,
         "watchtowers": watchtowers or [],
         "destructibles": destructibles or [],
@@ -351,10 +403,10 @@ def build_coop_01() -> dict:
 
     starts = [(0, 8.5, 8.5), (1, 8.5, 21.5), (2, 37.5, 8.5), (3, 37.5, 21.5)]
     node_specs = [
-        (8.5, 8.5, 0, True),
-        (8.5, 21.5, 0, True),
-        (37.5, 8.5, 180, False),
-        (37.5, 21.5, 180, False),
+        (8.5, 8.5, -90, True),
+        (8.5, 21.5, 90, True),
+        (37.5, 8.5, -90, False),
+        (37.5, 21.5, 90, False),
     ]
     watchtowers = [{"id": "crossing_watch", "position": [23.5, 17.5], "vision": 11.0, "captureRadius": 3.0}]
     destructibles = [
@@ -444,10 +496,10 @@ def build_coop_02() -> dict:
 
     starts = [(0, 8.5, 7.5), (1, 8.5, 20.5), (2, 35.5, 7.5), (3, 35.5, 20.5)]
     node_specs = [
-        (8.5, 7.5, 0, True),
-        (8.5, 20.5, 0, True),
-        (35.5, 7.5, 180, False),
-        (35.5, 20.5, 180, False),
+        (8.5, 7.5, -90, True),
+        (8.5, 20.5, 90, True),
+        (35.5, 7.5, -90, False),
+        (35.5, 20.5, 90, False),
     ]
     watchtowers = [{"id": "mirror_watch", "position": [22.0, 14.0], "vision": 11.0, "captureRadius": 3.0}]
     destructibles = [
@@ -535,10 +587,10 @@ def build_coop_03() -> dict:
 
     starts = [(0, 7.5, 7.5), (1, 7.5, 24.5), (2, 40.5, 7.5), (3, 40.5, 24.5)]
     node_specs = [
-        (7.5, 7.5, 0, True),
-        (7.5, 24.5, 0, True),
-        (40.5, 7.5, 180, False),
-        (40.5, 24.5, 180, False),
+        (7.5, 7.5, -90, True),
+        (7.5, 24.5, 90, True),
+        (40.5, 7.5, -90, False),
+        (40.5, 24.5, 90, False),
     ]
     watchtowers = [{"id": "canal_watch", "position": [24.0, 16.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -623,10 +675,10 @@ def build_coop_04a() -> dict:
 
     starts = [(0, 8.5, 8.5), (1, 8.5, 19.5), (2, 35.5, 8.5), (3, 35.5, 19.5)]
     node_specs = [
-        (8.5, 8.5, 0, True),
-        (8.5, 19.5, 0, True),
-        (35.5, 8.5, 180, False),
-        (35.5, 19.5, 180, False),
+        (8.5, 8.5, -90, True),
+        (8.5, 19.5, 90, True),
+        (35.5, 8.5, -90, False),
+        (35.5, 19.5, 90, False),
     ]
     watchtowers = [{"id": "caldera_watch", "position": [19.0, 14.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -708,10 +760,10 @@ def build_coop_04b() -> dict:
 
     starts = [(0, 8.5, 7.5), (1, 8.5, 22.5), (2, 37.5, 7.5), (3, 37.5, 22.5)]
     node_specs = [
-        (8.5, 7.5, 0, True),
-        (8.5, 22.5, 0, True),
-        (37.5, 7.5, 180, False),
-        (37.5, 22.5, 180, False),
+        (8.5, 7.5, -90, True),
+        (8.5, 22.5, 90, True),
+        (37.5, 7.5, -90, False),
+        (37.5, 22.5, 90, False),
     ]
     watchtowers = [{"id": "canyon_watch", "position": [23.0, 15.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -802,10 +854,10 @@ def build_coop_05() -> dict:
 
     starts = [(0, 7.5, 9.5), (1, 7.5, 22.5), (2, 40.5, 9.5), (3, 40.5, 22.5)]
     node_specs = [
-        (7.5, 9.5, 0, True),
-        (7.5, 22.5, 0, True),
-        (40.5, 9.5, 180, False),
-        (40.5, 22.5, 180, False),
+        (7.5, 9.5, -90, True),
+        (7.5, 22.5, 90, True),
+        (40.5, 9.5, -90, False),
+        (40.5, 22.5, 90, False),
     ]
     watchtowers = [{"id": "sanctum_watch", "position": [24.0, 16.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -894,10 +946,10 @@ def build_coop_06() -> dict:
 
     starts = [(0, 8.5, 7.5), (1, 8.5, 22.5), (2, 38.5, 7.5), (3, 38.5, 22.5)]
     node_specs = [
-        (8.5, 7.5, 0, True),
-        (8.5, 22.5, 0, True),
-        (38.5, 7.5, 180, False),
-        (38.5, 22.5, 180, False),
+        (8.5, 7.5, -90, True),
+        (8.5, 22.5, 90, True),
+        (38.5, 7.5, -90, False),
+        (38.5, 22.5, 90, False),
     ]
     watchtowers = [{"id": "archive_watch", "position": [23.5, 11.5], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -998,10 +1050,10 @@ def build_coop_07a() -> dict:
 
     starts = [(0, 7.5, 8.5), (1, 7.5, 23.5), (2, 40.5, 8.5), (3, 40.5, 23.5)]
     node_specs = [
-        (7.5, 8.5, 0, True),
-        (7.5, 23.5, 0, True),
-        (40.5, 8.5, 180, False),
-        (40.5, 23.5, 180, False),
+        (7.5, 8.5, -90, True),
+        (7.5, 23.5, 90, True),
+        (40.5, 8.5, -90, False),
+        (40.5, 23.5, 90, False),
     ]
     watchtowers = [{"id": "highland_watch", "position": [24.0, 16.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -1094,10 +1146,10 @@ def build_coop_07b() -> dict:
 
     starts = [(0, 8.5, 7.5), (1, 8.5, 22.5), (2, 37.5, 7.5), (3, 37.5, 22.5)]
     node_specs = [
-        (8.5, 7.5, 0, True),
-        (8.5, 22.5, 0, True),
-        (37.5, 7.5, 180, False),
-        (37.5, 22.5, 180, False),
+        (8.5, 7.5, -90, True),
+        (8.5, 22.5, 90, True),
+        (37.5, 7.5, -90, False),
+        (37.5, 22.5, 90, False),
     ]
     watchtowers = [{"id": "lagoon_watch", "position": [20.0, 15.0], "vision": 12.0, "captureRadius": 3.0}]
     destructibles = [
@@ -1191,10 +1243,10 @@ def build_coop_08() -> dict:
 
     starts = [(0, 7.5, 8.5), (1, 7.5, 23.5), (2, 40.5, 8.5), (3, 40.5, 23.5)]
     node_specs = [
-        (7.5, 8.5, 0, True),
-        (7.5, 23.5, 0, True),
-        (40.5, 8.5, 180, False),
-        (40.5, 23.5, 180, False),
+        (7.5, 8.5, -90, True),
+        (7.5, 23.5, 90, True),
+        (40.5, 8.5, -90, False),
+        (40.5, 23.5, 90, False),
     ]
     watchtowers = [{"id": "heart_watch", "position": [24.0, 16.0], "vision": 13.0, "captureRadius": 3.5}]
     destructibles = [

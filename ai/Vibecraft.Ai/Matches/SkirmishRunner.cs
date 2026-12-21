@@ -143,7 +143,8 @@ public static class SkirmishRunner
                     scenario.Grid,
                     hint,
                     participant.Difficulty ?? BotDifficulty.Normal,
-                    hostileBaseHints: hostileHints));
+                    hostileBaseHints: hostileHints,
+                    ffaOwnershipSlot: participant.StartSlot));
             beliefs.Add(participant.PlayerId, new BeliefState());
         }
 
@@ -177,6 +178,10 @@ public static class SkirmishRunner
                 else if (match.LastRejectedCommand is TrainUnitCommand train)
                 {
                     typeName += ":" + train.UnitTypeId;
+                }
+                else if (match.LastRejectedCommandDetail is not null)
+                {
+                    typeName += ":" + match.LastRejectedCommandDetail;
                 }
 
                 rejectedTypes[typeName] = rejectedTypes.TryGetValue(typeName, out var count) ? count + 1 : 1;

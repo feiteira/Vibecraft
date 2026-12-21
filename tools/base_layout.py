@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Shared StarCraft-style base layout geometry for Vibecraft map tooling.
 
-A valid base consists of:
-* a flat, same-elevation, unobstructed buildable pad around the base center
-  (main bases get a larger pad than expansions so production/supply buildings
-  fit comfortably);
-* Loam beds arranged in a shallow arc facing the base, all on that same
-  elevation and far enough away for the headquarters footprint;
-* Lumen Hearthwell(s) sitting beyond either end of the Loam arc (never between
-  the base and the Loam beds), also on the same elevation.
+Base resource rules (mirrored by sim/Vibecraft.Sim/Match/BaseLayoutRules.cs):
+* every base has 8-12 Loam beds and 2-3 Lumen Hearthwells, scaling
+  proportionally at 4 Loam beds per Hearthwell: the only legal profiles are
+  **8 Loam + 2 Hearthwells** and **12 Loam + 3 Hearthwells**;
+* main bases must be exactly one of those two profiles (never a custom mix);
+* bases yield the same finite total regardless of profile (8/2 beds carry more
+  each, 12/3 beds carry less each), so node-count changes do not inflate map
+  resource budgets;
+* Loam beds form a compact arc facing the base; Hearthwells sit beyond the
+  ends of the Loam arc (never between the base and the Loam beds). Two-well
+  bases put one at each end; three-well bases put one at each end and the
+  third beyond one end (at most two per end);
+* each base has a flat, same-elevation, unobstructed buildable pad around the
+  base center (main 5.4 / expansion 2.7, main free space exactly 5x expansion).
 """
 from __future__ import annotations
 
@@ -32,24 +38,40 @@ MIN_MAIN_TO_EXPANSION_AREA_RATIO = 5.0
 MAX_MAIN_TO_EXPANSION_AREA_RATIO = 5.0
 LOAM_FOOTPRINT_RADIUS = 0.55
 LUMEN_FOOTPRINT_RADIUS = 0.60
-LOAM_RADIUS = 4.0
-LUMEN_RADIUS = 4.25
-MAIN_LOAM_RADIUS = 6.2
-MAIN_LUMEN_RADIUS = 6.3
-LUMEN_END_OFFSET_DEG = 20.0
+# Base composition rules (8-12 Loam, 2-3 Hearthwells, proportional 4:1).
+MIN_LOAM_NODES = 8
+MAX_LOAM_NODES = 12
+MIN_HEARTHWELL_NODES = 2
+MAX_HEARTHWELL_NODES = 3
+LOAM_PER_HEARTHWELL = 4
+VALID_BASE_PROFILES = ((8, 2), (12, 3))
+# Standard finite yield per base (same total for 8/2 and 12/3 maps).
+BASE_LOAM_TOTAL = 3600
+BASE_LUMEN_TOTAL = 1200
+# Resource-ring geometry per profile. Expansion 8/2 stays compact; expansion
+# 12/3 uses a wider ring inside the 5.4-tile node limit; main rings use 6.3/6.2.
+LOAM_RADIUS = 4.2
+LUMEN_RADIUS = 4.45
+LARGE_EXPANSION_LOAM_RADIUS = 5.30
+LARGE_EXPANSION_LUMEN_RADIUS = 5.30
+MAIN_LOAM_RADIUS = 6.3
+MAIN_LUMEN_RADIUS = 6.2
+LUMEN_END_OFFSET_DEG = 15.0
 LUMEN_END_MIN_GAP_DEG = 5.0
 LUMEN_END_MAX_GAP_DEG = 50.0
 MIN_BASE_NODE_DISTANCE = 3.5
 MAX_BASE_NODE_DISTANCE = 5.4
 MAIN_MAX_BASE_NODE_DISTANCE = 6.5
 # Main buildings sit inside the main pad, offset toward their resource arc.
-# Every main-base resource node must be 3.5-5.4 tiles from the main building
-# itself (closer than the pad center, which is always >=6.05 away).
+# Every main-base resource node must be 3.5-6.3 tiles from the main building
+# itself (far Hearthwells on 12/3 rings sit slightly wider than 8/2 rings).
 MIN_MAIN_BUILDING_NODE_DISTANCE = 3.5
-MAX_MAIN_BUILDING_NODE_DISTANCE = 5.4
+MAX_MAIN_BUILDING_NODE_DISTANCE = 6.3
 MAIN_BUILDING_PAD_MARGIN = 0.05
 MIN_NODE_SPACING = 1.1
-MAX_LOAM_ARC_SPAN_DEG = 110.0
+# Two Hearthtaps (radius 0.6 each + 0.1 clearance) must fit on adjacent wells.
+MIN_LUMEN_SPACING = 1.3
+MAX_LOAM_ARC_SPAN_DEG = 140.0
 CLUSTER_JOIN_DISTANCE = 3.0
 
 
@@ -61,25 +83,86 @@ class BaseRequest:
     preferred_angle: float | None = None
     preferred_side: int = 0
     search_radius: float = 3.0
-    n_loam: int = 4
-    n_lumen: int = 1
+    n_loam: int = 8
+    n_lumen: int = 2
     loam_span_degrees: float | None = None
     lumen_end_offset_degrees: float | None = None
-    loam_amount: int = 900
-    lumen_amount: int = 1200
+    loam_amount: int = 450
+    lumen_amount: int = 600
 
 
 def normalize_angle(radians: float) -> float:
     return (radians + math.pi) % (2.0 * math.pi) - math.pi
 
 
-def loam_angles(n_loam: int) -> list[float]:
+@dataclass(frozen=True)
+class ProfileGeometry:
+    loam_radius: float
+    lumen_radius: float
+    loam_span_deg: float
+    lumen_end_offset_deg: float
+    lumen_same_side_spacing_deg: float
+
+
+def validate_base_profile(n_loam: int, n_lumen: int, main_base: bool = False) -> str | None:
+    """Return a rule violation message for a base's node counts, or None."""
+    profile_ok = (n_loam, n_lumen) in VALID_BASE_PROFILES
+    if main_base and not profile_ok:
+        return (
+            f"Main base has {n_loam} Loam and {n_lumen} Hearthwells; main bases must be "
+            "exactly 8 Loam + 2 Hearthwells or 12 Loam + 3 Hearthwells "
+            "(8-12 Loam / 2-3 Hearthwells proportionally at 4:1).")
+    if (n_loam < MIN_LOAM_NODES or n_loam > MAX_LOAM_NODES or
+            n_lumen < MIN_HEARTHWELL_NODES or n_lumen > MAX_HEARTHWELL_NODES):
+        return (
+            f"Base has {n_loam} Loam and {n_lumen} Hearthwells; every base must have "
+            "8-12 Loam and 2-3 Hearthwells proportionally (4:1).")
+    if n_loam != n_lumen * LOAM_PER_HEARTHWELL:
+        return (
+            f"Base has {n_loam} Loam and {n_lumen} Hearthwells; Hearthwells must scale "
+            "proportionally at 4 Loam per Hearthwell (8/2 or 12/3).")
+    return None
+
+
+def profile_geometry(n_loam: int, n_lumen: int, main_base: bool = False) -> ProfileGeometry:
+    message = validate_base_profile(n_loam, n_lumen, main_base)
+    if message is not None:
+        raise ValueError(message)
+    if main_base:
+        # 8/2 = 90-degree arc; 12/3 = 112-degree arc (minimum ~107 deg for
+        # 1.1-tile spacing on the 6.3 radius ring).
+        return ProfileGeometry(
+            loam_radius=MAIN_LOAM_RADIUS,
+            lumen_radius=MAIN_LUMEN_RADIUS,
+            loam_span_deg=90.0 if n_loam == 8 else 112.0,
+            lumen_end_offset_deg=12.0,
+            lumen_same_side_spacing_deg=14.0,
+        )
+    if n_loam == 8:
+        # 8 beds need ~106 deg at radius 4.2 for 1.1 spacing; 108 gives margin.
+        return ProfileGeometry(
+            loam_radius=LOAM_RADIUS,
+            lumen_radius=LUMEN_RADIUS,
+            loam_span_deg=108.0,
+            lumen_end_offset_deg=16.0,
+            lumen_same_side_spacing_deg=16.0,
+        )
+    # 12/3 expansion uses the wider 5.30 ring inside the 5.4 node limit.
+    return ProfileGeometry(
+        loam_radius=LARGE_EXPANSION_LOAM_RADIUS,
+        lumen_radius=LARGE_EXPANSION_LUMEN_RADIUS,
+        loam_span_deg=134.0,
+        lumen_end_offset_deg=13.0,
+        lumen_same_side_spacing_deg=16.0,
+    )
+
+
+def loam_angles(n_loam: int, span_degrees: float | None = None) -> list[float]:
     if n_loam <= 1:
         return [0.0]
-    # Two-bed bases stay within single-linkage cluster distance even on the
-    # larger main-base resource ring (radius 6.2): 2 * 6.2 * sin(10deg) = 2.15.
-    span = 20.0 if n_loam == 2 else 10.0 + 10.0 * n_loam
-    return [-span / 2.0 + span * i / (n_loam - 1) for i in range(n_loam)]
+    if span_degrees is None:
+        span_degrees = 20.0 if n_loam == 2 else 10.0 + 10.0 * n_loam
+    return [-span_degrees / 2.0 + span_degrees * i / (n_loam - 1) for i in range(n_loam)]
 
 
 def node_footprint_radius(kind: str) -> float:
@@ -102,18 +185,22 @@ def free_buildable_area(pad_radius: float) -> float:
 def base_node_layout(
         center: tuple[float, float],
         facing_degrees: float,
-        n_loam: int = 4,
-        n_lumen: int = 1,
+        n_loam: int = 8,
+        n_lumen: int = 2,
         lumen_side: int = 1,
         main_base: bool = False,
         loam_span_degrees: float | None = None,
         lumen_end_offset_degrees: float | None = None) -> list[tuple[str, tuple[float, float]]]:
     """Return node kinds/positions for a base facing `facing_degrees`."""
+    geometry = profile_geometry(n_loam, n_lumen, main_base)
     cx, cy = center
     ca = math.cos(math.radians(facing_degrees))
     sa = math.sin(math.radians(facing_degrees))
-    loam_radius = MAIN_LOAM_RADIUS if main_base else LOAM_RADIUS
-    lumen_radius = MAIN_LUMEN_RADIUS if main_base else LUMEN_RADIUS
+    loam_radius = geometry.loam_radius
+    lumen_radius = geometry.lumen_radius
+    span_degrees = (
+        loam_span_degrees if loam_span_degrees is not None
+        else geometry.loam_span_deg)
 
     def point(relative_degrees: float, radius: float) -> tuple[float, float]:
         angle = math.radians(relative_degrees)
@@ -121,24 +208,23 @@ def base_node_layout(
         y = radius * math.sin(angle)
         return (round(cx + x * ca - y * sa, 3), round(cy + x * sa + y * ca, 3))
 
-    if loam_span_degrees is not None:
-        if n_loam <= 1:
-            angles = [0.0]
-        else:
-            angles = [
-                -loam_span_degrees / 2.0 + loam_span_degrees * index / (n_loam - 1)
-                for index in range(n_loam)]
-    else:
-        angles = loam_angles(n_loam)
+    angles = loam_angles(n_loam, span_degrees)
     nodes = [("loam", point(angle, loam_radius)) for angle in angles]
     outer = max((abs(angle) for angle in angles), default=0.0)
     end_offset = (
         lumen_end_offset_degrees if lumen_end_offset_degrees is not None
-        else LUMEN_END_OFFSET_DEG)
-    if n_lumen >= 2:
-        lumen_angles = [-(outer + end_offset), outer + end_offset]
-    elif n_lumen == 1:
+        else geometry.lumen_end_offset_deg)
+    if n_lumen == 1:
         lumen_angles = [lumen_side * (outer + end_offset)]
+    elif n_lumen == 2:
+        lumen_angles = [-(outer + end_offset), outer + end_offset]
+    elif n_lumen == 3:
+        sign = 1 if lumen_side >= 0 else -1
+        lumen_angles = [
+            -(outer + end_offset),
+            outer + end_offset,
+            sign * (outer + end_offset + geometry.lumen_same_side_spacing_deg),
+        ]
     else:
         lumen_angles = []
     nodes.extend(("lumen", point(angle, lumen_radius)) for angle in lumen_angles)
@@ -153,7 +239,7 @@ def main_building_position(
 
     Returns a point offset from the pad center along `facing_degrees` such that
     the HQ footprint stays inside the main pad and every listed resource node is
-    3.5-5.4 tiles from the main building. Prefers the midpoint of the widest
+    3.5-6.3 tiles from the main building. Prefers the midpoint of the widest
     feasible offset interval.
     """
     cx, cy = center
@@ -332,10 +418,10 @@ def validate_base_geometry(
             issues.append(
                 f"{kind} node at {position} intrudes on the {pad_radius:.1f}-tile base build pad")
 
-    if len(loam_positions) < 2:
-        issues.append("base cluster needs at least two Loam beds")
-    if not lumen_positions:
-        issues.append("base cluster needs at least one Lumen Hearthwell")
+    profile_issue = validate_base_profile(
+        len(loam_positions), len(lumen_positions), main_base=main_base)
+    if profile_issue is not None:
+        issues.append(profile_issue)
 
     all_positions = loam_positions + lumen_positions
     for i in range(len(all_positions)):
@@ -345,6 +431,12 @@ def validate_base_geometry(
                 issues.append(
                     f"resource nodes at {all_positions[i]} and {all_positions[j]} overlap "
                     f"(spacing {spacing:.2f})")
+            elif (i < len(loam_positions) + len(lumen_positions) and
+                  i >= len(loam_positions) and j >= len(loam_positions) and
+                  spacing < MIN_LUMEN_SPACING - 1e-6):
+                issues.append(
+                    f"Hearthwells at {all_positions[i]} and {all_positions[j]} must be at least "
+                    f"{MIN_LUMEN_SPACING:.1f} tiles apart so a Hearthtap fits on each (spacing {spacing:.2f})")
 
     if loam_positions:
         loam_world = [math.atan2(y - cy, x - cx) for x, y in loam_positions]
@@ -385,8 +477,19 @@ def validate_base_geometry(
                     f"Lumen node at {position} is detached from the ends of the Loam line")
             signed_delta = normalize_angle(angle - arc_center)
             lumen_sides.append(1 if signed_delta >= 0 else -1)
-        if len(lumen_positions) == 2 and lumen_sides[0] == lumen_sides[1]:
-            issues.append("two-Lumen base must place one Hearthwell at each end of the Loam line")
+        if len(lumen_positions) >= 2:
+            positive = lumen_sides.count(1)
+            negative = lumen_sides.count(-1)
+            if positive == 0 or negative == 0:
+                if len(lumen_positions) == 2:
+                    issues.append(
+                        "two-Hearthwell base must place one Hearthwell at each end of the Loam line")
+                else:
+                    issues.append(
+                        "multi-Hearthwell base must place Hearthwells at each end of the Loam line")
+            elif len(lumen_positions) > 2 and max(positive, negative) > 2:
+                issues.append(
+                    "base may place at most two Hearthwells beyond either end of the Loam line")
     return issues
 
 

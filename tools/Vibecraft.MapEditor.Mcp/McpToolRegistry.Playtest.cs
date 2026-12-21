@@ -38,7 +38,7 @@ public sealed partial class McpToolRegistry
         }
 
         var ticks = Math.Clamp(args.GetInt("ticks", 200), 1, 2000);
-        var scenario = document.ToScenario();
+        var scenario = document.ToScenario(relaxEmptyStartNodeChecks: false);
         var players = BuildPlaytestPlayers(document, scenario);
         var commands = ParsePlaytestCommands(args, scenario, ticks);
         var settings = LoadMovementSettings();

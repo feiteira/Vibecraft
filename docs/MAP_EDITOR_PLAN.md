@@ -312,7 +312,7 @@ All editing logic lives in pure .NET 8 under `sim/Vibecraft.Sim/Editor/` so **bo
      - `PaintElevation(IEnumerable<GridPos> cells, ElevationEditOp op, byte targetTier = 0, bool applySymmetry = true)` (`SetTier`, `Raise`, `Lower`, `SetRamp`, `ClearRamp` — enforces Land-only constraint and recalculates inferred ramp base elevations automatically!)
      - `UpsertStart(int slot, Vec2 center)` / `RemoveStart(int slot)`
      - `UpsertResourceNode(int? index, ResourceKind kind, Vec2 position, int amount, bool applySymmetry = false)` / `RemoveResourceNode(int index)`
-     - `StampBase(Vec2 center, bool isMainBase, float arcAngleDegrees, int loamCount = 4, int lumenCount = 1, bool addStartSlot = false, bool applySymmetry = true)` — flattens a valid same-elevation land pad (`r=5.4` main / `r=2.7` expansion), places a `DataValidator`-compliant Loam arc + Hearthwell(s), records `baseSites`, and optionally places a `StartLocation`!
+     - `StampBase(Vec2 center, bool isMainBase, float arcAngleDegrees, int loamCount = 8, int lumenCount = 2, bool addStartSlot = false, bool applySymmetry = true)` — validates the base profile (only 8/2 or 12/3; main bases must be 8/2 or 12/3), flattens a valid same-elevation land pad (`r=5.4` main / `r=2.7` expansion), places a `DataValidator`-compliant Loam arc + Hearthwell(s), records `baseSites`, and optionally places a `StartLocation` at the offset main-building position!
      - `UpsertWatchtower(...)` / `RemoveWatchtower(string id)`
      - `UpsertDestructible(...)` / `RemoveDestructible(string id)`
      - `UpsertPreplacedUnit(...)` / `RemovePreplacedUnit(string id)`
@@ -441,7 +441,7 @@ All editing logic lives in pure .NET 8 under `sim/Vibecraft.Sim/Editor/` so **bo
 | | `set_biome_and_metadata` | Update `id?`, `name?`, `biome?`, `symmetry?`, `author?`, `description?`, `layout?` |
 | **Objects** | `upsert_start` / `remove_start` | Add/move/remove start location (`slot`, `x`, `y`) |
 | | `upsert_resource_node` / `remove_resource_node` | Add/edit/remove Loam/Lumen node (`kind`, `x`, `y`, `amount`, `index?`, `symmetry?`) |
-| | `stamp_base` | Carve flat pad + valid Loam arc + Hearthwell(s) + `baseSites` + optional start (`x`, `y`, `isMainBase`, `arcAngleDeg?`, `loamCount?`, `lumenCount?`, `addStartSlot?`, `symmetry?`) |
+| | `stamp_base` | Carve flat pad + valid 8/2 or 12/3 Loam/Hearthwell cluster + `baseSites` + optional start (`x`, `y`, `isMainBase`, `arcAngleDeg?`, `loamCount?`, `lumenCount?`, `addStartSlot?`, `symmetry?`) |
 | | `upsert_watchtower` / `remove_watchtower` | Add/update/remove watchtower (`id`, `x`, `y`, `vision?`, `captureRadius?`, `symmetry?`) |
 | | `upsert_destructible` / `remove_destructible` | Add/update/remove destructible rock (`id`, `x`, `y`, `radius?`, `hp?`, `symmetry?`) |
 | **Entities** | `place_unit` / `remove_unit` | Pre-place or remove unit (`id`, `ownerSlot`, `unitType`, `x`, `y`, `tag?`, `initialOrder?`) |

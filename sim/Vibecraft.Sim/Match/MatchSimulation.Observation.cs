@@ -36,7 +36,8 @@ public sealed partial class MatchSimulation
                     unit.AbilityCooldowns.Count == 0
                         ? null
                         : new Dictionary<string, int>(unit.AbilityCooldowns, StringComparer.Ordinal),
-                    unit.ScriptedOrderLockUntilTick > Tick && unit.Order != UnitOrderKind.Idle));
+                    unit.ScriptedOrderLockUntilTick > Tick && unit.Order != UnitOrderKind.Idle,
+                    unit.BuildTargetBuildingId));
             }
         }
 

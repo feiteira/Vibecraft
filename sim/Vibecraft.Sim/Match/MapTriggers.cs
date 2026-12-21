@@ -157,7 +157,16 @@ public sealed class MapTriggerRuntime
     private bool EvaluateUnitInArea(TriggerConditionDefinition condition, MatchSimulation match)
     {
         var owners = ResolveOwners(condition.Owner, match);
-        var area = condition.AreaId is null ? null : GetArea(condition.AreaId);
+        MapAreaDefinition? area = null;
+        if (condition.AreaId is not null)
+        {
+            area = GetArea(condition.AreaId);
+            if (area is null)
+            {
+                return Compare(0, condition.Operator, condition.Count);
+            }
+        }
+
         var count = 0;
         foreach (var unit in match.Units)
         {
@@ -173,7 +182,16 @@ public sealed class MapTriggerRuntime
     private bool EvaluateUnitCount(TriggerConditionDefinition condition, MatchSimulation match)
     {
         var owners = ResolveOwners(condition.Owner, match);
-        var area = condition.AreaId is null ? null : GetArea(condition.AreaId);
+        MapAreaDefinition? area = null;
+        if (condition.AreaId is not null)
+        {
+            area = GetArea(condition.AreaId);
+            if (area is null)
+            {
+                return Compare(0, condition.Operator, condition.Count);
+            }
+        }
+
         var count = 0;
         foreach (var unit in match.Units)
         {
@@ -189,7 +207,16 @@ public sealed class MapTriggerRuntime
     private bool EvaluateBuildingInArea(TriggerConditionDefinition condition, MatchSimulation match)
     {
         var owners = ResolveOwners(condition.Owner, match);
-        var area = condition.AreaId is null ? null : GetArea(condition.AreaId);
+        MapAreaDefinition? area = null;
+        if (condition.AreaId is not null)
+        {
+            area = GetArea(condition.AreaId);
+            if (area is null)
+            {
+                return Compare(0, condition.Operator, condition.Count);
+            }
+        }
+
         var count = 0;
         foreach (var building in match.Buildings)
         {
@@ -338,7 +365,16 @@ public sealed class MapTriggerRuntime
     private bool OrderUnits(TriggerTaskDefinition task, MatchSimulation match, UnitOrderKind orderKind)
     {
         var owners = ResolveOwners(task.Owner, match);
-        var sourceArea = task.SourceAreaId is null ? null : GetArea(task.SourceAreaId);
+        MapAreaDefinition? sourceArea = null;
+        if (task.SourceAreaId is not null)
+        {
+            sourceArea = GetArea(task.SourceAreaId);
+            if (sourceArea is null)
+            {
+                return false;
+            }
+        }
+
         var ids = SelectUnits(match, owners, sourceArea, task.UnitTypeId, task.Tag, task.ExcludeEchoes, task.OnlyIdle);
         if (ids.Count == 0)
         {
@@ -372,11 +408,16 @@ public sealed class MapTriggerRuntime
 
         var count = Math.Clamp(task.Count, 1, 30);
         var spawned = false;
-        foreach (var ownerId in ResolveOwners(task.Owner, match))
+        foreach (var ownerId in ResolveOwners(task.Owner, match).OrderBy(id => id))
         {
             for (var i = 0; i < count; i++)
             {
-                var unit = match.SpawnScriptedUnitWithTag(ownerId, task.UnitTypeId, target.Value, task.Tag);
+                var unit = match.SpawnScriptedUnitWithTag(
+                    ownerId,
+                    task.UnitTypeId,
+                    target.Value,
+                    task.Tag,
+                    searchRadius: 0.85f + i * 0.15f);
                 if (unit is null)
                 {
                     break;
@@ -414,7 +455,7 @@ public sealed class MapTriggerRuntime
         }
 
         var spawned = false;
-        foreach (var ownerId in ResolveOwners(task.Owner, match))
+        foreach (var ownerId in ResolveOwners(task.Owner, match).OrderBy(id => id))
         {
             if (match.SpawnScriptedBuilding(ownerId, task.BuildingTypeId, target.Value, isComplete: true, task.Tag) is not null)
             {
@@ -428,7 +469,16 @@ public sealed class MapTriggerRuntime
     private bool RemoveUnits(TriggerTaskDefinition task, MatchSimulation match)
     {
         var owners = ResolveOwners(task.Owner, match);
-        var sourceArea = task.SourceAreaId is null ? null : GetArea(task.SourceAreaId);
+        MapAreaDefinition? sourceArea = null;
+        if (task.SourceAreaId is not null)
+        {
+            sourceArea = GetArea(task.SourceAreaId);
+            if (sourceArea is null)
+            {
+                return false;
+            }
+        }
+
         var ids = SelectUnits(match, owners, sourceArea, task.UnitTypeId, task.Tag, task.ExcludeEchoes, task.OnlyIdle);
         if (ids.Count == 0)
         {
@@ -452,7 +502,7 @@ public sealed class MapTriggerRuntime
             return false;
         }
 
-        foreach (var ownerId in owners)
+        foreach (var ownerId in owners.OrderBy(id => id))
         {
             match.GrantScriptedResources(ownerId, task.Loam, task.Lumen);
         }
@@ -474,13 +524,28 @@ public sealed class MapTriggerRuntime
 
     private bool RevealArea(TriggerTaskDefinition task, MatchSimulation match)
     {
+        var targetArea = task.TargetAreaId is null ? null : GetArea(task.TargetAreaId);
         var target = ResolveTargetPoint(task.TargetAreaId, task.TargetPosition);
         if (target is null)
         {
             return false;
         }
 
-        var radius = task.Radius > 0f ? task.Radius : 6f;
+        float radius;
+        if (task.Radius > 0f)
+        {
+            radius = task.Radius;
+        }
+        else if (targetArea is not null)
+        {
+            radius = targetArea.Shape == MapAreaShape.Circle
+                ? MathF.Max(1f, targetArea.Radius)
+                : MathF.Max(2f, Vec2.Distance(targetArea.Min, targetArea.Max) * 0.5f);
+        }
+        else
+        {
+            radius = 6f;
+        }
         var duration = Math.Max(0, task.DurationTicks);
         var teams = new HashSet<int>();
         foreach (var ownerId in ResolveOwners(task.Owner, match))

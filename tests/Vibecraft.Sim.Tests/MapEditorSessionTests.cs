@@ -273,9 +273,10 @@ public class MapEditorSessionTests
         session.StampBase(new Vec2(10f, 12f), isMainBase: true, arcAngleDegrees: 0f, addStartSlot: true);
         Assert.Single(session.Document.Starts);
         Assert.Single(session.Document.BaseSites);
-        Assert.Equal(5, session.Document.Nodes.Count);
-        Assert.Equal(4, session.Document.Nodes.Count(node => node.Kind == ResourceKind.Loam));
-        Assert.Single(session.Document.Nodes, node => node.Kind == ResourceKind.Lumen);
+        Assert.Equal(10, session.Document.Nodes.Count);
+        Assert.Equal(8, session.Document.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(2, session.Document.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        Assert.True(Vec2.Distance(session.Document.Starts[0].Center, session.Document.BaseSites[0]) > 0.5f);
 
         var report = session.Validate(catalog, table);
         Assert.True(report.Ok, string.Join("; ", report.Issues.Select(issue => $"{issue.Code}: {issue.Message}")));
@@ -289,9 +290,48 @@ public class MapEditorSessionTests
             applySymmetry: true);
         Assert.Equal(2, session.Document.BaseSites.Count);
         Assert.Equal(2, session.Document.Starts.Count);
-        Assert.Equal(10, session.Document.Nodes.Count);
+        Assert.Equal(20, session.Document.Nodes.Count);
         Assert.Contains(session.Document.BaseSites, site => Vec2.Distance(site, new Vec2(38f, 24f)) <= 0.05f);
         Assert.All(session.Document.Starts, start => Assert.Equal(TerrainKind.Land, session.Document.Cells[(int)start.Center.Y * 48 + (int)start.Center.X]));
+    }
+
+    [Fact]
+    public void StampBase_EnforcesEightTwoOrTwelveThreeProfiles()
+    {
+        var catalog = MatchCatalog.LoadFromDataRoot(TestData.DataRoot);
+        var table = TestData.LoadMovementTable();
+        var session = new MapEditorSession();
+        session.NewMap("large_base_test", "Large Base Test", 64, 48);
+        session.StampBase(
+            new Vec2(14f, 24f),
+            isMainBase: true,
+            arcAngleDegrees: 0f,
+            loamCount: 12,
+            lumenCount: 3,
+            addStartSlot: true,
+            applySymmetry: false);
+        Assert.Equal(15, session.Document.Nodes.Count);
+        Assert.Equal(12, session.Document.Nodes.Count(node => node.Kind == ResourceKind.Loam));
+        Assert.Equal(3, session.Document.Nodes.Count(node => node.Kind == ResourceKind.Lumen));
+        var report = session.Validate(catalog, table);
+        Assert.True(report.Ok, string.Join("; ", report.Issues.Select(issue => $"{issue.Code}: {issue.Message}")));
+
+        Assert.Throws<ArgumentException>(() => session.StampBase(
+            new Vec2(14f, 24f),
+            isMainBase: true,
+            arcAngleDegrees: 0f,
+            loamCount: 4,
+            lumenCount: 1,
+            addStartSlot: false,
+            applySymmetry: false));
+        Assert.Throws<ArgumentException>(() => session.StampBase(
+            new Vec2(14f, 24f),
+            isMainBase: true,
+            arcAngleDegrees: 0f,
+            loamCount: 10,
+            lumenCount: 3,
+            addStartSlot: false,
+            applySymmetry: false));
     }
 
     [Fact]
@@ -519,5 +559,33 @@ public class MapEditorSessionTests
         Assert.Equal(2, session.Document.Elevation[2 * 32 + 2]);
         session.Undo();
         Assert.Equal(24, session.Document.Width);
+    }
+
+    [Fact]
+    public void PaintingWaterUnderWatchtowerOrDestructible_DoesNotCrashPreviewToScenario()
+    {
+        var session = new MapEditorSession();
+        session.NewMap("water_under_obj", "Water Under Objects", 24, 24);
+        session.UpsertStart(0, new Vec2(5.5f, 5.5f));
+        session.UpsertResourceNode(null, ResourceKind.Loam, new Vec2(9.5f, 5.5f), 900);
+        session.UpsertWatchtower("wt1", new Vec2(12.5f, 12.5f), 10.0, 3.0f);
+        session.UpsertDestructible("rock1", new Vec2(14.5f, 12.5f), 0.55f, 240);
+
+        session.PaintTerrainCells(
+            new[] { new GridPos(12, 12), new GridPos(14, 12) },
+            TerrainKind.DeepWater,
+            applySymmetry: false);
+
+        // Editor preview mode must not throw while the user is actively painting.
+        var preview = session.Document.ToScenario(relaxEmptyStartNodeChecks: true);
+        Assert.Empty(preview.Watchtowers);
+        Assert.Empty(preview.Destructibles);
+
+        // Strict mode and MapValidator must still reject the misplaced objects.
+        Assert.Throws<ArgumentException>(() => session.Document.ToScenario(relaxEmptyStartNodeChecks: false));
+        var report = session.Validate(TestData.LoadMatchContent().Catalog, TestData.LoadMovementTable());
+        Assert.False(report.Ok);
+        Assert.Contains(report.Issues, issue => issue.Code == "watchtower-not-land");
+        Assert.Contains(report.Issues, issue => issue.Code == "destructible-not-land");
     }
 }
