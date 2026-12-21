@@ -25,7 +25,7 @@ mkdir -p "$OUT_DIR"
 for matchup in earthans-vs-choir choir-vs-rorgh rorgh-vs-unwritten unwritten-vs-earthans; do
   echo "==> $matchup"
   "$DOTNET_BIN" run --project "$ROOT/ai/Vibecraft.Ai.Runner/Vibecraft.Ai.Runner.csproj" -c Release --no-build -- \
-    --matchup "$matchup" --max-ticks 24000 --verify \
+    --matchup "$matchup" --max-ticks 40000 --verify \
     --data "$ROOT/data" \
     --replay-out "$OUT_DIR/$matchup.vcreplay" >/dev/null
 done

@@ -218,9 +218,9 @@ dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark full-match
 dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --benchmark ffa9 --units 420 --ticks 240 --warmup 30 --tick-rate 30 --min-live-units 400 --max-mean-ms 20 --max-p99-ms 120 --max-alloc-bytes 2000000000 --verify
 
 # Full-completion soak batches and all-16-pairing bot matrix
-dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --soak ffa9 --games 2 --max-ticks 24000 --require-complete --verify
-dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --soak 1v8 --games 4 --max-ticks 24000 --require-complete --verify
-bash scripts/run_pairing_matrix.sh --max-ticks 24000
+dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --soak ffa9 --games 2 --max-ticks 40000 --require-complete --verify
+dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --soak 1v8 --games 4 --max-ticks 40000 --require-complete --verify
+bash scripts/run_pairing_matrix.sh --max-ticks 40000
 
 # 31-mission campaign playtest/balance pass (deterministic, JSONL output optional)
 dotnet run --project ai/Vibecraft.Ai.Runner -c Release -- --campaign-playtest --max-ticks 16000 --require-complete --verify --data data

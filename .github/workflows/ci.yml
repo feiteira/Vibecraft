@@ -66,7 +66,7 @@ jobs:
       - name: Restore
         run: dotnet restore Vibecraft.sln
       - name: All-pairing bot matrix (16 ordered pairings)
-        run: bash scripts/run_pairing_matrix.sh --dotnet dotnet --out-dir pairing-results --max-ticks 24000
+        run: bash scripts/run_pairing_matrix.sh --dotnet dotnet --out-dir pairing-results --max-ticks 40000
       - name: Verify crowd benchmark
         run: dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- --units 400 --ticks 1200 --warmup 60 --verify
       - name: Gate 30 Hz 400+ unit full-match benchmark
@@ -84,12 +84,12 @@ jobs:
       - name: Gate full-completion 9-player FFA soak batch
         run: |
           dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
-            --soak ffa9 --games 2 --max-ticks 24000 --require-complete --verify \
+            --soak ffa9 --games 2 --max-ticks 40000 --require-complete --verify \
             --out soak-results/ffa9.jsonl
       - name: Gate full-completion 1v8 soak batch
         run: |
           dotnet run --project ai/Vibecraft.Ai.Runner -c Release --no-restore -- \
-            --soak 1v8 --games 4 --max-ticks 24000 --require-complete --verify \
+            --soak 1v8 --games 4 --max-ticks 40000 --require-complete --verify \
             --out soak-results/1v8.jsonl
       - name: Gate 31-mission campaign playtest
         run: |

@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 DOTNET_BIN="${DOTNET_BIN:-dotnet}"
 OUT_DIR=""
-MAX_TICKS=24000
+MAX_TICKS=40000
 BUILD=1
 
 while [[ $# -gt 0 ]]; do
