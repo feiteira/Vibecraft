@@ -435,27 +435,36 @@ public sealed class CrowdMover
 
             var sampleRadius = clearance - 0.001f;
             var diagonal = sampleRadius * 0.70710678f;
-            ReadOnlySpan<(float X, float Y)> offsets = stackalloc (float, float)[]
+            if (!IsPassableAt(position.X + sampleRadius, position.Y, grid, table, movementClass) ||
+                !IsPassableAt(position.X - sampleRadius, position.Y, grid, table, movementClass) ||
+                !IsPassableAt(position.X, position.Y + sampleRadius, grid, table, movementClass) ||
+                !IsPassableAt(position.X, position.Y - sampleRadius, grid, table, movementClass) ||
+                !IsPassableAt(position.X + diagonal, position.Y + diagonal, grid, table, movementClass) ||
+                !IsPassableAt(position.X + diagonal, position.Y - diagonal, grid, table, movementClass) ||
+                !IsPassableAt(position.X - diagonal, position.Y + diagonal, grid, table, movementClass) ||
+                !IsPassableAt(position.X - diagonal, position.Y - diagonal, grid, table, movementClass))
             {
-                (sampleRadius, 0f),
-                (-sampleRadius, 0f),
-                (0f, sampleRadius),
-                (0f, -sampleRadius),
-                (diagonal, diagonal),
-                (diagonal, -diagonal),
-                (-diagonal, diagonal),
-                (-diagonal, -diagonal)
-            };
-            foreach (var offset in offsets)
-            {
-                var sampleCell = GridGeometry.CellOf(new Vec2(position.X + offset.X, position.Y + offset.Y));
-                if (!grid.InBounds(sampleCell) || !table.CanEnter(movementClass, grid.GetCellUnchecked(sampleCell)))
-                {
-                    return false;
-                }
+                return false;
             }
         }
 
         return true;
+    }
+
+    private static bool IsPassableAt(
+        float x,
+        float y,
+        TerrainGrid grid,
+        MovementTable table,
+        MovementClass movementClass)
+    {
+        var cellX = (int)MathF.Floor(x);
+        var cellY = (int)MathF.Floor(y);
+        if ((uint)cellX >= (uint)grid.Width || (uint)cellY >= (uint)grid.Height)
+        {
+            return false;
+        }
+
+        return table.CanEnter(movementClass, grid.GetCellByIndex(cellY * grid.Width + cellX));
     }
 }

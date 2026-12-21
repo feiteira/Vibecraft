@@ -245,6 +245,25 @@ public sealed class TerrainGrid
 
     internal TerrainKind GetCellUnchecked(GridPos position) => _cells[position.Y * Width + position.X];
 
+    internal TerrainKind GetCellByIndex(int index) => _cells[index];
+
+    internal bool CanTraverseIndexes(int fromIndex, int toIndex, MovementClass movementClass)
+    {
+        if (!HasElevation || movementClass == MovementClass.Air || fromIndex == toIndex)
+        {
+            return true;
+        }
+
+        var fromElevation = _elevation[fromIndex];
+        var toElevation = _elevation[toIndex];
+        if (fromElevation == toElevation)
+        {
+            return true;
+        }
+
+        return (_ramps[fromIndex] || _ramps[toIndex]) && Math.Abs(fromElevation - toElevation) == 1;
+    }
+
     public bool InBounds(GridPos position) =>
         position.X >= 0 && position.Y >= 0 && position.X < Width && position.Y < Height;
 
