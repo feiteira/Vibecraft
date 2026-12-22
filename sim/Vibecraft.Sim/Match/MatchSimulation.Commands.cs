@@ -43,11 +43,21 @@ public sealed partial class MatchSimulation
             if (ApplyCommand(command, wasVisibleAtTickStart))
             {
                 AcceptedCommands++;
+                if (_playerById.TryGetValue(command.PlayerId, out var acceptedPlayer))
+                {
+                    acceptedPlayer.CommandsAccepted++;
+                }
+
                 LastRejectedCommandDetail = priorDetail;
             }
             else
             {
                 RejectedCommands++;
+                if (_playerById.TryGetValue(command.PlayerId, out var rejectedPlayer))
+                {
+                    rejectedPlayer.CommandsRejected++;
+                }
+
                 LastRejectedCommand = command;
                 LastRejectedCommandTick = Tick;
             }
@@ -65,6 +75,7 @@ public sealed partial class MatchSimulation
             RallyPointCommand rally => ApplyRally(rally),
             GatherCommand gather => ApplyGather(gather),
             BuildCommand build => ApplyBuild(build),
+            ResumeBuildCommand resumeBuild => ApplyResumeBuild(resumeBuild),
             TrainUnitCommand train => ApplyTrain(train),
             AttackCommand attack => ApplyAttack(attack, attackTargetVisibleAtTickStart),
             AttackMoveCommand attackMove => ApplyAttackMove(attackMove),
@@ -1287,6 +1298,61 @@ public sealed partial class MatchSimulation
             ClearActionState(unit, stopBody: false);
             unit.Order = UnitOrderKind.Build;
             unit.BuildBuildingId = building.Id;
+        }
+
+        return true;
+    }
+
+    private bool ApplyResumeBuild(ResumeBuildCommand command)
+    {
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
+        {
+            LastRejectedCommandDetail = "inactive player";
+            return false;
+        }
+
+        if (!_buildingById.TryGetValue(command.BuildingId, out var building) ||
+            !building.IsAlive ||
+            building.OwnerId != player.Id ||
+            building.IsRelocating)
+        {
+            LastRejectedCommandDetail = "invalid building";
+            return false;
+        }
+
+        if (building.IsComplete)
+        {
+            LastRejectedCommandDetail = "already complete";
+            return false;
+        }
+
+        if (!TryGetOwnedUnits(command.PlayerId, command.UnitIds, out var units))
+        {
+            LastRejectedCommandDetail = "missing units";
+            return false;
+        }
+
+        if (units.Any(unit => !unit.Definition.IsWorker))
+        {
+            LastRejectedCommandDetail = "not worker";
+            return false;
+        }
+
+        foreach (var unit in units.OrderBy(unit => unit.Id))
+        {
+            ClearActionState(unit, stopBody: false);
+            unit.Order = UnitOrderKind.Build;
+            unit.BuildBuildingId = building.Id;
+            unit.RepathTicks = 0;
+            var buildRange = building.Radius + unit.Definition.Radius + _catalog.Harvest.BuildRangeBuffer;
+            if (Vec2.Distance(unit.Body.Position, building.Position) <= buildRange)
+            {
+                unit.Body.Stop();
+            }
+            else if (!SetUnitPathToPoint(unit, building.Position))
+            {
+                unit.RepathTicks = 0;
+            }
         }
 
         return true;

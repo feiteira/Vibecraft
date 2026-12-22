@@ -10,7 +10,7 @@ Sheltered amphitheater of curved **ribbed coral-and-wood nesting cradles** encir
 Warm humid grove-eye view of mossy nested seed-cradles glowing softly beside a shimmering turquoise nursery pool.
 
 ## Tri Budget & Hooks
-`3,600` tris; `Glow`
+`3,000` tris; `Root`, `Spin` (drifting spore ring), `Glow`
 
 ## Grounding Rules
 Base skirt 0.15 tiles below y=0; roof-first readability; live construction/training/damage states; see Vol. 3.

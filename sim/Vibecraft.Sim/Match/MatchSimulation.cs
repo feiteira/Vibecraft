@@ -1272,6 +1272,10 @@ public sealed partial class MatchSimulation : ICommandSink
         if (countAsTrained && ownerPlayer is not null)
         {
             ownerPlayer.UnitsTrained++;
+            if (definition.IsWorker)
+            {
+                ownerPlayer.WorkersTrained++;
+            }
         }
 
         if (ownerPlayer is not null &&

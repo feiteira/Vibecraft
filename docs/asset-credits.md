@@ -120,15 +120,19 @@ dependency-free asset pack under `data/assets/`:
   five clips (`idle`, `move`, `attack`, `cast`, `death`),
   `OwnerPrimary`/`OwnerSecondary`/`OwnerAccent` team-tint materials and
   required hook nodes (`Root`, `LegL`+`LegR` or `WingL`+`WingR`, `Muzzle`,
-  `Glow`, plus optional `Spin`/`SpinInner`/emissives). The pilot non-unit
-  models remain `models/buildings/earthans_chancery.glb` (2,196 tris, 2048²
-  atlas, hooks Root/Spin/Glow/SpinInner) and `models/loam_bed.glb` (1,140
-  tris, two 1024² atlases, hooks Root/Glow/Spin). Every baked GLB is recorded
-  in the manifest with measured `bounds` (used by client unit scaling,
-  ground-projected selection rings and head-top health bars), `bakedBy`,
-  source path, approval time, reviewer notes, SHA-256 and an embedded
-  procedural `.gltf` `fallback`. The remaining **32** non-unit models
-  (31 buildings + `hearthwell`) remain deterministic procedural `.gltf` entries.
+  `Glow`, plus optional `Spin`/`SpinInner`/emissives). Baked non-unit models
+  include all four headquarters (`models/buildings/earthans_chancery.glb`
+  2,196 tris, `choir_hearthroot.glb` 2,928 tris, `rorgh_reliquary.glb` 2,956
+  tris, `unwritten_scriptorium.glb` 2,688 tris), the Blender-authored Choir
+  production building `models/buildings/choir_brood_grove.glb` (2,932 tris,
+  2048² atlas, hooks Root/Spin/Glow; low cradle amphitheater around a
+  luminous nursery pool), and `models/loam_bed.glb` (1,140 tris, two 1024²
+  atlases, hooks Root/Glow/Spin). Every baked GLB is recorded in the manifest
+  with measured `bounds` (used by client unit scaling, ground-projected
+  selection rings and head-top health bars), `bakedBy`, source path, approval
+  time, reviewer notes, SHA-256 and an embedded procedural `.gltf` `fallback`.
+  The remaining **28** non-unit models (27 buildings + `hearthwell`) remain
+  deterministic procedural `.gltf` entries.
 - `audio/sfx/*.wav`
 
 ```bash
@@ -146,8 +150,8 @@ The validator checks manifest integrity, relative asset paths, SHA-256 hashes,
 required model coverage for every catalog unit and building (46 + 32), glTF
 2.0 structure/triangle budgets/buffers/accessors/animation clips, WAV PCM
 headers/durations, and PNG dimensions/required portraits (including all seven
-music tracks). Current pack: 80 models (48 Blender-authored `.glb` + 32 procedural `.gltf`;
-46 unit GLBs + `earthans.chancery` + `loam_bed` baked; 2 resources + 46 units +
+music tracks). Current pack: 80 models (52 Blender-authored `.glb` + 28 procedural `.gltf`;
+46 unit GLBs + all four headquarters + `choir_brood_grove` + `loam_bed` baked; 2 resources + 46 units +
 32 buildings, each with five animation clips), 33 WAV files (26 SFX + 7
 music/ambient loops), **106 PNG portraits**
 (5 legacy faction + 88 entity + 13 characters), **134 PNG icons**, and 5

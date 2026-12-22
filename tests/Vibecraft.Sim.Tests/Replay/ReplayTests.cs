@@ -49,6 +49,7 @@ public class ReplayTests
             new PlantStandardCommand(0, 27),
             new RallyPointCommand(0, 28, target),
             new ResearchUpgradeCommand(0, 29, "earthans.banner_doctrine"),
+            new ResumeBuildCommand(0, new[] { 36 }, 37),
             new RevisionCommand(0, 34),
             new SandboxGrantCommand(0, 1000, 500),
             new SetEdictCommand(0, "hearth"),
@@ -119,6 +120,18 @@ public class ReplayTests
             UnitIds = new[] { 1 },
             X = float.NaN,
             Y = 1f
+        }));
+        Assert.Throws<FormatException>(() => ReplayCommandCodec.Decode(new ReplayCommandDto
+        {
+            Kind = "resume_build",
+            PlayerId = 0,
+            UnitIds = new[] { 1 }
+        }));
+        Assert.Throws<FormatException>(() => ReplayCommandCodec.Decode(new ReplayCommandDto
+        {
+            Kind = "resume_build",
+            PlayerId = 0,
+            BuildingId = 2
         }));
     }
 

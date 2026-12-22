@@ -66,7 +66,7 @@ Conflict detection runs per conflict group. Two actions in `global` cannot share
 | Previous subgroup | Shift+Tab |
 | Clear selection | Click empty ground / Escape when no menu is open |
 
-Subgroups are ordered by unit-type priority then unit ID; Tab cycles the active subgroup so orders can be issued to one type inside a mixed control group.
+Subgroups are ordered by unit-type priority then unit ID; Tab cycles the active subgroup so orders can be issued to one type inside a mixed control group. Ctrl + Left click on an owned building selects every owned building of that type currently on screen; the clicked building remains the primary HUD/command-card target.
 
 ### Control groups (10 groups, 1–0)
 

@@ -205,6 +205,7 @@ public class MatchEconomyTests
         Assert.Equal(0, hq.QueueCount);
         Assert.Equal(7, match.Units.Count(unit => unit.OwnerId == 0 && unit.TypeId == worker.TypeId));
         Assert.Equal(1, player.UnitsTrained);
+        Assert.Equal(1, player.WorkersTrained);
         Assert.True(workerDefinition.TrainTicks > 0);
 
         match.Submit(new BuildCommand(
@@ -285,6 +286,190 @@ public class MatchEconomyTests
         Assert.Equal(0, match.AcceptedCommands);
         Assert.Equal(200, match.Players[0].Loam);
         Assert.Equal(6, match.Units.Count(unit => unit.OwnerId == 0));
+    }
+
+    [Fact]
+    public void ResumeBuildCommand_ContinuesPausedProgressWithoutChargingResources()
+    {
+        var match = MatchTestSupport.CreateSmallMatch();
+        var player = match.Players[0];
+        var worker = match.Units.First(unit => unit.OwnerId == 0);
+        var supplyDefinition = match.Catalog.GetBuildingsForRace(player.RaceId)
+            .Single(building => building.Role == BuildingRole.Supply);
+
+        match.Submit(new BuildCommand(0, new[] { worker.Id }, supplyDefinition.Id, new Vec2(5f, 4f)));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        Assert.Equal(100, player.Loam);
+
+        var supply = match.Buildings.Single(building => building.TypeId == supplyDefinition.Id);
+        MatchTestSupport.RunUntil(match, () => supply.BuildProgressTicks >= 40, 900);
+        Assert.False(supply.IsComplete);
+        Assert.True(supply.BuildProgressTicks >= 40);
+
+        match.Submit(new StopUnitsCommand(0, new[] { worker.Id }));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        Assert.Equal(UnitOrderKind.Idle, worker.Order);
+        var pausedProgress = supply.BuildProgressTicks;
+        Assert.True(pausedProgress > 0 && pausedProgress < supply.BuildTicksRequired);
+
+        for (var i = 0; i < 20; i++)
+        {
+            match.Step();
+        }
+
+        Assert.Equal(pausedProgress, supply.BuildProgressTicks);
+        Assert.False(supply.IsComplete);
+
+        var loamBeforeResume = player.Loam;
+        match.Submit(new ResumeBuildCommand(0, new[] { worker.Id }, supply.Id));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        Assert.Equal(loamBeforeResume, player.Loam);
+        Assert.Equal(UnitOrderKind.Build, worker.Order);
+        Assert.Equal(supply.Id, worker.BuildTargetBuildingId);
+        Assert.True(supply.BuildProgressTicks >= pausedProgress);
+
+        MatchTestSupport.RunUntil(match, () => supply.IsComplete, 900);
+        Assert.True(supply.IsComplete);
+        Assert.Equal(loamBeforeResume, player.Loam);
+    }
+
+    [Fact]
+    public void ResumeBuildCommand_HearthtapAutoGathersLumenAfterCompletion()
+    {
+        var match = MatchTestSupport.CreateSmallMatch();
+        var lumenNode = match.Nodes.Single(node => node.Kind == ResourceKind.Lumen && node.Position.X < 5f);
+        var builder = match.Units.First(unit => unit.OwnerId == 0);
+        var tapDefinition = match.Catalog.GetBuildingsForRace("earthans")
+            .Single(building => building.Role == BuildingRole.Hearthtap);
+
+        match.Submit(new BuildCommand(0, new[] { builder.Id }, tapDefinition.Id, lumenNode.Position));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+
+        var tap = match.Buildings.Single(building => building.Definition.Role == BuildingRole.Hearthtap);
+        MatchTestSupport.RunUntil(match, () => tap.BuildProgressTicks >= 30, 900);
+        Assert.False(tap.IsComplete);
+
+        match.Submit(new StopUnitsCommand(0, new[] { builder.Id }));
+        match.Step();
+        Assert.Equal(UnitOrderKind.Idle, builder.Order);
+        var pausedProgress = tap.BuildProgressTicks;
+        Assert.True(pausedProgress > 0 && pausedProgress < tap.BuildTicksRequired);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { builder.Id }, tap.Id));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        Assert.Equal(UnitOrderKind.Build, builder.Order);
+        Assert.True(tap.BuildProgressTicks >= pausedProgress);
+
+        MatchTestSupport.RunUntil(match, () => tap.IsComplete, 900);
+        Assert.True(tap.IsComplete);
+        match.Step();
+        Assert.Equal(UnitOrderKind.Gather, builder.Order);
+        Assert.Equal(lumenNode.Id, builder.GatherNodeId);
+
+        MatchTestSupport.RunUntil(
+            match,
+            () => match.Players[0].LumenGathered > 0 && lumenNode.Remaining < lumenNode.InitialAmount,
+            1500);
+        Assert.True(match.Players[0].LumenGathered > 0);
+    }
+
+    [Fact]
+    public void ResumeBuildCommand_MultipleWorkersAccelerateConstruction()
+    {
+        var match = MatchTestSupport.CreateSmallMatch();
+        var player = match.Players[0];
+        var workers = match.Units
+            .Where(unit => unit.OwnerId == 0 && unit.Definition.IsWorker)
+            .OrderBy(unit => unit.Id)
+            .Take(2)
+            .ToArray();
+        var supplyDefinition = match.Catalog.GetBuildingsForRace(player.RaceId)
+            .Single(building => building.Role == BuildingRole.Supply);
+
+        match.Submit(new BuildCommand(0, new[] { workers[0].Id }, supplyDefinition.Id, new Vec2(5f, 4f)));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+
+        var supply = match.Buildings.Single(building => building.TypeId == supplyDefinition.Id);
+        MatchTestSupport.RunUntil(match, () => supply.BuildProgressTicks >= 1, 900);
+        Assert.False(supply.IsComplete);
+
+        match.Submit(new StopUnitsCommand(0, new[] { workers[0].Id }));
+        match.Step();
+        var pausedProgress = supply.BuildProgressTicks;
+        Assert.True(pausedProgress > 0 && pausedProgress < supply.BuildTicksRequired);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { workers[0].Id }, supply.Id));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        Assert.Equal(pausedProgress + 1, supply.BuildProgressTicks);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { workers[0].Id, workers[1].Id }, supply.Id));
+        match.Step();
+        Assert.Equal(0, match.RejectedCommands);
+        var sawTwoWorkerTick = false;
+        for (var i = 0; i < 120 && !sawTwoWorkerTick && !supply.IsComplete; i++)
+        {
+            var before = supply.BuildProgressTicks;
+            match.Step();
+            if (supply.BuildProgressTicks - before >= 2)
+            {
+                sawTwoWorkerTick = true;
+            }
+        }
+
+        Assert.True(sawTwoWorkerTick, "Two workers resuming construction should advance progress faster than one.");
+    }
+
+    [Fact]
+    public void ResumeBuildCommand_RejectsCompletedEnemyAndNonWorkerTargets()
+    {
+        var match = MatchTestSupport.CreateSmallMatch();
+        var ownWorker = match.Units.First(unit => unit.OwnerId == 0 && unit.Definition.IsWorker);
+        var ownHq = MatchTestSupport.Hq(match, 0);
+        var supplyDefinition = match.Catalog.GetBuildingsForRace("earthans")
+            .Single(building => building.Role == BuildingRole.Supply);
+
+        var enemyIncomplete = match.SpawnScriptedBuilding(
+            1,
+            supplyDefinition.Id,
+            new Vec2(7f, 4f),
+            isComplete: false,
+            tag: null);
+        Assert.NotNull(enemyIncomplete);
+        var ownIncomplete = match.SpawnScriptedBuilding(
+            0,
+            supplyDefinition.Id,
+            new Vec2(5f, 4f),
+            isComplete: false,
+            tag: null);
+        Assert.NotNull(ownIncomplete);
+        Assert.Equal(1, match.SpawnScriptedUnits(0, "earthans.banner_guard", 1, new Vec2(4f, 2f)));
+        var nonWorker = match.Units.Single(unit =>
+            unit.OwnerId == 0 && !unit.Definition.IsWorker);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { ownWorker.Id }, ownHq.Id));
+        match.Step();
+        Assert.Equal(1, match.RejectedCommands);
+        Assert.Equal(0, match.AcceptedCommands);
+        Assert.Equal("already complete", match.LastRejectedCommandDetail);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { ownWorker.Id }, enemyIncomplete!.Id));
+        match.Step();
+        Assert.Equal(2, match.RejectedCommands);
+        Assert.Equal(0, match.AcceptedCommands);
+        Assert.Equal("invalid building", match.LastRejectedCommandDetail);
+
+        match.Submit(new ResumeBuildCommand(0, new[] { nonWorker.Id }, ownIncomplete!.Id));
+        match.Step();
+        Assert.Equal(3, match.RejectedCommands);
+        Assert.Equal(0, match.AcceptedCommands);
+        Assert.Equal("not worker", match.LastRejectedCommandDetail);
     }
 
     [Fact]

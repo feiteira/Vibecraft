@@ -71,6 +71,8 @@ public sealed class MatchPlayer
 
     public int UnitsTrained { get; internal set; }
 
+    public int WorkersTrained { get; internal set; }
+
     public int UnitsLost { get; internal set; }
 
     public int BuildingsCompleted { get; internal set; }
@@ -80,6 +82,12 @@ public sealed class MatchPlayer
     public int LoamGathered { get; internal set; }
 
     public int LumenGathered { get; internal set; }
+
+    /// <summary>Successfully applied player commands (used for APM/score comparison).</summary>
+    public long CommandsAccepted { get; internal set; }
+
+    /// <summary>Rejected player commands (invalid attempts; not counted toward APM).</summary>
+    public long CommandsRejected { get; internal set; }
 
     public IReadOnlyCollection<string> Upgrades => _upgrades;
 

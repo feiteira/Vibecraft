@@ -37,6 +37,7 @@ public partial class Main
     private string _coopCampaignProgressPath = string.Empty;
     private string _activeCoopMissionId = string.Empty;
     private CoopMissionResultMessage? _coopDebrief;
+    private readonly Dictionary<int, string> _onlinePlayerNames = new();
 
     private string _mpDisplayName = "Commander";
     private string _mpStatus = "Ready. Host a room or paste an invite code.";
@@ -558,6 +559,7 @@ public partial class Main
         _mpHost = null;
         _mpClient = null;
         _onlineReplaySaved = false;
+        _onlinePlayerNames.Clear();
         _mpStatus = "Left the room.";
     }
 
@@ -848,7 +850,6 @@ public partial class Main
                 RefreshCoopCampaignView();
                 break;
             case CoopMissionCompletedEvent completed:
-                _coopDebrief = completed.Result;
                 if (isHost)
                 {
                     PersistCoopProgress();
@@ -857,7 +858,7 @@ public partial class Main
                 SetOnlineBanner(completed.Result.IsVictory
                     ? $"Chapter complete — {completed.Result.OutcomeName ?? completed.Result.MissionId}"
                     : $"Chapter failed — {completed.Result.MissionId}");
-                RequestRedraw();
+                ShowCoopMissionResults(completed.Result);
                 break;
             case TacticalPingReceivedEvent ping:
                 HandleTacticalPing(ping.Ping);
@@ -889,7 +890,7 @@ public partial class Main
                 return false;
             }
         }
-        else if (MapViewRect.HasPoint(screen) && TryScreenToWorld(screen, out world))
+        else if (IsBattlefieldScreenPoint(screen) && TryScreenToWorld(screen, out world))
         {
         }
         else
@@ -905,79 +906,31 @@ public partial class Main
         return true;
     }
 
-    private void DrawCoopDebrief()
+    private void ShowCoopMissionResults(CoopMissionResultMessage result)
     {
-        if (_coopDebrief is null || _screen != ScreenMode.Battle || _match is null)
+        _coopDebrief = result;
+        if (_match is null || _content is null)
         {
+            RequestRedraw();
             return;
         }
 
-        var result = _coopDebrief;
-        var width = 620f;
-        var height = 340f;
-        var rect = new Rect2(MapViewCenter - new Vector2(width / 2f, height / 2f), new Vector2(width, height));
-        DrawRect(new Rect2(0, 0, MapViewSize.X, MapViewSize.Y), new Color(0f, 0f, 0f, 0.55f));
-        DrawRect(rect, new Color(0.04f, 0.05f, 0.08f, 0.97f));
-        DrawRect(rect, new Color("E6B85C"), false, 2f);
-
-        var font = ThemeDB.FallbackFont;
-        DrawString(font, new Vector2(rect.Position.X + 24f, rect.Position.Y + 40f),
-            result.IsVictory ? "CHAPTER COMPLETE" : "CHAPTER FAILED", HorizontalAlignment.Left, -1f, 22, new Color("F7D68A"));
-        DrawString(font, new Vector2(rect.Position.X + 24f, rect.Position.Y + 68f),
-            result.OutcomeName ?? result.MissionId, HorizontalAlignment.Left, -1f, 16, new Color("9ee493"));
-        if (!string.IsNullOrWhiteSpace(result.OutcomeDescription))
+        if (!_onlineReplaySaved)
         {
-            DrawWrappedText(result.OutcomeDescription!, new Vector2(rect.Position.X + 24f, rect.Position.Y + 96f),
-                width - 48f, 14, TextColor, 20f, 6);
+            SaveOnlineReplay();
         }
 
-        var next = result.NextMissionId;
-        var nextRect = new Rect2(rect.Position.X + 24f, rect.End.Y - 68f, 280f, 46f);
-        var hubRect = new Rect2(rect.End.X - 304f, rect.End.Y - 68f, 280f, 46f);
-        DrawRect(nextRect, new Color(next is null ? 0.16f : 0.32f, next is null ? 0.16f : 0.26f, next is null ? 0.16f : 0.16f, 0.95f));
-        DrawRect(nextRect, new Color("E6B85C"), false, 1.5f);
-        DrawString(font, nextRect.Position + new Vector2(20f, 30f),
-            next is null ? "FINAL CHAPTER" : "NEXT CHAPTER →", HorizontalAlignment.Left, -1f, 15, new Color("F7D68A"));
-        DrawRect(hubRect, new Color(0.16f, 0.18f, 0.22f, 0.95f));
-        DrawRect(hubRect, new Color("8ea6ba"), false, 1.5f);
-        DrawString(font, hubRect.Position + new Vector2(20f, 30f), "RETURN TO CO-OP HUB", HorizontalAlignment.Left, -1f, 15, TextColor);
-
-        _coopDebriefNextRect = nextRect;
-        _coopDebriefHubRect = hubRect;
-    }
-
-    private Rect2 _coopDebriefNextRect;
-    private Rect2 _coopDebriefHubRect;
-
-    private void HandleCoopDebriefClick(Vector2 position)
-    {
-        if (_coopDebrief is null)
+        if (_screen == ScreenMode.Battle)
         {
-            return;
+            TryShowMissionResults(force: true);
         }
-
-        if (_coopDebriefNextRect.HasPoint(position))
+        else if (_screen == ScreenMode.Results)
         {
-            var next = _coopDebrief.NextMissionId;
-            _coopDebrief = null;
-            if (_mpHost is not null)
-            {
-                _mpHost.ReturnToLobbyForNextMission(next);
-                _activeCoopMissionId = _mpHost.Lobby.Settings.CoopMissionId ?? _activeCoopMissionId;
-            }
-
-            _screen = ScreenMode.CoopCampaign;
-            _match = null;
-            _world?.SetWorldVisible(false);
-            OpenCoopCampaignHub();
+            RefreshMissionSummary();
         }
-        else if (_coopDebriefHubRect.HasPoint(position))
+        else
         {
-            _coopDebrief = null;
-            _screen = ScreenMode.CoopCampaign;
-            _match = null;
-            _world?.SetWorldVisible(false);
-            OpenCoopCampaignHub();
+            RequestRedraw();
         }
     }
 
@@ -1014,6 +967,14 @@ public partial class Main
         _activeCampaignMission = _campaignState?.Mission;
         _activeCoopMissionId = _activeCampaignMission?.Id ?? _activeCoopMissionId;
         _coopDebrief = null;
+        _onlinePlayerNames.Clear();
+        foreach (var participant in startMessage.Participants)
+        {
+            if (!string.IsNullOrWhiteSpace(participant.DisplayName))
+            {
+                _onlinePlayerNames[participant.PlayerId] = participant.DisplayName;
+            }
+        }
         _showStoryLog = false;
         _aiOnlyMatch = false;
         _paused = false;

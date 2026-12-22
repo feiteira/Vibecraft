@@ -130,6 +130,11 @@ public static class ReplayCommandCodec
                 dto.BuildingId = research.BuildingId;
                 dto.UpgradeId = research.UpgradeId;
                 break;
+            case ResumeBuildCommand resumeBuild:
+                dto.Kind = "resume_build";
+                dto.UnitIds = resumeBuild.UnitIds.ToArray();
+                dto.BuildingId = resumeBuild.BuildingId;
+                break;
             case RevisionCommand revision:
                 dto.Kind = "revision";
                 dto.BuildingId = revision.BuildingId;
@@ -230,6 +235,10 @@ public static class ReplayCommandCodec
                     dto.PlayerId,
                     Require(dto.BuildingId, "buildingId"),
                     RequireText(dto.UpgradeId, "upgradeId")),
+                "resume_build" => new ResumeBuildCommand(
+                    dto.PlayerId,
+                    RequireIds(dto.UnitIds, "unitIds"),
+                    Require(dto.BuildingId, "buildingId")),
                 "revision" => new RevisionCommand(dto.PlayerId, Require(dto.BuildingId, "buildingId")),
                 "sandbox_grant" => new SandboxGrantCommand(
                     dto.PlayerId,

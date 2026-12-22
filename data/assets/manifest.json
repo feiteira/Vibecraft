@@ -3816,22 +3816,74 @@
       "id": "buildings_choir_brood_grove",
       "kind": "building",
       "gameId": "choir.brood_grove",
-      "file": "models/buildings/choir_brood_grove.gltf",
+      "file": "models/buildings/choir_brood_grove.glb",
       "purpose": "Brood Grove (production)",
       "gltfVersion": "2.0",
-      "nodes": 77,
-      "meshes": 74,
-      "materials": 11,
-      "triangles": 1013,
+      "bytes": 6649824,
+      "nodes": 241,
+      "meshes": 232,
+      "materials": 6,
+      "triangles": 2932,
       "animations": 5,
       "animationClips": [
+        "cast",
+        "death",
         "idle",
         "move",
-        "attack",
-        "cast",
-        "death"
+        "attack"
       ],
-      "sha256": "90f983f40d0bc708651a22c23bb9033bc24ace4c7b22e33a5737ef15eaa7fccc"
+      "textureResolution": 2048,
+      "bounds": {
+        "min": [
+          -1.6546,
+          -0.14,
+          -1.782
+        ],
+        "max": [
+          1.6546,
+          2.0263,
+          1.6
+        ],
+        "size": [
+          3.3091,
+          2.1663,
+          3.382
+        ],
+        "center": [
+          0.0,
+          0.9432,
+          -0.091
+        ]
+      },
+      "sha256": "f4e33e2e771e54127bf73f44ca0e3a21c7d2b012bbcbca32683b90c072906a47",
+      "bakedBy": "tools/bake_assets.py",
+      "provenance": {
+        "source": "art_source/buildings/choir/brood_grove/3d/export.glb",
+        "approvedAt": "2026-12-22T06:43:41Z",
+        "license": "CC-BY-SA-4.0",
+        "reviewerNotes": "Adversarial redesign + Cycles review: replaced floating procedural hive-tower with low cradle amphitheater around a luminous turquoise nursery pool; five ribbed bone-coral/root cradles with glowing incubation pods and team leaf-silk canopies (OwnerPrimary/Secondary/Accent), mossy terraced base with root toes, porch steps, bone-horn gateway, hanging glow lanterns, rear root-bower arch with hanging sacs, floating nursery heart (Glow) and orbiting spore ring (Spin); 2048 atlas, 2932 tris <=3000, 5 clips, validation OK."
+      },
+      "fallback": {
+        "id": "buildings_choir_brood_grove",
+        "kind": "building",
+        "gameId": "choir.brood_grove",
+        "file": "models/buildings/choir_brood_grove.gltf",
+        "purpose": "Brood Grove (production)",
+        "gltfVersion": "2.0",
+        "nodes": 77,
+        "meshes": 74,
+        "materials": 11,
+        "triangles": 1013,
+        "animations": 5,
+        "animationClips": [
+          "idle",
+          "move",
+          "attack",
+          "cast",
+          "death"
+        ],
+        "sha256": "90f983f40d0bc708651a22c23bb9033bc24ace4c7b22e33a5737ef15eaa7fccc"
+      }
     },
     {
       "id": "buildings_choir_seedpod",

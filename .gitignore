@@ -35,3 +35,6 @@ art_source/_staging/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local helper scripts
+scripts/agy_5h_usage.sh

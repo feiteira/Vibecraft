@@ -132,6 +132,24 @@ public class MatchTeamTests
     }
 
     [Fact]
+    public void PerPlayerCommandCounters_TrackAcceptedAndRejectedCommands()
+    {
+        var match = MatchTestSupport.CreateSmallMatch();
+        var p0Worker = match.Units.First(unit => unit.OwnerId == 0);
+        var p1Worker = match.Units.First(unit => unit.OwnerId == 1);
+        var p0Hq = MatchTestSupport.Hq(match, 0);
+
+        match.Submit(new AttackCommand(0, new[] { p0Worker.Id }, p0Hq.Id));
+        match.Submit(new MoveUnitsCommand(1, new[] { p1Worker.Id }, new Vec2(4f, 4f)));
+        match.Step();
+
+        Assert.Equal(0, match.Players[0].CommandsAccepted);
+        Assert.Equal(1, match.Players[0].CommandsRejected);
+        Assert.Equal(1, match.Players[1].CommandsAccepted);
+        Assert.Equal(0, match.Players[1].CommandsRejected);
+    }
+
+    [Fact]
     public void NinefoldBasin_SupportsNinePlayerFfaSetup()
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);

@@ -18,6 +18,7 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 ## What you can play
 
 - **Campaign — 31 missions.** Each race has its own seven-mission story with a branching mission pair and an ending; all four converge in the shared three-mission Finale. Objectives include base assault, defense, capture, escort and boss fights, with progress saved locally.
+- **Dedicated after-action report.** Every battle ends on a full-screen Mission Report instead of an overlay, with **Summary** and **Comparison** tabs covering outcome/objectives/highlights and side-by-side player statistics: APM, accepted/rejected commands, Loam/Lumen gathered, workers and units trained/lost, buildings completed/lost, supply, live units and upgrades. Campaign reports offer **Next Mission**, **Replay/Retry Mission** and **Campaign Menu**; skirmish reports offer **Play Again/Rematch** and **Skirmish Lobby**; online and co-op reports return to the lobby or advance the co-op room to the next chapter.
 - **Skirmish — play your way.** Take on one AI, up to eight allied AIs (1vN), or a 9-player free-for-all. Pick Easy, Normal or Hard; watch 2–9 AIs battle with a difficulty for each; or unwind in the Experiment sandbox with free resources and no win condition.
 - **Online multiplayer — PvP & Co-op PvE (up to 8 players).** Host or join rooms with Syncthing-style cryptographic Device IDs, mutual-TLS certificate pinning, automatic LAN discovery, STUN/UPnP NAT helpers and an opaque end-to-end-encrypted relay fallback. Share one invite code, mix humans and AI in any team layout, and reconnect mid-match with automatic catch-up and optional AI takeover.
 - **2-Player Online Co-op Campaign — *The Two-Voice Register*.** A handcrafted 10-chapter story (3 Acts, 2 branching forks, 3 endings) for two online commanders, each flying a different faction with their own commander role. Hold joint objectives *together*, trade twin-commander banter, drop tactical pings and bounce straight into the next chapter without leaving the room.
@@ -189,13 +190,14 @@ Nightly packages for Linux, Windows, and macOS are built automatically from `mai
 
 | Action | Input |
 |---|---|
-| Select | Left-click or drag a box; Shift adds; Ctrl+click or double-click selects all of a type |
+| Select | Left-click or drag a box; Shift adds; Ctrl+click selects all units of that type (owned buildings: all on-screen buildings of that type); double-click selects all units of a type |
 | Move, attack, gather, set rally | Right-click |
 | Attack-move | `A`, then left-click |
 | Stop / Hold / Patrol | `S` / `H` / `P`, then left-click for patrol |
 | Control groups | `Ctrl+1`–`0` assign, `1`–`0` recall, Shift add, Alt steal |
 | Camera | Arrow keys pan, mouse wheel zooms, `Q`/`E` rotate, minimap click/drag |
 | Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `F5` quick save, `F9` quick load, `M` menu |
+| Mission Report | `Tab`/`←`/`→` switch Summary/Comparison, `Enter` default action, `R` replay/rematch, `M` menu/lobby |
 | Online match | Space requests a host-synced pause, `Enter` opens chat, `M` leaves the match (auto-saves the replay) |
 | Co-op campaign | `Alt` + right-click drops a tactical ping for your partner; `F7` toggles the story transmission log |
 | Interface | `F8` command log, `F10` hotkey drawer, `F3` performance overlay, `Esc` cancel |

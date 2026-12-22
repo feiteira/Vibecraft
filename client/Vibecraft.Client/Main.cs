@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using Godot;
 using Vibecraft.Ai.Belief;
@@ -42,8 +43,8 @@ public partial class Main : Node2D
     {
         ("Controls and Camera", new[]
         {
-            "Left-click a unit or drag a box to select; Shift adds/toggles, Ctrl+LMB selects all of that type, double-click selects all same-type units.",
-            "Right-click to move, gather, attack, or set a rally point on a selected building. A + left-click attack-moves. H holds, P patrols, S stops.",
+            "Left-click a unit or drag a box to select; Shift adds/toggles, Ctrl+LMB selects all of that type (buildings: on-screen), double-click selects all same-type units.",
+            "Right-click to move, gather, attack, resume construction on an unfinished building, or set a rally point on a selected building. A + left-click attack-moves. H holds, P patrols, S stops.",
             "Control groups: 1-0 recall (double-tap centers camera), Ctrl+1-0 create, Shift add, Alt steal, Ctrl+Shift remove. Camera bookmarks use Ctrl+Shift+F1-F8 / Shift+F1-F8.",
             "Q/E rotate the 3D camera, arrows or middle/Ctrl-drag pan, wheel zooms, Space pauses, [ ] sets speed, Tab toggles AI control, F5 quick saves, F9 quick loads, R restarts, M returns to setup."
         }, new[]
@@ -271,6 +272,7 @@ public partial class Main : Node2D
     private SkirmishLobbyView? _skirmishLobbyView;
     private CampaignHubView? _campaignHubView;
     private BattleHudView? _battleHudView;
+    private MissionSummaryView? _missionSummaryView;
     private CodexView? _codexView;
     private TechTreeCatalog? _codexCatalog;
     private ReplayBrowserView? _replayBrowserView;
@@ -311,7 +313,21 @@ public partial class Main : Node2D
     private int? _pendingAbilityCasterId;
     private string? _pendingAbilityId;
     private int _speedMultiplier = 1;
-    private int? _selectedBuildingId;
+    private int? _selectedPrimaryBuildingId;
+    private readonly HashSet<int> _selectedBuildingIds = new();
+    private int? _selectedBuildingId
+    {
+        get => _selectedPrimaryBuildingId;
+        set
+        {
+            _selectedPrimaryBuildingId = value;
+            _selectedBuildingIds.Clear();
+            if (value is int buildingId)
+            {
+                _selectedBuildingIds.Add(buildingId);
+            }
+        }
+    }
     private int? _selectedNodeId;
     private int? _selectedEnemyUnitId;
     private int? _selectedEnemyBuildingId;
@@ -937,7 +953,7 @@ public partial class Main : Node2D
             if (savePath is not null && TryLoadSaveGame(savePath, out loadError))
             {
                 var savedTick = _match?.Tick ?? 0;
-                for (var i = 0; i < advanceTicks && !IsBattleDecided(); i++)
+                for (var i = 0; i < advanceTicks && _screen == ScreenMode.Battle && !IsBattleDecided(); i++)
                 {
                     AdvanceOneTick();
                 }
@@ -1060,7 +1076,7 @@ public partial class Main : Node2D
 
             if (_screen == ScreenMode.Battle)
             {
-                for (var i = 0; i < advanceTicks && !IsBattleDecided(); i++)
+                for (var i = 0; i < advanceTicks && _screen == ScreenMode.Battle && !IsBattleDecided(); i++)
                 {
                     AdvanceOneTick();
                 }
@@ -1175,7 +1191,7 @@ public partial class Main : Node2D
             return;
         }
 
-        if (_screen == ScreenMode.Title || _screen == ScreenMode.Menu || _screen == ScreenMode.Campaign || _screen == ScreenMode.Multiplayer || _screen == ScreenMode.CoopCampaign)
+        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Multiplayer or ScreenMode.CoopCampaign or ScreenMode.Results)
         {
             return;
         }
@@ -1241,6 +1257,18 @@ public partial class Main : Node2D
         if (IsOnlineMatch)
         {
             StepOnlineBattle(delta);
+            if (_screen == ScreenMode.Battle)
+            {
+                TryShowMissionResults();
+            }
+
+            if (_screen == ScreenMode.Results)
+            {
+                RequestRedraw();
+                _performanceTracker.AddFrame(delta, performanceScope.ElapsedMs);
+                return;
+            }
+
             PruneSelection();
             _lastObservation = _match!.Observe(_localPlayerId);
             UpdateMatchAlerts();
@@ -1271,6 +1299,13 @@ public partial class Main : Node2D
             }
         }
 
+        if (_screen == ScreenMode.Results)
+        {
+            RequestRedraw();
+            _performanceTracker.AddFrame(delta, performanceScope.ElapsedMs);
+            return;
+        }
+
         var observationChanged = _lastObservation is null ||
                                  !ReferenceEquals(_observedMatch, _match) ||
                                  _lastObservedTick != _match.Tick ||
@@ -1286,23 +1321,15 @@ public partial class Main : Node2D
             UpdateProjectileAudio();
         }
 
-        _world?.UpdateView(_match, _lastObservation!, _cellSize, _cameraCenter, delta);
-        if (!_outcomeSoundPlayed &&
-            (_match.Outcome != MatchOutcome.Ongoing || _campaignState?.IsDecided == true))
+        PlayOutcomeSoundIfNeeded();
+        if (TryShowMissionResults())
         {
-            _outcomeSoundPlayed = true;
-            var human = _match.Players.FirstOrDefault(player => player.Id == _localPlayerId);
-            var won = _campaignState is not null
-                ? _campaignState.IsVictory
-                : _match.Outcome == MatchOutcome.Winner &&
-                  (_aiOnlyMatch || (human is not null && _match.WinnerTeamId == human.TeamId));
-            _audio?.PlaySfx(won ? "victory" : "defeat");
-            if (won)
-            {
-                _audio?.PlayMusic("victory");
-            }
+            RequestRedraw();
+            _performanceTracker.AddFrame(delta, performanceScope.ElapsedMs);
+            return;
         }
 
+        _world?.UpdateView(_match, _lastObservation!, _cellSize, _cameraCenter, delta);
         if (observationChanged || _hudNeedsRefresh)
         {
             _hudNeedsRefresh = false;
@@ -1367,6 +1394,17 @@ public partial class Main : Node2D
     {
         _hudNeedsRefresh = true;
         _overlayDirty = true;
+        if (_screen == ScreenMode.Results)
+        {
+            if (@event is InputEventKey resultsKey && resultsKey.Pressed && !resultsKey.Echo)
+            {
+                HandleResultsKey(resultsKey);
+                GetViewport().SetInputAsHandled();
+            }
+
+            return;
+        }
+
         if (_screen == ScreenMode.Title)
         {
             if (@event is InputEventKey titleKey && titleKey.Pressed && !titleKey.Echo &&
@@ -1728,7 +1766,7 @@ public partial class Main : Node2D
 
     public override void _Draw()
     {
-        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Multiplayer or ScreenMode.CoopCampaign or ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex or ScreenMode.MapEditor)
+        if (_screen is ScreenMode.Title or ScreenMode.Menu or ScreenMode.Campaign or ScreenMode.Multiplayer or ScreenMode.CoopCampaign or ScreenMode.Replays or ScreenMode.Saves or ScreenMode.Settings or ScreenMode.Codex or ScreenMode.MapEditor or ScreenMode.Results)
         {
             return;
         }
@@ -1751,7 +1789,6 @@ public partial class Main : Node2D
         DrawCampaignOverlay();
         DrawCommandErrorLog();
         DrawPerformanceOverlay();
-        DrawGameOverOverlay();
         DrawMultiplayerBattleOverlay();
     }
 
@@ -2112,7 +2149,6 @@ public partial class Main : Node2D
         }
 
         DrawStoryLog();
-        DrawCoopDebrief();
     }
 
     private void DrawStoryLog()
@@ -2364,6 +2400,7 @@ public partial class Main : Node2D
         _pendingAbilityId = null;
         _pendingBuildTypeId = null;
         _outcomeSoundPlayed = false;
+        _coopDebrief = null;
         _campaignOutcomeRecorded = false;
         _lastDialogueKey = null;
         _replayPlayer = null;
@@ -2566,6 +2603,11 @@ public partial class Main : Node2D
         if (!_activeReplaySaved && _activeRecorder is not null && IsBattleDecided())
         {
             SaveActiveReplay();
+        }
+
+        if (_screen == ScreenMode.Battle)
+        {
+            TryShowMissionResults();
         }
     }
 
@@ -3073,6 +3115,7 @@ public partial class Main : Node2D
             _pendingAbilityId = null;
             _pendingBuildTypeId = null;
             _outcomeSoundPlayed = false;
+            _coopDebrief = null;
             _campaignOutcomeRecorded = false;
             _lastDialogueKey = null;
             _replayPlayer = null;
@@ -3576,6 +3619,7 @@ public partial class Main : Node2D
         _coopCampaignView = AddUiView<CoopCampaignView>("res://UI/CoopCampaignView.tscn");
         _battleHudView = AddUiView<BattleHudView>("res://UI/BattleHudView.tscn");
         _battleHudView.ZIndex = -5;
+        _missionSummaryView = AddUiView<MissionSummaryView>("res://UI/MissionSummaryView.tscn");
 
         // Battlefield overlays live between the 3D world (-10) and the HUD (-5), and
         // are clipped to the playfield so health bars and rings cannot draw over the
@@ -3802,6 +3846,7 @@ public partial class Main : Node2D
 
         _battleHudView.Configure(palette, _gameFonts);
         _battleHudView.UnitChipClicked += SelectUnitFromHudChip;
+        _missionSummaryView.Configure(palette, _gameFonts, HandleMissionSummaryAction);
         _codexView = AddUiView<CodexView>("res://UI/CodexView.tscn");
         _codexView.Configure(
             palette,
@@ -4180,6 +4225,7 @@ public partial class Main : Node2D
         }
 
         _battleHudView?.ApplyPalette(palette, _gameFonts);
+        _missionSummaryView?.ApplyPalette(palette, _gameFonts);
         _codexView?.ApplyPalette(palette, _gameFonts);
         _replayBrowserView?.ApplyPalette(palette, _gameFonts);
         _saveBrowserView?.ApplyPalette(palette, _gameFonts);
@@ -4200,6 +4246,7 @@ public partial class Main : Node2D
         if (_multiplayerLobbyView is not null) _multiplayerLobbyView.Visible = _screen == ScreenMode.Multiplayer;
         if (_coopCampaignView is not null) _coopCampaignView.Visible = _screen == ScreenMode.CoopCampaign;
         if (_battleHudView is not null) _battleHudView.Visible = showBattleHud;
+        if (_missionSummaryView is not null) _missionSummaryView.Visible = _screen == ScreenMode.Results;
         if (_mapEditorView is not null) _mapEditorView.Visible = showEditor;
         if (_worldOverlayClip is not null)
         {
@@ -4417,13 +4464,16 @@ public partial class Main : Node2D
             var taskText = string.Empty;
             var taskColor = new Color("8fe6ff");
 
+            var constructionPaused = !building.IsComplete && !HasActiveBuilder(building);
             if (!building.IsComplete)
             {
                 var ratio = Math.Clamp(building.BuildProgressTicks / (float)Math.Max(1, building.BuildTicksRequired), 0f, 1f);
                 var remaining = Math.Max(0, building.BuildTicksRequired - building.BuildProgressTicks);
                 taskShow = true;
                 taskRatio = ratio;
-                taskText = $"Building {building.Definition.Name} · {ratio * 100f:0}% · {remaining / (float)tickRate:0.0}s left";
+                taskText = constructionPaused
+                    ? $"Construction paused · {ratio * 100f:0}% · right-click with a worker to resume"
+                    : $"Building {building.Definition.Name} · {ratio * 100f:0}% · {remaining / (float)tickRate:0.0}s left";
                 taskColor = new Color("e6b85c");
             }
             else if (!building.IsRelocating && building.AddonId is string addonId && !building.AddonComplete)
@@ -4499,7 +4549,9 @@ public partial class Main : Node2D
             var status = building.IsRelocating
                 ? "Relocating — production offline"
                 : !building.IsComplete
-                    ? $"Under construction · {Math.Clamp(building.BuildProgressTicks / (float)Math.Max(1, building.BuildTicksRequired), 0f, 1f) * 100f:0}%"
+                    ? constructionPaused
+                        ? $"Construction paused · {Math.Clamp(building.BuildProgressTicks / (float)Math.Max(1, building.BuildTicksRequired), 0f, 1f) * 100f:0}%"
+                        : $"Under construction · {Math.Clamp(building.BuildProgressTicks / (float)Math.Max(1, building.BuildTicksRequired), 0f, 1f) * 100f:0}%"
                     : building.AddonId is string statusAddonId && !building.AddonComplete
                         ? $"Building add-on · {Math.Clamp(building.AddonProgressTicks / (float)Math.Max(1, _content.Catalog.GetAddon(statusAddonId).BuildTicks), 0f, 1f) * 100f:0}%"
                         : building.QueueCount > 0 && building.ResearchQueueCount > 0
@@ -4511,9 +4563,15 @@ public partial class Main : Node2D
                                     : building.AddonComplete ? "Ready + add-on" : "Ready";
 
             var buildingRace = _match.Catalog.GetRace(building.Definition.RaceId).Name;
+            var selectedBuildingCount = _match.Buildings.Count(candidate =>
+                candidate.IsAlive && candidate.OwnerId == _localPlayerId &&
+                _selectedBuildingIds.Contains(candidate.Id));
+            var buildingTitle = selectedBuildingCount > 1
+                ? $"{building.Definition.Name}  (+{selectedBuildingCount - 1} selected)"
+                : building.Definition.Name;
             return new HudSelection(
                 true,
-                building.Definition.Name,
+                buildingTitle,
                 $"{buildingRace} · {building.Definition.Role} · Armor {_match.GetBuildingArmorTotal(building)}",
                 $"{status} · HP {building.Hp}/{building.MaxHp}",
                 string.Join("  ·  ", queueParts),
@@ -4725,7 +4783,7 @@ public partial class Main : Node2D
 
     private void ReturnToSkirmishMenu()
     {
-        if (_screen == ScreenMode.Battle)
+        if (_screen is ScreenMode.Battle or ScreenMode.Results)
         {
             TryAutoSaveActiveMatch();
             FlushActiveReplay();
@@ -6627,6 +6685,34 @@ public partial class Main : Node2D
                                 BuildingGroundRadius(ownBuilding) >= ownBuilding.Radius * 1.05f;
         }
 
+        var ctrlBuildingSelectOk = false;
+        if (ownBuilding is not null)
+        {
+            _selectedUnitIds.Clear();
+            _selectedEnemyUnitId = null;
+            _selectedEnemyBuildingId = null;
+            _selectedBuildingId = null;
+            _selectedNodeId = null;
+            _lastObservation = _match.Observe(_localPlayerId);
+            _cellSize = 40f;
+            _cameraCenter = ownBuilding.Position;
+            ClampCamera();
+            _world?.RefreshCamera(_cellSize, _cameraCenter);
+            var ctrlBuildingScreen = WorldToScreen(ownBuilding.Position, BuildingTopHeight(ownBuilding));
+            _cameraDragging = false;
+            _dragSelecting = false;
+            HandleLeftPress(ctrlBuildingScreen, shift: false, ctrl: true);
+            var matchingOnScreen = _match.Buildings.Count(candidate =>
+                candidate.IsAlive && candidate.OwnerId == _localPlayerId &&
+                candidate.TypeId == ownBuilding.TypeId &&
+                IsOwnBuildingVisibleOnScreen(candidate));
+            ctrlBuildingSelectOk =
+                _selectedPrimaryBuildingId == ownBuilding.Id &&
+                _selectedBuildingIds.Contains(ownBuilding.Id) &&
+                _selectedBuildingIds.Count == matchingOnScreen &&
+                !_cameraDragging && !_dragSelecting;
+        }
+
         var hudVideoOk = false;
         if (ownBuilding is not null)
         {
@@ -6720,19 +6806,60 @@ public partial class Main : Node2D
                             Mathf.IsEqualApprox(overlayClip.Position.Y + overlayClip.Size.Y, BottomConsoleRect.Position.Y) &&
                             Mathf.IsEqualApprox(overlayCanvas.Position.Y, -TopBarRect.End.Y) &&
                             overlayCanvas.Size == MapViewSize;
+        var resultsScreenOk = false;
+        if (_missionSummaryView is not null && _battleHudView is not null)
+        {
+            var originalScreen = _screen;
+            var originalTitle = GetWindow().Title;
+            var shown = TryShowMissionResults(force: true);
+            var summaryState = _missionSummaryView.CurrentState;
+            var rowsOk = summaryState is not null &&
+                         summaryState.Rows.Any(row => row.Label == "APM") &&
+                         summaryState.Rows.Any(row => row.Label == "Commands Accepted") &&
+                         summaryState.Rows.Any(row => row.Label == "Commands Rejected") &&
+                         summaryState.Rows.Any(row => row.Label == "Loam Gathered") &&
+                         summaryState.Rows.Any(row => row.Label == "Lumen Gathered") &&
+                         summaryState.Rows.Any(row => row.Label == "Workers Trained") &&
+                         summaryState.Rows.Any(row => row.Label == "Units Trained") &&
+                         summaryState.Rows.Any(row => row.Label == "Buildings Completed");
+            var columnsOk = summaryState is not null &&
+                            summaryState.Columns.Count == _match.Players.Count &&
+                            summaryState.Columns.Any(column => column.IsLocal);
+            var screenOk = shown &&
+                           _screen == ScreenMode.Results &&
+                           _missionSummaryView.Visible &&
+                           !_battleHudView.Visible &&
+                           _missionSummaryView.ActiveTabName == "summary";
+            HandleResultsKey(new InputEventKey { Keycode = Key.Tab, Pressed = true });
+            var tabForwardOk = _missionSummaryView.ActiveTabName == "comparison";
+            HandleResultsKey(new InputEventKey { Keycode = Key.Tab, Pressed = true });
+            var tabBackOk = _missionSummaryView.ActiveTabName == "summary";
+            var buttonsOk = summaryState is not null &&
+                            _missionSummaryView.ButtonCount == summaryState.Actions.Count + 2 &&
+                            summaryState.Actions.Any(action => action.Primary) &&
+                            !string.IsNullOrWhiteSpace(summaryState.DefaultActionId);
+            resultsScreenOk = _missionSummaryView.IsBuilt && rowsOk && columnsOk && screenOk &&
+                              tabForwardOk && tabBackOk && buttonsOk;
+            _screen = originalScreen;
+            _world?.SetWorldVisible(true);
+            UpdateScreenViews();
+            GetWindow().Title = originalTitle;
+            RequestRedraw();
+        }
+
         var ok = created && stolen && added && removed && recalled && centered &&
                  cameraBookmarksOk && doubleClickOk && commandLogOk && minimapPingsOk &&
                  attackButtonOk && attackModeOk && hqBuildButtonOk && enemySelectionOk &&
-                 buildingSelectionOk && buildingMetricsOk && nodeSelectionOk && hudVideoOk &&
-                 allLoamSelectable && overlayClipOk && cameraEdgesOk;
+                 buildingSelectionOk && ctrlBuildingSelectOk && buildingMetricsOk && nodeSelectionOk && hudVideoOk &&
+                 allLoamSelectable && overlayClipOk && cameraEdgesOk && resultsScreenOk;
         GD.Print(
             $"Vibecraft input selftest: {(ok ? "ok" : "FAILED")} " +
             $"create={created} steal={stolen} add={added} remove={removed} recall={recalled} " +
             $"double-tap-center={centered} camera-bookmarks={cameraBookmarksOk} camera-edges={cameraEdgesOk} " +
             $"double-click-type={doubleClickOk} command-log={commandLogOk} minimap-pings={minimapPingsOk} " +
             $"attack-button={attackButtonOk && attackModeOk} hq-build-button={hqBuildButtonOk} enemy-select={enemySelectionOk} " +
-            $"building-select={buildingSelectionOk} building-overlay-metrics={buildingMetricsOk} node-select={nodeSelectionOk} " +
-            $"all-loam-select={allLoamSelectable} hud-headshot-video={hudVideoOk} overlay-clip={overlayClipOk}");
+            $"building-select={buildingSelectionOk} building-ctrl-select={ctrlBuildingSelectOk} building-overlay-metrics={buildingMetricsOk} node-select={nodeSelectionOk} " +
+            $"all-loam-select={allLoamSelectable} hud-headshot-video={hudVideoOk} overlay-clip={overlayClipOk} mission-results={resultsScreenOk}");
         ResetControlGroups();
         ResetCameraBookmarks();
         _lastOwnUnitClickTypeId = null;
@@ -9808,7 +9935,8 @@ public partial class Main : Node2D
                 break;
             case Key.Escape:
                 if (_pendingBuildTypeId is not null || _attackMovePending || _patrolPending || _pendingSurvey ||
-                    _pendingDecampBuildingId is not null || _pendingAbilityId is not null)
+                    _pendingDecampBuildingId is not null || _pendingAbilityId is not null ||
+                    _pendingWarpUnitTypeId is not null || _pendingIntegrateCasterId is not null)
                 {
                     _pendingBuildTypeId = null;
                     _attackMovePending = false;
@@ -10221,12 +10349,6 @@ public partial class Main : Node2D
 
     private void HandleLeftPress(Vector2 position, bool shift, bool ctrl)
     {
-        if (_coopDebrief is not null && IsOnlineMatch)
-        {
-            HandleCoopDebriefClick(position);
-            return;
-        }
-
         if (_commandCardPageCount > 1)
         {
             if (_commandCardPrevRect.HasPoint(position))
@@ -10280,6 +10402,12 @@ public partial class Main : Node2D
         if (ctrl && HitOwnUnitAtScreen(position) is { } ctrlUnit)
         {
             SelectAllOfType(ctrlUnit, shift);
+            return;
+        }
+
+        if (ctrl && HitOwnBuildingAtScreen(position) is { } ctrlBuilding)
+        {
+            SelectAllBuildingsOfTypeOnScreen(ctrlBuilding, shift);
             return;
         }
 
@@ -10385,6 +10513,52 @@ public partial class Main : Node2D
         }
 
         ShowStatus($"Selected {matching.Length} {unit.Definition.Name}.", 1.5);
+    }
+
+    private bool IsOwnBuildingVisibleOnScreen(MatchBuilding building)
+    {
+        var top = WorldToScreen(building.Position, BuildingTopHeight(building));
+        var ground = WorldToScreen(building.Position, 0.02f);
+        return IsOnScreen(top) || IsOnScreen(ground);
+    }
+
+    private void SelectAllBuildingsOfTypeOnScreen(MatchBuilding building, bool additive)
+    {
+        if (_match is null)
+        {
+            return;
+        }
+
+        var matching = _match.Buildings
+            .Where(candidate =>
+                candidate.IsAlive &&
+                candidate.OwnerId == _localPlayerId &&
+                candidate.TypeId == building.TypeId &&
+                IsOwnBuildingVisibleOnScreen(candidate))
+            .OrderBy(candidate => candidate.Id)
+            .ToArray();
+        if (matching.Length == 0)
+        {
+            return;
+        }
+
+        _selectedUnitIds.Clear();
+        _selectedNodeId = null;
+        _selectedEnemyUnitId = null;
+        _selectedEnemyBuildingId = null;
+        if (!additive)
+        {
+            _selectedBuildingIds.Clear();
+        }
+
+        foreach (var candidate in matching)
+        {
+            _selectedBuildingIds.Add(candidate.Id);
+        }
+
+        _selectedPrimaryBuildingId = building.Id;
+        var plural = matching.Length == 1 ? string.Empty : "s";
+        ShowStatus($"Selected {matching.Length} {building.Definition.Name}{plural} on screen.", 1.5);
     }
 
     private void FinishSelectionDrag(bool shift)
@@ -10542,7 +10716,8 @@ public partial class Main : Node2D
         }
 
         if (_pendingBuildTypeId is not null || _attackMovePending || _patrolPending || _pendingSurvey ||
-            _pendingDecampBuildingId is not null || _pendingAbilityId is not null)
+            _pendingDecampBuildingId is not null || _pendingAbilityId is not null ||
+            _pendingWarpUnitTypeId is not null || _pendingIntegrateCasterId is not null)
         {
             _pendingBuildTypeId = null;
             _attackMovePending = false;
@@ -10558,6 +10733,22 @@ public partial class Main : Node2D
         var units = SelectedUnitsAlive();
         if (units.Length == 0)
         {
+            if (!TryMinimapToWorld(screen, out var rallyWorld))
+            {
+                return;
+            }
+
+            if (_selectedBuildingId is int selectedBuildingId &&
+                _match.Buildings.FirstOrDefault(building =>
+                    building.Id == selectedBuildingId && building.IsAlive && building.OwnerId == _localPlayerId) is { } selectedBuilding)
+            {
+                SubmitLocalCommand(new RallyPointCommand(_localPlayerId, selectedBuildingId, rallyWorld));
+                _audio?.PlaySfx("confirm");
+                ShowTargetHint(rallyWorld, 0.05f, 0.55f, "RALLY", new Color("d9b45a"));
+                ShowStatus($"Rally point set for {selectedBuilding.Definition.Name}.", 1.5);
+                return;
+            }
+
             ShowStatus("Select units first.", 1.5);
             return;
         }
@@ -10812,7 +11003,7 @@ public partial class Main : Node2D
             return true;
         }
 
-        if (MapViewRect.HasPoint(screen) && TryScreenToWorld(screen, out var world))
+        if (IsBattlefieldScreenPoint(screen) && TryScreenToWorld(screen, out var world))
         {
             AddManualAttackPing(world);
             return true;
@@ -11322,14 +11513,14 @@ public partial class Main : Node2D
         if (_pendingIntegrateCasterId is int integrateCasterId)
         {
             _pendingIntegrateCasterId = null;
-            var integrateTarget = HitVisibleEnemy(world);
-            if (integrateTarget is null || integrateTarget.IsBuilding)
+            var integrateTarget = HitVisibleEnemyUnitAtScreen(position);
+            if (integrateTarget is null)
             {
                 ShowStatus("Left-click a visible enemy unit. (Esc cancels)", 1.5);
                 return;
             }
 
-            SubmitLocalCommand(new IntegrateUnitCommand(_localPlayerId, integrateCasterId, integrateTarget.EntityId));
+            SubmitLocalCommand(new IntegrateUnitCommand(_localPlayerId, integrateCasterId, integrateTarget.Id));
             _audio?.PlaySfx("ability");
             ShowStatus("Channeling Integration...", 1.5);
             return;
@@ -11372,10 +11563,10 @@ public partial class Main : Node2D
                 return;
             }
 
-            var enemy = HitVisibleEnemy(world);
-            if (enemy is not null)
+            var enemyId = HitVisibleEnemyAtScreen(position);
+            if (enemyId is int targetEntityId)
             {
-                SubmitLocalCommand(new AttackCommand(_localPlayerId, units, enemy.EntityId));
+                SubmitLocalCommand(new AttackCommand(_localPlayerId, units, targetEntityId));
                 _audio?.PlaySfx("order_attack");
                 ShowStatus("Attack order.", 1.5);
             }
@@ -11463,7 +11654,8 @@ public partial class Main : Node2D
         }
 
         if (_pendingBuildTypeId is not null || _attackMovePending || _patrolPending || _pendingSurvey ||
-            _pendingDecampBuildingId is not null || _pendingAbilityId is not null)
+            _pendingDecampBuildingId is not null || _pendingAbilityId is not null ||
+            _pendingWarpUnitTypeId is not null || _pendingIntegrateCasterId is not null)
         {
             _pendingBuildTypeId = null;
             _attackMovePending = false;
@@ -11499,48 +11691,43 @@ public partial class Main : Node2D
             return;
         }
 
-        var enemy = HitVisibleEnemy(world);
-        if (enemy is not null)
+        var workerIds = units
+            .Where(id => _match.Units.Any(unit => unit.Id == id && unit.Definition.IsWorker))
+            .ToArray();
+        var pick = PickRightClickTargetAtScreen(position, workerIds.Length > 0);
+        if (pick.Kind == RightClickPickKind.EnemyUnit && pick.Unit is not null)
         {
-            SubmitLocalCommand(new AttackCommand(_localPlayerId, units, enemy.EntityId));
+            var enemyUnit = pick.Unit;
+            SubmitLocalCommand(new AttackCommand(_localPlayerId, units, enemyUnit.Id));
             _audio?.PlaySfx("order_attack");
-            var enemyName = enemy.IsBuilding
-                ? _content?.Catalog.GetBuilding(enemy.TypeId).Name ?? "Structure"
-                : _content?.Catalog.GetUnit(enemy.TypeId).Name ?? "Unit";
-            var enemyRadius = enemy.IsBuilding
-                ? _content?.Catalog.GetBuilding(enemy.TypeId).Radius ?? 0.6f
-                : _content?.Catalog.GetUnit(enemy.TypeId).Radius ?? 0.38f;
-            var enemyHeight = enemy.IsBuilding
-                ? BuildingVisualHeight(_content?.Catalog.GetBuilding(enemy.TypeId).Role ?? BuildingRole.Headquarters)
-                : 0.5f;
-            if (enemy.IsBuilding &&
-                _match.Buildings.FirstOrDefault(building => building.Id == enemy.EntityId && building.IsAlive) is { } targetBuilding)
-            {
-                enemyHeight = BuildingTopHeight(targetBuilding);
-                enemyRadius = BuildingGroundRadius(targetBuilding);
-            }
-            else if (!enemy.IsBuilding &&
-                     _match.Units.FirstOrDefault(unit => unit.Id == enemy.EntityId && unit.IsAlive) is { } targetUnit)
-            {
-                enemyHeight = UnitHeadTopHeight(targetUnit) + 0.15f;
-                enemyRadius = UnitGroundRadius(targetUnit);
-            }
-
-            ShowTargetHint(enemy.Position, enemyHeight, enemyRadius, $"ATTACK  {enemyName}", new Color("ff6b5e"));
+            ShowTargetHint(
+                enemyUnit.Body.Position,
+                UnitHeadTopHeight(enemyUnit) + 0.15f,
+                UnitGroundRadius(enemyUnit),
+                $"ATTACK  {enemyUnit.Definition.Name}",
+                new Color("ff6b5e"));
             ShowStatus("Attack order.", 1.5);
             return;
         }
 
-        var destructible = _match.Destructibles
-            .Where(candidate => candidate.IsAlive &&
-                                IsPositionVisibleToViewer(candidate.Position) &&
-                                Vec2.DistanceSquared(world, candidate.Position) <=
-                                (candidate.Radius + 0.30f) * (candidate.Radius + 0.30f))
-            .OrderBy(candidate => Vec2.DistanceSquared(world, candidate.Position))
-            .ThenBy(candidate => candidate.Id)
-            .FirstOrDefault();
-        if (destructible is not null)
+        if (pick.Kind == RightClickPickKind.EnemyBuilding && pick.Building is not null)
         {
+            var enemyBuilding = pick.Building;
+            SubmitLocalCommand(new AttackCommand(_localPlayerId, units, enemyBuilding.Id));
+            _audio?.PlaySfx("order_attack");
+            ShowTargetHint(
+                enemyBuilding.Position,
+                BuildingTopHeight(enemyBuilding),
+                BuildingGroundRadius(enemyBuilding),
+                $"ATTACK  {enemyBuilding.Definition.Name}",
+                new Color("ff6b5e"));
+            ShowStatus("Attack order.", 1.5);
+            return;
+        }
+
+        if (pick.Kind == RightClickPickKind.Destructible && pick.Destructible is not null)
+        {
+            var destructible = pick.Destructible;
             SubmitLocalCommand(new AttackCommand(_localPlayerId, units, destructible.Id));
             _audio?.PlaySfx("order_attack");
             ShowTargetHint(
@@ -11553,43 +11740,52 @@ public partial class Main : Node2D
             return;
         }
 
-        var node = HitResourceNode(world);
-        if (node is not null)
+        if (pick.Kind == RightClickPickKind.ResumeBuild && pick.Building is not null)
         {
-            var workerIds = units
-                .Where(id => _match.Units.Any(unit => unit.Id == id && unit.Definition.IsWorker))
-                .ToArray();
-            if (workerIds.Length > 0)
+            var building = pick.Building;
+            SubmitLocalCommand(new ResumeBuildCommand(_localPlayerId, workerIds, building.Id));
+            _audio?.PlaySfx("build");
+            ShowTargetHint(
+                building.Position,
+                BuildingTopHeight(building),
+                BuildingGroundRadius(building),
+                $"RESUME  {building.Definition.Name}",
+                new Color("e6b85c"));
+            ShowStatus($"Resuming construction: {building.Definition.Name}.", 1.5);
+            return;
+        }
+
+        if (pick.Kind == RightClickPickKind.Gather && pick.Node is not null)
+        {
+            var node = pick.Node;
+            if (node.Remaining <= 0)
             {
-                if (node.Remaining <= 0)
-                {
-                    ShowTargetHint(node.Position, 0.25f, 0.55f, "DEPLETED", new Color("ff8d7e"), 600);
-                    ShowStatus("That resource node is depleted.", 2.0);
-                    return;
-                }
-
-                if (node.Kind == ResourceKind.Lumen)
-                {
-                    var observed = _lastObservation?.Nodes.FirstOrDefault(candidate => candidate.NodeId == node.Id);
-                    if (observed is null || !observed.HasOwnHearthtap)
-                    {
-                        ShowTargetHint(node.Position, 0.25f, 0.55f, "NEEDS HEARTHTAP", new Color("ff8d7e"), 700);
-                        ShowStatus("Build a Hearthtap on that Hearthwell to gather Lumen.", 2.5);
-                        return;
-                    }
-                }
-
-                SubmitLocalCommand(new GatherCommand(_localPlayerId, workerIds, node.Id));
-                _audio?.PlaySfx("gather");
-                ShowTargetHint(
-                    node.Position,
-                    0.25f,
-                    0.55f,
-                    node.Kind == ResourceKind.Loam ? "GATHER  Loam Bed" : "GATHER  Hearthwell",
-                    node.Kind == ResourceKind.Loam ? new Color("b9e07a") : new Color("ffe08a"));
-                ShowStatus("Gather order.", 1.5);
+                ShowTargetHint(node.Position, 0.25f, 0.55f, "DEPLETED", new Color("ff8d7e"), 600);
+                ShowStatus("That resource node is depleted.", 2.0);
                 return;
             }
+
+            if (node.Kind == ResourceKind.Lumen)
+            {
+                var observed = _lastObservation?.Nodes.FirstOrDefault(candidate => candidate.NodeId == node.Id);
+                if (observed is null || !observed.HasOwnHearthtap)
+                {
+                    ShowTargetHint(node.Position, 0.25f, 0.55f, "NEEDS HEARTHTAP", new Color("ff8d7e"), 700);
+                    ShowStatus("Build a Hearthtap on that Hearthwell to gather Lumen.", 2.5);
+                    return;
+                }
+            }
+
+            SubmitLocalCommand(new GatherCommand(_localPlayerId, workerIds, node.Id));
+            _audio?.PlaySfx("gather");
+            ShowTargetHint(
+                node.Position,
+                0.25f,
+                0.55f,
+                node.Kind == ResourceKind.Loam ? "GATHER  Loam Bed" : "GATHER  Hearthwell",
+                node.Kind == ResourceKind.Loam ? new Color("b9e07a") : new Color("ffe08a"));
+            ShowStatus("Gather order.", 1.5);
+            return;
         }
 
         SubmitLocalCommand(new MoveUnitsCommand(_localPlayerId, units, world));
@@ -11729,14 +11925,14 @@ public partial class Main : Node2D
         }
         else if (ability.TargetMode == AbilityTargetMode.EnemyUnit)
         {
-            var enemy = HitVisibleEnemy(world);
-            if (enemy is null || enemy.IsBuilding)
+            var enemy = HitVisibleEnemyUnitAtScreen(screen);
+            if (enemy is null)
             {
                 ShowStatus("Left-click a visible enemy unit (Esc cancels).", 1.5);
                 return;
             }
 
-            targetId = enemy.EntityId;
+            targetId = enemy.Id;
         }
 
         SubmitLocalCommand(new CastAbilityCommand(_localPlayerId, caster.Id, ability.Id, targetId));
@@ -11792,10 +11988,15 @@ public partial class Main : Node2D
             .ToHashSet();
         _selectedUnitIds.RemoveWhere(id => !ownUnitIds.Contains(id));
         _controlGroups.PruneDead(IsOwnedUnitAlive);
-        if (_selectedBuildingId is int buildingId &&
-            !_match.Buildings.Any(building => building.IsAlive && building.OwnerId == _localPlayerId && building.Id == buildingId))
+        _selectedBuildingIds.RemoveWhere(buildingId =>
+            !_match.Buildings.Any(building =>
+                building.IsAlive && building.OwnerId == _localPlayerId && building.Id == buildingId));
+        if (_selectedPrimaryBuildingId is int primaryBuildingId &&
+            !_selectedBuildingIds.Contains(primaryBuildingId))
         {
-            _selectedBuildingId = null;
+            _selectedPrimaryBuildingId = _selectedBuildingIds.Count > 0
+                ? _selectedBuildingIds.Min()
+                : null;
         }
 
         if (_selectedNodeId is int nodeId && !_match.Nodes.Any(node => node.Id == nodeId))
@@ -12003,6 +12204,17 @@ public partial class Main : Node2D
         return new EntityScreenHit(distance, threshold);
     }
 
+    private EntityScreenHit DestructibleScreenHit(MatchDestructible destructible, Vector2 screen)
+    {
+        var distance = ScreenSegmentDistance(
+            destructible.Position,
+            0.04f,
+            destructible.Radius * 1.25f + 0.18f,
+            screen);
+        var threshold = MathF.Max((destructible.Radius * 1.15f + 0.04f) * _cellSize, 20f);
+        return new EntityScreenHit(distance, threshold);
+    }
+
     private SelectableScreenPick PickSelectableAtScreen(Vector2 screen)
     {
         var pick = SelectableScreenPick.None;
@@ -12075,6 +12287,124 @@ public partial class Main : Node2D
         foreach (var node in _match.Nodes)
         {
             Consider(SelectablePickKind.ResourceNode, null, null, node, ResourceNodeScreenHit(node, screen), 0.88f);
+        }
+
+        return pick;
+    }
+
+    private RightClickScreenPick PickRightClickTargetAtScreen(Vector2 screen, bool hasWorkers)
+    {
+        var pick = RightClickScreenPick.None;
+        if (_match is null)
+        {
+            return pick;
+        }
+
+        var bestScore = float.PositiveInfinity;
+        void Consider(
+            RightClickPickKind kind,
+            MatchUnit? unit,
+            MatchBuilding? building,
+            MatchDestructible? destructible,
+            ResourceNode? node,
+            EntityScreenHit hit,
+            float bias)
+        {
+            if (hit.Distance > hit.Threshold)
+            {
+                return;
+            }
+
+            var score = hit.Distance / hit.Threshold * bias;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                pick = new RightClickScreenPick(kind, unit, building, destructible, node);
+            }
+        }
+
+        if (_lastObservation is not null)
+        {
+            var visibleUnits = VisibleEnemyIds(isBuilding: false);
+            foreach (var unit in _match.Units)
+            {
+                if (!unit.IsAlive || unit.OwnerId == _localPlayerId || !visibleUnits.Contains(unit.Id))
+                {
+                    continue;
+                }
+
+                Consider(RightClickPickKind.EnemyUnit, unit, null, null, null, UnitScreenHit(unit, screen), 0.80f);
+            }
+
+            var visibleBuildings = VisibleEnemyIds(isBuilding: true);
+            foreach (var building in _match.Buildings)
+            {
+                if (!building.IsAlive || building.OwnerId == _localPlayerId || !visibleBuildings.Contains(building.Id))
+                {
+                    continue;
+                }
+
+                Consider(RightClickPickKind.EnemyBuilding, null, building, null, null, BuildingScreenHit(building, screen), 1.0f);
+            }
+        }
+
+        foreach (var destructible in _match.Destructibles)
+        {
+            if (!destructible.IsAlive || !IsPositionVisibleToViewer(destructible.Position))
+            {
+                continue;
+            }
+
+            Consider(
+                RightClickPickKind.Destructible,
+                null,
+                null,
+                destructible,
+                null,
+                DestructibleScreenHit(destructible, screen),
+                0.95f);
+        }
+
+        if (hasWorkers)
+        {
+            foreach (var building in _match.Buildings)
+            {
+                if (!building.IsAlive || building.OwnerId != _localPlayerId || building.IsComplete)
+                {
+                    continue;
+                }
+
+                Consider(
+                    RightClickPickKind.ResumeBuild,
+                    null,
+                    building,
+                    null,
+                    null,
+                    BuildingScreenHit(building, screen),
+                    0.84f);
+            }
+
+            foreach (var node in _match.Nodes)
+            {
+                if (node.ExtractorBuildingId is int extractorId &&
+                    _match.Buildings.Any(building =>
+                        building.Id == extractorId &&
+                        building.IsAlive &&
+                        building.OwnerId == _localPlayerId &&
+                        !building.IsComplete))
+                {
+                    continue;
+                }
+
+                Consider(
+                    RightClickPickKind.Gather,
+                    null,
+                    null,
+                    null,
+                    node,
+                    ResourceNodeScreenHit(node, screen),
+                    0.90f);
+            }
         }
 
         return pick;
@@ -12190,6 +12520,62 @@ public partial class Main : Node2D
         return best;
     }
 
+    private int? HitVisibleEnemyAtScreen(Vector2 screen)
+    {
+        if (_match is null || _lastObservation is null)
+        {
+            return null;
+        }
+
+        int? bestId = null;
+        var bestScore = float.PositiveInfinity;
+        var visibleUnits = VisibleEnemyIds(isBuilding: false);
+        foreach (var unit in _match.Units)
+        {
+            if (!unit.IsAlive || unit.OwnerId == _localPlayerId || !visibleUnits.Contains(unit.Id))
+            {
+                continue;
+            }
+
+            var hit = UnitScreenHit(unit, screen);
+            if (hit.Distance > hit.Threshold)
+            {
+                continue;
+            }
+
+            var score = hit.Distance / hit.Threshold * 0.82f;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                bestId = unit.Id;
+            }
+        }
+
+        var visibleBuildings = VisibleEnemyIds(isBuilding: true);
+        foreach (var building in _match.Buildings)
+        {
+            if (!building.IsAlive || building.OwnerId == _localPlayerId || !visibleBuildings.Contains(building.Id))
+            {
+                continue;
+            }
+
+            var hit = BuildingScreenHit(building, screen);
+            if (hit.Distance > hit.Threshold)
+            {
+                continue;
+            }
+
+            var score = hit.Distance / hit.Threshold * 1.0f;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                bestId = building.Id;
+            }
+        }
+
+        return bestId;
+    }
+
     private float UnitHeadTopHeight(MatchUnit unit)
     {
         if (_world is not null)
@@ -12268,53 +12654,6 @@ public partial class Main : Node2D
         return best;
     }
 
-    private VisibleEntity? HitVisibleEnemy(Vec2 world)
-    {
-        if (_lastObservation is null || _content is null)
-        {
-            return null;
-        }
-
-        VisibleEntity? best = null;
-        var bestDistance = float.PositiveInfinity;
-        foreach (var enemy in VisibleEnemyEntitiesForViewer())
-        {
-            var radius = enemy.IsBuilding
-                ? _content.Catalog.GetBuilding(enemy.TypeId).Radius
-                : _content.Catalog.GetUnit(enemy.TypeId).Radius;
-            var distance = Vec2.Distance(world, enemy.Position);
-            if (distance <= MathF.Max(radius + 0.1f, 0.38f) && distance < bestDistance)
-            {
-                bestDistance = distance;
-                best = enemy;
-            }
-        }
-
-        return best;
-    }
-
-    private ResourceNode? HitResourceNode(Vec2 world)
-    {
-        if (_match is null)
-        {
-            return null;
-        }
-
-        ResourceNode? best = null;
-        var bestDistance = float.PositiveInfinity;
-        foreach (var node in _match.Nodes)
-        {
-            var distance = Vec2.Distance(world, node.Position);
-            if (distance <= 0.6f && distance < bestDistance)
-            {
-                bestDistance = distance;
-                best = node;
-            }
-        }
-
-        return best;
-    }
-
     private bool TryScreenToWorld(Vector2 screen, out Vec2 world)
     {
         if (_match is null || !IsBattlefieldScreenPoint(screen))
@@ -12323,7 +12662,7 @@ public partial class Main : Node2D
             return false;
         }
 
-        if (_world is not null && _world.TryScreenToWorld(screen, out world))
+        if (_world is not null && _world.TryScreenToTerrain(screen, out world))
         {
             return true;
         }
@@ -12420,54 +12759,6 @@ public partial class Main : Node2D
         return isBuilding ? _visibleEnemyBuildingsScratch : _visibleEnemyUnitsScratch;
     }
 
-    private IEnumerable<VisibleEntity> VisibleEnemyEntitiesForViewer()
-    {
-        if (_aiOnlyMatch && _match is not null)
-        {
-            foreach (var unit in _match.Units)
-            {
-                if (unit.IsAlive && unit.OwnerId != _localPlayerId)
-                {
-                    yield return new VisibleEntity(
-                        unit.Id,
-                        unit.TypeId,
-                        unit.Body.Position,
-                        IsBuilding: false,
-                        unit.Hp,
-                        unit.MaxHp,
-                        unit.Shield,
-                        unit.MaxShield);
-                }
-            }
-
-            foreach (var building in _match.Buildings)
-            {
-                if (building.IsAlive && building.OwnerId != _localPlayerId)
-                {
-                    yield return new VisibleEntity(
-                        building.Id,
-                        building.TypeId,
-                        building.Position,
-                        IsBuilding: true,
-                        building.Hp,
-                        building.MaxHp);
-                }
-            }
-
-            yield break;
-        }
-
-        if (_lastObservation is null)
-        {
-            yield break;
-        }
-
-        foreach (var enemy in _lastObservation.VisibleEnemies)
-        {
-            yield return enemy;
-        }
-    }
-
     private static Color ColorForPlayer(int playerId) =>
         PlayerPalette[Math.Abs(playerId) % PlayerPalette.Length];
 
@@ -12545,6 +12836,7 @@ public partial class Main : Node2D
 
         var context = string.Join(",", _selectedUnitIds.OrderBy(id => id)) +
                       "|" + (_selectedBuildingId?.ToString() ?? string.Empty) +
+                      "|" + string.Join(",", _selectedBuildingIds.OrderBy(id => id)) +
                       "|" + (_selectedNodeId?.ToString() ?? string.Empty) +
                       "|" + (_selectedEnemyUnitId?.ToString() ?? string.Empty) +
                       "|" + (_selectedEnemyBuildingId?.ToString() ?? string.Empty) +
@@ -12560,47 +12852,6 @@ public partial class Main : Node2D
         {
             _commandCardContext = context;
             _commandCardPage = 0;
-        }
-
-        if (_campaignState is { IsDecided: true } && _activeCampaignMission is not null)
-        {
-            if (_campaignState.IsVictory &&
-                _campaignCatalog is not null &&
-                _campaignProgress is not null &&
-                _campaignProgress.GetNextMissionId(_campaignCatalog, _activeCampaignMission.Id) is string nextMissionId)
-            {
-                var nextIndex = Enumerable.Range(0, _campaignCatalog.Missions.Count)
-                    .FirstOrDefault(i => _campaignCatalog.Missions[i].Id == nextMissionId, -1);
-                if (nextIndex >= 0)
-                {
-                    AddButton(
-                        new Rect2(520, 360, 240, 32),
-                        "Next Mission",
-                        () => StartCampaignMission(nextIndex),
-                        highlighted: true);
-                }
-            }
-
-            AddButton(
-                new Rect2(520, 398, 240, 32),
-                "Retry Mission",
-                () => StartCampaignMission(_selectedCampaignIndex));
-            AddButton(
-                new Rect2(520, 436, 240, 32),
-                "Campaign Menu",
-                () =>
-                {
-                    _screen = ScreenMode.Campaign;
-                    _world?.SetWorldVisible(false);
-                    _match = null;
-                    _content = null;
-                    _activeCampaignMission = null;
-                    _campaignState = null;
-                    _campaignHubView?.ApplyPalette(UiPalette.Create(_highContrast), _gameFonts);
-                    UpdateScreenViews();
-                    GetWindow().Title = "Vibecraft - Campaign";
-                });
-            return;
         }
 
         AddButton(
@@ -12761,6 +13012,37 @@ public partial class Main : Node2D
                         });
                     actionY += 26f;
                 }
+            }
+
+            if (!selected.IsComplete && !HasActiveBuilder(selected))
+            {
+                var canResume = FindNearestResumeWorker(selected.Position) is not null;
+                AddButton(
+                    new Rect2(10, actionY, 192, 24),
+                    "Resume Construction",
+                    () =>
+                    {
+                        var worker = FindNearestResumeWorker(selected.Position);
+                        if (worker is null)
+                        {
+                            ShowStatus("No worker available to resume construction.", 1.5);
+                            return;
+                        }
+
+                        SubmitLocalCommand(new ResumeBuildCommand(_localPlayerId, new[] { worker.Id }, selected.Id));
+                        _audio?.PlaySfx("build");
+                        ShowTargetHint(
+                            selected.Position,
+                            BuildingTopHeight(selected),
+                            BuildingGroundRadius(selected),
+                            $"RESUME  {selected.Definition.Name}",
+                            new Color("e6b85c"));
+                        ShowStatus($"Resuming construction: {selected.Definition.Name}.", 1.5);
+                    },
+                    canResume,
+                    "No worker available to resume construction.",
+                    tooltip: "Send the nearest worker to resume construction. You can also select workers and right-click the unfinished building.");
+                actionY += 26f;
             }
 
             if (_humanRaceId == "unwritten" &&
@@ -13760,6 +14042,38 @@ public partial class Main : Node2D
         unit.RequiresUpgradeId is null ||
         (_match is not null && _match.HasUpgrade(0, unit.RequiresUpgradeId));
 
+    private bool HasActiveBuilder(MatchBuilding building) =>
+        _match is not null &&
+        _match.Units.Any(unit =>
+            unit.IsAlive &&
+            unit.OwnerId == _localPlayerId &&
+            unit.Order == UnitOrderKind.Build &&
+            unit.BuildTargetBuildingId == building.Id);
+
+    private MatchUnit? FindNearestResumeWorker(Vec2 position)
+    {
+        if (_match is null)
+        {
+            return null;
+        }
+
+        return _match.Units
+            .Where(unit =>
+                unit.IsAlive &&
+                unit.OwnerId == _localPlayerId &&
+                !unit.IsEcho &&
+                unit.Definition.IsWorker)
+            .OrderBy(unit => unit.Order switch
+            {
+                UnitOrderKind.Idle => 0,
+                UnitOrderKind.Gather => 1,
+                _ => 2
+            })
+            .ThenBy(unit => Vec2.DistanceSquared(unit.Body.Position, position))
+            .ThenBy(unit => unit.Id)
+            .FirstOrDefault();
+    }
+
     private void AddButton(
         Rect2 rect,
         string label,
@@ -13857,7 +14171,7 @@ public partial class Main : Node2D
             }
 
             var selected = building.OwnerId == _localPlayerId
-                ? _selectedBuildingId == building.Id
+                ? _selectedBuildingIds.Contains(building.Id)
                 : _selectedEnemyBuildingId == building.Id;
             var progress = building.IsComplete
                 ? 1f
@@ -13893,9 +14207,12 @@ public partial class Main : Node2D
                 var buildColor = OwnerAccent(building.OwnerId).Lightened(0.06f);
                 DrawRect(new Rect2(barPos, new Vector2(barWidth, 5f)), new Color(0f, 0f, 0f, 0.72f));
                 DrawRect(new Rect2(barPos, new Vector2(barWidth * progress, 5f)), buildColor);
+                var constructionLabel = building.OwnerId == _localPlayerId && !HasActiveBuilder(building)
+                    ? $"{building.Definition.Name} {progress * 100f:0}% (paused)"
+                    : $"{building.Definition.Name} {progress * 100f:0}%";
                 DrawCenteredText(
                     new Vector2(barTop.X, barPos.Y - 4f),
-                    $"{building.Definition.Name} {progress * 100f:0}%",
+                    constructionLabel,
                     10,
                     buildColor.Lightened(0.12f));
             }
@@ -14595,7 +14912,7 @@ public partial class Main : Node2D
             FriendlyAccent);
         var lines = new[]
         {
-            "LMB select / drag-box  ·  Shift add  ·  Ctrl+LMB select type  ·  double-click all type",
+            "LMB select / drag-box  ·  Shift add  ·  Ctrl+LMB select type (buildings on screen)  ·  double-click all type",
             "RMB move / gather / attack / rally  ·  A attack-move  ·  H hold  ·  P patrol  ·  S stop",
             "1–0 groups (Ctrl create, Shift add, Alt steal, Ctrl+Shift remove; double-tap centers)",
             "Ctrl+Shift+F1–F8 save camera  ·  Shift+F1–F8 jump  ·  Q/E rotate  ·  Wheel zoom",
@@ -14938,59 +15255,480 @@ public partial class Main : Node2D
         }
     }
 
-    private void DrawGameOverOverlay()
+    private bool IsCampaignResultsContext() =>
+        _coopDebrief is not null || _activeCampaignMission is not null || _campaignState is not null;
+
+    private bool IsCoopResultsContext() =>
+        _coopDebrief is not null ||
+        _activeCampaignMission?.IsCoop == true ||
+        _campaignState?.Mission.IsCoop == true;
+
+    private bool IsCurrentResultVictory()
     {
-        if (_match is null || !IsBattleDecided())
+        if (_coopDebrief is not null)
+        {
+            return _coopDebrief.IsVictory;
+        }
+
+        if (_campaignState is not null)
+        {
+            return _campaignState.IsVictory;
+        }
+
+        if (_match is null)
+        {
+            return false;
+        }
+
+        var local = _match.Players.FirstOrDefault(player => player.Id == _localPlayerId);
+        return _match.Outcome == MatchOutcome.Winner &&
+               local is not null &&
+               _match.WinnerTeamId == local.TeamId;
+    }
+
+    private void PlayOutcomeSoundIfNeeded()
+    {
+        if (_outcomeSoundPlayed || _match is null)
         {
             return;
         }
 
-        var campaign = _campaignState is not null && _campaignState.IsDecided;
-        var human = _match.Players.FirstOrDefault(player => player.Id == _localPlayerId);
-        var won = campaign
-            ? _campaignState!.IsVictory
-            : _match.Outcome == MatchOutcome.Winner &&
-              (_aiOnlyMatch || (human is not null && _match.WinnerTeamId == human.TeamId));
-        var draw = !campaign && _match.Outcome == MatchOutcome.Draw;
-        var title = campaign
-            ? _campaignState!.IsVictory ? "MISSION COMPLETE" : "MISSION FAILED"
-            : draw ? "DRAW" : _aiOnlyMatch ? "AI WINS" : won ? "VICTORY" : "DEFEAT";
-        var titleColor = campaign
-            ? _campaignState!.IsVictory ? new Color("9ee493") : new Color("ff8d7e")
-            : draw ? TextColor : won ? new Color("9ee493") : new Color("ff8d7e");
-        var center = MapRect().GetCenter();
-        DrawRect(MapRect(), new Color(0.02f, 0.03f, 0.05f, 0.7f));
-        DrawCenteredText(center + new Vector2(0f, -30f), title, 38, titleColor);
-
-        string subtitle;
-        if (campaign)
+        if (_coopDebrief is null &&
+            _campaignState?.IsDecided != true &&
+            _match.Outcome == MatchOutcome.Ongoing)
         {
-            subtitle = _activeCampaignMission?.Name ?? "Campaign mission";
-            if (_campaignState!.IsVictory)
+            return;
+        }
+
+        _outcomeSoundPlayed = true;
+        var won = IsCurrentResultVictory();
+        _audio?.PlaySfx(won ? "victory" : "defeat");
+        if (won)
+        {
+            _audio?.PlayMusic("victory");
+        }
+    }
+
+    private bool TryShowMissionResults(bool force = false)
+    {
+        if (_screen != ScreenMode.Battle ||
+            _match is null ||
+            _content is null ||
+            _replayPlayer is not null ||
+            _isEditorPlaytest)
+        {
+            return false;
+        }
+
+        if (!force && !IsBattleDecided())
+        {
+            return false;
+        }
+
+        if (_missionSummaryView is null)
+        {
+            return false;
+        }
+
+        PlayOutcomeSoundIfNeeded();
+        var state = BuildMissionSummaryState();
+        _screen = ScreenMode.Results;
+        _world?.SetWorldVisible(false);
+        _accumulator = 0;
+        _paused = false;
+        _dragSelecting = false;
+        _cameraDragging = false;
+        _draggingMinimap = false;
+        _buttons.Clear();
+        ClearPendingTargetingModes();
+        _missionSummaryView.ApplyPalette(UiPalette.Create(_highContrast), _gameFonts);
+        _missionSummaryView.Show(state);
+        UpdateScreenViews();
+        RequestRedraw();
+        GetWindow().Title = "Vibecraft - Mission Report";
+        return true;
+    }
+
+    private void RefreshMissionSummary()
+    {
+        if (_screen != ScreenMode.Results ||
+            _match is null ||
+            _content is null ||
+            _missionSummaryView is null)
+        {
+            return;
+        }
+
+        _missionSummaryView.Refresh(BuildMissionSummaryState());
+        RequestRedraw();
+    }
+
+    private void ClearActiveBattleForNavigation()
+    {
+        if (_screen is ScreenMode.Battle or ScreenMode.Results)
+        {
+            FlushActiveReplay();
+        }
+
+        _world?.SetWorldVisible(false);
+        _replayPlayer = null;
+        _replayDocument = null;
+        _replayVerification = null;
+        _replayEvents = Array.Empty<ReplayEvent>();
+        _activeRecorder = null;
+        _match = null;
+        _content = null;
+        _activeCampaignMission = null;
+        _campaignState = null;
+        _coopDebrief = null;
+        _lastObservation = null;
+        _buttons.Clear();
+        _selectedUnitIds.Clear();
+        _selectedPrimaryBuildingId = null;
+        _selectedBuildingIds.Clear();
+        _selectedNodeId = null;
+        _selectedEnemyUnitId = null;
+        _selectedEnemyBuildingId = null;
+        ClearPendingTargetingModes();
+        _dragSelecting = false;
+        _cameraDragging = false;
+        _draggingMinimap = false;
+        _draggingReplayTimeline = false;
+        _statusTimer = 0;
+        _paused = false;
+        _accumulator = 0;
+        _triggerBannerStartTick = -1;
+        _lastTriggerMessageCount = 0;
+        _lastTriggerPingCount = 0;
+        _minimapPings.Clear();
+        _commandLog.Clear();
+        _lastOwnUnitClickTypeId = null;
+        _lastOwnUnitClickMsec = 0;
+        ClearMatchAlertState();
+        ResetControlGroups();
+        ResetCameraBookmarks();
+    }
+
+    private int FindCampaignMissionIndex(string? missionId)
+    {
+        if (_campaignCatalog is null || string.IsNullOrWhiteSpace(missionId))
+        {
+            return -1;
+        }
+
+        for (var index = 0; index < _campaignCatalog.Missions.Count; index++)
+        {
+            if (string.Equals(_campaignCatalog.Missions[index].Id, missionId, StringComparison.Ordinal))
             {
-                var resolvedOutcome = _campaignState.ResolvedOutcome;
-                subtitle += resolvedOutcome is null ? " - progress saved" : $" - {resolvedOutcome.Name}";
+                return index;
             }
         }
-        else if (_match.Outcome == MatchOutcome.Winner && _match.WinnerTeamId is int winningTeam)
+
+        return -1;
+    }
+
+    private void OpenCampaignHubFromResults()
+    {
+        var mission = _activeCampaignMission ?? _campaignState?.Mission;
+        if (mission is not null)
         {
-            var winningPlayers = _match.Players
+            _campaignGroupId = mission.EffectiveGroupId;
+            var index = FindCampaignMissionIndex(mission.Id);
+            if (index >= 0)
+            {
+                _selectedCampaignIndex = index;
+            }
+        }
+
+        ClearActiveBattleForNavigation();
+        _audio?.PlaySfx("ui_close");
+        OpenCampaignHub();
+        _campaignHubView?.Refresh();
+    }
+
+    private void HandleMissionSummaryAction(string actionId)
+    {
+        if (_screen != ScreenMode.Results)
+        {
+            return;
+        }
+
+        switch (actionId)
+        {
+            case "campaign_next":
+            {
+                if (_campaignCatalog is null || _campaignProgress is null || _activeCampaignMission is null)
+                {
+                    return;
+                }
+
+                var nextMissionId = _campaignProgress.GetNextMissionId(_campaignCatalog, _activeCampaignMission.Id);
+                if (string.IsNullOrWhiteSpace(nextMissionId) ||
+                    !_campaignProgress.IsUnlocked(_campaignCatalog, nextMissionId))
+                {
+                    return;
+                }
+
+                var nextIndex = FindCampaignMissionIndex(nextMissionId);
+                if (nextIndex >= 0)
+                {
+                    _audio?.PlaySfx("confirm");
+                    StartCampaignMission(nextIndex);
+                }
+
+                break;
+            }
+            case "campaign_replay":
+            {
+                var missionId = _activeCampaignMission?.Id ?? _campaignState?.Mission.Id;
+                var index = FindCampaignMissionIndex(missionId);
+                if (index >= 0)
+                {
+                    _audio?.PlaySfx("confirm");
+                    StartCampaignMission(index);
+                }
+
+                break;
+            }
+            case "campaign_menu":
+                OpenCampaignHubFromResults();
+                break;
+            case "coop_next":
+            {
+                var nextMissionId = _coopDebrief?.NextMissionId ?? _campaignState?.ResolvedOutcome?.NextMissionId;
+                if (!string.IsNullOrWhiteSpace(nextMissionId))
+                {
+                    _activeCoopMissionId = nextMissionId;
+                }
+
+                if (_mpHost is not null)
+                {
+                    _mpHost.ReturnToLobbyForNextMission(nextMissionId);
+                    _activeCoopMissionId = _mpHost.Lobby.Settings.CoopMissionId ?? _activeCoopMissionId;
+                }
+
+                ClearActiveBattleForNavigation();
+                _audio?.PlaySfx("confirm");
+                _screen = ScreenMode.CoopCampaign;
+                OpenCoopCampaignHub();
+                break;
+            }
+            case "coop_replay":
+            {
+                var missionId = _coopDebrief?.MissionId ??
+                                _activeCampaignMission?.Id ??
+                                _campaignState?.Mission.Id ??
+                                _activeCoopMissionId;
+                if (!string.IsNullOrWhiteSpace(missionId))
+                {
+                    _activeCoopMissionId = missionId;
+                }
+
+                if (_mpHost is not null)
+                {
+                    _mpHost.ReturnToLobbyForNextMission(missionId);
+                    _activeCoopMissionId = _mpHost.Lobby.Settings.CoopMissionId ?? _activeCoopMissionId;
+                }
+
+                ClearActiveBattleForNavigation();
+                _audio?.PlaySfx("confirm");
+                _screen = ScreenMode.CoopCampaign;
+                OpenCoopCampaignHub();
+                break;
+            }
+            case "coop_hub":
+                _coopDebrief = null;
+                _mpHost?.ReturnToLobbyForNextMission(null);
+                ClearActiveBattleForNavigation();
+                _audio?.PlaySfx("ui_close");
+                _screen = ScreenMode.CoopCampaign;
+                OpenCoopCampaignHub();
+                break;
+            case "online_lobby":
+                _audio?.PlaySfx("ui_close");
+                SaveOnlineReplay();
+                LeaveOnlineRoom();
+                ClearActiveBattleForNavigation();
+                OpenMultiplayerLobby();
+                break;
+            case "skirmish_rematch":
+            {
+                if (_currentSetup is null)
+                {
+                    ReturnToSkirmishMenu();
+                    break;
+                }
+
+                _audio?.PlaySfx("confirm");
+                StartSkirmish(_currentSetup, null, _currentBotDifficulty);
+                ShowStatus("New match started.", 2.0);
+                break;
+            }
+            case "skirmish_lobby":
+                _audio?.PlaySfx("ui_close");
+                ReturnToSkirmishMenu();
+                break;
+        }
+    }
+
+    private void HandleResultsKey(InputEventKey key)
+    {
+        if (_screen != ScreenMode.Results || _missionSummaryView is null)
+        {
+            return;
+        }
+
+        switch (key.Keycode)
+        {
+            case Key.Tab:
+            case Key.Right:
+            case Key.Pagedown:
+            case Key.D:
+                _audio?.PlaySfx("click");
+                _missionSummaryView.CycleTab(1);
+                break;
+            case Key.Left:
+            case Key.Pageup:
+            case Key.A:
+                _audio?.PlaySfx("click");
+                _missionSummaryView.CycleTab(-1);
+                break;
+            case Key.Key1:
+                _audio?.PlaySfx("click");
+                _missionSummaryView.SelectTab(0);
+                break;
+            case Key.Key2:
+                _audio?.PlaySfx("click");
+                _missionSummaryView.SelectTab(1);
+                break;
+            case Key.Enter:
+            case Key.KpEnter:
+                _audio?.PlaySfx("confirm");
+                _missionSummaryView.ActivateDefaultAction();
+                break;
+            case Key.R:
+                if (IsCoopResultsContext())
+                {
+                    HandleMissionSummaryAction("coop_replay");
+                }
+                else if (IsCampaignResultsContext())
+                {
+                    HandleMissionSummaryAction("campaign_replay");
+                }
+                else if (!IsOnlineMatch)
+                {
+                    HandleMissionSummaryAction("skirmish_rematch");
+                }
+
+                break;
+            case Key.M:
+            case Key.Escape:
+                if (IsCoopResultsContext())
+                {
+                    HandleMissionSummaryAction("coop_hub");
+                }
+                else if (IsCampaignResultsContext())
+                {
+                    HandleMissionSummaryAction("campaign_menu");
+                }
+                else if (IsOnlineMatch)
+                {
+                    HandleMissionSummaryAction("online_lobby");
+                }
+                else
+                {
+                    HandleMissionSummaryAction("skirmish_lobby");
+                }
+
+                break;
+        }
+    }
+
+    private MissionSummaryState BuildMissionSummaryState()
+    {
+        var match = _match ?? throw new InvalidOperationException("No active match for mission summary.");
+        var isCampaign = IsCampaignResultsContext();
+        var isCoop = IsCoopResultsContext();
+        var isOnline = IsOnlineMatch;
+        var mission = _activeCampaignMission ?? _campaignState?.Mission;
+        if (mission is null && _coopDebrief is not null && _coopCampaignCatalog is not null)
+        {
+            mission = _coopCampaignCatalog.Catalog.Missions.FirstOrDefault(candidate =>
+                string.Equals(candidate.Id, _coopDebrief.MissionId, StringComparison.Ordinal));
+        }
+
+        var outcomeName = _coopDebrief?.OutcomeName ?? _campaignState?.ResolvedOutcome?.Name;
+        var outcomeDescription = _coopDebrief?.OutcomeDescription ?? _campaignState?.ResolvedOutcome?.Description;
+        var campaignDecided = _coopDebrief is not null || _campaignState?.IsDecided == true;
+        var localPlayer = match.Players.FirstOrDefault(player => player.Id == _localPlayerId);
+        var localTeamWon = match.Outcome == MatchOutcome.Winner &&
+                           localPlayer is not null &&
+                           match.WinnerTeamId == localPlayer.TeamId;
+        var won = isCampaign
+            ? campaignDecided ? IsCurrentResultVictory() : localTeamWon
+            : _aiOnlyMatch
+                ? match.Outcome == MatchOutcome.Winner
+                : localTeamWon;
+        var draw = !isCampaign && match.Outcome == MatchOutcome.Draw;
+        var durationSeconds = match.Tick / (double)Math.Max(1, match.Catalog.TickRate);
+        var durationText = FormatMatchDuration(match.Tick, match.Catalog.TickRate);
+        var teamCount = match.Players.Select(player => player.TeamId).Distinct().Count();
+        var modeLabel = isCampaign
+            ? isCoop ? "Co-op Campaign" : "Campaign"
+            : isOnline
+                ? "Online Match"
+                : match.IsSandbox
+                    ? "Experiment"
+                    : _aiOnlyMatch
+                        ? "AI vs AI"
+                        : teamCount == match.Players.Count && match.Players.Count > 2
+                            ? "Free-for-All"
+                            : match.Players.Count > 2
+                                ? $"Skirmish {match.Players.Count - 1}v1"
+                                : "Skirmish";
+        var kicker = isCampaign
+            ? isCoop ? "THE TWO-VOICE REGISTER · CHAPTER REPORT" : "HEARTHLINE CAMPAIGN · MISSION REPORT"
+            : isOnline ? "ONLINE MATCH · AFTER-ACTION REPORT" : "BATTLEFIELD · AFTER-ACTION REPORT";
+        var title = isCampaign
+            ? won ? "MISSION COMPLETE" : "MISSION FAILED"
+            : draw ? "DRAW" : _aiOnlyMatch ? "AI VICTORY" : won ? "VICTORY" : "DEFEAT";
+        var titleColor = isCampaign
+            ? won ? new Color("9EE493") : new Color("FF8D7E")
+            : draw ? new Color("F4EBDD") : _aiOnlyMatch ? new Color("F7D68A") : won ? new Color("9EE493") : new Color("FF8D7E");
+
+        string subtitle;
+        if (isCampaign)
+        {
+            var missionName = mission?.Name ?? "Campaign mission";
+            subtitle = string.IsNullOrWhiteSpace(outcomeName) ? missionName : $"{missionName} — {outcomeName}";
+        }
+        else if (match.Outcome == MatchOutcome.Winner && match.WinnerTeamId is int winningTeam)
+        {
+            var winningPlayers = match.Players
                 .Where(player => !player.IsEliminated && player.TeamId == winningTeam)
                 .OrderBy(player => player.Id)
                 .ToArray();
-            var winners = winningPlayers
-                .Select(player => _match.Catalog.GetRace(player.RaceId).Name)
-                .Distinct()
-                .ToArray();
+            if (winningPlayers.Length == 0)
+            {
+                winningPlayers = match.Players
+                    .Where(player => player.TeamId == winningTeam)
+                    .OrderBy(player => player.Id)
+                    .ToArray();
+            }
+
             if (_aiOnlyMatch)
             {
                 var aiLabels = winningPlayers
-                    .Select(player => $"AI {player.Id + 1} ({_match.Catalog.GetRace(player.RaceId).Name})")
+                    .Select(player => $"AI {player.Id + 1} ({match.Catalog.GetRace(player.RaceId).Name})")
                     .ToArray();
                 subtitle = $"{string.Join(" + ", aiLabels)} prevails";
             }
             else
             {
+                var winners = winningPlayers
+                    .Select(player => match.Catalog.GetRace(player.RaceId).Name)
+                    .Distinct()
+                    .ToArray();
                 subtitle = won
                     ? $"{string.Join(" + ", winners)} prevails"
                     : $"Winning team: {string.Join(" + ", winners)}";
@@ -15000,31 +15738,433 @@ public partial class Main : Node2D
         {
             subtitle = "Both sides eliminated";
         }
+        else if (_aiOnlyMatch)
+        {
+            subtitle = "The simulation has ended";
+        }
         else
         {
-            var remaining = _match.Players.Count(player => !player.IsEliminated);
-            subtitle = $"You were eliminated - {remaining} player{(remaining == 1 ? "" : "s")} remain";
+            var remaining = match.Players.Count(player => !player.IsEliminated);
+            subtitle = $"You were eliminated — {remaining} player{(remaining == 1 ? "" : "s")} remain";
         }
 
-        DrawCenteredText(center + new Vector2(0f, 10f), subtitle, 18, TextColor);
-        var hasOutcomeDescription = campaign &&
-                                    _campaignState!.IsVictory &&
-                                    !string.IsNullOrWhiteSpace(_campaignState.ResolvedOutcome?.Description);
-        if (hasOutcomeDescription)
+        CampaignMissionDefinition? nextMission = null;
+        string? nextMissionId = null;
+        if (isCampaign && won)
         {
-            DrawCenteredText(center + new Vector2(0f, 38f), _campaignState!.ResolvedOutcome!.Description, 13, FriendlyAccent);
+            if (isCoop)
+            {
+                nextMissionId = _coopDebrief?.NextMissionId ?? _campaignState?.ResolvedOutcome?.NextMissionId;
+                if (!string.IsNullOrWhiteSpace(nextMissionId) && _coopCampaignCatalog is not null)
+                {
+                    nextMission = _coopCampaignCatalog.Catalog.Missions.FirstOrDefault(candidate =>
+                        string.Equals(candidate.Id, nextMissionId, StringComparison.Ordinal));
+                }
+            }
+            else if (mission is not null && _campaignCatalog is not null && _campaignProgress is not null)
+            {
+                nextMissionId = _campaignProgress.GetNextMissionId(_campaignCatalog, mission.Id);
+                if (!string.IsNullOrWhiteSpace(nextMissionId) &&
+                    _campaignProgress.IsUnlocked(_campaignCatalog, nextMissionId))
+                {
+                    nextMission = _campaignCatalog.Missions.FirstOrDefault(candidate =>
+                        string.Equals(candidate.Id, nextMissionId, StringComparison.Ordinal));
+                }
+            }
         }
 
-        DrawCenteredText(
-            center + new Vector2(0f, hasOutcomeDescription ? 64f : 46f),
-            campaign
-                ? "R retry mission  |  M skirmish setup  |  Esc cancel"
-                : _aiOnlyMatch
-                    ? "R restart  |  M skirmish setup  |  Tab take control"
-                    : "R restart  |  M skirmish setup  |  Tab watch AI",
-            14,
-            MutedText);
+        string summaryNote;
+        if (isCampaign)
+        {
+            if (won)
+            {
+                summaryNote = nextMission is not null
+                    ? $"Progress saved. Next mission unlocked: {nextMission.Name}."
+                    : "Progress saved. This campaign arc is complete.";
+            }
+            else
+            {
+                summaryNote = "No progress recorded. Retry the mission or return to the campaign menu.";
+            }
+        }
+        else if (isOnline)
+        {
+            summaryNote = _onlineReplaySaved ? "Online replay saved automatically." : "Online match complete.";
+        }
+        else
+        {
+            summaryNote = _activeReplaySaved ? "Replay saved automatically." : "Match complete.";
+        }
+
+        var sections = new List<MissionSummarySection>();
+        if (isCampaign)
+        {
+            var outcomeLines = new List<string>();
+            if (!string.IsNullOrWhiteSpace(outcomeName))
+            {
+                outcomeLines.Add($"Outcome recorded: {outcomeName}");
+            }
+
+            if (!string.IsNullOrWhiteSpace(outcomeDescription))
+            {
+                outcomeLines.Add(outcomeDescription);
+            }
+
+            if (won && nextMission is not null)
+            {
+                outcomeLines.Add($"Next mission unlocked: {nextMission.Name}");
+            }
+            else if (won)
+            {
+                outcomeLines.Add("No further chapters remain in this arc.");
+            }
+
+            if (!won)
+            {
+                outcomeLines.Add("The mission ended before its primary objectives were secured.");
+            }
+
+            if (outcomeLines.Count == 0)
+            {
+                outcomeLines.Add(won ? "Primary objectives complete." : "Primary objectives failed.");
+            }
+
+            sections.Add(new MissionSummarySection(
+                "Outcome",
+                outcomeLines,
+                won ? new Color("9EE493") : new Color("FF8D7E")));
+            if (mission is not null)
+            {
+                var missionLines = new List<string>();
+                if (!string.IsNullOrWhiteSpace(mission.ActLabel))
+                {
+                    missionLines.Add($"Theatre: {mission.ActLabel}");
+                }
+
+                if (!string.IsNullOrWhiteSpace(mission.LevelKind))
+                {
+                    missionLines.Add($"Operation: {mission.LevelKind}");
+                }
+
+                if (!string.IsNullOrWhiteSpace(mission.Briefing))
+                {
+                    missionLines.Add(mission.Briefing);
+                }
+
+                if (missionLines.Count > 0)
+                {
+                    sections.Add(new MissionSummarySection("Mission", missionLines));
+                }
+            }
+
+            sections.Add(new MissionSummarySection("Battle", new[]
+            {
+                $"Map: {match.Scenario.Name} ({match.Grid.Width}×{match.Grid.Height})",
+                $"Mode: {modeLabel}",
+                $"Duration: {durationText}",
+                $"Commanders: {match.Players.Count}"
+            }));
+        }
+        else
+        {
+            sections.Add(new MissionSummarySection("Outcome", new[]
+            {
+                $"Result: {title}",
+                $"Mode: {modeLabel}",
+                $"Map: {match.Scenario.Name} ({match.Grid.Width}×{match.Grid.Height})",
+                $"Duration: {durationText}",
+                $"Commanders: {match.Players.Count}",
+                summaryNote
+            }, titleColor));
+        }
+
+        var objectives = new List<MissionSummaryObjective>();
+        if (_campaignState is not null)
+        {
+            foreach (var objective in _campaignState.Objectives)
+            {
+                var status = objective.Status ?? string.Empty;
+                if (string.IsNullOrWhiteSpace(status) && objective.Goal > 0)
+                {
+                    status = $"{objective.Progress}/{objective.Goal}";
+                }
+
+                objectives.Add(new MissionSummaryObjective(
+                    objective.Definition.Description,
+                    objective.Completed ? "Completed" : "Incomplete",
+                    status,
+                    objective.Completed,
+                    objective.Definition.Primary));
+            }
+        }
+
+        var setupParticipants = _currentSetup?.Participants ?? Array.Empty<SkirmishParticipant>();
+        var metrics = new List<PlayerSummaryMetrics>();
+        var columns = new List<MissionSummaryColumn>();
+        foreach (var player in match.Players.OrderBy(candidate => candidate.Id))
+        {
+            var isLocal = player.Id == _localPlayerId && !_aiOnlyMatch;
+            var participant = setupParticipants.FirstOrDefault(candidate => candidate.PlayerId == player.Id);
+            var knownBot = _aiOnlyMatch || (participant is not null && !participant.IsHuman);
+            var onlineName = _onlinePlayerNames.TryGetValue(player.Id, out var storedName) ? storedName : null;
+            var label = isLocal
+                ? "You"
+                : !string.IsNullOrWhiteSpace(onlineName)
+                    ? onlineName!
+                    : knownBot
+                        ? $"AI {player.Id + 1}"
+                        : $"P{player.Id + 1}";
+            var teamText = teamCount > 1 ? $"TEAM {player.TeamId + 1}" : "SOLO";
+            var relation = _aiOnlyMatch || (knownBot && !isLocal)
+                ? "AI"
+                : isLocal
+                    ? "YOU"
+                    : match.ArePlayersHostile(_localPlayerId, player.Id) ? "OPPONENT" : "ALLY";
+            var roleLine = player.IsEliminated ? $"{teamText} · OUT" : $"{teamText} · {relation}";
+            var isWinner = isCampaign
+                ? won &&
+                  (player.Id == _localPlayerId ||
+                   _campaignState?.AlliedPlayerIds.Contains(player.Id) == true ||
+                   (isCoop && !match.ArePlayersHostile(_localPlayerId, player.Id)))
+                : match.Outcome == MatchOutcome.Winner &&
+                  match.WinnerTeamId is int winningTeamId &&
+                  player.TeamId == winningTeamId;
+            var apm = durationSeconds > 0
+                ? player.CommandsAccepted * 60.0 / durationSeconds
+                : 0.0;
+            var totalGathered = player.LoamGathered + player.LumenGathered;
+            var unitsAlive = match.Units.Count(unit =>
+                unit.IsAlive && unit.OwnerId == player.Id && !unit.IsEcho);
+            var workersAlive = match.Units.Count(unit =>
+                unit.IsAlive && unit.OwnerId == player.Id && !unit.IsEcho && unit.Definition.IsWorker);
+            var buildingsAlive = match.Buildings.Count(building =>
+                building.IsAlive && building.OwnerId == player.Id);
+            metrics.Add(new PlayerSummaryMetrics(
+                player,
+                label,
+                apm,
+                totalGathered,
+                unitsAlive,
+                workersAlive,
+                buildingsAlive,
+                match.GetSupplyUsed(player.Id),
+                match.GetSupplyCap(player.Id)));
+            columns.Add(new MissionSummaryColumn(
+                label,
+                match.Catalog.GetRace(player.RaceId).Name,
+                roleLine,
+                ColorForPlayer(player.Id),
+                isLocal,
+                isWinner));
+        }
+
+        var rows = new List<MissionSummaryRow>();
+        void AddRow(string label, Func<PlayerSummaryMetrics, string> format, Func<PlayerSummaryMetrics, double>? rank = null)
+        {
+            var scores = rank is null ? null : metrics.Select(rank).ToArray();
+            var best = scores is { Length: > 0 } ? scores.Max() : 0.0;
+            var cells = new List<MissionSummaryCell>(metrics.Count);
+            for (var index = 0; index < metrics.Count; index++)
+            {
+                var highlight = scores is not null &&
+                                metrics.Count > 1 &&
+                                best > 0.0 &&
+                                Math.Abs(scores[index] - best) < 1e-6;
+                cells.Add(new MissionSummaryCell(format(metrics[index]), highlight));
+            }
+
+            rows.Add(new MissionSummaryRow(label, cells));
+        }
+
+        AddRow("APM", item => item.Apm.ToString("0.0", CultureInfo.InvariantCulture), item => item.Apm);
+        AddRow("Commands Accepted", item => item.Player.CommandsAccepted.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.CommandsAccepted);
+        AddRow("Commands Rejected", item => item.Player.CommandsRejected.ToString("N0", CultureInfo.InvariantCulture));
+        AddRow("Loam Gathered", item => item.Player.LoamGathered.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.LoamGathered);
+        AddRow("Lumen Gathered", item => item.Player.LumenGathered.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.LumenGathered);
+        AddRow("Total Resources", item => item.TotalGathered.ToString("N0", CultureInfo.InvariantCulture), item => item.TotalGathered);
+        AddRow("Workers Trained", item => item.Player.WorkersTrained.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.WorkersTrained);
+        AddRow("Units Trained", item => item.Player.UnitsTrained.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.UnitsTrained);
+        AddRow("Units Lost", item => item.Player.UnitsLost.ToString("N0", CultureInfo.InvariantCulture));
+        AddRow("Buildings Completed", item => item.Player.BuildingsCompleted.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.BuildingsCompleted);
+        AddRow("Buildings Lost", item => item.Player.BuildingsLost.ToString("N0", CultureInfo.InvariantCulture));
+        AddRow("Units Alive", item => item.UnitsAlive.ToString("N0", CultureInfo.InvariantCulture));
+        AddRow("Supply Used / Cap", item => $"{item.SupplyUsed}/{item.SupplyCap}");
+        AddRow("Upgrades Researched", item => item.Player.Upgrades.Count.ToString("N0", CultureInfo.InvariantCulture), item => item.Player.Upgrades.Count);
+
+        var highlights = new List<string>();
+        if (isCampaign && _campaignState is not null)
+        {
+            var totalObjectives = _campaignState.Objectives.Count;
+            var completedObjectives = _campaignState.Objectives.Count(objective => objective.Completed);
+            var bonusObjectives = _campaignState.Objectives.Count(objective =>
+                objective.Completed && !objective.Definition.Primary);
+            if (totalObjectives > 0)
+            {
+                highlights.Add(bonusObjectives > 0
+                    ? $"Objectives: {completedObjectives}/{totalObjectives} complete ({bonusObjectives} bonus)"
+                    : $"Objectives: {completedObjectives}/{totalObjectives} complete");
+            }
+
+            if (!string.IsNullOrWhiteSpace(outcomeName))
+            {
+                highlights.Add($"Branch outcome: {outcomeName}");
+            }
+        }
+
+        if (metrics.Count > 0)
+        {
+            var apmLeader = metrics.OrderByDescending(item => item.Apm).ThenBy(item => item.Player.Id).First();
+            if (apmLeader.Apm > 0.0)
+            {
+                highlights.Add($"Fastest command pace: {apmLeader.Label} ({apmLeader.Apm.ToString("0.0", CultureInfo.InvariantCulture)} APM)");
+            }
+
+            var economyLeader = metrics.OrderByDescending(item => item.TotalGathered).ThenBy(item => item.Player.Id).First();
+            if (economyLeader.TotalGathered > 0)
+            {
+                highlights.Add($"Top economy: {economyLeader.Label} ({economyLeader.TotalGathered.ToString("N0", CultureInfo.InvariantCulture)} resources)");
+            }
+
+            var trainedLeader = metrics.OrderByDescending(item => item.Player.UnitsTrained).ThenBy(item => item.Player.Id).First();
+            if (trainedLeader.Player.UnitsTrained > 0)
+            {
+                highlights.Add($"Largest army trained: {trainedLeader.Label} ({trainedLeader.Player.UnitsTrained} units)");
+            }
+
+            var builderLeader = metrics.OrderByDescending(item => item.Player.BuildingsCompleted).ThenBy(item => item.Player.Id).First();
+            if (builderLeader.Player.BuildingsCompleted > 0)
+            {
+                highlights.Add($"Most structures completed: {builderLeader.Label} ({builderLeader.Player.BuildingsCompleted})");
+            }
+        }
+
+        var actions = new List<MissionSummaryButton>();
+        string defaultActionId;
+        string keyHint;
+        if (isCampaign && isCoop)
+        {
+            if (won && nextMission is not null)
+            {
+                actions.Add(new MissionSummaryButton("coop_next", "Next Chapter", Primary: true, Tooltip: "Advance the room to the next chapter."));
+                actions.Add(new MissionSummaryButton("coop_replay", "Replay Chapter", Tooltip: "Return to the co-op hub with this chapter selected."));
+                actions.Add(new MissionSummaryButton("coop_hub", "Return to Co-op Hub"));
+                defaultActionId = "coop_next";
+                keyHint = "Tab / ← → tabs · Enter Next Chapter · R Replay · M Hub";
+            }
+            else if (won)
+            {
+                actions.Add(new MissionSummaryButton("coop_hub", "Return to Co-op Hub", Primary: true));
+                actions.Add(new MissionSummaryButton("coop_replay", "Replay Chapter"));
+                defaultActionId = "coop_hub";
+                keyHint = "Tab / ← → tabs · Enter Co-op Hub · R Replay";
+            }
+            else
+            {
+                actions.Add(new MissionSummaryButton("coop_replay", "Retry Chapter", Primary: true));
+                actions.Add(new MissionSummaryButton("coop_hub", "Return to Co-op Hub"));
+                defaultActionId = "coop_replay";
+                keyHint = "Tab / ← → tabs · Enter Retry Chapter · M Co-op Hub";
+            }
+        }
+        else if (isCampaign)
+        {
+            if (won && nextMission is not null)
+            {
+                actions.Add(new MissionSummaryButton("campaign_next", "Next Mission", Primary: true, Tooltip: "Deploy to the next unlocked mission."));
+                actions.Add(new MissionSummaryButton("campaign_replay", "Replay Mission", Tooltip: "Replay the current mission."));
+                actions.Add(new MissionSummaryButton("campaign_menu", "Campaign Menu", Tooltip: "Return to the campaign hub."));
+                defaultActionId = "campaign_next";
+                keyHint = "Tab / ← → tabs · Enter Next Mission · R Replay · M Campaign";
+            }
+            else if (won)
+            {
+                actions.Add(new MissionSummaryButton("campaign_menu", "Campaign Menu", Primary: true));
+                actions.Add(new MissionSummaryButton("campaign_replay", "Replay Mission"));
+                defaultActionId = "campaign_menu";
+                keyHint = "Tab / ← → tabs · Enter Campaign Menu · R Replay";
+            }
+            else
+            {
+                actions.Add(new MissionSummaryButton("campaign_replay", "Retry Mission", Primary: true));
+                actions.Add(new MissionSummaryButton("campaign_menu", "Campaign Menu"));
+                defaultActionId = "campaign_replay";
+                keyHint = "Tab / ← → tabs · Enter Retry Mission · M Campaign Menu";
+            }
+        }
+        else if (isOnline)
+        {
+            actions.Add(new MissionSummaryButton("online_lobby", "Return to Lobby", Primary: true));
+            defaultActionId = "online_lobby";
+            keyHint = "Tab / ← → tabs · Enter Return to Lobby";
+        }
+        else if (_currentSetup is not null)
+        {
+            actions.Add(new MissionSummaryButton(
+                "skirmish_rematch",
+                _aiOnlyMatch ? "Rematch" : "Play Again",
+                Primary: true,
+                Tooltip: "Start a fresh match with the same setup."));
+            actions.Add(new MissionSummaryButton("skirmish_lobby", "Skirmish Lobby"));
+            defaultActionId = "skirmish_rematch";
+            keyHint = "Tab / ← → tabs · Enter Play Again · R Rematch · M Lobby";
+        }
+        else
+        {
+            actions.Add(new MissionSummaryButton("skirmish_lobby", "Skirmish Lobby", Primary: true));
+            defaultActionId = "skirmish_lobby";
+            keyHint = "Tab / ← → tabs · Enter Skirmish Lobby";
+        }
+
+        Texture2D? backdrop = null;
+        if (mission is not null)
+        {
+            backdrop = GetEnvironmentTexture($"keyart_bg_{mission.RaceId}") ??
+                       GetEnvironmentTexture("keyart_bg_hearthline_default");
+        }
+
+        backdrop ??= GetScenarioPreviewTexture(match.Scenario.Id) ??
+                     GetEnvironmentTexture("keyart_bg_hearthline_default");
+
+        return new MissionSummaryState(
+            kicker,
+            title,
+            titleColor,
+            subtitle,
+            outcomeDescription ?? string.Empty,
+            modeLabel,
+            match.Scenario.Name,
+            durationText,
+            summaryNote,
+            backdrop,
+            sections,
+            objectives,
+            columns,
+            rows,
+            highlights,
+            actions,
+            defaultActionId,
+            keyHint);
     }
+
+    private static string FormatMatchDuration(int tick, int tickRate)
+    {
+        var seconds = Math.Max(0, tick) / (double)Math.Max(1, tickRate);
+        var time = TimeSpan.FromSeconds(seconds);
+        return time.TotalHours >= 1
+            ? time.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture)
+            : $"{(int)time.TotalMinutes:00}:{time.Seconds:00}";
+    }
+
+    private sealed record PlayerSummaryMetrics(
+        MatchPlayer Player,
+        string Label,
+        double Apm,
+        int TotalGathered,
+        int UnitsAlive,
+        int WorkersAlive,
+        int BuildingsAlive,
+        int SupplyUsed,
+        int SupplyCap);
 
     private void DrawCenteredText(Vector2 center, string text, int fontSize, Color color)
     {
@@ -15145,6 +16285,26 @@ public partial class Main : Node2D
 
     private readonly record struct EntityScreenHit(float Distance, float Threshold);
 
+    private enum RightClickPickKind
+    {
+        None,
+        EnemyUnit,
+        EnemyBuilding,
+        Destructible,
+        ResumeBuild,
+        Gather
+    }
+
+    private readonly record struct RightClickScreenPick(
+        RightClickPickKind Kind,
+        MatchUnit? Unit,
+        MatchBuilding? Building,
+        MatchDestructible? Destructible,
+        ResourceNode? Node)
+    {
+        public static RightClickScreenPick None { get; } = new(RightClickPickKind.None, null, null, null, null);
+    }
+
     private enum ScreenMode
     {
         Title,
@@ -15157,7 +16317,8 @@ public partial class Main : Node2D
         Settings,
         Codex,
         MapEditor,
-        Battle
+        Battle,
+        Results
     }
 
     private enum SkirmishMode
