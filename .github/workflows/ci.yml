@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +48,30 @@ jobs:
             echo "::error title=dotnet test failure::$message"
           fi
           exit "$status"
+      - name: Validate data, maps, and golden snapshot
+        run: dotnet run --project tools/Vibecraft.DataValidator -c Release --no-restore -- --data data
+      - name: Build Godot C# client (Debug)
+        run: dotnet build client/Vibecraft.Client/Vibecraft.Client.csproj --nologo
+      - name: Build Godot C# client (Release)
+        run: dotnet build client/Vibecraft.Client/Vibecraft.Client.csproj -c Release --nologo
+
+  build-test-macos:
+    name: Build & test (macos-latest, advisory)
+    # macOS arm64 hosted runners can queue indefinitely during capacity shortages;
+    # keep macOS compile/test coverage advisory so release packaging on tags is not
+    # blocked by runner acquisition failures.
+    continue-on-error: true
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore Vibecraft.sln
+      - name: Test simulation and AI
+        shell: bash
+        run: dotnet test Vibecraft.sln -c Release --no-restore --nologo
       - name: Validate data, maps, and golden snapshot
         run: dotnet run --project tools/Vibecraft.DataValidator -c Release --no-restore -- --data data
       - name: Build Godot C# client (Debug)

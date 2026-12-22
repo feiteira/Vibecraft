@@ -10,7 +10,7 @@ All notable changes to Vibecraft are recorded here. Versions follow the release 
 - **Campaign storytelling & narrative editor plan:** added `docs/CAMPAIGN_STORY_AND_EDITOR_PLAN.md` (progressive roster curriculum, Act 0 prologues, Rorgh Finale, branch-deepening missions, Story Studio map-editor/camera/PoV design, phased roadmap and review gates), updated `docs/30-story.md`, and added the Storyline v2 structure along with the map-format v3 RFC and asymmetric-construction ADR.
 - **Story/construction runtime foundations:** added story command records, `StoryDirector`/`ObjectiveTracker`/`StoryModels`, `CampaignDoctrine`, `DynamicWorldRuntime`, `CampaignPackArchive`, and `ResumeBuildCommand`/`CancelBuildCommand` scaffolding.
 - **Replay codec fix:** `ReplayCommandCodec` now encodes/decodes `AdvanceStoryCommand`, `ChooseStoryOptionCommand`, `SkipStorySequenceCommand` and `CancelBuildCommand`; `ReplayTests` samples every `PlayerCommand` type again so the CI build-test gate passes.
-- **Release 0.2.1:** bumped game/packaging/network versions to `0.2.1` and aligned workflow fallbacks.
+- **Release 0.2.1:** bumped game/packaging/network versions to `0.2.1` and aligned workflow fallbacks; moved the macOS matrix check to an advisory job so macOS arm64 runner capacity issues cannot block tagged release packaging.
 
 ## 0.2.0 — 2026-12-21
 
