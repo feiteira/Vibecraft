@@ -20,6 +20,7 @@ All notable changes to Vibecraft are recorded here. Versions follow the release 
 - **Co-op v3:** all 10 *The Two-Voice Register* chapters upgraded to v3 story/camera/choreography/barks while preserving IDs, level kinds, outcomes and online host-authoritative determinism.
 - **The Living Hearthline:** `CommandDeckView` intermission decks with cast conversations, 12 campaign-only Register Doctrines (24 options, parity-audited, strictly isolated from skirmish), cross-perspective Hinge Chronicle, Curator's Trials (Accelerating Quiet, One Draft, Inverted Register, Speed of the Hearth), and The Margin Workshop `.vccamp` packs with `strings/<locale>.json` localization overlays, safe asset sandbox, custom codex/portraits, sample pack (`tools/build_sample_workshop_pack.py`) and Custom Campaign Browser.
 - **Verification:** full docs pass (`MAP_EDITOR.md`, `MODDING.md`, `MASTER_PLAN.md`, `DEVELOPMENT.md`, `README.md`, `CHANGELOG.md`), deliberate golden snapshot refresh, all .NET tests, MCP build, pairing matrix, campaign playtest, FFA9/1v8 soaks, benchmarks and all 38 headless smoke checks + DataValidator pass.
+- **Release 0.2.2:** bumped game/packaging/network versions to `0.2.2` and aligned workflow fallbacks; includes the 0.2.1 release-stabilization changes.
 
 ## 0.2.1 — 2026-12-22
 

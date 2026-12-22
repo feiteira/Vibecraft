@@ -4,7 +4,7 @@ public static class ReplayFormat
 {
     public const string FormatName = "vibecraft-replay";
     public const int Version = 1;
-    public const string GameVersion = "0.2.1";
+    public const string GameVersion = "0.2.2";
     public const string FileExtension = ".vcreplay";
 }
 

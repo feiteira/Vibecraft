@@ -12,7 +12,7 @@ public sealed record LanBeacon
 {
     public int ProtocolVersion { get; init; } = Protocol.NetConstants.ProtocolVersion;
 
-    public string GameVersion { get; init; } = "0.2.1";
+    public string GameVersion { get; init; } = "0.2.2";
 
     public string DeviceId { get; init; } = string.Empty;
 

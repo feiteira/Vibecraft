@@ -195,7 +195,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
             BASE_VERSION="$(sed -n 's/.*public const string GameVersion = "\([^"]*\)";.*/\1/p' sim/Vibecraft.Sim/Replays/ReplayModels.cs | head -n 1)"
-            VERSION="${BASE_VERSION:-0.2.1}-dev-${GITHUB_RUN_NUMBER}"
+            VERSION="${BASE_VERSION:-0.2.2}-dev-${GITHUB_RUN_NUMBER}"
           fi
           bash scripts/export_release.sh --platform all --version "$VERSION" --output dist --godot "$GODOT_BIN" --dotnet dotnet
       - name: Upload release artifacts
