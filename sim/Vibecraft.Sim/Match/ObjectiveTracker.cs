@@ -758,6 +758,11 @@ public sealed class ObjectiveTracker
 
         foreach (var state in _states)
         {
+            if (state.State == StoryObjectiveState.Locked)
+            {
+                UnlockStagedObjectives(world);
+            }
+
             if (state.State is not (StoryObjectiveState.Active or StoryObjectiveState.Locked))
             {
                 continue;
