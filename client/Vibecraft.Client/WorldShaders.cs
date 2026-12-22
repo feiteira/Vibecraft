@@ -31,6 +31,12 @@ internal static class WorldShaders
         uniform vec3 accent_color = vec3(0.85, 0.72, 0.42);
         uniform float accent_strength = 0.0;
         uniform int terrain_style = 0;
+        uniform float u_quiet_intensity = 0.0;
+        uniform vec3 u_tint_override = vec3(1.0, 1.0, 1.0);
+        uniform float u_tint_strength = 0.0;
+        uniform float u_fog_override = 0.0;
+        uniform vec4 u_quiet_zone_centers[8];
+        uniform vec4 u_quiet_zone_radii[8];
 
         varying vec3 v_world;
         varying vec3 v_world_normal;
@@ -63,6 +69,21 @@ internal static class WorldShaders
             return value;
         }
 
+        float quiet_zone_field(vec2 p) {
+            float field = 0.0;
+            for (int i = 0; i < 8; i++) {
+                float radius = u_quiet_zone_radii[i].x;
+                if (radius <= 0.001) {
+                    continue;
+                }
+                float dist = distance(p, u_quiet_zone_centers[i].xy);
+                float inside = 1.0 - smoothstep(radius * 0.65, radius, dist);
+                float fringe = smoothstep(radius * 0.80, radius, dist) * (1.0 - smoothstep(radius, radius * 1.10, dist));
+                field = max(field, clamp(inside * 0.85 + fringe * 0.55, 0.0, 1.0));
+            }
+            return field;
+        }
+
         void vertex() {
             v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
             v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -70,6 +91,11 @@ internal static class WorldShaders
 
         void fragment() {
             vec2 p = v_world.xz;
+            float quiet_local_raw = quiet_zone_field(p);
+            float quiet_global = clamp(u_quiet_intensity, 0.0, 1.0);
+            if (quiet_local_raw > 0.001) {
+                p += (vec2(fbm(p * 1.7 + vec2(TIME * 0.7, 3.1)), fbm(p * 1.7 + vec2(7.4, TIME * 0.6))) - 0.5) * 0.55 * quiet_local_raw * quiet_global;
+            }
             float macro = fbm(p * 0.32);
             float micro = fbm(p * 1.75 + vec2(13.2, 7.7));
             float detail = value_noise(p * 4.7 + vec2(3.1, 8.2));
@@ -168,10 +194,23 @@ internal static class WorldShaders
             roughness = mix(roughness, 0.86, clamp(road * 0.55, 0.0, 1.0));
             roughness = mix(roughness, 0.88, clamp(underwater, 0.0, 1.0));
 
+            float quiet_local = quiet_local_raw * quiet_global;
+            float quiet = clamp(quiet_global * 0.55 + quiet_local, 0.0, 1.0);
+            if (quiet > 0.001) {
+                float luma = dot(color, vec3(0.299, 0.587, 0.114));
+                float flicker = 0.82 + 0.18 * sin(TIME * 7.0 + p.x * 3.1 + p.y * 4.7);
+                vec3 quiet_color = mix(vec3(luma), vec3(0.19, 0.20, 0.44), 0.58) * flicker;
+                color = mix(color, quiet_color, quiet * 0.72);
+            }
+            if (u_tint_strength > 0.001) {
+                color *= mix(vec3(1.0), u_tint_override, clamp(u_tint_strength, 0.0, 1.0));
+            }
+
             float fog = 0.0;
             if (inside_map > 0.5) {
                 fog = texture(fog_tex, clamp(p / fog_world_size, vec2(0.0), vec2(1.0))).r;
             }
+            fog *= (1.0 - clamp(u_fog_override, 0.0, 1.0));
             color = mix(color, fog_color, clamp(fog, 0.0, 1.0));
 
             ALBEDO = color;
@@ -198,6 +237,12 @@ internal static class WorldShaders
         uniform vec3 wading_color = vec3(0.24, 0.59, 0.63);
         uniform vec3 deep_color = vec3(0.07, 0.21, 0.35);
         uniform vec3 foam_color = vec3(0.88, 0.97, 0.94);
+        uniform float u_quiet_intensity = 0.0;
+        uniform vec3 u_tint_override = vec3(1.0, 1.0, 1.0);
+        uniform float u_tint_strength = 0.0;
+        uniform float u_fog_override = 0.0;
+        uniform vec4 u_quiet_zone_centers[8];
+        uniform vec4 u_quiet_zone_radii[8];
 
         varying vec3 v_world;
 
@@ -229,12 +274,29 @@ internal static class WorldShaders
             return value;
         }
 
+        float quiet_zone_field(vec2 p) {
+            float field = 0.0;
+            for (int i = 0; i < 8; i++) {
+                float radius = u_quiet_zone_radii[i].x;
+                if (radius <= 0.001) {
+                    continue;
+                }
+                float dist = distance(p, u_quiet_zone_centers[i].xy);
+                float inside = 1.0 - smoothstep(radius * 0.65, radius, dist);
+                float fringe = smoothstep(radius * 0.80, radius, dist) * (1.0 - smoothstep(radius, radius * 1.10, dist));
+                field = max(field, clamp(inside * 0.85 + fringe * 0.55, 0.0, 1.0));
+            }
+            return field;
+        }
+
         void vertex() {
             v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
         }
 
         void fragment() {
             vec2 p = v_world.xz;
+            float quiet_local = quiet_zone_field(p) * clamp(u_quiet_intensity, 0.0, 1.0);
+            float quiet_global = clamp(u_quiet_intensity, 0.0, 1.0);
             vec2 muv = clamp((p - mask_world_min) / mask_world_size, vec2(0.0), vec2(1.0));
             float terrain_height = texture(terrain_height_tex, muv).r;
             float depth = water_level - terrain_height;
@@ -276,11 +338,23 @@ internal static class WorldShaders
             float foam_mask = clamp(foam * 0.90 + foam_rim * smoothstep(0.20, 0.70, edge_noise + 0.20), 0.0, 1.0);
             color = mix(color, foam_color, foam_mask);
 
+            float quiet = clamp(quiet_global * 0.55 + quiet_local, 0.0, 1.0);
+            if (quiet > 0.001) {
+                float luma = dot(color, vec3(0.299, 0.587, 0.114));
+                float flicker = 0.82 + 0.18 * sin(TIME * 7.0 + p.x * 3.1 + p.y * 4.7);
+                vec3 quiet_color = mix(vec3(luma), vec3(0.19, 0.20, 0.44), 0.58) * flicker;
+                color = mix(color, quiet_color, quiet * 0.72);
+            }
+            if (u_tint_strength > 0.001) {
+                color *= mix(vec3(1.0), u_tint_override, clamp(u_tint_strength, 0.0, 1.0));
+            }
+
             vec2 inside = step(vec2(0.0), p) * step(p, playable_size);
             float fog = 0.0;
             if (inside.x * inside.y > 0.5) {
                 fog = texture(fog_tex, clamp(p / fog_world_size, vec2(0.0), vec2(1.0))).r;
             }
+            fog *= (1.0 - clamp(u_fog_override, 0.0, 1.0));
             color = mix(color, fog_color, clamp(fog, 0.0, 1.0));
 
             float alpha = mix(0.58, 0.94, deep_mix);
@@ -306,9 +380,30 @@ internal static class WorldShaders
         uniform vec3 tint = vec3(1.0, 1.0, 1.0);
         uniform float roughness = 0.88;
         uniform float emission_strength = 0.0;
+        uniform float u_quiet_intensity = 0.0;
+        uniform vec3 u_tint_override = vec3(1.0, 1.0, 1.0);
+        uniform float u_tint_strength = 0.0;
+        uniform float u_fog_override = 0.0;
+        uniform vec4 u_quiet_zone_centers[8];
+        uniform vec4 u_quiet_zone_radii[8];
 
         varying vec3 v_world;
         varying vec3 v_color;
+
+        float quiet_zone_field(vec2 p) {
+            float field = 0.0;
+            for (int i = 0; i < 8; i++) {
+                float radius = u_quiet_zone_radii[i].x;
+                if (radius <= 0.001) {
+                    continue;
+                }
+                float dist = distance(p, u_quiet_zone_centers[i].xy);
+                float inside = 1.0 - smoothstep(radius * 0.65, radius, dist);
+                float fringe = smoothstep(radius * 0.80, radius, dist) * (1.0 - smoothstep(radius, radius * 1.10, dist));
+                field = max(field, clamp(inside * 0.85 + fringe * 0.55, 0.0, 1.0));
+            }
+            return field;
+        }
 
         void vertex() {
             v_color = COLOR.rgb;
@@ -317,12 +412,25 @@ internal static class WorldShaders
 
         void fragment() {
             vec2 p = v_world.xz;
+            float quiet_global = clamp(u_quiet_intensity, 0.0, 1.0);
+            float quiet_local = quiet_zone_field(p) * quiet_global;
+            float quiet = clamp(quiet_global * 0.55 + quiet_local, 0.0, 1.0);
             vec2 inside = step(vec2(0.0), p) * step(p, playable_size);
             float fog = 0.0;
             if (inside.x * inside.y > 0.5) {
                 fog = texture(fog_tex, clamp(p / fog_world_size, vec2(0.0), vec2(1.0))).r;
             }
             vec3 color = v_color * tint;
+            if (quiet > 0.001) {
+                float luma = dot(color, vec3(0.299, 0.587, 0.114));
+                float flicker = 0.82 + 0.18 * sin(TIME * 7.0 + p.x * 3.1 + p.y * 4.7);
+                vec3 quiet_color = mix(vec3(luma), vec3(0.19, 0.20, 0.44), 0.58) * flicker;
+                color = mix(color, quiet_color, quiet * 0.72);
+            }
+            if (u_tint_strength > 0.001) {
+                color *= mix(vec3(1.0), u_tint_override, clamp(u_tint_strength, 0.0, 1.0));
+            }
+            fog *= (1.0 - clamp(u_fog_override, 0.0, 1.0));
             color = mix(color, fog_color, clamp(fog, 0.0, 1.0));
             ALBEDO = color;
             ROUGHNESS = roughness;

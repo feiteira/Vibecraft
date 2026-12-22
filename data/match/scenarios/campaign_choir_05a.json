@@ -1,63 +1,142 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_choir_05a",
-  "name": "Listening Grove",
+  "name": "The Listening Grove",
   "biome": "heartgrove",
-  "width": 34,
-  "height": 18,
+  "width": 46,
+  "height": 27,
   "terrain": [
-    "..................................",
-    ".............sss..................",
-    "...........#.sss..................",
-    "...........#.ddd.d................",
-    "...........sssssssss.ss...........",
-    ".............ssd..................",
-    ".............ddd.##...............",
-    ".............sss.##...............",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............sss..................",
-    ".............ddd..................",
-    "...........#.sss..................",
-    "...........sssssssss.ss...........",
-    ".............ddd.##.d.............",
-    ".............sss.##...............",
-    ".................................."
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".....................sdds.....................",
+    "........ssss.........sdds.....................",
+    ".......sdddds....................ssddss.......",
+    "............s...................ss............",
+    "..............................................",
+    ".......................ss.....................",
+    ".......................bb.....................",
+    ".......................bb.....................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".....ssddds........................ssdss......",
+    "......ssss............sdds....................",
+    ".....................sdddds...................",
+    ".......................s......................",
+    "..............................................",
+    ".............................................."
   ],
   "elevation": [
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.^...^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.^...^.^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.........^..^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...rrrrr^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.^...^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.........^..^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...^..^.^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^...^..^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Restraint branch — the Listening Grove under Rorgh visitation."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 350,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.quillback",
+          "choir.skyherd",
+          "choir.scythe_mantis",
+          "choir.rootweaver",
+          "choir.blastcap_beetle",
+          "choir.chorister",
+          "choir.tide_serpent",
+          "choir.storm_owl"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom",
+          "choir.hearttree",
+          "choir.cloud_roost"
+        ],
+        "upgrades": [
+          "choir.attack_1",
+          "choir.vision_1",
+          "choir.armor_1",
+          "choir.pack_instincts",
+          "choir.attack_2",
+          "choir.armor_2",
+          "choir.brood_pulse"
+        ],
+        "addons": [
+          "choir.molt_chamber"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.916,
+        13.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        36.084,
+        13.5
       ]
     }
   ],
@@ -65,160 +144,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.955,
+        9.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.834,
+        10.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.446,
+        11.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.76,
+        12.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.76,
+        14.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.446,
+        15.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.834,
+        16.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.955,
+        17.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.877,
+        8.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.877,
+        18.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        17.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.166,
+        16.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.554,
+        15.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.24,
+        14.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.24,
+        12.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.554,
+        11.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.166,
+        10.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        9.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.123,
+        18.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.123,
+        8.3
       ],
       "amount": 600
     }
@@ -226,15 +305,876 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.5,
+        13.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        37.5,
+        13.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "choir_05a_watch_1",
+      "position": [
+        17.2,
+        12.0
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "choir_05a_watch_2",
+      "position": [
+        30.4,
+        14.0
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "choir_05a_rock_1",
+      "position": [
+        15.0,
+        16.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "choir_05a_rock_2",
+      "position": [
+        27.0,
+        9.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "sable_05a",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        10.0,
+        13.8
+      ],
+      "initialOrder": "idle",
+      "tag": "sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "thistle_05a",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        11.2,
+        12.2
+      ],
+      "initialOrder": "idle",
+      "tag": "matriarch",
+      "displayName": "Mother Thistle",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.7,
+      "damageMultiplier": 0.6
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "listening_grove_area",
+      "name": "Listening Grove",
+      "shape": "circle",
+      "center": [
+        22.0,
+        13.4
+      ],
+      "radius": 2.8,
+      "color": "#86e08c"
+    },
+    {
+      "id": "chorister_garden",
+      "name": "Chorister Garden",
+      "shape": "circle",
+      "center": [
+        17.2,
+        12.0
+      ],
+      "radius": 2.3,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "rogh_watch",
+      "name": "Communion Watch",
+      "shape": "circle",
+      "center": [
+        30.4,
+        14.0
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1050
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "listening_grove_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "communion_arrival_wave",
+      "name": "The Communion arrives singing",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 950
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            28.8,
+            15.4
+          ],
+          "tag": "communion_arrival",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "listening_grove_area"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "They came to welcome us. We came to listen. Let us see which one holds."
+        }
+      ]
+    },
+    {
+      "id": "lens_choir_wave",
+      "name": "Chanters raise the welcoming lens",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            30.0,
+            12.0
+          ],
+          "tag": "lens_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.visitor",
+          "count": 1,
+          "targetPosition": [
+            29.2,
+            16.0
+          ],
+          "tag": "lens_visitor"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "rogh_watch"
+        }
+      ]
+    },
+    {
+      "id": "ledger_choir_05a_bloomheart",
+      "name": "Hearthline Ledger payoff — choir.bloomheart_held",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.bloomheart_held",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "choir.tide_serpent",
+          "count": 1,
+          "targetAreaId": "listening_grove_area",
+          "tag": "ledger_bloomheart_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "choir.05a",
+    "campaignGroup": "choir",
+    "act": "ACT II - THE PRUNING",
+    "order": 5,
+    "title": "The Listening Grove",
+    "subtitle": "Restraint branch — keep the grove alive while two peoples listen",
+    "briefing": "The packs have learned to speak, and the Communion arrives to welcome the grove without asking. Escort the Chorister to the Listening Grove, keep it alive through the visit, and hold the grove bloom.",
+    "storyRecap": "Listening is a form of defense.",
+    "levelKind": "escort_defense",
+    "race": "choir",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5800,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 350
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.quillback",
+        "choir.rootweaver",
+        "choir.blastcap_beetle",
+        "choir.tide_serpent"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.visitor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "listening_complete",
+        "name": "The Grove Answers",
+        "description": "The Chorister reaches the grove, it stays alive, and the garden holds.",
+        "requiresObjectives": [
+          "escort_chorister",
+          "keep_grove_alive",
+          "hold_grove_bloom"
+        ],
+        "nextMission": "choir.05a2",
+        "grantLedgerFlags": {
+          "choir.listening_grove_held": 2
+        }
+      },
+      {
+        "id": "listening_strained",
+        "name": "The Grove Listens",
+        "description": "The many listened before they chose, though the grove carries scars.",
+        "requiresObjectives": [],
+        "nextMission": "choir.05a2",
+        "grantLedgerFlags": {
+          "choir.listening_grove_held": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "choir.04"
+    ],
+    "cast": [
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "quillback_elder",
+        "displayName": "Quillback Elder",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_quillback"
+      },
+      {
+        "id": "forager_choir",
+        "displayName": "Forager Choir",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_forager"
+      },
+      {
+        "id": "spitter_clutch",
+        "displayName": "Spitter Clutch",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_spitter"
+      },
+      {
+        "id": "wolfpack_scout",
+        "displayName": "Wolfpack Scout",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_wolfpack"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5800,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_grove_bloom"
+    }
+  },
+  "props": [
+    {
+      "id": "listen_grove_ring",
+      "propKind": "shrine",
+      "position": [
+        22.0,
+        13.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "listening_grove_ring",
+      "label": "Listening Grove Ring",
+      "glowColor": "#86e08c"
+    },
+    {
+      "id": "listen_chorus_tree",
+      "propKind": "memory_pillar",
+      "position": [
+        17.2,
+        12.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "chorister_tree",
+      "label": "Chorister Tree",
+      "glowColor": "#f5e06b"
+    },
+    {
+      "id": "listen_rogh_lens",
+      "propKind": "beacon",
+      "position": [
+        30.4,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "communion_lens",
+      "label": "Communion Lens",
+      "glowColor": "#ff9e5e"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "listening_mist",
+      "name": "Listening Mist",
+      "shape": "circle",
+      "center": [
+        22.0,
+        13.6
+      ],
+      "radius": 2.7,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.24,
+      "expandPerTick": 0.0012,
+      "maxRadius": 4.8,
+      "anchorTag": "sable"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_chorister",
+      "description": "Escort the Chorister to the Listening Grove",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "choir.chorister",
+      "targetTag": "sable",
+      "targetCount": 1,
+      "areaId": "listening_grove_area",
+      "failOnLoss": false
+    },
+    {
+      "id": "keep_grove_alive",
+      "description": "Keep the Listening Grove alive for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "hold_grove_bloom",
+      "description": "Hold the Chorister Garden for 120 ticks after the Chorister arrives",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "chorister_garden",
+      "targetTicks": 120,
+      "targetCount": 1,
+      "requires": [
+        "escort_chorister"
+      ]
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "choir_05a_spline",
+      "name": "The Listening Grove — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.5,
+            11.5,
+            4.9
+          ],
+          "lookAt": [
+            22.0,
+            0.45,
+            13.4
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            18.0,
+            8.6,
+            3.4
+          ],
+          "lookAt": [
+            22.5,
+            0.45,
+            13.9
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            27.5,
+            6.2,
+            8.4
+          ],
+          "lookAt": [
+            22.8,
+            0.5,
+            14.2
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "choir_05a_pov",
+      "name": "The Listening Grove — sable point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "sable"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "listening_grove_area"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "choir_05a_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Listening Grove — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "heartgrove",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "choir_05a_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "sable",
+          "lookAtAreaId": "listening_grove_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "sable",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "They came to welcome us. We came to listen. Let us see which one lasts.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "choir_05a_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Chorister carries the packs' consent. Get her to the Listening Grove.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "I will not root a single tree here without asking the grove first.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Listening Grove — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quillback Elder",
+          "text": "Rorgh Willbearers are crossing the mist! Hold the garden path!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_quillback"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Communion is not attacking the grove. They are trying to fold it into their song.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "Their chorus is beautiful and it does not know how to stop. Keep our own voice.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "You kept the consent pact from the nursery. I am asking the grove before every root.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Bloomheart held. Let this grove hold through listening instead of walls.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.bloomheart_held",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Listening Grove — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The grove is still singing its own song. Two peoples heard each other today.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The many listened before they chose. That is what the forest needed.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Listening Grove — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "We are at the Listening Grove. Every root here is waiting for a question.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "choir_05a_bark_tide",
+      "eventKind": "first_unit_trained",
+      "speaker": "Forager Choir",
+      "text": "Tide Serpents hatched in the shallows. The water paths are ours.",
+      "portraitOrFlipbookId": "units_choir_tide_serpent",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05a_bark_owl",
+      "eventKind": "first_unit_trained",
+      "speaker": "Spitter Clutch",
+      "text": "Storm Owls winging over the mist. They can see the Communion line before we do.",
+      "portraitOrFlipbookId": "units_choir_storm_owl",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05a_bark_sable",
+      "eventKind": "hero_low_hp",
+      "speaker": "Wolfpack Scout",
+      "text": "Sable is low! The Chorister must reach the Listening Grove alive!",
+      "portraitOrFlipbookId": "units_choir_wolfpack",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "sable"
     }
   ]
 }

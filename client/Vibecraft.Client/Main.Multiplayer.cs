@@ -977,7 +977,9 @@ public partial class Main
         }
         _showStoryLog = false;
         _aiOnlyMatch = false;
+        _isEditorPlaytest = false;
         _paused = false;
+        ResetGameMenuState();
         _accumulator = 0;
         _outcomeSoundPlayed = false;
         _onlineReplaySaved = false;
@@ -1010,7 +1012,8 @@ public partial class Main
         BuildHudButtons();
         UpdateScreenViews();
         UpdateBattleHudView();
-        GetWindow().Title = $"Vibecraft - Online - {simulation.Scenario.Name}";
+        _battleWindowTitle = $"Vibecraft - Online - {simulation.Scenario.Name}";
+        GetWindow().Title = _battleWindowTitle;
         SetOnlineBanner(isReconnect ? "Reconnected — catching up." : "Match started.");
         RequestRedraw();
     }
@@ -1121,15 +1124,12 @@ public partial class Main
                 _chatDraft = string.Empty;
                 ShowStatus("Chat: type your message and press Enter.", 2.0);
                 return true;
+            case Key.Escape:
             case Key.M:
-                LeaveOnlineRoom();
-                OpenMultiplayerLobby();
-                ShowStatus("Left the online match.", 2.0);
+                OpenGameMenu();
                 return true;
             case Key.F7:
-                _showStoryLog = !_showStoryLog;
-                ShowStatus(_showStoryLog ? "Story log opened." : "Story log closed.", 1.5);
-                RequestRedraw();
+                ToggleStoryLog();
                 return true;
             case Key.F9:
                 ShowStatus("Quick-load is unavailable during an online match.", 2.0);
@@ -1543,7 +1543,12 @@ public partial class Main
                 return false;
             }
 
-            return scenario.FormatVersion == 2 &&
+            return scenario.FormatVersion == 3 &&
+                   scenario.CameraShots.Count >= 2 &&
+                   scenario.StorySequences.Count >= 2 &&
+                   scenario.StoryBarks.Count >= 2 &&
+                   scenario.Props.Count > 0 &&
+                   scenario.QuietZones.Count > 0 &&
                    scenario.Triggers.Count > 0 &&
                    scenario.Areas.Count > 0 &&
                    scenario.PreplacedUnits.Count + scenario.PreplacedBuildings.Count > 0;
@@ -1576,7 +1581,7 @@ public partial class Main
                  forkOk && branchOk && worldOk;
         GD.Print(
             $"Vibecraft coop-campaign selftest: {(ok ? "ok" : "FAILED")} missions={missionCount} acts={actCount} " +
-            $"level_kinds={levelKindCount} v2_triggers={featureOk} " +
+            $"level_kinds={levelKindCount} v3_story={featureOk} " +
             $"tick={result.Tick} hash={result.Hash} branch={result.Branch} world_local=P{_localPlayerId}");
     }
 

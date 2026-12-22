@@ -1,0 +1,925 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_rorgh_00",
+  "name": "Plague Ark Mercy of Tides",
+  "biome": "chorus_sanctum",
+  "width": 32,
+  "height": 20,
+  "terrain": [
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    "...................##...........",
+    "...................##...........",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    ".............##.................",
+    ".............##.................",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##...........",
+    ".............##....##..........."
+  ],
+  "elevation": [
+    "................................",
+    "................................",
+    "................................",
+    ".........^......................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    ".......................^........",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Act 0 prologue — a dying plague ark's quarantine corridors before the Summons."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer"
+        ],
+        "buildings": [],
+        "upgrades": [],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "scripted",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    }
+  ],
+  "starts": [],
+  "nodes": [],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_00",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        5.4,
+        10.0
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "ilun_00",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        5.8,
+        11.2
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "survivor_a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        6.8,
+        10.8
+      ],
+      "initialOrder": "idle",
+      "tag": "plague_survivors",
+      "displayName": "Consenting Survivor",
+      "storyRole": "escort",
+      "facingDeg": 0
+    },
+    {
+      "id": "survivor_b",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        7.0,
+        9.4
+      ],
+      "initialOrder": "idle",
+      "tag": "plague_survivors",
+      "displayName": "Consenting Survivor",
+      "storyRole": "escort",
+      "facingDeg": 0
+    },
+    {
+      "id": "refusing_survivor",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        6.4,
+        8.2
+      ],
+      "initialOrder": "idle",
+      "tag": "refusing_survivor",
+      "displayName": "Refusing Survivor",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "will_a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        7.8,
+        10.0
+      ],
+      "initialOrder": "idle",
+      "tag": "will_line",
+      "displayName": "Willbearer Line",
+      "facingDeg": 0
+    },
+    {
+      "id": "will_b",
+      "ownerSlot": 0,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        7.8,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "will_line",
+      "displayName": "Willbearer Line",
+      "facingDeg": 0
+    },
+    {
+      "id": "quarantine_turret_a",
+      "ownerSlot": 1,
+      "unitType": "rorgh.chanter",
+      "position": [
+        15.4,
+        10.8
+      ],
+      "initialOrder": "hold",
+      "tag": "quarantine_turrets",
+      "displayName": "Quarantine Turret",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.6
+    },
+    {
+      "id": "quarantine_drone_a",
+      "ownerSlot": 1,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        16.0,
+        8.4
+      ],
+      "initialOrder": "hold",
+      "tag": "quarantine_drones",
+      "displayName": "Deck Drone",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.75,
+      "damageMultiplier": 0.65
+    },
+    {
+      "id": "quarantine_drone_b",
+      "ownerSlot": 1,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        17.8,
+        12.0
+      ],
+      "initialOrder": "hold",
+      "tag": "quarantine_drones",
+      "displayName": "Deck Drone",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.75,
+      "damageMultiplier": 0.65
+    },
+    {
+      "id": "sealed_drone_far",
+      "ownerSlot": 1,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        1.8,
+        16.8
+      ],
+      "initialOrder": "hold",
+      "tag": "quarantine_reserve",
+      "displayName": "Sealed Deck Drone",
+      "storyRole": "quiet_anomaly",
+      "invulnerable": true,
+      "facingDeg": 180
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "medbay_exit",
+      "name": "Med-Bay Exit",
+      "shape": "circle",
+      "center": [
+        9.2,
+        10.2
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "chorus_lens_area",
+      "name": "Chorus Lens",
+      "shape": "circle",
+      "center": [
+        24.6,
+        9.8
+      ],
+      "radius": 2.7,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "departure_lane",
+      "name": "Departure Lane",
+      "shape": "circle",
+      "center": [
+        26.8,
+        16.2
+      ],
+      "radius": 2.2,
+      "color": "#8fe6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "chorus_lens_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "turret_reboot_wave",
+      "name": "A quarantine turret reboots",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 260
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "chorus_lens_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "targetPosition": [
+            18.2,
+            11.4
+          ],
+          "tag": "reboot_turret",
+          "storyRole": "quiet_anomaly"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "chorus_lens_area"
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.00",
+    "campaignGroup": "rorgh",
+    "act": "ACT 0 - BEFORE THE SUMMONS",
+    "order": 0,
+    "title": "A Ship of the Dying",
+    "subtitle": "Plague ark Mercy of Tides — quarantine corridors",
+    "briefing": "The Communion answers a plague ship's distress call while malfunctioning quarantine turrets and panicked deck drones block the med-bay corridors. Escort consenting survivors to a Chorus lens, hold the lens, and let one refusing survivor leave by the departure lane.",
+    "storyRecap": "Communion is compassion that must still ask.",
+    "levelKind": "prologue",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 3400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 0,
+      "lumen": 0
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.shepherd",
+        "rorgh.cantor",
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer"
+      ],
+      "enemy": [
+        "rorgh.chanter",
+        "rorgh.willbearer"
+      ]
+    },
+    "failOnHeadquartersLoss": false,
+    "outcomes": [
+      {
+        "id": "ship_of_the_dying_consent",
+        "name": "Consent Honored",
+        "description": "The survivors reach the lens, it holds, and the refusing survivor departs free.",
+        "requiresObjectives": [
+          "escort_survivors",
+          "hold_lens",
+          "honor_refusal"
+        ],
+        "nextMission": "rorgh.01",
+        "grantLedgerFlags": {
+          "rorgh.first_refusal_honored": 1
+        }
+      },
+      {
+        "id": "ship_of_the_dying_saved",
+        "name": "A Ship Saved",
+        "description": "Consenting survivors are welcomed; the lens holds through the quarantine storm.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.01",
+        "grantLedgerFlags": {
+          "rorgh.first_refusal_honored": 0
+        }
+      }
+    ],
+    "requiresMissions": [],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      }
+    ],
+    "mastery": {
+      "parTicks": 3400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "honor_refusal"
+    }
+  },
+  "props": [
+    {
+      "id": "mercy_lens",
+      "propKind": "beacon",
+      "position": [
+        24.6,
+        9.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "mercy_lens",
+      "label": "Chorus Lens",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "mercy_quarantine_turret",
+      "propKind": "wreck",
+      "position": [
+        17.4,
+        10.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "quarantine_turret",
+      "label": "Malfunctioning Quarantine Turret",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "mercy_refusal_door",
+      "propKind": "shrine",
+      "position": [
+        26.8,
+        16.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "refusal_door",
+      "label": "Refusal Airlock",
+      "glowColor": "#8fe6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "quarantine_quiet",
+      "name": "Quarantine Quiet Field",
+      "shape": "circle",
+      "center": [
+        17.2,
+        10.2
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.34,
+      "expandPerTick": 0.0016,
+      "maxRadius": 5.4,
+      "anchorTag": "cantor_ilun"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_survivors",
+      "description": "Escort both consenting survivors to the Chorus Lens",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "rorgh.pilgrim",
+      "targetTag": "plague_survivors",
+      "targetCount": 2,
+      "areaId": "chorus_lens_area",
+      "failOnLoss": false
+    },
+    {
+      "id": "hold_lens",
+      "description": "Hold the Chorus Lens for 100 ticks after the survivors arrive",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "chorus_lens_area",
+      "targetTicks": 100,
+      "targetCount": 1,
+      "requires": [
+        "escort_survivors"
+      ]
+    },
+    {
+      "id": "honor_refusal",
+      "description": "Let the refusing survivor reach the departure airlock",
+      "kind": "reach_area",
+      "primary": false,
+      "targetTag": "refusing_survivor",
+      "targetCount": 1,
+      "areaId": "departure_lane"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_00_spline",
+      "name": "A Ship of the Dying — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.65,
+            10.5,
+            1.0
+          ],
+          "lookAt": [
+            24.6,
+            0.45,
+            9.8
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            21.15,
+            7.6,
+            1.0
+          ],
+          "lookAt": [
+            25.1,
+            0.45,
+            10.3
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.55,
+            5.2,
+            5.35
+          ],
+          "lookAt": [
+            25.4,
+            0.5,
+            10.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_00_pov",
+      "name": "A Ship of the Dying — first voice point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "chorus_lens_area"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_00_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "A Ship of the Dying — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_00_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "chorus_lens_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Mercy of Tides is dying, and her quarantine systems are trying to keep us out.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_00_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The survivors asked us to come. We do not take anyone who has not asked.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Deck drones ahead. They are malfunctioning—not cruel, just broken.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "A Ship of the Dying — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Pilgrim Choir",
+          "text": "The med-bay corridor is opening! We can see the Chorus Lens on the far side.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_pilgrim"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "One of the wounded has refused the lens. Let them go. Communion must still ask.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Then we keep the corridor open for both choices: the many who consent, and the one who does not.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "A Ship of the Dying — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The lens is lit. Those who asked for welcome are with us; the one who refused has left.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Mercy keeps no one against their will. Remember this when the galaxy forgets.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "A Ship of the Dying — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Chorus Lens is awake. Its chorus is gathering every consenting name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_00_bark_lens",
+      "eventKind": "objective_halfway",
+      "speaker": "Pilgrim Choir",
+      "text": "The Chorus Lens is answering! Bring the survivors across the med-bay line.",
+      "portraitOrFlipbookId": "units_rorgh_pilgrim",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_00_bark_first_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "Shield the First Voice! The quarantine drones are breaking through!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
+    },
+    {
+      "id": "rorgh_00_bark_drones",
+      "eventKind": "ally_under_attack",
+      "speaker": "Chanter Platform",
+      "text": "Deck drones are firing on the lights. Keep the corridor clear for the wounded!",
+      "portraitOrFlipbookId": "units_rorgh_chanter",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

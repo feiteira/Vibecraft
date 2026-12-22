@@ -1,63 +1,178 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_finale_01",
-  "name": "Long Garden Vault",
+  "name": "The Long Garden",
   "biome": "ninefold_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 50,
+  "height": 29,
   "terrain": [
-    "..................................",
-    "..................................",
-    "............ssdss.................",
-    "............sddds.................",
-    "............ddddd.................",
-    "............sddds.................",
-    ".............sdss.................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "............ssds##................",
-    "............sddd##................",
-    "............ddddd.................",
-    "............sddds.................",
-    "............ssdss.................",
-    ".................................."
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................sssssssssssssssss................",
+    ".................sddddddddddddddds................",
+    ".................sddddddddddddddd.................",
+    ".................sddd.........ddd.................",
+    ".................bbbb.........bbb.................",
+    ".................bbbb.........bbb.................",
+    ".................sddd.........ddd.................",
+    ".................sddd.........ddd.................",
+    ".................sddddddddddddddd.................",
+    ".................sddddddddddddddds................",
+    ".................sssssssssssssssss................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
   ],
   "elevation": [
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^r.....2r^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^r.....2r^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^^.....2r^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^^.....2r^^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^....^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^......^^^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^r......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^r.....^^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^......^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^......^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^"
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Finale 01 — the Long Garden's Memory Register held by a four-people coalition."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1180,
+      "startingLumen": 450,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.dragon_cannon",
+          "earthans.sky_lantern",
+          "earthans.jade_ox",
+          "earthans.sky_kite",
+          "earthans.augur",
+          "earthans.dragon_junk",
+          "earthans.censor"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.drill_hall",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.sky_dock",
+          "earthans.standards_hall",
+          "earthans.censorate",
+          "earthans.signal_bastion"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.attack_2",
+          "earthans.armor_2",
+          "earthans.standard_doctrine",
+          "earthans.edict_mastery",
+          "earthans.quartermaster",
+          "earthans.censor_doctrine"
+        ],
+        "addons": [
+          "earthans.conscription_post",
+          "earthans.drill_yard"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 4,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        10.637,
+        14.5
       ]
     },
     {
-      "slot": 1,
+      "slot": 4,
       "center": [
-        27.708,
-        10.226
+        39.363,
+        14.5
       ]
     }
   ],
@@ -65,176 +180,1356 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        13.023,
+        9.277
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.891,
+        9.982
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.62,
+        10.829
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        15.188,
+        11.792
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        15.578,
+        12.84
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        15.775,
+        13.941
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        15.775,
+        15.059
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        15.578,
+        16.16
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.188,
+        17.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.62,
+        18.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.891,
+        19.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.023,
+        19.723
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        11.823,
+        8.751
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        11.823,
+        20.249
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        10.363,
+        20.64
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.977,
+        19.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.109,
+        19.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.38,
+        18.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.812,
+        17.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.422,
+        16.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.225,
+        15.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.225,
+        13.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.422,
+        12.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.812,
+        11.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.38,
+        10.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.109,
+        9.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.977,
+        9.277
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        38.177,
+        20.249
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.177,
+        8.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.637,
+        8.36
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        9.5,
+        14.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        40.5,
+        14.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "finale_01_watch_1",
+      "position": [
+        21.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "finale_01_watch_2",
+      "position": [
+        33.5,
+        17.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "finale_01_rock_1",
+      "position": [
+        18.5,
+        20.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "finale_01_rock_2",
+      "position": [
+        33.5,
+        11.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ye_f1",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        10.8,
+        14.8
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "han_f1",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        12.0,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "han_rui",
+      "displayName": "General Han Rui",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_sable_f1",
+      "ownerSlot": 1,
+      "unitType": "choir.chorister",
+      "position": [
+        11.8,
+        15.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir_sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_a",
+      "ownerSlot": 1,
+      "unitType": "choir.wolfpack",
+      "position": [
+        13.0,
+        15.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Wolfpack",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_b",
+      "ownerSlot": 1,
+      "unitType": "choir.spitter",
+      "position": [
+        13.0,
+        14.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Spitter",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_voice_f1",
+      "ownerSlot": 2,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.4,
+        12.8
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh_voice",
+      "displayName": "the First Voice",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_a",
+      "ownerSlot": 2,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        12.6,
+        12.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Willbearer",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_b",
+      "ownerSlot": 2,
+      "unitType": "rorgh.chanter",
+      "position": [
+        13.0,
+        11.8
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Chanter",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_quill_f1",
+      "ownerSlot": 3,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.0,
+        16.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten_quill",
+      "displayName": "Quill",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_a",
+      "ownerSlot": 3,
+      "unitType": "unwritten.eraser",
+      "position": [
+        12.2,
+        16.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Eraser",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_b",
+      "ownerSlot": 3,
+      "unitType": "unwritten.marginal",
+      "position": [
+        13.2,
+        16.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Marginal",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "memory_register",
+      "name": "Memory Register",
+      "shape": "circle",
+      "center": [
+        25.0,
+        14.5
+      ],
+      "radius": 3.0,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "garden_gate",
+      "name": "Long Garden Gate",
+      "shape": "circle",
+      "center": [
+        26.5,
+        16.5
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "curator_flank",
+      "name": "Curator Flank",
+      "shape": "circle",
+      "center": [
+        34.4,
+        11.2
+      ],
+      "radius": 2.5,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1300
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "memory_register",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "curator_guardian_wave",
+      "name": "Curator guardians answer the Memory Register",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1320
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetPosition": [
+            31.6,
+            16.6
+          ],
+          "tag": "guardian_skirmishers",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "memory_register"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The gate is open for every people. Hold the register while they come through!"
+        }
+      ]
+    },
+    {
+      "id": "guardian_marginal_wave",
+      "name": "Curator marginals cut the garden flank",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2500
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.marginal",
+          "count": 2,
+          "targetPosition": [
+            30.4,
+            10.2
+          ],
+          "tag": "guardian_marginals"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.eraser",
+          "count": 1,
+          "targetPosition": [
+            32.4,
+            12.4
+          ],
+          "tag": "guardian_eraser"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "memory_register"
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_01_choir_coalition",
+      "name": "Hearthline Ledger payoff — choir.great_bloom_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.great_bloom_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetAreaId": "memory_register",
+          "tag": "ledger_choir_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_01_rorgh_coalition",
+      "name": "Hearthline Ledger payoff — rorgh.one_choir_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.one_choir_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "memory_register",
+          "tag": "ledger_rorgh_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_01_unwritten_coalition",
+      "name": "Hearthline Ledger payoff — unwritten.open_sea_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.open_sea_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.marginal",
+          "count": 2,
+          "targetAreaId": "memory_register",
+          "tag": "ledger_unwritten_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_01_walled_road",
+      "name": "Hearthline Ledger payoff — earthans.walled_road_held",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.walled_road_held",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.jade_ox",
+          "count": 1,
+          "targetAreaId": "memory_register",
+          "tag": "ledger_walled_road_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "finale.01",
+    "campaignGroup": "finale",
+    "act": "FINALE - THE FIFTH REGISTER",
+    "order": 1,
+    "title": "The Long Garden",
+    "subtitle": "The Memory Register — Earthan perspective",
+    "briefing": "At the Long Garden, Wen Sora refuses to claim Memory alone: the Concord opens the gate for all four peoples. Open the Memory Register while allied Choir, Rorgh, and Unwritten commanders hold the flanks against the Curator's guardians.",
+    "storyRecap": "Memory only becomes a Fifth Register when it makes room for the other three.",
+    "levelKind": "finale_coalition",
+    "race": "earthans",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 7000,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.33,
+        "enemyHpMultiplier": 0.79,
+        "enemyDamageMultiplier": 0.74,
+        "bonusTimerMultiplier": 1.26,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.91,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.94,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.83,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.84,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1180,
+      "lumen": 450
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.dragon_cannon",
+        "earthans.jade_ox",
+        "earthans.augur",
+        "earthans.dragon_junk",
+        "earthans.sky_lantern",
+        "earthans.censor"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.marginal",
+        "unwritten.marginal",
+        "unwritten.eraser",
+        "unwritten.redactor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "registers_aligned",
+        "name": "The Registers Aligned",
+        "description": "The Memory Register opens, the gate is held, and the Curator's guardians fall back.",
+        "requiresObjectives": [
+          "open_memory_register",
+          "break_curator_guardians",
+          "hold_garden_gate"
+        ],
+        "nextMission": "finale.02",
+        "grantLedgerFlags": {
+          "finale.memory_register_opened": 2
+        }
+      },
+      {
+        "id": "registers_strained",
+        "name": "The Register Opens",
+        "description": "The Long Garden admits all four peoples, though the gate took a battering.",
+        "requiresObjectives": [],
+        "nextMission": "finale.02",
+        "grantLedgerFlags": {
+          "finale.memory_register_opened": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "finale.00"
+    ],
+    "cast": [
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "the_curator",
+        "displayName": "the Curator",
+        "role": "character",
+        "factionAccent": "curator",
+        "portraitId": "the_curator"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "chancery_clerk",
+        "displayName": "Chancery Clerk",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_chancery"
+      },
+      {
+        "id": "drill_master",
+        "displayName": "Drill Master",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_drill_hall"
+      }
+    ],
+    "mastery": {
+      "parTicks": 7000,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_garden_gate"
+    },
+    "alliedAi": [
+      "choir",
+      "rorgh",
+      "unwritten"
+    ]
+  },
+  "props": [
+    {
+      "id": "long_garden_memory",
+      "propKind": "memory_monolith",
+      "position": [
+        25.0,
+        14.5
+      ],
+      "yawDeg": 0.0,
+      "scale": 2.0,
+      "blocking": false,
+      "tag": "memory_register_prop",
+      "label": "Memory Register",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "long_garden_gate",
+      "propKind": "shrine",
+      "position": [
+        25.8,
+        18.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "long_garden_gate",
+      "label": "Long Garden Gate",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "long_garden_wreck",
+      "propKind": "wreck",
+      "position": [
+        36.0,
+        17.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "curator_guardian_wreck",
+      "label": "Curator Guardian Wreck",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "long_garden_quiet",
+      "name": "Long Garden Quiet Veil",
+      "shape": "circle",
+      "center": [
+        34.2,
+        17.4
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.0,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "open_memory_register",
+      "description": "Open the Memory Register for 180 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "memory_register",
+      "targetTicks": 180,
+      "targetCount": 1
+    },
+    {
+      "id": "break_curator_guardians",
+      "description": "Break the Curator's Scriptorium guardians",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "hold_garden_gate",
+      "description": "Hold the Long Garden Gate for 140 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "garden_gate",
+      "targetTicks": 140,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "finale_01_spline",
+      "name": "The Long Garden — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.5,
+            11.5,
+            6.0
+          ],
+          "lookAt": [
+            25.0,
+            0.45,
+            14.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            21.0,
+            7.6,
+            4.5
+          ],
+          "lookAt": [
+            25.5,
+            0.45,
+            15.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            30.5,
+            6.2,
+            9.5
+          ],
+          "lookAt": [
+            25.8,
+            0.5,
+            15.3
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "finale_01_pov",
+      "name": "The Long Garden — archivist ye point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "memory_register"
+      },
+      "eyeHeightRatio": 0.815,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "finale_01_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Long Garden — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ninefold_sanctum",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "finale_01_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "memory_register"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We did not come to the Long Garden to claim Memory alone. Open the gate for all four peoples.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "finale_01_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register is here. It will hold every name we bring to it—not only Earth's.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Curator",
+          "text": "You would open the one pass to everyone? That is not survival. That is a crowd.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_curator"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Long Garden — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Curator guardians on the flank! They are trying to close the register before we finish opening it!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Our roots are holding the eastern gate. Keep the Garden open, Wen Sora!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Let the other registers speak. Memory is not a wall; it is a doorway with names on both sides.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The First Refusal was honored. That door is why our gate can open without swallowing anyone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.first_refusal_pact",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The Threshold of Refusal held. Even a strained refusal teaches a gate how to stay open.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.first_refusal_pact",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "You built the Sanctuary Restored. Now let it become a doorway instead of a wall.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.sanctuary_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Sanctuary Cost us more than we said aloud. Let the Long Garden cost less.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.sanctuary_promise",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Long Garden — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register is open, and the gate held. The Long Garden has room for four.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We kept our promise to the dead. Now we make one to everyone still living.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Long Garden — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register is open. I can hear Earth's dead and a thousand other futures in the same chord.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "finale_01_bark_junk",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chancery Clerk",
+      "text": "Dragon Junk has cleared the Garden orbit. The Concord can hold the whole gate.",
+      "portraitOrFlipbookId": "units_earthans_dragon_junk",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_01_bark_ye",
+      "eventKind": "hero_low_hp",
+      "speaker": "Banner Guard",
+      "text": "Archivist Ye is hurt! Shield the register before the names scatter!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "archivist_ye"
+    },
+    {
+      "id": "finale_01_bark_gate",
+      "eventKind": "objective_halfway",
+      "speaker": "Drill Master",
+      "text": "Memory Register is half-open. Coalition banners are holding the gate!",
+      "portraitOrFlipbookId": "buildings_earthans_chancery",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

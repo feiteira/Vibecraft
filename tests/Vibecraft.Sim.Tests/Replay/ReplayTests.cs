@@ -32,12 +32,12 @@ public class ReplayTests
             new BuildAddonCommand(0, 5, "earthans.conscription_post"),
             new BuildCommand(0, new[] { 6 }, "earthans.supply_depot", target),
             new CallBannersCommand(0),
-            new CancelBuildCommand(0, 38),
+            new CancelBuildCommand(0, 15),
             new CancelResearchCommand(0, 7),
             new CancelTrainingCommand(0, 8),
             new CastAbilityCommand(0, 9, "earthans.rallying_cry", 13),
             new CensusCommand(0),
-            new ChooseStoryOptionCommand(0, "open_sanctuary"),
+            new ChooseStoryOptionCommand(0, "option_a"),
             new ConsolidateEchoCommand(0, 10),
             new DecampBuildingCommand(0, 12, target),
             new EncampBuildingCommand(0, 14),
@@ -57,7 +57,7 @@ public class ReplayTests
             new SandboxGrantCommand(0, 1000, 500),
             new SetEdictCommand(0, "hearth"),
             new SetSuccessionCommand(0, "bloom"),
-            new SkipStorySequenceCommand(0, "intro"),
+            new SkipStorySequenceCommand(0, "seq_intro"),
             new StopUnitsCommand(0, new[] { 30 }),
             new SurveyCommand(0, target),
             new SwapReadingCommand(0, 35),
@@ -365,7 +365,7 @@ public class ReplayTests
 
         var enemyCount = match.Units.Count(unit => unit.IsAlive && unit.OwnerId == 1);
         var document = recorder.Finish(match);
-        Assert.Contains("wave1", liveState.ProcessedTriggerIds);
+        Assert.Contains(match.TriggerRuntime!.ExecutionLog, record => record.TriggerId == "story_intro");
         Assert.Equal(1210, document.Metadata.FinalTick);
         Assert.NotNull(document.Metadata.CampaignMissionId);
 
@@ -386,8 +386,9 @@ public class ReplayTests
             campaign);
         player.Seek(1210);
         Assert.NotNull(player.CampaignState);
-        Assert.Contains("wave1", player.CampaignState!.ProcessedTriggerIds);
-        Assert.Equal("General Han Rui", player.CampaignState.CurrentDialogue?.Speaker);
+        Assert.NotNull(player.Simulation.TriggerRuntime);
+        Assert.Contains(player.Simulation.TriggerRuntime!.ExecutionLog, record => record.TriggerId == "story_intro");
+        Assert.NotEmpty(player.Simulation.StoryDirector.DialogueHistory);
         Assert.Equal(enemyCount, player.Simulation.Units.Count(unit => unit.IsAlive && unit.OwnerId == 1));
     }
 

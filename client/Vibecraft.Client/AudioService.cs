@@ -1,4 +1,5 @@
 using Godot;
+using Vibecraft.Sim.Match;
 
 namespace Vibecraft.Client;
 
@@ -16,6 +17,11 @@ public partial class AudioService : Node
     private const float SilenceDb = -52.0f;
     private const double MusicCrossfadeSeconds = 0.85;
     private const double AmbientCrossfadeSeconds = 1.25;
+    private const double MoodMusicCrossfadeSeconds = 1.85;
+    private const double MoodAmbientCrossfadeSeconds = 2.35;
+    public const float DialogueDuckDb = -6.0f;
+    public const float QuietMusicAttenuationDb = -3.5f;
+    public const float QuietAmbientAttenuationDb = -4.5f;
     private readonly Dictionary<string, AudioStreamWav> _sfx = new(StringComparer.Ordinal);
     private readonly Dictionary<string, AudioStreamWav> _music = new(StringComparer.Ordinal);
     private readonly string? _assetRoot;
@@ -27,6 +33,15 @@ public partial class AudioService : Node
     private AudioStreamPlayer? _activeAmbientPlayer;
     private Tween? _musicTween;
     private Tween? _ambientTween;
+    private StoryMusicMood _soundscapeMood = StoryMusicMood.Calm;
+    private StoryMusicMood _targetSoundscapeMood = StoryMusicMood.Calm;
+    private bool _dialogueDucking;
+    private float _quietHushTarget;
+    private float _quietHushAmount;
+    private string _currentMusicTrackKey = "menu";
+    private string _currentAmbientTrackKey = "ambient";
+    private int _moodTransitionCount;
+    private int _dialogueDuckTransitionCount;
 
     public AudioService(string? assetRoot = null)
     {
@@ -92,6 +107,201 @@ public partial class AudioService : Node
         _music.Clear();
     }
 
+    // ------------------------------------------------------------------
+    // Dynamic Soundscape Director (Phase 2)
+    // ------------------------------------------------------------------
+
+    public StoryMusicMood CurrentSoundscapeMood => _soundscapeMood;
+
+    public StoryMusicMood TargetSoundscapeMood => _targetSoundscapeMood;
+
+    public string CurrentMusicTrackKey => _currentMusicTrackKey;
+
+    public string CurrentAmbientTrackKey => _currentAmbientTrackKey;
+
+    public bool DialogueDuckingActive => _dialogueDucking;
+
+    public float MusicDuckDb => _dialogueDucking ? DialogueDuckDb : 0f;
+
+    public float QuietHushTarget => _quietHushTarget;
+
+    public float QuietHushAmount => _quietHushAmount;
+
+    public int MoodTransitionCount => _moodTransitionCount;
+
+    public int DialogueDuckTransitionCount => _dialogueDuckTransitionCount;
+
+    public float EffectiveMusicVolumeDb =>
+        MusicVolumeDb + MusicDuckDb + QuietMusicAttenuationDb * _quietHushAmount;
+
+    public float EffectiveAmbientVolumeDb =>
+        AmbientVolumeDb + QuietAmbientAttenuationDb * _quietHushAmount;
+
+    public static (string MusicKey, string AmbientKey, float Hush) SoundscapeTracksFor(StoryMusicMood mood) => mood switch
+    {
+        StoryMusicMood.Tension => ("campaign", "ambient_ember", 0f),
+        StoryMusicMood.Battle => ("battle", "ambient", 0f),
+        StoryMusicMood.Cinematic => ("campaign", "ambient", 0f),
+        StoryMusicMood.Quiet => ("campaign", "ambient_margin", 1f),
+        StoryMusicMood.Victory => ("victory", "ambient", 0f),
+        _ => ("campaign", "ambient", 0f)
+    };
+
+    /// <summary>Applies a crossfading soundscape mood using the existing seven audio tracks.</summary>
+    public void SetSoundscapeMood(StoryMusicMood mood, bool force = false)
+    {
+        _targetSoundscapeMood = mood;
+        if (!force && _soundscapeMood == mood && _currentMusicTrackKey != "menu")
+        {
+            return;
+        }
+
+        _soundscapeMood = mood;
+        _moodTransitionCount++;
+        ApplySoundscapeTracks(animate: IsInsideTree());
+    }
+
+    /// <summary>Ducks the music bus by -6 dB while primary story dialogue is active.</summary>
+    public void SetDialogueDucking(bool active)
+    {
+        if (_dialogueDucking == active)
+        {
+            return;
+        }
+
+        _dialogueDucking = active;
+        _dialogueDuckTransitionCount++;
+        ApplyMusicDeckVolume(animate: IsInsideTree(), MusicCrossfadeSeconds * 0.5);
+    }
+
+    /// <summary>Applies the Quiet zone audio hush/attenuation when the camera focuses an active Quiet zone.</summary>
+    public void SetQuietZoneFocus(float intensity)
+    {
+        var target = float.IsFinite(intensity) ? Math.Clamp(intensity, 0f, 1f) : 0f;
+        _quietHushTarget = target;
+        _quietHushAmount = target;
+        if (target > 0.001f)
+        {
+            _currentAmbientTrackKey = "ambient_margin";
+            if (_ambientDeckA is not null && _ambientDeckB is not null && IsInsideTree())
+            {
+                var streamKey = _music.TryGetValue("ambient_margin", out var marginStream) ? marginStream : _music["ambient"];
+                CrossfadeTo(
+                    _ambientDeckA,
+                    _ambientDeckB,
+                    ref _activeAmbientPlayer,
+                    ref _ambientTween,
+                    streamKey,
+                    EffectiveAmbientVolumeDb,
+                    MoodAmbientCrossfadeSeconds * 0.6);
+            }
+        }
+        else
+        {
+            var (_, ambientKey, _) = SoundscapeTracksFor(_soundscapeMood);
+            _currentAmbientTrackKey = ambientKey;
+            if (_ambientDeckA is not null && _ambientDeckB is not null && IsInsideTree())
+            {
+                var streamKey = _music.TryGetValue(ambientKey, out var ambientStream) ? ambientStream : _music["ambient"];
+                CrossfadeTo(
+                    _ambientDeckA,
+                    _ambientDeckB,
+                    ref _activeAmbientPlayer,
+                    ref _ambientTween,
+                    streamKey,
+                    EffectiveAmbientVolumeDb,
+                    MoodAmbientCrossfadeSeconds * 0.6);
+            }
+        }
+
+        ApplyMusicDeckVolume(animate: IsInsideTree(), 0.9);
+    }
+
+    /// <summary>Consumes a StoryObservation to drive mood, dialogue ducking and Quiet hush.</summary>
+    public void ApplyStorySoundscape(StoryObservation? story, bool cameraInQuietZone, bool battleActive = true, bool victory = false)
+    {
+        if (victory)
+        {
+            SetSoundscapeMood(StoryMusicMood.Victory);
+        }
+        else if (story is not null && (story.ActiveSequenceIds.Count > 0 || story.MusicMood != StoryMusicMood.Calm))
+        {
+            SetSoundscapeMood(story.MusicMood);
+        }
+        else if (battleActive)
+        {
+            SetSoundscapeMood(StoryMusicMood.Battle);
+        }
+
+        SetDialogueDucking(story?.CurrentDialogue is not null);
+        var quiet = cameraInQuietZone ? 1f : story?.MusicMood == StoryMusicMood.Quiet ? 1f : 0f;
+        SetQuietZoneFocus(quiet);
+    }
+
+    private void ApplySoundscapeTracks(bool animate)
+    {
+        var (musicKey, ambientKey, hush) = SoundscapeTracksFor(_soundscapeMood);
+        _currentMusicTrackKey = musicKey;
+        _currentAmbientTrackKey = _quietHushTarget > 0.001f ? "ambient_margin" : ambientKey;
+        if (hush > 0.001f && _quietHushTarget < hush)
+        {
+            _quietHushTarget = Math.Clamp(MathF.Max(_quietHushTarget, _soundscapeMood == StoryMusicMood.Quiet ? hush : 0f), 0f, 1f);
+            _quietHushAmount = _quietHushTarget;
+        }
+
+        if (_musicDeckA is null || _musicDeckB is null || !IsInsideTree())
+        {
+            return;
+        }
+
+        if (_music.TryGetValue(musicKey, out var musicStream))
+        {
+            CrossfadeTo(
+                _musicDeckA,
+                _musicDeckB,
+                ref _activeMusicPlayer,
+                ref _musicTween,
+                musicStream,
+                EffectiveMusicVolumeDb,
+                animate ? MoodMusicCrossfadeSeconds : 0.0);
+        }
+
+        if (_ambientDeckA is not null && _ambientDeckB is not null)
+        {
+            var ambientStream = _music.TryGetValue(_currentAmbientTrackKey, out var resolvedAmbient)
+                ? resolvedAmbient
+                : _music["ambient"];
+            CrossfadeTo(
+                _ambientDeckA,
+                _ambientDeckB,
+                ref _activeAmbientPlayer,
+                ref _ambientTween,
+                ambientStream,
+                EffectiveAmbientVolumeDb,
+                animate ? MoodAmbientCrossfadeSeconds : 0.0);
+        }
+    }
+
+    private void ApplyMusicDeckVolume(bool animate, double seconds)
+    {
+        var target = EffectiveMusicVolumeDb;
+        if (_activeMusicPlayer is null || !IsInsideTree())
+        {
+            return;
+        }
+
+        if (!animate)
+        {
+            _activeMusicPlayer.VolumeDb = target;
+            return;
+        }
+
+        var tween = CreateTween();
+        tween.TweenProperty(_activeMusicPlayer, "volume_db", target, Math.Max(0.08, seconds))
+            .SetTrans(Tween.TransitionType.Cubic)
+            .SetEase(Tween.EaseType.Out);
+    }
+
     public void StartMusic()
     {
         if (_musicDeckA is null)
@@ -124,6 +334,7 @@ public partial class AudioService : Node
             return;
         }
 
+        _currentMusicTrackKey = mood;
         CrossfadeTo(
             _musicDeckA,
             _musicDeckB,
@@ -146,6 +357,7 @@ public partial class AudioService : Node
             stream = _music["ambient"];
         }
 
+        _currentAmbientTrackKey = mood;
         CrossfadeTo(
             _ambientDeckA,
             _ambientDeckB,

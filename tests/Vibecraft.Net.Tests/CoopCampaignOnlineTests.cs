@@ -1,4 +1,5 @@
 using Vibecraft.Net.Session;
+using Vibecraft.Sim.Commands;
 using Vibecraft.Sim.Match;
 
 namespace Vibecraft.Net.Tests;
@@ -243,6 +244,59 @@ public class CoopCampaignOnlineTests
         await harness.RunTicksAsync(40);
         var client = harness.Clients[0];
         Assert.Equal(hostSim.DeterminismHash(), client.Simulation!.DeterminismHash());
+    }
+
+    [Fact]
+    public async Task CoopCampaign_StoryChoiceAndSkipSyncAcrossOnlinePeers()
+    {
+        await using var harness = await CreateCoopHarnessAsync(new CampaignProgress());
+        Assert.True(harness.Host.SelectCoopMission("coop.01", out var error), error);
+        await harness.StartMatchAsync();
+        var hostSim = harness.Host.Simulation!;
+        var client = harness.Clients[0];
+
+        for (var i = 0; i < 120 && hostSim.StoryDirector.ActiveChoice is null; i++)
+        {
+            await harness.RunTicksAsync(1);
+        }
+
+        Assert.NotNull(hostSim.StoryDirector.ActiveChoice);
+        await harness.RunTicksAsync(2);
+        Assert.NotNull(client.Simulation!.StoryDirector.ActiveChoice);
+        Assert.Equal(
+            hostSim.StoryDirector.DialogueHistory.Select(line => line.Text).ToArray(),
+            client.Simulation.StoryDirector.DialogueHistory.Select(line => line.Text).ToArray());
+
+        harness.Host.SubmitLocalCommand(new ChooseStoryOptionCommand(0, "hold_circle"));
+        await harness.RunTicksAsync(4);
+        Assert.Null(hostSim.StoryDirector.ActiveChoice);
+        Assert.Null(client.Simulation!.StoryDirector.ActiveChoice);
+        Assert.Equal(1, hostSim.StoryDirector.GetVariable("coop01_stance"));
+        Assert.Equal(1, client.Simulation.StoryDirector.GetVariable("coop01_stance"));
+        Assert.Equal("hold_circle", hostSim.StoryDirector.LastSelectedOptionId);
+        Assert.Equal("hold_circle", client.Simulation.StoryDirector.LastSelectedOptionId);
+        Assert.Equal(hostSim.DeterminismHash(), client.Simulation.DeterminismHash());
+
+        for (var i = 0; i < 120 && !hostSim.StoryDirector.ActiveSequenceIds.Contains("escalation"); i++)
+        {
+            await harness.RunTicksAsync(1);
+        }
+
+        Assert.Contains("escalation", hostSim.StoryDirector.ActiveSequenceIds);
+        await harness.RunTicksAsync(2);
+        Assert.Contains("escalation", client.Simulation!.StoryDirector.ActiveSequenceIds);
+
+        client.SubmitLocalCommand(new SkipStorySequenceCommand(1, "escalation"));
+        await harness.RunTicksAsync(6);
+        Assert.DoesNotContain("escalation", hostSim.StoryDirector.ActiveSequenceIds);
+        Assert.DoesNotContain("escalation", client.Simulation!.StoryDirector.ActiveSequenceIds);
+        Assert.Equal(hostSim.DeterminismHash(), client.Simulation.DeterminismHash());
+        Assert.Equal(
+            hostSim.StoryDirector.DialogueHistory.Select(line => line.Text).ToArray(),
+            client.Simulation.StoryDirector.DialogueHistory.Select(line => line.Text).ToArray());
+        Assert.Equal(
+            harness.Host.CampaignState!.Objectives.Select(objective => objective.Status).ToArray(),
+            client.CampaignState!.Objectives.Select(objective => objective.Status).ToArray());
     }
 
     [Fact]

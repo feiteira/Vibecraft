@@ -371,12 +371,12 @@ public sealed class MatchSimulationObjectiveWorldView : IObjectiveWorldView
                     unit.Hp,
                     unit.MaxHp,
                     unit.Tag,
-                    IsHero: false,
-                    IsEscort: false,
+                    IsHero: unit.StoryRole is StoryUnitRole.Hero or StoryUnitRole.Guest,
+                    IsEscort: unit.StoryRole == StoryUnitRole.Escort,
                     unit.IsEcho,
                     unit.IsAlive,
-                    Invulnerable: false,
-                    IsBoss: false));
+                    Invulnerable: _match.IsUnitInvulnerable(unit),
+                    IsBoss: unit.StoryRole == StoryUnitRole.Boss));
             }
 
             return result;
@@ -571,9 +571,9 @@ public sealed class ObjectiveTracker
 
     public ObjectiveTracker(
         IReadOnlyList<StoryObjectiveDefinition> definitions,
-        int humanPlayerId,
-        IReadOnlyList<int>? alliedPlayerIds = null)
-        : this(definitions, null, null, null, humanPlayerId, alliedPlayerIds, story: null)
+        int humanPlayer,
+        IReadOnlyList<int>? allied = null)
+        : this(definitions, null, null, null, humanPlayer, allied, story: null)
     {
     }
 
@@ -719,7 +719,8 @@ public sealed class ObjectiveTracker
                 outcome.Name,
                 outcome.Description,
                 outcome.RequiresObjectiveIds,
-                outcome.NextMissionId))
+                outcome.NextMissionId,
+                outcome.GrantLedgerFlags))
             .ToArray();
         return new ObjectiveTracker(
             definitions,
@@ -1753,6 +1754,19 @@ public sealed class ObjectiveTracker
         var current = _variables.TryGetValue(name, out var local) ? local : state.Counter;
         _variables[name] = ApplyOp(current, effectiveOp, value);
         state.Counter = _variables[name];
+        if (state.Definition.Kind == StoryObjectiveKind.CustomCounter)
+        {
+            var target = Math.Max(1, state.Definition.TargetCount);
+            state.Goal = target;
+            state.Progress = Math.Min(target, Math.Max(0, state.Counter));
+            state.Status = $"{state.Progress}/{target}";
+            if (state.Counter >= target)
+            {
+                Complete(state, _lastTick);
+                UpdateMissionState(_lastTick);
+            }
+        }
+
         RefreshSnapshot();
     }
 

@@ -1,63 +1,136 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_rorgh_05a",
-  "name": "Open Hand Procession",
+  "name": "The Open Hand",
   "biome": "chorus_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 46,
+  "height": 26,
   "terrain": [
-    "..................................",
-    "..................................",
-    ".............sddds................",
-    "............sddddds...............",
-    "............sddddds...............",
-    "............sddddds...............",
-    ".............sddds................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............sddds##..............",
-    "............sddddd##..............",
-    "............sddddds...............",
-    "...........##ddddds...............",
-    "...........##sddds................",
-    ".................................."
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    ".....................bbbbbb...................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    ".....................bbbbbb...................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds....................",
+    "......................sdds...................."
   ],
   "elevation": [
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^r......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^r.......^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^.....^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^........^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^"
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: The Understory Cull — Rorgh mediation at the listening ground."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 360,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.shepherd",
+          "rorgh.herald",
+          "rorgh.seraph"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate",
+          "rorgh.nexus_beacon"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine",
+          "rorgh.lattice_communion",
+          "rorgh.processional_industry"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.916,
+        13.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        36.084,
+        13.0
       ]
     }
   ],
@@ -65,160 +138,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.955,
+        8.545
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.834,
+        9.648
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.446,
+        10.919
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.76,
+        12.295
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.76,
+        13.705
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.446,
+        15.081
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.834,
+        16.352
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.955,
+        17.455
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.877,
+        7.8
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.877,
+        18.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        17.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.166,
+        16.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.554,
+        15.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.24,
+        13.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.24,
+        12.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.554,
+        10.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.166,
+        9.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.045,
+        8.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.123,
+        18.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.123,
+        7.8
       ],
       "amount": 600
     }
@@ -226,15 +299,875 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.5,
+        13.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        37.5,
+        13.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_05a_watch_1",
+      "position": [
+        18.2,
+        11.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_05a_watch_2",
+      "position": [
+        30.4,
+        14.0
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_05a_rock_1",
+      "position": [
+        15.4,
+        16.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_05a_rock_2",
+      "position": [
+        27.4,
+        9.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_05a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.2,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_05a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        11.4,
+        12.0
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "open_hand_terrace",
+      "name": "Open Hand Refuge",
+      "shape": "circle",
+      "center": [
+        21.5,
+        13.5
+      ],
+      "radius": 2.8,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "liturgy_garden",
+      "name": "Liturgy Garden",
+      "shape": "circle",
+      "center": [
+        18.2,
+        11.8
+      ],
+      "radius": 2.4,
+      "color": "#86e08c"
+    },
+    {
+      "id": "overchorus_watch",
+      "name": "Overchorus Watch",
+      "shape": "circle",
+      "center": [
+        30.4,
+        14.0
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "open_hand_terrace",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_retaliation_wave",
+      "name": "Overchorus zealots strike the open hand",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 940
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            29.2,
+            15.2
+          ],
+          "tag": "overchorus_zealots",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "open_hand_terrace"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "We offer welcome without erasure. Let us see if they believe us."
+        }
+      ]
+    },
+    {
+      "id": "overchorus_chorus_wave",
+      "name": "A hardliner chorus answers the liturgy",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1880
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            30.0,
+            11.6
+          ],
+          "tag": "hardliner_chorus"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.cantor",
+          "count": 1,
+          "targetPosition": [
+            29.0,
+            16.4
+          ],
+          "tag": "hardliner_cantor"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_05a_refusal",
+      "name": "Hearthline Ledger payoff — rorgh.first_refusal_honored",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.first_refusal_honored",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.seraph",
+          "count": 1,
+          "targetAreaId": "open_hand_terrace",
+          "tag": "ledger_refusal_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.05a",
+    "campaignGroup": "rorgh",
+    "act": "ACT II - THE PRUNING",
+    "order": 5,
+    "title": "The Open Hand",
+    "subtitle": "Toleration branch — welcome without erasing",
+    "briefing": "The Communion learns to hear a no and welcome without erasing. Escort the First Voice's Shepherd to the open-hand refuge, keep the liturgy alive for 2500 ticks, and hold the open chorus.",
+    "storyRecap": "An open hand is not a gate; it can stay open without closing on anyone.",
+    "levelKind": "escort_defense",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5700,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 360
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.seraph"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "open_hand_complete",
+        "name": "The Open Hand",
+        "description": "The Shepherd reaches the refuge, the liturgy holds, and the garden stays open.",
+        "requiresObjectives": [
+          "escort_first_voice",
+          "keep_hand_open",
+          "hold_liturgy_garden"
+        ],
+        "nextMission": "rorgh.05a2",
+        "grantLedgerFlags": {
+          "rorgh.open_hand_kept": 2
+        }
+      },
+      {
+        "id": "open_hand_strained",
+        "name": "The Hand Remains Open",
+        "description": "Difference is welcomed without being erased, though the congregation bears scars.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.05a2",
+        "grantLedgerFlags": {
+          "rorgh.open_hand_kept": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.04"
+    ],
+    "cast": [
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      },
+      {
+        "id": "relay_warden",
+        "displayName": "Relay Warden",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_relay"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5700,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_liturgy_garden"
+    },
+    "hingeEventId": "understory_cull"
+  },
+  "props": [
+    {
+      "id": "rorgh_05a_hearttree",
+      "propKind": "shrine",
+      "position": [
+        23.0,
+        13.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "hearttree_clearing",
+      "label": "Hearttree Clearing",
+      "glowColor": "#86e08c"
+    },
+    {
+      "id": "rorgh_05a_rebel_marker",
+      "propKind": "beacon",
+      "position": [
+        18.2,
+        11.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "rebel_chorus_marker",
+      "label": "Rebel Chorus Marker",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "rorgh_05a_nexus",
+      "propKind": "memory_monolith",
+      "position": [
+        30.4,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "nexus_watch",
+      "label": "Nexus Watch",
+      "glowColor": "#f5c45b"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "open_hand_quiet",
+      "name": "Open Hand Quiet Veil",
+      "shape": "circle",
+      "center": [
+        23.0,
+        13.4
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.24,
+      "expandPerTick": 0.0013,
+      "maxRadius": 4.8,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_first_voice",
+      "description": "Escort the First Voice's Shepherd to the open-hand refuge",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "rorgh.shepherd",
+      "targetTag": "first_voice",
+      "targetCount": 1,
+      "areaId": "open_hand_terrace",
+      "failOnLoss": false
+    },
+    {
+      "id": "keep_hand_open",
+      "description": "Keep the open hand extended for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "hold_liturgy_garden",
+      "description": "Hold the Liturgy Garden for 120 ticks after the Shepherd arrives",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "liturgy_garden",
+      "targetTicks": 120,
+      "targetCount": 1,
+      "requires": [
+        "escort_first_voice"
+      ]
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_05a_spline",
+      "name": "The Open Hand — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.45,
+            11.5,
+            5.55
+          ],
+          "lookAt": [
+            21.5,
+            0.45,
+            13.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.95,
+            9.6,
+            3.5
+          ],
+          "lookAt": [
+            22.0,
+            0.45,
+            14.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            27.55,
+            6.2,
+            7.95
+          ],
+          "lookAt": [
+            22.3,
+            0.5,
+            14.3
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_05a_pov",
+      "name": "The Open Hand — first voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "open_hand_terrace"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_05a_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Open Hand — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05a_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "open_hand_terrace"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "We offer welcome without erasure. Let us see if they believe us.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05a_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "An open hand is not a gate. Hold it steady, even when they strike it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Pilgrim Choir",
+          "text": "The refuge is open. Earthan and Choir voices can both be heard at the garden.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_pilgrim"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Open Hand — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Overchorus zealots on the ridge! They say an open hand is a betrayal!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Then let them see that a hand can stay open when struck. That is the harder welcome.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Keep the liturgy singing. The refuge does not close today.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You let refusal stand at the synod. That is why this refuge still has a door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You honored refusal on the Mercy of Tides. That small mercy grew into this hand.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The broadcast is broken clean. For once the Overchorus cannot shout over a no.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_broadcast_broken",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Open Hand — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The open hand held. Difference was welcomed without being erased.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "An open hand is not a gate. It is a choice we make again every hour.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Open Hand — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The open-hand refuge is in sight. I can hear children of two peoples inside.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_05a_bark_seraph",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Seraph wings overhead. Their lances can clear the ridge in a single pass.",
+      "portraitOrFlipbookId": "units_rorgh_seraph",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05a_bark_nexus",
+      "eventKind": "first_building_built",
+      "speaker": "Relay Warden",
+      "text": "Nexus Beacon raised. The sanctuary lattice now reaches every liturgy line.",
+      "portraitOrFlipbookId": "buildings_rorgh_nexus_beacon",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05a_bark_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "The First Voice is wounded! Shield the Shepherd until the refuge gate!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
     }
   ]
 }

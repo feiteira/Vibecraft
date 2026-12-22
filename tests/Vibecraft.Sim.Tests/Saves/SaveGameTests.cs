@@ -231,8 +231,9 @@ public class SaveGameTests
         Assert.Equal(
             liveState.ProcessedTriggerIds.OrderBy(id => id, StringComparer.Ordinal),
             restored.CampaignState.ProcessedTriggerIds.OrderBy(id => id, StringComparer.Ordinal));
-        Assert.Contains("wave1", restored.CampaignState.ProcessedTriggerIds);
-        Assert.Equal(liveState.CurrentDialogue?.Speaker, restored.CampaignState.CurrentDialogue?.Speaker);
+        Assert.Contains(restored.Simulation.TriggerRuntime!.ExecutionLog, record => record.TriggerId == "story_intro");
+        Assert.Contains(restored.Simulation.TriggerRuntime.ExecutionLog, record => record.TriggerId == "story_escalation");
+        Assert.NotEmpty(restored.Simulation.StoryDirector.DialogueHistory);
         Assert.NotNull(restored.Recorder);
         var resumedReplay = restored.Recorder.Finish(restored.Simulation);
         var verification = ReplayVerifier.Verify(

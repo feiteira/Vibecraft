@@ -25,164 +25,39 @@ public sealed partial class McpToolRegistry
     private object SimulatePlaytest(ToolArgs args)
     {
         var document = _session.Document;
-        if (document.Starts.Count == 0)
+        var noEconomyStoryMap = document.EffectiveFormatVersion >= 3 &&
+                                document.PlayerSlots.Count > 0 &&
+                                document.PlayerSlots.All(slot => !slot.SpawnDefaultHeadquarters) &&
+                                document.PreplacedUnits.Count > 0 &&
+                                document.Objectives.Count > 0;
+        if (document.Starts.Count == 0 && !noEconomyStoryMap)
         {
             throw new McpToolException(
                 "simulate_playtest requires at least one start location; add one with upsert_start or stamp_base.");
         }
 
-        if (document.Nodes.Count == 0)
+        if (document.Nodes.Count == 0 && !noEconomyStoryMap)
         {
             throw new McpToolException(
                 "simulate_playtest requires at least one resource node; add one with stamp_base or upsert_resource_node.");
         }
 
-        var ticks = Math.Clamp(args.GetInt("ticks", 200), 1, 2000);
+        var ticks = Math.Clamp(args.GetInt("ticks", 200), 1, 4000);
         var scenario = document.ToScenario(relaxEmptyStartNodeChecks: false);
-        var players = BuildPlaytestPlayers(document, scenario);
-        var commands = ParsePlaytestCommands(args, scenario, ticks);
-        var settings = LoadMovementSettings();
-        var match = new MatchSimulation(
-            _catalog,
-            scenario,
-            players,
-            _movementTable,
-            settings);
-
-        var executedCommands = 0;
-        var skippedCommands = 0;
-        var ordersSnapshot = new List<Dictionary<string, object?>>();
-        var nextCommand = 0;
-        for (var step = 0; step < ticks; step++)
+        var options = new PlaytestCoreOptions
         {
-            if (match.Outcome != MatchOutcome.Ongoing)
-            {
-                break;
-            }
-
-            var currentTick = match.Tick;
-            while (nextCommand < commands.Count && commands[nextCommand].Tick <= currentTick)
-            {
-                var command = commands[nextCommand++];
-                if (command.Tick < currentTick)
-                {
-                    // Commands for ticks already simulated can no longer be delivered.
-                    skippedCommands++;
-                    continue;
-                }
-
-                var selected = ResolvePlaytestUnits(match, scenario, command);
-                if (selected.Count == 0)
-                {
-                    skippedCommands++;
-                    continue;
-                }
-
-                PlayerCommand request = command.Kind == "attack_move"
-                    ? new AttackMoveCommand(command.PlayerId, selected, command.Target)
-                    : new MoveUnitsCommand(command.PlayerId, selected, command.Target);
-                match.Submit(request);
-                ordersSnapshot.Add(new Dictionary<string, object?>
-                {
-                    ["tick"] = currentTick,
-                    ["playerId"] = command.PlayerId,
-                    ["kind"] = command.Kind,
-                    ["unitIds"] = selected.ToArray(),
-                    ["targetX"] = command.Target.X,
-                    ["targetY"] = command.Target.Y
-                });
-                executedCommands++;
-            }
-
-            match.Step();
-        }
-
-        var triggerRuntime = match.TriggerRuntime;
-        var executionLog = triggerRuntime?.ExecutionLog ??
-                           (IReadOnlyList<MapTriggerExecutionRecord>)Array.Empty<MapTriggerExecutionRecord>();
-        var messages = triggerRuntime?.Messages ??
-                       (IReadOnlyList<MapTriggerMessage>)Array.Empty<MapTriggerMessage>();
-        var pings = triggerRuntime?.Pings ??
-                    (IReadOnlyList<MapTriggerPing>)Array.Empty<MapTriggerPing>();
-        var variables = triggerRuntime?.Variables ?? new Dictionary<string, int>();
-
-        var result = new Dictionary<string, object?>
-        {
-            ["mapId"] = document.Id,
-            ["ticksRequested"] = ticks,
-            ["ticksSimulated"] = match.Tick,
-            ["outcome"] = OutcomeToken(match.Outcome),
-            ["winnerId"] = match.WinnerId,
-            ["winnerTeamId"] = match.WinnerTeamId,
-            ["triggerOutcomeReason"] = match.TriggerOutcomeReason,
-            ["determinismHash"] = match.DeterminismHash(),
-            ["players"] = match.Players.Select(player => new Dictionary<string, object?>
-            {
-                ["id"] = player.Id,
-                ["raceId"] = player.RaceId,
-                ["startSlot"] = player.StartSlot,
-                ["teamId"] = player.TeamId,
-                ["loam"] = player.Loam,
-                ["lumen"] = player.Lumen
-            }).ToArray(),
-            ["triggerEvents"] = executionLog.Select(entry => new Dictionary<string, object?>
-            {
-                ["tick"] = entry.Tick,
-                ["triggerId"] = entry.TriggerId,
-                ["tasksExecuted"] = entry.TasksExecuted.ToArray()
-            }).ToArray(),
-            ["messages"] = messages.Select(message => new Dictionary<string, object?>
-            {
-                ["tick"] = message.Tick,
-                ["speaker"] = message.Speaker,
-                ["text"] = message.Text,
-                ["durationTicks"] = message.DurationTicks
-            }).ToArray(),
-            ["pings"] = pings.Select(ping => new Dictionary<string, object?>
-            {
-                ["tick"] = ping.Tick,
-                ["x"] = ping.Position.X,
-                ["y"] = ping.Position.Y,
-                ["pingKind"] = ping.PingKind
-            }).ToArray(),
-            ["variables"] = variables
-                .OrderBy(pair => pair.Key, StringComparer.Ordinal)
-                .ToDictionary(pair => pair.Key, pair => pair.Value),
-            ["unitSummaries"] = match.Units.Select(unit => new Dictionary<string, object?>
-            {
-                ["id"] = unit.Id,
-                ["ownerId"] = unit.OwnerId,
-                ["typeId"] = unit.TypeId,
-                ["tag"] = unit.Tag,
-                ["x"] = unit.Body.Position.X,
-                ["y"] = unit.Body.Position.Y,
-                ["hp"] = unit.Hp,
-                ["maxHp"] = unit.MaxHp,
-                ["alive"] = unit.IsAlive,
-                ["order"] = OrderToken(unit.Order),
-                ["scriptedOrderLockUntilTick"] = unit.ScriptedOrderLockUntilTick
-            }).ToArray(),
-            ["commandsExecuted"] = executedCommands,
-            ["commandsSkipped"] = skippedCommands,
-            ["commandsSubmitted"] = ordersSnapshot.ToArray()
+            Ticks = ticks,
+            Difficulty = ParseOptionalDifficulty(args, "difficulty", CampaignDifficulty.Standard) ?? CampaignDifficulty.Standard,
+            LedgerFlags = ParseLedgerFlagsField(args),
+            Doctrines = ParseDoctrinesField(args, _session.CampaignManifest),
+            Commands = ParsePlaytestCommands(args, scenario, ticks),
+            StoryCommands = ParseStoryCommands(args),
+            ChoicePlan = ParseChoicePlan(args, "choices", "choicePlan", "storyChoices"),
+            CaptureTelemetry = args.GetBool("telemetry", false),
+            Scenario = scenario
         };
-
-        if (triggerRuntime is not null)
-        {
-            result["triggerStates"] = triggerRuntime.States
-                .OrderBy(pair => pair.Key, StringComparer.Ordinal)
-                .Select(pair => new Dictionary<string, object?>
-                {
-                    ["id"] = pair.Key,
-                    ["enabled"] = pair.Value.Enabled,
-                    ["executionCount"] = pair.Value.ExecutionCount,
-                    ["lastExecutedTick"] = pair.Value.LastExecutedTick,
-                    ["cooldownUntilTick"] = pair.Value.CooldownUntilTick
-                })
-                .ToArray();
-        }
-
-        return result;
+        var result = RunPlaytestCore(document, options);
+        return BuildPlaytestPayload(result);
     }
 
     private MovementSettings LoadMovementSettings()
@@ -191,31 +66,96 @@ public sealed partial class McpToolRegistry
         return File.Exists(path) ? MovementSettings.LoadFromFile(path) : new MovementSettings();
     }
 
-    private List<PlayerSetup> BuildPlaytestPlayers(MapDocument document, MatchScenario scenario)
+    private List<PlayerSetup> BuildPlaytestPlayers(
+        MapDocument document,
+        MatchScenario scenario,
+        bool noStarts)
     {
         var setups = new List<PlayerSetup>();
         var slotDefinitions = document.PlayerSlots
             .GroupBy(slot => slot.Slot)
             .ToDictionary(group => group.Key, group => group.First());
-        foreach (var start in scenario.Starts.OrderBy(start => start.Slot))
+        var slotIds = new List<int>();
+        if (scenario.Starts.Count > 0)
         {
-            slotDefinitions.TryGetValue(start.Slot, out var slotDefinition);
-            var race = ResolvePlaytestRace(document, start.Slot, slotDefinition);
+            slotIds.AddRange(scenario.Starts.OrderBy(start => start.Slot).Select(start => start.Slot));
+        }
+        else
+        {
+            var discovered = new HashSet<int>();
+            foreach (var slot in document.PlayerSlots)
+            {
+                discovered.Add(slot.Slot);
+            }
+
+            foreach (var unit in document.PreplacedUnits)
+            {
+                discovered.Add(unit.OwnerSlot);
+            }
+
+            foreach (var building in document.PreplacedBuildings)
+            {
+                discovered.Add(building.OwnerSlot);
+            }
+
+            if (discovered.Count == 0)
+            {
+                discovered.Add(0);
+            }
+
+            slotIds.AddRange(discovered.OrderBy(slot => slot));
+        }
+
+        var storyResources = document.Story?.StartingResources;
+        foreach (var slot in slotIds)
+        {
+            slotDefinitions.TryGetValue(slot, out var slotDefinition);
+            var race = ResolvePlaytestRace(document, slot, slotDefinition);
             if (!_catalog.Races.ContainsKey(race))
             {
                 throw new McpToolException(
-                    $"Start slot {start.Slot} uses unknown race '{race}'. Configure a valid defaultRace with configure_players.");
+                    $"Start slot {slot} uses unknown race '{race}'. Configure a valid defaultRace with configure_players.");
+            }
+
+            var hasStart = scenario.Starts.Any(start => start.Slot == slot);
+            var startingLoam = slotDefinition?.StartingLoam;
+            var startingLumen = slotDefinition?.StartingLumen;
+            if (storyResources is not null)
+            {
+                if (startingLoam is null && slotDefinition is null)
+                {
+                    startingLoam = storyResources.Loam;
+                }
+                else if (startingLoam is null && slot == 0)
+                {
+                    startingLoam = storyResources.Loam;
+                }
+
+                if (startingLumen is null && slotDefinition is null)
+                {
+                    startingLumen = storyResources.Lumen;
+                }
+                else if (startingLumen is null && slot == 0)
+                {
+                    startingLumen = storyResources.Lumen;
+                }
+            }
+
+            var spawnHq = slotDefinition?.SpawnDefaultHeadquarters ?? true;
+            if (!hasStart || noStarts)
+            {
+                spawnHq = false;
             }
 
             setups.Add(new PlayerSetup(
-                PlayerId: start.Slot,
+                PlayerId: slot,
                 RaceId: race,
-                StartSlot: start.Slot,
-                TeamId: slotDefinition?.TeamId ?? start.Slot,
+                StartSlot: slot,
+                TeamId: slotDefinition?.TeamId ?? slot,
                 StartingUnits: null,
-                StartingLoam: slotDefinition?.StartingLoam,
-                StartingLumen: slotDefinition?.StartingLumen,
-                SpawnDefaultHeadquarters: slotDefinition?.SpawnDefaultHeadquarters ?? true));
+                StartingLoam: startingLoam,
+                StartingLumen: startingLumen,
+                SpawnDefaultHeadquarters: spawnHq));
         }
 
         return setups;

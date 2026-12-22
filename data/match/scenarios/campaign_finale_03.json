@@ -1,63 +1,183 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_finale_03",
-  "name": "Fifth Register Threshold",
+  "name": "What Shall We Try Next?",
   "biome": "ninefold_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 52,
+  "height": 32,
   "terrain": [
-    "..................................",
-    ".........s.s.#sd..................",
-    "...........d#.s...................",
-    ".................s.s..s...........",
-    "..............##.##.s.............",
-    ".............s##ss................",
-    "................d.................",
-    ".............s.s.#.s#.............",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............#.d..s.#.............",
-    "............###d....##............",
-    "...........s..s#d#s#.ss...........",
-    "...........s#.s..s.s#.s...........",
-    ".......s.....d.....s.s............",
-    "............s..s..................",
-    ".................................."
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "..................sssssssssssssssss.................",
+    "..................sddddddddddddddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sddd.........ddd..................",
+    "..................bbbb.........bbb..................",
+    "..................bbbb.........bbb..................",
+    "..................sddd.........ddd..................",
+    "..................sddd.........ddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sssssssssssssssss.................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "...................................................."
   ],
   "elevation": [
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^.^.^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^.^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^.......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^..........^^^^^^^^^^^^",
-    "^^^^^^^^^^^.^..........^^^^^^^^^^^",
-    "^^^^^^^^^^^..........^.^^^^^^^^^^^",
-    "^^^^^^^.^^^^^.........^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^"
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "...................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Finale 03 — the Heart of the Long Garden and the three ending outcomes."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1250,
+      "startingLumen": 480,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal",
+          "unwritten.revisionist",
+          "unwritten.skyfold",
+          "unwritten.surveyor",
+          "unwritten.redactor",
+          "unwritten.draft_golem",
+          "unwritten.palewing",
+          "unwritten.treatise"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon",
+          "unwritten.observatory",
+          "unwritten.cathedral",
+          "unwritten.palimpsest_hall",
+          "unwritten.margin_spire"
+        ],
+        "upgrades": [
+          "unwritten.attack_1",
+          "unwritten.armor_1",
+          "unwritten.vision_1",
+          "unwritten.attack_2",
+          "unwritten.armor_2",
+          "unwritten.insight_architecture",
+          "unwritten.deep_script",
+          "unwritten.frame_anchors",
+          "unwritten.editorial_cycle"
+        ],
+        "addons": [
+          "unwritten.revision_desk"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 2,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 3,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 4,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        11.137,
+        16.0
       ]
     },
     {
-      "slot": 1,
+      "slot": 4,
       "center": [
-        27.708,
-        10.226
+        40.863,
+        16.0
       ]
     }
   ],
@@ -65,176 +185,1484 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        13.523,
+        10.777
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        14.391,
+        11.482
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        15.12,
+        12.329
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        15.688,
+        13.292
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        16.078,
+        14.34
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        16.275,
+        15.441
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        16.275,
+        16.559
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        16.078,
+        17.66
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.688,
+        18.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.12,
+        19.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.391,
+        20.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.523,
+        21.223
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        12.323,
+        10.251
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        12.323,
+        21.749
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        10.863,
+        22.14
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.477,
+        21.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.609,
+        20.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.88,
+        19.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.312,
+        18.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.922,
+        17.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.725,
+        16.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.725,
+        15.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.922,
+        14.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.312,
+        13.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.88,
+        12.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.609,
+        11.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.477,
+        10.777
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        39.677,
+        21.749
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.677,
+        10.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        41.137,
+        9.86
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        10.0,
+        16.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        42.0,
+        16.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "finale_03_watch_1",
+      "position": [
+        22.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "finale_03_watch_2",
+      "position": [
+        30.5,
+        18.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "finale_03_rock_1",
+      "position": [
+        20.5,
+        22.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "finale_03_rock_2",
+      "position": [
+        32.5,
+        10.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "quill_f3",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.4,
+        16.4
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_f3",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        12.6,
+        15.0
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman_guest",
+      "displayName": "the Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_ye_f3",
+      "ownerSlot": 1,
+      "unitType": "earthans.augur",
+      "position": [
+        12.2,
+        17.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_a",
+      "ownerSlot": 1,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        13.4,
+        16.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Banner Guard",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_b",
+      "ownerSlot": 1,
+      "unitType": "earthans.dragon_junk",
+      "position": [
+        13.6,
+        15.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Dragon Junk",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_sable_f3",
+      "ownerSlot": 2,
+      "unitType": "choir.chorister",
+      "position": [
+        11.8,
+        14.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir_sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_a",
+      "ownerSlot": 2,
+      "unitType": "choir.mammoth",
+      "position": [
+        13.0,
+        14.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Mammoth",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_b",
+      "ownerSlot": 2,
+      "unitType": "choir.spitter",
+      "position": [
+        13.2,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Spitter",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_voice_f3",
+      "ownerSlot": 3,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.2,
+        17.8
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh_voice",
+      "displayName": "the First Voice",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_a",
+      "ownerSlot": 3,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        12.4,
+        18.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Willbearer",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_b",
+      "ownerSlot": 3,
+      "unitType": "rorgh.chanter",
+      "position": [
+        13.4,
+        17.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Chanter",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_guarantor",
+      "ownerSlot": 4,
+      "unitType": "rorgh.weaver",
+      "position": [
+        35.0,
+        19.4
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_guarantor",
+      "displayName": "The Curator's Last Guarantor",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.4,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "One May Pass",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "The Last Refusal",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "final_threshold",
+      "name": "Final Threshold",
+      "shape": "circle",
+      "center": [
+        26.1,
+        16.0
+      ],
+      "radius": 3.2,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "fifth_register_altar",
+      "name": "Fifth Register Altar",
+      "shape": "circle",
+      "center": [
+        27.5,
+        18.5
+      ],
+      "radius": 2.4,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "curator_heart",
+      "name": "Curator's Heart",
+      "shape": "circle",
+      "center": [
+        35.0,
+        19.4
+      ],
+      "radius": 2.6,
+      "color": "#f5c45b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1400
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 4100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "final_threshold",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "curator_question_wave",
+      "name": "The Curator asks its last question in force",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1450
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            33.4,
+            17.4
+          ],
+          "tag": "curator_guard",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "final_threshold"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "the Curator",
+          "text": "One may pass. Which? I have asked it for so long that I forgot it was a choice."
+        }
+      ]
+    },
+    {
+      "id": "curator_chorus_wave",
+      "name": "The old Summons sings one final certainty",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2750
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            32.4,
+            20.4
+          ],
+          "tag": "final_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.censer",
+          "count": 1,
+          "targetPosition": [
+            33.6,
+            18.2
+          ],
+          "tag": "final_censer"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "final_threshold"
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_03_earthans_coalition",
+      "name": "Hearthline Ledger payoff — earthans.sanctuary_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.sanctuary_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetAreaId": "final_threshold",
+          "tag": "ledger_earthans_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_03_choir_coalition",
+      "name": "Hearthline Ledger payoff — choir.great_bloom_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.great_bloom_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetAreaId": "final_threshold",
+          "tag": "ledger_choir_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_03_rorgh_coalition",
+      "name": "Hearthline Ledger payoff — rorgh.one_choir_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.one_choir_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "final_threshold",
+          "tag": "ledger_rorgh_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_03_letters",
+      "name": "Hearthline Ledger payoff — unwritten.letters_delivered",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.letters_delivered",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.skyfold",
+          "count": 1,
+          "targetAreaId": "final_threshold",
+          "tag": "ledger_letters_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_03_clean_page",
+      "name": "Hearthline Ledger payoff — unwritten.clean_page_turned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.clean_page_turned",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.draft_golem",
+          "count": 1,
+          "targetAreaId": "final_threshold",
+          "tag": "ledger_clean_page_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "finale.03",
+    "campaignGroup": "finale",
+    "act": "FINALE - THE FIFTH REGISTER",
+    "order": 3,
+    "title": "What Shall We Try Next?",
+    "subtitle": "The Fifth Register — three endings",
+    "briefing": "The four registers rewrite the Curator instead of destroying it. Break the final threshold, open the Fifth Register, and complete both optional rites to earn The Fifth Register; one bonus earns The Unfinished Accord; primary alone leads to A Costly Dawn.",
+    "storyRecap": "The Curator's question changes from 'One may pass. Which?' to 'What shall we try next?'",
+    "levelKind": "finale_coalition",
+    "race": "unwritten",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 7600,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1250,
+      "lumen": 480
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.surveyor",
+        "unwritten.redactor",
+        "unwritten.revisionist",
+        "unwritten.draft_golem",
+        "unwritten.palewing",
+        "unwritten.treatise"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "fifth_register",
+        "name": "The Fifth Register",
+        "description": "All four registers rewrite the Curator; the Quiet remains as uncertainty without annihilation.",
+        "requiresObjectives": [
+          "break_final_threshold",
+          "open_fifth_register",
+          "keep_fifth_register_open",
+          "stabilize_curator_heart"
+        ],
+        "grantLedgerFlags": {
+          "finale.fifth_register": 1
+        }
+      },
+      {
+        "id": "unfinished_accord",
+        "name": "The Unfinished Accord",
+        "description": "The coalition rewrites the Curator enough to open the garden, and leaves the rest for another day.",
+        "requiresObjectives": [
+          "break_final_threshold",
+          "open_fifth_register",
+          "keep_fifth_register_open"
+        ],
+        "grantLedgerFlags": {
+          "finale.unfinished_accord": 1
+        }
+      },
+      {
+        "id": "costly_dawn",
+        "name": "A Costly Dawn",
+        "description": "The old Summons is broken and the Hearthline survives, though the cost falls on the living.",
+        "requiresObjectives": [],
+        "grantLedgerFlags": {
+          "finale.costly_dawn": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "finale.02"
+    ],
+    "cast": [
+      {
+        "id": "the_curator",
+        "displayName": "the Curator",
+        "role": "character",
+        "factionAccent": "curator",
+        "portraitId": "the_curator"
+      },
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "scriptorium_echo",
+        "displayName": "Scriptorium Echo",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "buildings_unwritten_scriptorium"
+      },
+      {
+        "id": "skirmisher_line",
+        "displayName": "Skirmisher Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_skirmisher"
+      }
+    ],
+    "mastery": {
+      "parTicks": 7600,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "keep_fifth_register_open"
+    },
+    "alliedAi": [
+      "earthans",
+      "choir",
+      "rorgh"
+    ]
+  },
+  "props": [
+    {
+      "id": "fifth_register_heart",
+      "propKind": "memory_monolith",
+      "position": [
+        26.1,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 2.2,
+      "blocking": false,
+      "tag": "fifth_register_heart",
+      "label": "Heart of the Long Garden",
+      "glowColor": "#f5e06b"
+    },
+    {
+      "id": "fifth_register_altar_prop",
+      "propKind": "shrine",
+      "position": [
+        27.0,
+        20.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "fifth_register_altar",
+      "label": "Altar of the Fifth Register",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "curator_heart_wreck",
+      "propKind": "wreck",
+      "position": [
+        35.0,
+        19.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.8,
+      "blocking": false,
+      "tag": "curator_heart_prop",
+      "label": "Curator's Heart",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "final_quiet",
+      "name": "Curator's Last Quiet",
+      "shape": "circle",
+      "center": [
+        35.0,
+        19.2
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.26,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.2,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_final_threshold",
+      "description": "Break the Curator's last threshold guardians",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "open_fifth_register",
+      "description": "Open the Fifth Register for 200 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "final_threshold",
+      "targetTicks": 200,
+      "targetCount": 1
+    },
+    {
+      "id": "keep_fifth_register_open",
+      "description": "Hold the Altar of the Fifth Register for 150 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "fifth_register_altar",
+      "targetTicks": 150,
+      "targetCount": 1
+    },
+    {
+      "id": "stabilize_curator_heart",
+      "description": "Stabilize the Curator's Heart for 150 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "curator_heart",
+      "targetTicks": 150,
+      "targetCount": 1,
+      "requires": [
+        "keep_fifth_register_open"
+      ]
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "finale_03_spline",
+      "name": "What Shall We Try Next? — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            16.7,
+            13.5,
+            6.4
+          ],
+          "lookAt": [
+            26.1,
+            0.45,
+            16.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            23.2,
+            9.6,
+            6.0
+          ],
+          "lookAt": [
+            26.6,
+            0.45,
+            16.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            30.5,
+            6.2,
+            12.1
+          ],
+          "lookAt": [
+            26.9,
+            0.5,
+            16.8
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "finale_03_pov",
+      "name": "What Shall We Try Next? — quill anchor point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "final_threshold"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "finale_03_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "What Shall We Try Next? — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ninefold_sanctum",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "finale_03_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "final_threshold"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Curator",
+          "text": "One may pass. Which? I have asked that question for ten thousand years and still feared the answer.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_curator"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "finale_03_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We are not here to pass alone, Curator. We are here to rewrite the question.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Memory, Succession, Communion, Possibility—all four registers stand together. Let us find out what we can build.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "What Shall We Try Next? — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Draughtsman Crew",
+          "text": "The Curator's Last Guarantor is holding the heart! Break it before the old Summons closes!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_draughtsman"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Succession is holding the page. Keep the altar open for the Fifth Register!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Communion is holding the threshold. No one is outside this time unless they choose to be.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Succession Register was tended cleanly. Its roots are holding this threshold.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.succession_register_tended",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Succession Register held, though its margin frayed. It is enough.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.succession_register_tended",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The Sanctuary Restored taught us to keep our promises to the living. Here is the largest one.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.sanctuary_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The forest remembered everyone. Let this Fifth Register remember every name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.great_bloom_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 840,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "No one was only themselves. Here, at last, no one is only one register.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.one_choir_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 960,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "No one's tomorrow was decided. Let us decide this one together.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.open_sea_promise",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "What Shall We Try Next? — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the Curator",
+          "text": "What shall we try next?",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_curator"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Something none of us could write alone. Keep the page open, and let us try again tomorrow.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "What Shall We Try Next? — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Final Threshold is open. I can see four registers writing in the same garden.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "finale_03_bark_treatise",
+      "eventKind": "first_unit_trained",
+      "speaker": "Draughtsman Crew",
+      "text": "Treatise has launched. Its long guns can crack the Guarantor's chorus.",
+      "portraitOrFlipbookId": "units_unwritten_treatise",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_03_bark_revision",
+      "eventKind": "first_building_built",
+      "speaker": "Scriptorium Echo",
+      "text": "Revision Desk built. The final Drafts can finish while the coalition holds.",
+      "portraitOrFlipbookId": "buildings_unwritten_observatory",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_03_bark_quill",
+      "eventKind": "hero_low_hp",
+      "speaker": "Skirmisher Line",
+      "text": "Quill is failing! Keep the Guarantor away from the Final Threshold!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "quill_anchor"
     }
   ]
 }

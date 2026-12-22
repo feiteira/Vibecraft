@@ -811,7 +811,23 @@ public sealed class MatchCatalog
                 buildingElement.TryGetProperty("requires", out var requiresBuildingElement) &&
                 requiresBuildingElement.ValueKind == JsonValueKind.String
                     ? requiresBuildingElement.GetString()
-                    : null);
+                    : null,
+                buildingElement.TryGetProperty("constructionMode", out var constructionModeElement) &&
+                constructionModeElement.ValueKind == JsonValueKind.String
+                    ? EnumParsing.ParseSnake<ConstructionMode>(constructionModeElement.GetString() ?? string.Empty)
+                    : ConstructionMode.WorkerChannel,
+                ReadOptionalBool(buildingElement, "requiresCanopy", false),
+                ReadOptionalBool(buildingElement, "requiresProcessionPower", false),
+                ReadOptionalInt(buildingElement, "initChannelTicks", 0),
+                ReadOptionalBool(buildingElement, "allowMultiWorkerAssist", false),
+                ReadOptionalInt(buildingElement, "frameSpeedBonusPercent", 0),
+                ReadOptionalInt(buildingElement, "draftingEchoMaxHp", 0));
+            if (definition.InitChannelTicks < 0 ||
+                definition.FrameSpeedBonusPercent < 0 ||
+                definition.DraftingEchoMaxHp < 0)
+            {
+                throw new FormatException($"Building '{id}' has invalid construction values.");
+            }
             ValidateBuilding(definition, units, raceBuilders[raceId]);
             buildings.Add(id, definition);
             if (!buildingsByRace.TryGetValue(raceId, out var list))
@@ -1129,6 +1145,21 @@ public sealed class MatchCatalog
         }
 
         return result;
+    }
+
+    private static bool ReadOptionalBool(JsonElement element, string name, bool defaultValue)
+    {
+        if (!element.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null)
+        {
+            return defaultValue;
+        }
+
+        if (value.ValueKind != JsonValueKind.True && value.ValueKind != JsonValueKind.False)
+        {
+            throw new FormatException($"Property '{name}' must be a boolean.");
+        }
+
+        return value.GetBoolean();
     }
 
     private static int ReadOptionalInt(JsonElement element, string name, int defaultValue)

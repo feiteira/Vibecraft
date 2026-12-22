@@ -1,0 +1,1269 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_earthans_05b2",
+  "name": "The Walled Road",
+  "biome": "ember_basin",
+  "width": 49,
+  "height": 29,
+  "terrain": [
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    ".................bbbbb.......sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds.......bbbbb................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds.................",
+    "..................sds........sds................."
+  ],
+  "elevation": [
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    "................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Protectorate branch — an escorted convoy through two river bridges and a Mammoth breakout."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1080,
+      "startingLumen": 380,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur",
+          "earthans.dragon_cannon",
+          "earthans.jade_ox",
+          "earthans.censor"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock",
+          "earthans.censorate",
+          "earthans.signal_bastion"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery",
+          "earthans.attack_2",
+          "earthans.armor_2",
+          "earthans.censor_doctrine"
+        ],
+        "addons": [
+          "earthans.drill_yard"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.416,
+        14.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        38.863,
+        14.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        10.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        11.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        12.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        13.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        15.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        16.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        17.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        18.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        9.3
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        19.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.477,
+        19.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.609,
+        19.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.88,
+        18.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.312,
+        17.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.922,
+        16.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.725,
+        15.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.725,
+        13.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.922,
+        12.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.312,
+        11.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.88,
+        10.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.609,
+        9.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.477,
+        9.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.677,
+        20.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.677,
+        8.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.137,
+        8.36
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        9.0,
+        14.5
+      ]
+    },
+    {
+      "center": [
+        40.0,
+        14.5
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_05b2_watch_1",
+      "position": [
+        17.5,
+        8.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_05b2_watch_2",
+      "position": [
+        32.0,
+        12.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_05b2_rock_1",
+      "position": [
+        21.5,
+        18.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_05b2_rock_2",
+      "position": [
+        33.8,
+        10.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "han_walled_road",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        10.2,
+        14.0
+      ],
+      "initialOrder": "idle",
+      "tag": "han_rui",
+      "displayName": "General Han Rui",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "convoy_ox",
+      "ownerSlot": 0,
+      "unitType": "earthans.jade_ox",
+      "position": [
+        9.8,
+        15.6
+      ],
+      "initialOrder": "idle",
+      "tag": "convoy_ox",
+      "displayName": "Protectorate Convoy Ox",
+      "storyRole": "escort",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_road_mammoth",
+      "ownerSlot": 1,
+      "unitType": "choir.mammoth",
+      "position": [
+        34.8,
+        18.6
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_road_mammoth",
+      "displayName": "Roadbreak Mammoth",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.1,
+      "damageMultiplier": 0.8,
+      "bossPhases": [
+        {
+          "name": "Break the Wall",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Last Herd",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "walled_road_waystation",
+      "name": "Walled Road Waystation",
+      "shape": "circle",
+      "center": [
+        28.2,
+        15.4
+      ],
+      "radius": 2.8,
+      "color": "#ff9e5e"
+    },
+    {
+      "id": "first_bridge_ambush",
+      "name": "First Bridge Ambush",
+      "shape": "circle",
+      "center": [
+        18.6,
+        9.6
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "mammoth_breakout",
+      "name": "Mammoth Breakout",
+      "shape": "circle",
+      "center": [
+        34.8,
+        18.6
+      ],
+      "radius": 2.5,
+      "color": "#86e08c"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1050
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "walled_road_waystation",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "bridge_ambush",
+      "name": "Choir ambushers take the first bridge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 820
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetAreaId": "first_bridge_ambush",
+          "tag": "bridge_ambushers",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "walled_road_waystation"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.spitter",
+          "count": 1,
+          "targetAreaId": "first_bridge_ambush",
+          "tag": "bridge_spitter"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "General Han Rui",
+          "text": "Ambushers on the bridge! Keep the convoy moving and the standard upright."
+        }
+      ]
+    },
+    {
+      "id": "mammoth_breakout_wave",
+      "name": "The Mammoth breaks out of the grove",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1650
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "walled_road_waystation",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetAreaId": "mammoth_breakout",
+          "tag": "mammoth_escort",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "walled_road_waystation"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "burst",
+          "targetAreaId": "mammoth_breakout"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_05b2_protectorate",
+      "name": "Hearthline Ledger payoff — earthans.protectorate_sealed",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.protectorate_sealed",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.censor",
+          "count": 1,
+          "targetAreaId": "walled_road_waystation",
+          "tag": "ledger_protectorate_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.05b2",
+    "campaignGroup": "earthans",
+    "act": "ACT II - THE PRUNING",
+    "order": 8,
+    "title": "The Walled Road",
+    "subtitle": "Protectorate branch — a convoy, three bridges, and a Mammoth breakout",
+    "briefing": "The Protectorate convoy pushes the feral Choir from the road to the Sanctuary. Escort the Jade Ox convoy across the bridges, hold the Walled Road waystation, and survive the Mammoth breakout.",
+    "storyRecap": "A walled road can carry the living to safety, if the people behind the wall remember why.",
+    "levelKind": "siege_escort",
+    "race": "earthans",
+    "enemyRace": "choir",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6200,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1080,
+      "lumen": 380
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.firecart",
+        "earthans.jade_ox",
+        "earthans.censor",
+        "earthans.dragon_cannon"
+      ],
+      "enemy": [
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.quillback",
+        "choir.spitter",
+        "choir.scythe_mantis"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "walled_road_complete",
+        "name": "The Walled Road Holds",
+        "description": "The convoy reaches the waystation, the road holds, and the Mammoth breakout is broken.",
+        "requiresObjectives": [
+          "escort_convoy",
+          "hold_walled_road",
+          "break_mammoth_breakout"
+        ],
+        "nextMission": "earthans.06",
+        "grantLedgerFlags": {
+          "earthans.walled_road_held": 2
+        }
+      },
+      {
+        "id": "walled_road_held",
+        "name": "The Road Remains Open",
+        "description": "The convoy reaches the Sanctuary, though the road bears the marks of its cost.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.06",
+        "grantLedgerFlags": {
+          "earthans.walled_road_held": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.05b"
+    ],
+    "cast": [
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "firecart_crew",
+        "displayName": "Firecart Crew",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_firecart"
+      },
+      {
+        "id": "dragon_cannon",
+        "displayName": "Dragon Cannon",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_dragon_cannon"
+      },
+      {
+        "id": "chancery_clerk",
+        "displayName": "Chancery Clerk",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_chancery"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6200,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "break_mammoth_breakout"
+    }
+  },
+  "props": [
+    {
+      "id": "walled_road_gate",
+      "propKind": "ark_bulkhead",
+      "position": [
+        28.2,
+        15.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "walled_road_gate",
+      "label": "The Walled Road",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "convoy_beacon",
+      "propKind": "beacon",
+      "position": [
+        22.0,
+        14.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "convoy_beacon",
+      "label": "Convoy Signal Beacon",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "mammoth_wreck",
+      "propKind": "wreck",
+      "position": [
+        34.8,
+        18.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "mammoth_wreck",
+      "label": "Mammoth Breakout Wreck",
+      "glowColor": "#86e08c"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "walled_road_quiet",
+      "name": "Walled Road Quiet Mire",
+      "shape": "circle",
+      "center": [
+        24.4,
+        14.8
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 4.8,
+      "anchorTag": "han_rui"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_convoy",
+      "description": "Escort the Protectorate Jade Ox convoy to the Walled Road waystation",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "earthans.jade_ox",
+      "targetTag": "convoy_ox",
+      "targetCount": 1,
+      "areaId": "walled_road_waystation",
+      "failOnLoss": false
+    },
+    {
+      "id": "hold_walled_road",
+      "description": "Hold the Walled Road waystation for 140 ticks after the convoy arrives",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "walled_road_waystation",
+      "targetTicks": 140,
+      "targetCount": 1,
+      "requires": [
+        "escort_convoy"
+      ]
+    },
+    {
+      "id": "break_mammoth_breakout",
+      "description": "Break the Mammoth breakout at the eastern road",
+      "kind": "boss",
+      "primary": false,
+      "unitType": "choir.mammoth",
+      "targetTag": "boss_road_mammoth",
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_05b2_spline",
+      "name": "The Walled Road — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            16.6,
+            11.5,
+            8.0
+          ],
+          "lookAt": [
+            28.2,
+            0.45,
+            15.4
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            23.1,
+            8.6,
+            5.4
+          ],
+          "lookAt": [
+            28.7,
+            0.45,
+            15.9
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            34.8,
+            6.2,
+            9.3
+          ],
+          "lookAt": [
+            29.0,
+            0.5,
+            16.2
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_05b2_pov",
+      "name": "The Walled Road — han rui point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "han_rui"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "walled_road_waystation"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_05b2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Walled Road — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ember_basin",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_05b2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "han_rui",
+          "lookAtAreaId": "walled_road_waystation"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "han_rui",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The convoy rolls at dawn. Three bridges, one waystation, and a road that has to stay open.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_05b2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We are pushing the feral Choir from the road. Let us not pretend a wall is the same as a promise.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Jade Ox has the point. Every banner in the Concord walks behind that convoy.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Walled Road — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Firecart Crew",
+          "text": "Choir ambushers on the first bridge! They are trying to cut the convoy in half!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_firecart"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Hold the waystation. If the Mammoth breaks out, the whole road becomes a hunting ground.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Safety that costs every living thing on the road is not safety. Keep the convoy moving.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The Protectorate line held clean before this. Now we see whether the road can carry more than soldiers.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.protectorate_sealed",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The Protectorate line held before this. Now we see whether the road can carry more than soldiers.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.protectorate_sealed",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "You spared the grove at the crossing. Some of these feral packs are alive because of that mercy.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.grove_spared",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "The archive kept its oathmarks. I will keep this convoy's names too.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.memory_choice",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Walled Road — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The Walled Road holds, and the convoy reaches the Sanctuary gate.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Let the wall stand behind them, not in front of who they are.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Walled Road — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The waystation is in sight. Convoy, close up and keep the banners high.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_05b2_bark_convoy",
+      "eventKind": "objective_halfway",
+      "speaker": "Banner Guard",
+      "text": "Convoy is halfway to the waystation. Hold the bridges behind and ahead!",
+      "portraitOrFlipbookId": "units_earthans_jade_ox",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05b2_bark_mammoth",
+      "eventKind": "boss_spotted",
+      "speaker": "Dragon Cannon",
+      "text": "Mammoth breakout at the eastern road! Cannons, bring it down before it reaches the wall!",
+      "portraitOrFlipbookId": "units_earthans_dragon_cannon",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05b2_bark_censor",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chancery Clerk",
+      "text": "Censor on the road. Its long sight will warn the convoy of every ambush.",
+      "portraitOrFlipbookId": "units_earthans_censor",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

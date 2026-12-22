@@ -1,63 +1,129 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_rorgh_04",
-  "name": "First Voice Terrace",
+  "name": "The First Voice",
   "biome": "chorus_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 44,
+  "height": 24,
   "terrain": [
-    "..................................",
-    "...........s.......s..............",
-    "...........d..#..s..s.............",
-    "................s.................",
-    "............s###.ssss#s...........",
-    ".............###.s..s.............",
-    "..............ss...d..............",
-    "...................d..............",
-    "....................d.............",
-    "..................................",
-    "...................#..............",
-    "..............s.s..s..............",
-    "..............d...................",
-    "..............ssss................",
-    "..........ss....#.s...............",
-    "..........s...d.......s...........",
-    ".......s...ds...s...#.............",
-    ".................................."
+    "............................................",
+    "............................................",
+    ".....................ss.....................",
+    ".........s..........sdds....................",
+    "...........s........ssss........s...........",
+    "............................................",
+    "............................................",
+    "......................ss....................",
+    "......................bb....................",
+    "......................bb....................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".....s................ss....................",
+    ".......ss...........sdddds..................",
+    ".....................ssss...................",
+    "............................................",
+    "............................................"
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "22222222222.^........^^22222222222",
-    "22222222222.^r.......^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r...........22222222222",
-    "222222222222^........^222222222222",
-    "2222222222222^....r.22222222222222",
-    "2222222222222^^^^^r.22222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r.22222222222222",
-    "2222222222222^.^.^r.22222222222222",
-    "222222222222^^.rrr..r^222222222222",
-    "22222222222^^r......r^r22222222222",
-    "2222222222..^r......r^r22222222222",
-    "2222222222.^^........^.22222222222",
-    "2222222.222..........^^22222222222",
-    "22222222222^^........^^22222222222"
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Forced Welcomes — the synod terrace and Earthan holdout refuge."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 980,
+      "startingLumen": 320,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.shepherd",
+          "rorgh.herald"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine",
+          "rorgh.lattice_communion"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.616,
+        12.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        34.384,
+        12.0
       ]
     }
   ],
@@ -65,160 +131,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.655,
+        7.545
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.534,
+        8.648
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.146,
+        9.919
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.46,
+        11.295
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.46,
+        12.705
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.146,
+        14.081
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.534,
+        15.352
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.655,
+        16.455
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.577,
+        6.8
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.577,
+        17.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.345,
+        16.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.466,
+        15.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.854,
+        14.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.54,
+        12.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.54,
+        11.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.854,
+        9.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.466,
+        8.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.345,
+        7.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.423,
+        17.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.423,
+        6.8
       ],
       "amount": 600
     }
@@ -226,15 +292,862 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.2,
+        12.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        35.8,
+        12.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_04_watch_1",
+      "position": [
+        17.6,
+        8.0
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_04_watch_2",
+      "position": [
+        25.6,
+        15.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_04_rock_1",
+      "position": [
+        15.4,
+        14.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_04_rock_2",
+      "position": [
+        28.0,
+        10.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_04",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.0,
+        12.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_04",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        11.2,
+        11.0
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "holdout_envoy",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        9.0,
+        13.8
+      ],
+      "initialOrder": "idle",
+      "tag": "holdout_envoy",
+      "displayName": "Earthan Holdout Envoy",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "synod_terrace",
+      "name": "Synod Terrace",
+      "shape": "circle",
+      "center": [
+        22.0,
+        12.2
+      ],
+      "radius": 2.7,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "silent_terrace",
+      "name": "Silent Terrace",
+      "shape": "circle",
+      "center": [
+        25.6,
+        15.8
+      ],
+      "radius": 2.4,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "holdout_refuge",
+      "name": "Holdout Refuge",
+      "shape": "circle",
+      "center": [
+        17.6,
+        8.0
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 910
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2500
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "synod_terrace",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_forced_wave",
+      "name": "Overchorus pilgrims bring the forced Welcome",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            26.2,
+            13.6
+          ],
+          "tag": "forced_welcome_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "synod_terrace"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Overchorus is coming to force the Welcome. Stand firm, and leave the refuge open!"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_chant_yoke",
+      "name": "Overchorus chanters raise a compulsion chord",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1750
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            27.2,
+            16.6
+          ],
+          "tag": "compulsion_chanters"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "synod_terrace"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_04_broadcast",
+      "name": "Hearthline Ledger payoff — rorgh.overchorus_broadcast_broken",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.overchorus_broadcast_broken",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.cantor",
+          "count": 1,
+          "targetAreaId": "synod_terrace",
+          "tag": "ledger_broadcast_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.04",
+    "campaignGroup": "rorgh",
+    "act": "ACT II - THE PRUNING",
+    "order": 4,
+    "title": "The First Voice",
+    "subtitle": "Toleration or forced unity",
+    "briefing": "An Earthan holdout refuses integration. Cantor Ilun argues for toleration while the Overchorus demands unity. Hold the First Voice's synod for 2500 ticks, and hold the holdout refuge if the refusal is to stand.",
+    "storyRecap": "Can the Communion be many without making everyone the same?",
+    "levelKind": "branching_holdout",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 980,
+      "lumen": 320
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.herald"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "tolerate_refusal",
+        "name": "Toleration",
+        "description": "The synod holds and the holdout refuge stays open; the Communion learns to hear a no.",
+        "requiresObjectives": [
+          "hold_synod",
+          "let_refusal_stand"
+        ],
+        "nextMission": "rorgh.05a",
+        "grantLedgerFlags": {
+          "rorgh.first_refusal_honored": 2
+        }
+      },
+      {
+        "id": "overchorus_line",
+        "name": "The Overchorus Line",
+        "description": "Unity is preserved by force; some voices are folded in.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.05b",
+        "grantLedgerFlags": {
+          "rorgh.first_refusal_honored": 0
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.03"
+    ],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "the_overchorus",
+        "displayName": "the Overchorus",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_overchorus"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      },
+      {
+        "id": "reliquary_bell",
+        "displayName": "Reliquary Bell",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_reliquary"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "let_refusal_stand"
+    },
+    "hingeEventId": "forced_welcomes"
+  },
+  "props": [
+    {
+      "id": "rorgh_04_relay_spire",
+      "propKind": "beacon",
+      "position": [
+        22.0,
+        12.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "chorus_relay_spire",
+      "label": "Chorus Relay Spire",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "rorgh_04_holdout",
+      "propKind": "shrine",
+      "position": [
+        17.6,
+        8.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "holdout_sanctuary",
+      "label": "Earthan Holdout Sanctuary",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "rorgh_04_silent_stone",
+      "propKind": "memory_pillar",
+      "position": [
+        25.6,
+        15.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "silent_terrace_stone",
+      "label": "Silent Terrace Stone",
+      "glowColor": "#8fe6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "synod_quiet",
+      "name": "Synod Quiet Ring",
+      "shape": "circle",
+      "center": [
+        22.2,
+        12.4
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.23,
+      "expandPerTick": 0.0012,
+      "maxRadius": 4.8,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_synod",
+      "description": "Hold the First Voice's synod for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "let_refusal_stand",
+      "description": "Tolerate refusal: hold the Holdout Refuge for 120 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "holdout_refuge",
+      "targetTicks": 120,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_04_spline",
+      "name": "The First Voice — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.4,
+            10.5,
+            4.8
+          ],
+          "lookAt": [
+            22.0,
+            0.45,
+            12.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.9,
+            8.6,
+            2.2
+          ],
+          "lookAt": [
+            22.5,
+            0.45,
+            12.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.6,
+            5.2,
+            6.1
+          ],
+          "lookAt": [
+            22.8,
+            0.5,
+            13.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_04_pov",
+      "name": "The First Voice — first voice point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "synod_terrace"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_04_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The First Voice — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_04_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "synod_terrace"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Can we be many without making everyone the same?",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_04_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "An Earthan holdout at the refuge said no. I heard them. That is the whole point.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Overchorus",
+          "text": "A refusal is a wound that will fester. Let us welcome them before it spreads.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_overchorus"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The First Voice — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Pilgrim Choir",
+          "text": "Overchorus pilgrims on the terrace! They are singing the compulsion chord across our line!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_pilgrim"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Overchorus is coming to force the Welcome. Hold the synod and shield the refuge.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "If we cannot hear a no, then our chorus is only one voice repeated.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You broke the Overchorus broadcast. Its compulsion chord is weaker here because of you.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_broadcast_broken",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Overchorus spire fell, though not cleanly. Its echo still reaches this terrace.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_broadcast_broken",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The First Voice — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The synod stands. Let the holdout stay outside if that is what they choose.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Communion learns to hear a no. That is worth more than a hundred forced songs.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The First Voice — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The synod terrace is open. I can hear the holdout breathing behind their door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_04_bark_shepherd",
+      "eventKind": "first_unit_trained",
+      "speaker": "Reliquary Bell",
+      "text": "Shepherds ready. They can carry a liturgy across the terrace without forcing it.",
+      "portraitOrFlipbookId": "units_rorgh_shepherd",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_04_bark_herald",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Heralds on station. Their orbs will mark every Overchorus advance.",
+      "portraitOrFlipbookId": "units_rorgh_herald",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_04_bark_first_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "The First Voice is faltering! Keep the synod ring around our speaker!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
     }
   ]
 }

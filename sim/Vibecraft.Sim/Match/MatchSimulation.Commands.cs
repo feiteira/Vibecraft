@@ -66,8 +66,18 @@ public sealed partial class MatchSimulation
 
     private bool ApplyCommand(PlayerCommand command, bool attackTargetVisibleAtTickStart = false)
     {
+        if (_storyDirector.IsInputLocked &&
+            command is not (AdvanceStoryCommand or SkipStorySequenceCommand or ChooseStoryOptionCommand))
+        {
+            LastRejectedCommandDetail = "input locked";
+            return false;
+        }
+
         return command switch
         {
+            AdvanceStoryCommand advanceStory => ApplyAdvanceStory(advanceStory),
+            SkipStorySequenceCommand skipStory => ApplySkipStorySequence(skipStory),
+            ChooseStoryOptionCommand chooseStory => ApplyChooseStoryOption(chooseStory),
             MoveUnitsCommand move => ApplyMove(move),
             StopUnitsCommand stop => ApplyStop(stop),
             HoldUnitsCommand hold => ApplyHold(hold),
@@ -85,6 +95,7 @@ public sealed partial class MatchSimulation
             LoadTransportCommand load => ApplyLoad(load),
             UnloadTransportCommand unload => ApplyUnload(unload),
             CancelTrainingCommand cancelTraining => ApplyCancelTraining(cancelTraining),
+            CancelBuildCommand cancelBuild => ApplyCancelBuild(cancelBuild),
             CancelResearchCommand cancelResearch => ApplyCancelResearch(cancelResearch),
             BuildAddonCommand addon => ApplyBuildAddon(addon),
             SetEdictCommand edict => ApplySetEdict(edict),
@@ -106,6 +117,57 @@ public sealed partial class MatchSimulation
             RevisionCommand revision => ApplyRevision(revision),
             _ => false
         };
+    }
+
+    private bool ApplyAdvanceStory(AdvanceStoryCommand command)
+    {
+        if (!TryGetActivePlayer(command.PlayerId, out _))
+        {
+            LastRejectedCommandDetail = "inactive player";
+            return false;
+        }
+
+        if (!_storyDirector.TryAdvanceDialogue())
+        {
+            LastRejectedCommandDetail = "no active dialogue";
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool ApplySkipStorySequence(SkipStorySequenceCommand command)
+    {
+        if (!TryGetActivePlayer(command.PlayerId, out _))
+        {
+            LastRejectedCommandDetail = "inactive player";
+            return false;
+        }
+
+        if (!_storyDirector.TrySkipSequence(command.SequenceId, this))
+        {
+            LastRejectedCommandDetail = "sequence not skippable";
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool ApplyChooseStoryOption(ChooseStoryOptionCommand command)
+    {
+        if (!TryGetActivePlayer(command.PlayerId, out _))
+        {
+            LastRejectedCommandDetail = "inactive player";
+            return false;
+        }
+
+        if (!_storyDirector.TryChooseOption(command.OptionId))
+        {
+            LastRejectedCommandDetail = "invalid story option";
+            return false;
+        }
+
+        return true;
     }
 
     private bool ApplyMove(MoveUnitsCommand command)
@@ -387,8 +449,18 @@ public sealed partial class MatchSimulation
 
     private bool ApplyWarpIn(WarpInCommand command)
     {
-        if (!TryGetActivePlayer(command.PlayerId, out var player) ||
-            player.RaceId != "rorgh" ||
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
+        {
+            return false;
+        }
+
+        if (!IsUnitRosterAllowed(player.Id, command.UnitTypeId))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
+            return false;
+        }
+
+        if (player.RaceId != "rorgh" ||
             player.WarpCooldownTicks > 0 ||
             !_catalog.Units.TryGetValue(command.UnitTypeId, out var unitDefinition) ||
             unitDefinition.RaceId != "rorgh" ||
@@ -662,6 +734,11 @@ public sealed partial class MatchSimulation
         unit.StandardCooldownTicks = 400;
         var maxHp = 150 + GetStandardHpBonus(player.Id);
         var auraRadius = 4f + GetStandardAuraRadiusBonus(player.Id);
+        if (_doctrineModifiers is not null && IsDoctrineBeneficiary(player.Id))
+        {
+            maxHp = Math.Max(1, (int)MathF.Round(maxHp * GetDoctrineModifier("standard_hp_multiplier", 1f)));
+            auraRadius *= GetDoctrineModifier("standard_aura_radius_multiplier", 1f);
+        }
         var standard = new MatchStandard(
             _nextEntityId++,
             player.Id,
@@ -731,8 +808,18 @@ public sealed partial class MatchSimulation
 
     private bool ApplyBuildAddon(BuildAddonCommand command)
     {
-        if (!TryGetActivePlayer(command.PlayerId, out var player) ||
-            !_buildingById.TryGetValue(command.BuildingId, out var building) ||
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
+        {
+            return false;
+        }
+
+        if (!IsAddonRosterAllowed(player.Id, command.AddonId))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
+            return false;
+        }
+
+        if (!_buildingById.TryGetValue(command.BuildingId, out var building) ||
             !building.IsAlive ||
             !building.IsComplete ||
             building.IsRelocating ||
@@ -759,8 +846,19 @@ public sealed partial class MatchSimulation
 
     private bool ApplyMorph(MorphUnitCommand command)
     {
-        if (!TryGetActivePlayer(command.PlayerId, out var player) ||
-            !_unitById.TryGetValue(command.UnitId, out var unit) ||
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
+        {
+            return false;
+        }
+
+        if (_catalog.Morphs.TryGetValue(command.MorphId, out var rosterMorph) &&
+            !IsMorphRosterAllowed(player.Id, rosterMorph))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
+            return false;
+        }
+
+        if (!_unitById.TryGetValue(command.UnitId, out var unit) ||
             !unit.IsAlive ||
             unit.OwnerId != player.Id ||
             unit.Order == UnitOrderKind.Morph ||
@@ -1125,11 +1223,12 @@ public sealed partial class MatchSimulation
                 target);
         }
 
-        if (player.Loam < definition.Loam || player.Lumen < definition.Lumen)
+        var effectiveLoam = GetEffectiveBuildLoam(definition);
+        if (player.Loam < effectiveLoam || player.Lumen < definition.Lumen)
         {
             return new BuildingPlacementCheck(
                 false,
-                $"Need {definition.Loam} Loam / {definition.Lumen} Lumen",
+                $"Need {effectiveLoam} Loam / {definition.Lumen} Lumen",
                 target);
         }
 
@@ -1151,6 +1250,11 @@ public sealed partial class MatchSimulation
             }
 
             center = boundNode.Position;
+        }
+
+        if (!ValidateConstructionPlacement(playerId, definition, center, out var constructionRejection))
+        {
+            return new BuildingPlacementCheck(false, constructionRejection, center);
         }
 
         if (!IsLandFootprint(center, definition.Radius))
@@ -1204,6 +1308,12 @@ public sealed partial class MatchSimulation
             return false;
         }
 
+        if (!IsBuildingRosterAllowed(player.Id, definition.Id))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
+            return false;
+        }
+
         if (!TryGetOwnedUnits(command.PlayerId, command.UnitIds, out var units))
         {
             LastRejectedCommandDetail = "missing units";
@@ -1223,7 +1333,8 @@ public sealed partial class MatchSimulation
             return false;
         }
 
-        if (player.Loam < definition.Loam || player.Lumen < definition.Lumen)
+        var effectiveLoam = GetEffectiveBuildLoam(definition);
+        if (player.Loam < effectiveLoam || player.Lumen < definition.Lumen)
         {
             LastRejectedCommandDetail = "cost";
             return false;
@@ -1254,6 +1365,12 @@ public sealed partial class MatchSimulation
             center = command.Target;
         }
 
+        if (!ValidateConstructionPlacement(player.Id, definition, center, out var constructionRejection))
+        {
+            LastRejectedCommandDetail = constructionRejection;
+            return false;
+        }
+
         if (!CanPlaceBuilding(definition, center, boundNode, null))
         {
             if (!IsLandFootprint(center, definition.Radius))
@@ -1276,13 +1393,24 @@ public sealed partial class MatchSimulation
             return false;
         }
 
-        if (!TryIssueGroupMove(units, center))
+        var autonomousSingleInitiator = definition.ConstructionMode is
+            ConstructionMode.WorkerMutate or
+            ConstructionMode.AutonomousWarp or
+            ConstructionMode.EchoDraft or
+            ConstructionMode.CanopySeed or
+            ConstructionMode.FrameRemote;
+        var orderedUnits = units.OrderBy(unit => unit.Id).ToArray();
+        var assignedUnits = autonomousSingleInitiator
+            ? new[] { orderedUnits[0] }
+            : orderedUnits;
+
+        if (!TryIssueGroupMove(assignedUnits, center))
         {
             LastRejectedCommandDetail = "path failed";
             return false;
         }
 
-        player.Loam -= definition.Loam;
+        player.Loam -= effectiveLoam;
         player.Lumen -= definition.Lumen;
         var building = SpawnBuilding(
             player.Id,
@@ -1292,8 +1420,21 @@ public sealed partial class MatchSimulation
             buildProgressTicks: 0,
             hp: Math.Max(1, definition.MaxHp / 10),
             boundNode: boundNode);
+        building.InitChannelTicksRemaining = GetEffectiveInitChannelTicks(definition);
+        building.DraftingEchoHp = 0;
+        building.ForagerConsumed = false;
+        building.IsPowerStalled = false;
+        building.ActiveAssistWorkers = 0;
+        building.AssistWorkAccumulator = 0;
+        building.AssignedWorkerId = assignedUnits.Length == 1 ? assignedUnits[0].Id : null;
+        if (definition.ConstructionMode == ConstructionMode.AutonomousWarp &&
+            definition.RequiresProcessionPower &&
+            !IsInProcessionPowerField(player.Id, center))
+        {
+            building.IsPowerStalled = true;
+        }
 
-        foreach (var unit in units)
+        foreach (var unit in assignedUnits)
         {
             ClearActionState(unit, stopBody: false);
             unit.Order = UnitOrderKind.Build;
@@ -1326,6 +1467,33 @@ public sealed partial class MatchSimulation
             return false;
         }
 
+        switch (building.ConstructionMode)
+        {
+            case ConstructionMode.WorkerMutate:
+            case ConstructionMode.AutonomousWarp:
+                LastRejectedCommandDetail = "construction is autonomous";
+                return false;
+            case ConstructionMode.CanopySeed:
+                LastRejectedCommandDetail = "construction is autonomous";
+                return false;
+            case ConstructionMode.EchoDraft:
+                if (!building.IsDraftStalled)
+                {
+                    LastRejectedCommandDetail = "construction is autonomous";
+                    return false;
+                }
+
+                break;
+            case ConstructionMode.FrameRemote:
+                if (IsInOwnFrame(building.OwnerId, building.Position))
+                {
+                    LastRejectedCommandDetail = "construction is autonomous";
+                    return false;
+                }
+
+                break;
+        }
+
         if (!TryGetOwnedUnits(command.PlayerId, command.UnitIds, out var units))
         {
             LastRejectedCommandDetail = "missing units";
@@ -1338,7 +1506,24 @@ public sealed partial class MatchSimulation
             return false;
         }
 
-        foreach (var unit in units.OrderBy(unit => unit.Id))
+        var orderedUnits = units.OrderBy(unit => unit.Id).ToArray();
+        var assignedUnits = building.ConstructionMode is
+            ConstructionMode.EchoDraft or
+            ConstructionMode.FrameRemote
+            ? new[] { orderedUnits[0] }
+            : orderedUnits;
+
+        if (building.ConstructionMode == ConstructionMode.EchoDraft)
+        {
+            building.InitChannelTicksRemaining = GetEffectiveInitChannelTicks(building.Definition);
+            building.AssignedWorkerId = assignedUnits[0].Id;
+        }
+        else if (assignedUnits.Length == 1)
+        {
+            building.AssignedWorkerId = assignedUnits[0].Id;
+        }
+
+        foreach (var unit in assignedUnits)
         {
             ClearActionState(unit, stopBody: false);
             unit.Order = UnitOrderKind.Build;
@@ -1360,20 +1545,38 @@ public sealed partial class MatchSimulation
 
     private bool ApplyTrain(TrainUnitCommand command)
     {
-        if (!TryGetActivePlayer(command.PlayerId, out var player) ||
-            !_buildingById.TryGetValue(command.BuildingId, out var building) ||
+        if (!TryGetActivePlayer(command.PlayerId, out var player))
+        {
+            return false;
+        }
+
+        if (!IsUnitRosterAllowed(player.Id, command.UnitTypeId))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
+            return false;
+        }
+
+        if (!_buildingById.TryGetValue(command.BuildingId, out var building) ||
             !building.IsAlive ||
             !building.IsComplete ||
             building.IsRelocating ||
             building.OwnerId != player.Id ||
             !building.Definition.Trains.Contains(command.UnitTypeId, StringComparer.Ordinal) ||
-            !_catalog.Units.TryGetValue(command.UnitTypeId, out var unitDefinition) ||
-            (unitDefinition.RequiresUpgradeId is not null &&
+            !_catalog.Units.TryGetValue(command.UnitTypeId, out var unitDefinition))
+        {
+            LastRejectedCommandDetail = "invalid production building";
+            return false;
+        }
+
+        if ((unitDefinition.RequiresUpgradeId is not null &&
              !player.HasUpgrade(unitDefinition.RequiresUpgradeId)) ||
             player.Loam < unitDefinition.Loam ||
             player.Lumen < unitDefinition.Lumen ||
             GetSupplyUsed(player.Id) + unitDefinition.Supply > GetSupplyCap(player.Id))
         {
+            LastRejectedCommandDetail =
+                $"resources, tech, or supply (loam {player.Loam}/{unitDefinition.Loam}, " +
+                $"lumen {player.Lumen}/{unitDefinition.Lumen}, supply {GetSupplyUsed(player.Id)}/{GetSupplyCap(player.Id)} need {unitDefinition.Supply})";
             return false;
         }
 
@@ -1516,7 +1719,7 @@ public sealed partial class MatchSimulation
                 targetUnit!.Shield = Math.Min(targetUnit.MaxShield, targetUnit.Shield + ability.Amount);
                 break;
             case AbilityEffectKind.Damage:
-                DealAbilityDamage(targetUnit!, ability.Amount);
+                DealAbilityDamage(targetUnit!, ScaleAbilityDamage(caster, ability.Amount));
                 break;
             case AbilityEffectKind.AreaDamage:
                 if (ability.Id == "earthans.fireburst")
@@ -1534,7 +1737,7 @@ public sealed partial class MatchSimulation
                     if (Vec2.Distance(caster.Body.Position, victim.Body.Position) <=
                         ability.Radius + victim.Definition.Radius)
                     {
-                        DealAbilityDamage(victim, ability.Amount);
+                        DealAbilityDamage(victim, ScaleAbilityDamage(caster, ability.Amount));
                     }
                 }
                 break;
@@ -1589,7 +1792,7 @@ public sealed partial class MatchSimulation
 
     private void DealAbilityDamage(MatchUnit target, int amount)
     {
-        if (!target.IsAlive || amount <= 0)
+        if (!target.IsAlive || amount <= 0 || IsUnitInvulnerable(target))
         {
             return;
         }
@@ -1646,6 +1849,12 @@ public sealed partial class MatchSimulation
             upgrade.RaceId != player.RaceId)
         {
             LastRejectedCommandDetail = "unknown upgrade";
+            return false;
+        }
+
+        if (!IsUpgradeRosterAllowed(player.Id, upgrade.Id))
+        {
+            LastRejectedCommandDetail = "Not available in this mission";
             return false;
         }
 

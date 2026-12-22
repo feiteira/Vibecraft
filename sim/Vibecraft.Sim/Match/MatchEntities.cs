@@ -397,6 +397,30 @@ public sealed class MatchBuilding
     public int AddonProgressTicks { get; internal set; }
 
     internal int AddonWorkAccumulator { get; set; }
+
+    public ConstructionMode ConstructionMode => Definition.ConstructionMode;
+
+    public int InitChannelTicksRemaining { get; internal set; }
+
+    public int ActiveAssistWorkers { get; internal set; }
+
+    internal int AssistWorkAccumulator { get; set; }
+
+    public bool ForagerConsumed { get; internal set; }
+
+    public bool IsPowerStalled { get; internal set; }
+
+    public int DraftingEchoHp { get; internal set; }
+
+    public int DraftingEchoMaxHp => Definition.DraftingEchoMaxHp;
+
+    public bool IsDraftStalled => !IsComplete &&
+        Definition.ConstructionMode == ConstructionMode.EchoDraft && DraftingEchoHp <= 0;
+
+    public int? AssignedWorkerId { get; internal set; }
+
+    /// <summary>Alias kept for callers using the shorter construction channel name.</summary>
+    public int InitChannelRemainingTicks => InitChannelTicksRemaining;
 }
 
 public sealed class ActiveStatusEffect
@@ -635,6 +659,8 @@ public sealed class MatchUnit
 
     public bool IsAlive { get; internal set; } = true;
 
+    internal bool ConsumedSilently { get; set; }
+
     internal Dictionary<string, int> AbilityCooldowns { get; } = new(StringComparer.Ordinal);
 
     internal List<ActiveStatusEffect> ActiveStatuses { get; } = new();
@@ -704,6 +730,31 @@ public sealed class MatchUnit
 
     /// <summary>Optional authoring tag used by trigger selectors and pre-placed entities.</summary>
     public string? Tag { get; internal set; }
+
+    /// <summary>Optional stable authored id of a pre-placed unit.</summary>
+    public string? AuthoredId { get; internal set; }
+
+    public string? DisplayName { get; internal set; }
+
+    public StoryUnitRole? StoryRole { get; internal set; }
+
+    public StoryRevivePolicy? RevivePolicy { get; internal set; }
+
+    public IReadOnlyList<BossPhaseDefinition>? BossPhases { get; internal set; }
+
+    public bool PreplacedInvulnerable { get; internal set; }
+
+    public bool StoryInvulnerable { get; internal set; }
+
+    internal int BuildStallTicks { get; set; }
+
+    public bool Invulnerable => PreplacedInvulnerable || StoryInvulnerable;
+
+    public float DamageMultiplier { get; internal set; } = 1f;
+
+    public float FacingDeg { get; internal set; }
+
+    public StoryAnimationClip? ForcedClip { get; internal set; }
 
     /// <summary>
     /// While the current tick is below this value the unit is under scripted

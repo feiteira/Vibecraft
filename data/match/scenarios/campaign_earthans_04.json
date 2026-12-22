@@ -1,63 +1,133 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_earthans_04",
-  "name": "Protectorate Line",
-  "biome": "origin_land",
-  "width": 34,
-  "height": 18,
+  "name": "The Protectorate Question",
+  "biome": "hearthline_meadow",
+  "width": 42,
+  "height": 25,
   "terrain": [
-    "..................................",
-    "..................................",
-    "............sddd##................",
-    "...........sdddd##................",
-    "...........sddddds................",
-    "............ddddds................",
-    ".............ddds.................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "............sddds.................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "............sddds.................",
-    ".................................."
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    ".................bbbbbb...................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    ".................bbbbbb...................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds....................",
+    "..................sdds...................."
   ],
   "elevation": [
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^^......^^^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^....^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.....^^^^.^^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^rr^^^^^^^^^^^",
-    "^^^^^^^^^^^.......^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^......^^^^..^^^^^^^^^^^",
-    "^^^^^^^^^^^..^^^^^^^^..^^^^^^^^^^^"
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".........................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: The Understory Cull — the Protectorate line meets a feral Choir grove."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 900,
+      "startingLumen": 300,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur",
+          "earthans.dragon_cannon"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery",
+          "earthans.attack_2",
+          "earthans.armor_2"
+        ],
+        "addons": [
+          "earthans.drill_yard"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.416,
+        12.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        32.863,
+        12.5
       ]
     }
   ],
@@ -65,176 +135,1061 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.455,
+        8.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.334,
+        9.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.946,
+        10.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.26,
+        11.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.26,
+        13.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.946,
+        14.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.334,
+        15.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.455,
+        16.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.377,
+        7.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.377,
+        17.7
       ],
       "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.477,
+        17.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.609,
+        17.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.88,
+        16.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.312,
+        15.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.922,
+        14.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.725,
+        13.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.725,
+        11.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.922,
+        10.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.312,
+        9.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.88,
+        8.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.609,
+        7.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.477,
+        7.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.677,
+        18.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.677,
+        6.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.137,
+        6.36
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.0,
+        12.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        34.0,
+        12.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_04_watch_1",
+      "position": [
+        15.4,
+        11.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_04_watch_2",
+      "position": [
+        26.6,
+        10.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_04_rock_1",
+      "position": [
+        17.2,
+        17.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_04_rock_2",
+      "position": [
+        28.4,
+        17.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "han_guest",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        9.4,
+        12.0
+      ],
+      "initialOrder": "idle",
+      "tag": "han_rui",
+      "displayName": "General Han Rui",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "proto_guard",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        10.4,
+        13.1
+      ],
+      "initialOrder": "idle",
+      "tag": "protectorate_vanguard",
+      "displayName": "Protectorate Vanguard",
+      "facingDeg": 0
+    },
+    {
+      "id": "feral_quill_guard",
+      "ownerSlot": 1,
+      "unitType": "choir.quillback",
+      "position": [
+        30.4,
+        14.8
+      ],
+      "initialOrder": "hold",
+      "tag": "feral_brood",
+      "displayName": "Feral Quillback",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.9
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "protectorate_crossing",
+      "name": "Protectorate Crossing",
+      "shape": "circle",
+      "center": [
+        20.8,
+        16.2
+      ],
+      "radius": 2.5,
+      "color": "#ff9e5e"
+    },
+    {
+      "id": "open_grove",
+      "name": "Open Grove",
+      "shape": "circle",
+      "center": [
+        29.2,
+        9.8
+      ],
+      "radius": 2.8,
+      "color": "#86e08c"
+    },
+    {
+      "id": "feral_heart",
+      "name": "Feral Grove Heart",
+      "shape": "circle",
+      "center": [
+        31.8,
+        16.2
+      ],
+      "radius": 2.6,
+      "color": "#f5c45b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "protectorate_crossing",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "feral_surge",
+      "name": "Feral brood answers the crossing",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 860
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "protectorate_crossing",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetPosition": [
+            24.2,
+            15.2
+          ],
+          "tag": "feral_surge",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "protectorate_crossing"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "General Han Rui",
+          "text": "Feral pack from the grove! Hold the crossing and keep the lane open."
+        }
+      ]
+    },
+    {
+      "id": "grove_spore_wave",
+      "name": "Spitters wake in the heart",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1750
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.spitter",
+          "count": 2,
+          "targetPosition": [
+            30.2,
+            12.2
+          ],
+          "tag": "grove_spitters"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "open_grove"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_04_memory",
+      "name": "Hearthline Ledger payoff — earthans.memory_choice",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.memory_choice",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.firecart",
+          "count": 1,
+          "targetAreaId": "protectorate_crossing",
+          "tag": "ledger_memory_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.04",
+    "campaignGroup": "earthans",
+    "act": "ACT II - THE PRUNING",
+    "order": 4,
+    "title": "The Protectorate Question",
+    "subtitle": "A restored world promised to the Choir",
+    "briefing": "A restored human world was promised to the Choir, and hardliners demand a Protectorate roundup. Break the feral grove's Hearthroot, secure the crossing, and hold the open grove if you would offer protected passage.",
+    "storyRecap": "Safety and trust pull the Concord in two directions.",
+    "levelKind": "branching_holdout",
+    "race": "earthans",
+    "enemyRace": "choir",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5200,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 900,
+      "lumen": 300
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.dragon_cannon"
+      ],
+      "enemy": [
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.quillback"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "open_sanctuary",
+        "name": "Open Sanctuary",
+        "description": "Protected passage offered; the Concord keeps its word to the living.",
+        "requiresObjectives": [
+          "break_feral_grove",
+          "secure_crossing",
+          "offer_protected_passage"
+        ],
+        "nextMission": "earthans.05a",
+        "grantLedgerFlags": {
+          "earthans.grove_spared": 1
+        }
+      },
+      {
+        "id": "protectorate_line",
+        "name": "Protectorate Line",
+        "description": "The fleet seals the border first; safety before trust.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.05b",
+        "grantLedgerFlags": {
+          "earthans.grove_spared": 0
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.03"
+    ],
+    "cast": [
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "dragon_cannon",
+        "displayName": "Dragon Cannon",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_dragon_cannon"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5200,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "offer_protected_passage"
+    },
+    "hingeEventId": "understory_cull"
+  },
+  "props": [
+    {
+      "id": "cull_hearttree",
+      "propKind": "shrine",
+      "position": [
+        29.2,
+        9.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "hearttree_clearing",
+      "label": "Hearttree Clearing",
+      "glowColor": "#86e08c"
+    },
+    {
+      "id": "cull_chorus_marker",
+      "propKind": "beacon",
+      "position": [
+        20.8,
+        16.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "rebel_chorus_marker",
+      "label": "Rebel Chorus Marker",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "protectorate_ark_standard",
+      "propKind": "shrine",
+      "position": [
+        10.2,
+        14.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "protectorate_standard",
+      "label": "Protectorate Standard"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "grove_miasma",
+      "name": "Grove Miasma",
+      "shape": "circle",
+      "center": [
+        29.4,
+        10.2
+      ],
+      "radius": 2.7,
+      "enabledInitially": true,
+      "effect": "unhappening_dot",
+      "severity": 0.2,
+      "expandPerTick": 0.0012,
+      "maxRadius": 4.8,
+      "anchorTag": "han_rui"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_feral_grove",
+      "description": "Break the feral Choir Hearthroot",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "secure_crossing",
+      "description": "Secure the Protectorate Crossing for 120 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "protectorate_crossing",
+      "targetTicks": 120,
+      "targetCount": 1
+    },
+    {
+      "id": "offer_protected_passage",
+      "description": "Hold the Open Grove for 120 ticks to offer protected passage",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "open_grove",
+      "targetTicks": 120,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_04_spline",
+      "name": "The Protectorate Question — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.3,
+            10.5,
+            7.7
+          ],
+          "lookAt": [
+            20.8,
+            0.45,
+            16.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.8,
+            9.6,
+            6.2
+          ],
+          "lookAt": [
+            21.3,
+            0.45,
+            16.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            26.3,
+            5.2,
+            11.2
+          ],
+          "lookAt": [
+            21.6,
+            0.5,
+            17.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_04_pov",
+      "name": "The Protectorate Question — han rui point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "han_rui"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "protectorate_crossing"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_04_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Protectorate Question — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "hearthline_meadow",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_04_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "han_rui",
+          "lookAtAreaId": "protectorate_crossing"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "han_rui",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Order or mercy, Chancellor? Choose before the fleet arrives.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_04_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "This world was promised to the Choir. If we must hold it, we will hold it like people, not jailers.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "There are nests in that grove, Han. Some of them are not feral at all.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Protectorate Question — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Wolfpacks on the crossing! They are fighting like they have nowhere left to run.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Dragon Cannon",
+          "text": "Cannon line ready. Give the order and the grove stops being a problem.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_dragon_cannon"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Hold the crossing first. What we do in that grove will define the Protectorate.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "You read every name in the Memory Vault. You know what it costs to erase someone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.memory_choice",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "We kept the vault closed, and now I wonder what we locked away with it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.memory_choice",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Protectorate Question — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We kept our promise to the dead. Let us see what we can keep to the living.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "If the grove remembers this mercy, maybe our two peoples can share a sky.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Protectorate Question — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The crossing is ours. The grove is open—keep it that way if you can.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_04_bark_cannon",
+      "eventKind": "first_unit_trained",
+      "speaker": "Dragon Cannon",
+      "text": "Dragon Cannon crew ready. We can crack the Hearthroot from the crossing.",
+      "portraitOrFlipbookId": "units_earthans_dragon_cannon",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_04_bark_crossing",
+      "eventKind": "objective_halfway",
+      "speaker": "Banner Guard",
+      "text": "Crossing is half-secured. Keep the wolves off the standards!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_04_bark_grove",
+      "eventKind": "ally_under_attack",
+      "speaker": "Banner Guard",
+      "text": "Spitters are firing from the open grove! The line is taking losses!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

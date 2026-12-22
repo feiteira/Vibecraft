@@ -206,6 +206,14 @@ public sealed class CoopCampaignCatalog
 
         var failOnHqLoss = element.TryGetProperty("failOnHeadquartersLoss", out var failElement) &&
                            failElement.ValueKind == JsonValueKind.True;
+        var alliedAi = MapV3Schema.ReadOptionalStringArray(element, "alliedAi");
+        CampaignDifficultyScaling? difficultyScaling = null;
+        if (MapV3Schema.TryGetObject(element, "difficultyScaling", out var scalingElement))
+        {
+            difficultyScaling = MapV3Schema.ParseDifficultyScaling(scalingElement);
+        }
+
+        var parTicks = MapV3Schema.ReadOptionalInt(element, "parTicks");
 
         return new CampaignMissionDefinition(
             id,
@@ -238,7 +246,11 @@ public sealed class CoopCampaignCatalog
             StoryRecap: ReadOptionalString(element, "storyRecap"),
             Commander1Role: ReadOptionalString(element, "commander1Role"),
             Commander2Role: ReadOptionalString(element, "commander2Role"),
-            LevelKind: ReadOptionalString(element, "levelKind"));
+            LevelKind: ReadOptionalString(element, "levelKind"),
+            HingeEventId: ReadOptionalString(element, "hingeEventId"),
+            AlliedAi: alliedAi,
+            DifficultyScaling: difficultyScaling,
+            ParTicks: parTicks);
     }
 
     private static CampaignObjectiveDefinition[] ParseObjectives(

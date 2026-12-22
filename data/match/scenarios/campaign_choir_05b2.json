@@ -1,0 +1,1281 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_choir_05b2",
+  "name": "The Red Canopy",
+  "biome": "drowned_terrace",
+  "width": 51,
+  "height": 31,
+  "terrain": [
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "s................sssssssssssssssss................s",
+    "d................ddddddddddddddddd................d",
+    "d................ddddddddddddddddd................d",
+    "s................sssssssssssssssss................s",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "..................................................."
+  ],
+  "elevation": [
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    "..................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Cull branch — dynamic tidal crossing into the Earthan granary citadel."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1080,
+      "startingLumen": 380,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.quillback",
+          "choir.skyherd",
+          "choir.scythe_mantis",
+          "choir.rootweaver",
+          "choir.blastcap_beetle",
+          "choir.chorister",
+          "choir.hornet_cloud",
+          "choir.mammoth"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom",
+          "choir.hearttree",
+          "choir.cloud_roost",
+          "choir.elder_glade"
+        ],
+        "upgrades": [
+          "choir.attack_1",
+          "choir.vision_1",
+          "choir.armor_1",
+          "choir.pack_instincts",
+          "choir.attack_2",
+          "choir.armor_2",
+          "choir.succession_mastery"
+        ],
+        "addons": [
+          "choir.molt_chamber"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.416,
+        15.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        40.863,
+        15.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        11.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        12.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        13.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        14.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        16.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        17.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        18.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        19.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        10.3
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        20.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.477,
+        20.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.609,
+        20.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.88,
+        19.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.312,
+        18.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.922,
+        17.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.725,
+        16.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.725,
+        14.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.922,
+        13.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.312,
+        12.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.88,
+        11.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.609,
+        10.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.477,
+        10.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.677,
+        21.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.677,
+        9.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        41.137,
+        9.36
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        9.0,
+        15.5
+      ]
+    },
+    {
+      "center": [
+        42.0,
+        15.5
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "choir_05b2_watch_1",
+      "position": [
+        16.8,
+        12.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "choir_05b2_watch_2",
+      "position": [
+        37.0,
+        19.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "choir_05b2_rock_1",
+      "position": [
+        18.2,
+        19.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "choir_05b2_rock_2",
+      "position": [
+        34.6,
+        9.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "thistle_red_canopy",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        10.4,
+        15.8
+      ],
+      "initialOrder": "idle",
+      "tag": "mother_thistle",
+      "displayName": "Mother Thistle",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "hpMultiplier": 0.85,
+      "damageMultiplier": 0.75
+    },
+    {
+      "id": "sable_red_canopy",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        11.6,
+        14.2
+      ],
+      "initialOrder": "idle",
+      "tag": "sable_escort",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "red_canopy_citadel",
+      "name": "Red Canopy Citadel",
+      "shape": "circle",
+      "center": [
+        31.4,
+        12.4
+      ],
+      "radius": 2.8,
+      "color": "#ff8f6b"
+    },
+    {
+      "id": "tidal_crossing_shallows",
+      "name": "Tidal Crossing Ford",
+      "shape": "rect",
+      "min": [
+        21.0,
+        14.0
+      ],
+      "max": [
+        31.0,
+        17.0
+      ],
+      "color": "#55d6ff"
+    },
+    {
+      "id": "granary_storehouse",
+      "name": "Granary Storehouse",
+      "shape": "circle",
+      "center": [
+        38.2,
+        11.6
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "red_canopy_landing",
+      "name": "Red Canopy Landing",
+      "shape": "circle",
+      "center": [
+        16.8,
+        12.2
+      ],
+      "radius": 2.3,
+      "color": "#86e08c"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3300
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "red_canopy_citadel",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "tidal_ford_opens",
+      "name": "The tide drops and opens the central ford",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 280
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "modify_terrain",
+          "targetAreaId": "tidal_crossing_shallows",
+          "state": "shallow",
+          "killMode": "rescue"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The tide is falling. Cross the central ford before the granary wakes."
+        }
+      ]
+    },
+    {
+      "id": "tidal_ford_deepens",
+      "name": "The tide returns and closes the ford",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1750
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "modify_terrain",
+          "targetAreaId": "tidal_crossing_shallows",
+          "state": "deep",
+          "killMode": "rescue"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "tidal_crossing_shallows"
+        }
+      ]
+    },
+    {
+      "id": "granary_firecart_wave",
+      "name": "Earthan firecarts roll from the granary",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1080
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "red_canopy_citadel",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "targetAreaId": "granary_storehouse",
+          "tag": "granary_firecarts",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "red_canopy_citadel"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Remember them, even the ones we chose against. Now hold the Red Canopy."
+        }
+      ]
+    },
+    {
+      "id": "ledger_choir_05b2_harvest",
+      "name": "Hearthline Ledger payoff — choir.red_harvest_reckoning",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.red_harvest_reckoning",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "choir.hornet_cloud",
+          "count": 1,
+          "targetAreaId": "red_canopy_citadel",
+          "tag": "ledger_harvest_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "choir.05b2",
+    "campaignGroup": "choir",
+    "act": "ACT II - THE PRUNING",
+    "order": 8,
+    "title": "The Red Canopy",
+    "subtitle": "Cull branch — a tidal crossing into the Earthan granary citadel",
+    "briefing": "On the cull path, the Choir carries its grief into the Earthan breadbasket. Cross the tidal terraces as the ford opens and closes, break the granary citadel garrison, and hold the Red Canopy.",
+    "storyRecap": "Grief carried into a granary can become harvest or ruin, depending on who holds the canopy.",
+    "levelKind": "tidal_assault",
+    "race": "choir",
+    "enemyRace": "earthans",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1080,
+      "lumen": 380
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.spitter",
+        "choir.quillback",
+        "choir.rootweaver",
+        "choir.blastcap_beetle",
+        "choir.chorister",
+        "choir.mammoth",
+        "choir.hornet_cloud"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.jade_ox"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "red_canopy_complete",
+        "name": "The Red Canopy",
+        "description": "Every Earthan granary structure falls, the citadel and storehouse hold, and the tide does not close on the Choir.",
+        "requiresObjectives": [
+          "break_granary_citadel",
+          "hold_red_canopy",
+          "hold_granary_storehouse"
+        ],
+        "nextMission": "choir.06",
+        "grantLedgerFlags": {
+          "choir.red_canopy_taken": 2
+        }
+      },
+      {
+        "id": "red_canopy_grief",
+        "name": "The Canopy Takes Root",
+        "description": "The granary citadel falls and the Red Canopy holds, though the tide took its share.",
+        "requiresObjectives": [],
+        "nextMission": "choir.06",
+        "grantLedgerFlags": {
+          "choir.red_canopy_taken": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "choir.05b"
+    ],
+    "cast": [
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "quillback_elder",
+        "displayName": "Quillback Elder",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_quillback"
+      },
+      {
+        "id": "spitter_clutch",
+        "displayName": "Spitter Clutch",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_spitter"
+      },
+      {
+        "id": "forager_choir",
+        "displayName": "Forager Choir",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_forager"
+      },
+      {
+        "id": "brood_grove",
+        "displayName": "Brood Grove",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "buildings_choir_brood_grove"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_granary_storehouse"
+    }
+  },
+  "props": [
+    {
+      "id": "red_canopy_crown",
+      "propKind": "shrine",
+      "position": [
+        31.4,
+        12.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "red_canopy_crown",
+      "label": "The Red Canopy",
+      "glowColor": "#ff8f6b"
+    },
+    {
+      "id": "granary_silo_prop",
+      "propKind": "ruined_ark",
+      "position": [
+        38.2,
+        11.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "granary_storehouse_prop",
+      "label": "Earthan Granary Storehouse",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "tidal_ford_marker",
+      "propKind": "memory_pillar",
+      "position": [
+        26.0,
+        13.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "tidal_ford_marker",
+      "label": "Tidal Ford Marker",
+      "glowColor": "#55d6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "red_canopy_mire",
+      "name": "Red Canopy Tidal Mire",
+      "shape": "circle",
+      "center": [
+        30.8,
+        12.6
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.25,
+      "expandPerTick": 0.0015,
+      "maxRadius": 4.9,
+      "anchorTag": "mother_thistle"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_granary_citadel",
+      "description": "Break every Earthan structure in the granary citadel",
+      "kind": "destroy_all_enemy_buildings",
+      "primary": true
+    },
+    {
+      "id": "hold_red_canopy",
+      "description": "Hold the Red Canopy Citadel for 150 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "red_canopy_citadel",
+      "targetTicks": 150,
+      "targetCount": 1
+    },
+    {
+      "id": "hold_granary_storehouse",
+      "description": "Hold the Granary Storehouse for 110 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "granary_storehouse",
+      "targetTicks": 110,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "choir_05b2_spline",
+      "name": "The Red Canopy — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            19.25,
+            11.5,
+            5.55
+          ],
+          "lookAt": [
+            31.4,
+            0.45,
+            12.4
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            25.75,
+            9.6,
+            2.4
+          ],
+          "lookAt": [
+            31.9,
+            0.45,
+            12.9
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            38.55,
+            6.2,
+            5.75
+          ],
+          "lookAt": [
+            32.2,
+            0.5,
+            13.2
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "choir_05b2_pov",
+      "name": "The Red Canopy — mother thistle point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "mother_thistle"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "red_canopy_citadel"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "choir_05b2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Red Canopy — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "drowned_terrace",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "choir_05b2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "mother_thistle",
+          "lookAtAreaId": "red_canopy_citadel"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "mother_thistle",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Earthans built their breadbasket on a drowned terrace. The tide decides who can walk in.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "choir_05b2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "We carry our grief into their granary. Do not let grief become only appetite.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The ford will open when the tide falls. Cross, hold the canopy, and remember every root.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Red Canopy — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quillback Elder",
+          "text": "The central ford is open! Choir packs are crossing the shallow terraces!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_quillback"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Earthan firecarts are rolling from the storehouse. Keep the canopy between them and our packs.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "When the tide returns, the ford will close again. Hold the citadel before it does.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Red Harvest was answered cleanly. This canopy carries that memory into the granary.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.red_harvest_reckoning",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Red Harvest taught us what the cull costs. This canopy carries that memory.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.red_harvest_reckoning",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "There was no consent on the cull path. I carry that silence into the granary.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 0
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "We did not spare the rebel packs. Their song is still in the roots we follow.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.rebel_pack_spared",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Red Canopy — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Red Canopy flies over the granary. Let the forest remember who grew it and who grieved.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "I asked the forest before I cut. It answered with the cost.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Red Canopy — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Red Canopy Citadel is in reach. Every granary door is shut against the tide.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "choir_05b2_bark_tide",
+      "eventKind": "objective_halfway",
+      "speaker": "Spitter Clutch",
+      "text": "The tidal ford is half-crossed! Keep the packs moving before the water climbs!",
+      "portraitOrFlipbookId": "units_choir_tide_serpent",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05b2_bark_hornet",
+      "eventKind": "first_unit_trained",
+      "speaker": "Forager Choir",
+      "text": "Hornet clouds rise over the granary. Their sting will find every Earthan crew.",
+      "portraitOrFlipbookId": "units_choir_hornet_cloud",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05b2_bark_thistle",
+      "eventKind": "hero_low_hp",
+      "speaker": "Brood Grove",
+      "text": "Mother Thistle is wounded! Close the canopy around her before the firecarts arrive!",
+      "portraitOrFlipbookId": "buildings_choir_elder_glade",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "mother_thistle"
+    }
+  ]
+}

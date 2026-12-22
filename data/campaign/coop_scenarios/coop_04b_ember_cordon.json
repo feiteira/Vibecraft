@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_04b_ember_cordon",
   "name": "Ashes of the Margin",
   "biome": "chorus_sanctum",
@@ -558,6 +558,36 @@
       ],
       "tag": "vault_guard",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_04b_commander_1",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        10.9,
+        7.5
+      ],
+      "tag": "coop_04b_cmdr_a",
+      "displayName": "Chancellor Wen Sora",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_04b_commander_2",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        10.9,
+        22.5
+      ],
+      "tag": "coop_04b_cmdr_b",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [
@@ -775,6 +805,357 @@
           "durationTicks": 0
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 420
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_04b_seed_vault",
+      "propKind": "ruined_ark",
+      "position": [
+        27.0,
+        15.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "coop_burned_seed_vault",
+      "label": "Burned Seed-Vault",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "coop_04b_scorched_bastion",
+      "propKind": "ark_bulkhead",
+      "position": [
+        15.8,
+        11.5
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "coop_scorched_bastion_prop",
+      "label": "Scorched Bastion",
+      "glowColor": "#55d6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_04b_ash_quiet",
+      "name": "Ashen Canyon Quiet Haze",
+      "shape": "circle",
+      "center": [
+        27.4,
+        15.6
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "unhappening_dot",
+      "severity": 0.22,
+      "expandPerTick": 0.001,
+      "maxRadius": 4.8,
+      "anchorTag": "coop_04b_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_04b_spline",
+      "name": "coop.04b \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            17.5,
+            10.5,
+            7.5
+          ],
+          "lookAt": [
+            27.0,
+            0.45,
+            15.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            23.5,
+            7.4,
+            6.0
+          ],
+          "lookAt": [
+            27.0,
+            0.45,
+            15.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            32.0,
+            5.4,
+            10.5
+          ],
+          "lookAt": [
+            27.6,
+            0.5,
+            15.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_04b_pov",
+      "name": "coop.04b \u2014 Chancellor Wen Sora point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_04b_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "burned_seed_vault"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_04b_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.04b \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_04b_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_04b_cmdr_a",
+          "lookAtAreaId": "burned_seed_vault"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_04b_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_04b_cmdr_b",
+          "lookAtAreaId": "burned_seed_vault"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The seed-vault is burned, but the soil under the ash still remembers how to grow.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_04b_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Then escort my surveyor across the lava trench and make that memory real again.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_04b_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Hold the Scorched Bastion until both commanders reach the vault. The Mammoths are waking.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.04b \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Vanguard Mammoths are charging the canyon bridges! The bastion line is shaking!",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_04b_cmdr_b",
+          "lookAtAreaId": "burned_seed_vault"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_04b_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_04b_cmdr_a",
+          "lookAtAreaId": "burned_seed_vault"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_04b_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Keep the trench bridges held. Quill's surveyor needs a road back to the vault.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_04b_bark_1",
+      "eventKind": "boss_spotted",
+      "speaker": "General Han Rui",
+      "text": "Vanguard Mammoths on the lava bridge! Bring them down before the bastion cracks!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_04b_bark_2",
+      "eventKind": "objective_halfway",
+      "speaker": "the Draughtsman",
+      "text": "The Seed-Vault is halfway anchored. Hold the canyon causeway open!",
+      "portraitOrFlipbookId": "units_unwritten_surveyor",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

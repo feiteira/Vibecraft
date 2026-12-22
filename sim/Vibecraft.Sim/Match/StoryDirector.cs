@@ -5,6 +5,12 @@ namespace Vibecraft.Sim.Match;
 /// <summary>Rich roster unlock record (kind/slot/id) while observation exposes ids.</summary>
 public sealed record StoryRosterUnlock(string Kind, string Id, string? Owner, int StoryTick);
 
+public sealed record StoryDirectorSaveState(
+    string? ActiveCameraShotId = null,
+    CameraShotDefinition? ActiveCameraShot = null,
+    Dictionary<string, int>? SequenceFinishedCounts = null,
+    StoryEvent[]? Events = null);
+
 /// <summary>
 /// Deterministic dual-clock story runtime. StoryTick always advances while
 /// SimTick is frozen whenever a holdSimulation sequence is active.
@@ -98,7 +104,7 @@ public sealed class StoryDirector
 
         public int UnitId { get; set; }
 
-        public StoryRevivePolicy Policy { get; }
+        public StoryRevivePolicy Policy { get; set; }
 
         public string? DisplayName { get; }
 
@@ -203,6 +209,8 @@ public sealed class StoryDirector
     private readonly List<StoryBarkState> _barkLog = new();
     private readonly Dictionary<string, int> _barkPlayCounts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _barkCooldownUntil = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _sequenceFinishedCounts = new(StringComparer.Ordinal);
+    private readonly Dictionary<int, float> _committedFacing = new();
     private readonly Dictionary<string, int> _variables = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _ledgerFlags = new(StringComparer.Ordinal);
     private readonly List<StoryLedgerWrite> _ledgerWrites = new();
@@ -244,6 +252,7 @@ public sealed class StoryDirector
     private int _humanPlayerId;
     private IReadOnlyList<int> _alliedPlayerIds;
     private string? _atmosphereBiome;
+    private bool _forceHeroFailMission;
     private float _quietIntensity;
     private int _atmosphereDurationTicks;
     private StoryMusicMood _musicMood = StoryMusicMood.Calm;
@@ -414,6 +423,28 @@ public sealed class StoryDirector
     public string? DefeatReason => _defeatReason;
 
     public int HeroReviveDelayTicks { get; set; } = DefaultHeroReviveDelayTicks;
+
+    /// <summary>
+    /// Curator's Trial "One Draft": when true every registered hero uses the
+    /// FailMission revive policy regardless of its authored policy.
+    /// </summary>
+    public bool ForceHeroFailMission
+    {
+        get => _forceHeroFailMission;
+        set
+        {
+            _forceHeroFailMission = value;
+            if (!value)
+            {
+                return;
+            }
+
+            foreach (var hero in _heroRuntimes)
+            {
+                hero.Policy = StoryRevivePolicy.FailMission;
+            }
+        }
+    }
 
     public int BleedoutTicks { get; set; } = DefaultBleedoutTicks;
 
@@ -601,13 +632,12 @@ public sealed class StoryDirector
 
     public void SetInputLocked(bool locked, string source = "external")
     {
-        if (locked)
+        var changed = locked
+            ? _externalInputLocks.Add(source)
+            : _externalInputLocks.Remove(source);
+        if (changed)
         {
-            _externalInputLocks.Add(source);
-        }
-        else
-        {
-            _externalInputLocks.Remove(source);
+            EmitEvent(locked ? "InputLocked" : "InputUnlocked", source);
         }
     }
 
@@ -634,9 +664,321 @@ public sealed class StoryDirector
     public StoryActorOverride? GetActorOverride(int unitId) =>
         _actorOverrides.TryGetValue(unitId, out var entry) ? entry : null;
 
+    public float? GetForcedFacing(int unitId)
+    {
+        if (_actorOverrides.TryGetValue(unitId, out var entry) && entry.ForcedFacingDeg is float facing)
+        {
+            return facing;
+        }
+
+        return _committedFacing.TryGetValue(unitId, out var committed) ? committed : null;
+    }
+
+    public StoryAnimationClip? GetForcedClip(int unitId) =>
+        _actorOverrides.TryGetValue(unitId, out var entry) ? entry.ForcedClip : null;
+
+    public IReadOnlyList<Vec2>? GetWaypoints(int unitId) =>
+        _actorOverrides.TryGetValue(unitId, out var entry) ? entry.Waypoints : null;
+
     public bool IsUnitInvulnerable(int unitId) =>
         (_actorOverrides.TryGetValue(unitId, out var entry) && entry.Invulnerable) ||
         (_committedInvulnerability.TryGetValue(unitId, out var committed) && committed);
+
+    public int GetSequenceFinishedCount(string sequenceId) =>
+        !string.IsNullOrWhiteSpace(sequenceId) &&
+        _sequenceFinishedCounts.TryGetValue(sequenceId, out var count)
+            ? count
+            : 0;
+
+    public bool TryAdvanceDialogue()
+    {
+        if (_currentDialogue is null)
+        {
+            return false;
+        }
+
+        AdvanceDialogue();
+        return true;
+    }
+
+    public bool TrySkipSequence(string sequenceId, MatchSimulation? match = null)
+    {
+        if (string.IsNullOrWhiteSpace(sequenceId))
+        {
+            return false;
+        }
+
+        var active = _activeSequences.FirstOrDefault(sequence =>
+            string.Equals(sequence.Definition.Id, sequenceId, StringComparison.Ordinal));
+        if (active is null || !active.Definition.Skippable)
+        {
+            return false;
+        }
+
+        SkipSequence(sequenceId, match);
+        return true;
+    }
+
+    public void EnqueueDialogue(string speaker, string? portraitOrFlipbookId, string text, int durationTicks = 0, int priority = 0)
+    {
+        var line = new StoryLine(
+            speaker ?? string.Empty,
+            portraitOrFlipbookId,
+            text ?? string.Empty,
+            durationTicks > 0 ? durationTicks : DefaultDialogueDurationTicks,
+            priority);
+        _dialogueQueue.Enqueue(new QueuedDialogue(line, string.Empty, -1));
+        EmitEvent("Dialogue", $"{line.Speaker}: {line.Text}");
+        PromoteDialogueIfIdle();
+    }
+
+    public void ShowChoice(string prompt, IReadOnlyList<StoryChoiceOption>? options, string sequenceId = "trigger")
+    {
+        var safeOptions = options is { Count: > 0 } ? options : Array.Empty<StoryChoiceOption>();
+        _activeChoice = new StoryChoice(sequenceId, prompt ?? string.Empty, safeOptions, _storyTick);
+        _activeChoiceSequence = null;
+        _activeChoiceStep = null;
+        EmitEvent("Choice", prompt ?? string.Empty);
+    }
+
+    public bool ShowBark(string speaker, string? portraitOrFlipbookId, string text, int durationTicks = 140)
+    {
+        var bark = new StoryBarkDefinition(
+            $"inline:{_storyTick}:{speaker}:{text}",
+            StoryBarkEventKind.IdleNudge,
+            speaker ?? string.Empty,
+            text ?? string.Empty,
+            PortraitOrFlipbookId: portraitOrFlipbookId,
+            DurationTicks: durationTicks > 0 ? durationTicks : 140,
+            CooldownTicks: 0,
+            MaxPlays: 0);
+        return TryPlayBarkDefinition(bark, null);
+    }
+
+    public bool TryGetCameraShot(string shotId, out CameraShotDefinition shot)
+    {
+        shot = null!;
+        if (string.IsNullOrWhiteSpace(shotId) || !_cameraShotsById.TryGetValue(shotId, out var found))
+        {
+            return false;
+        }
+
+        shot = found;
+        return true;
+    }
+
+    public StoryDirectorSaveState CaptureSaveState() =>
+        new(
+            _activeCameraShotId,
+            _activeCameraShot,
+            new Dictionary<string, int>(_sequenceFinishedCounts, StringComparer.Ordinal),
+            _events.ToArray());
+
+    public void ApplySaveState(StoryDirectorSaveState? state)
+    {
+        if (state is null)
+        {
+            return;
+        }
+
+        if (state.ActiveCameraShotId is not null)
+        {
+            _activeCameraShotId = state.ActiveCameraShotId;
+            if (state.ActiveCameraShot is not null)
+            {
+                _cameraShotsById[state.ActiveCameraShot.Id] = state.ActiveCameraShot;
+                _activeCameraShot = state.ActiveCameraShot;
+            }
+            else if (!string.IsNullOrWhiteSpace(_activeCameraShotId) &&
+                     _cameraShotsById.TryGetValue(_activeCameraShotId, out var shot))
+            {
+                _activeCameraShot = shot;
+            }
+            else
+            {
+                _activeCameraShot = null;
+            }
+        }
+
+        if (state.SequenceFinishedCounts is not null)
+        {
+            _sequenceFinishedCounts.Clear();
+            foreach (var pair in state.SequenceFinishedCounts)
+            {
+                _sequenceFinishedCounts[pair.Key] = pair.Value;
+            }
+        }
+
+        if (state.Events is not null)
+        {
+            _events.Clear();
+            _events.AddRange(state.Events);
+        }
+    }
+
+    public void SetCameraShot(string shotId)
+    {
+        _activeCameraShotId = shotId ?? string.Empty;
+        _activeCameraShot = !string.IsNullOrWhiteSpace(shotId) && _cameraShotsById.TryGetValue(shotId, out var shot)
+            ? shot
+            : null;
+        EmitEvent("CameraShotStarted", _activeCameraShotId);
+    }
+
+    public void EndCameraShot(string? shotId = null)
+    {
+        var ended = shotId ?? _activeCameraShotId;
+        _activeCameraShot = null;
+        _activeCameraShotId = null;
+        EmitEvent("CameraShotEnded", ended);
+    }
+
+    public void SetLetterbox(bool enabled)
+    {
+        _letterbox = enabled;
+        EmitEvent("Letterbox", enabled ? "true" : "false");
+    }
+
+    public void FadeScreen(bool enabled, string? color, int durationTicks)
+    {
+        EmitEvent("Fade", $"{enabled.ToString().ToLowerInvariant()}|{color ?? "#000000"}|{durationTicks}");
+    }
+
+    public void SetHudVisible(bool visible)
+    {
+        _hudVisible = visible;
+        EmitEvent("Hud", visible ? "true" : "false");
+    }
+
+    public void PlaySfx(string? sfxId) => EmitEvent("Sfx", sfxId ?? string.Empty);
+
+    public void PlayAudio(string? assetId, string? kind)
+    {
+        EmitEvent("Audio", $"{kind ?? "sfx"}|{assetId ?? string.Empty}");
+    }
+
+    public void SetMusicMood(StoryMusicMood mood)
+    {
+        _musicMood = mood;
+        EmitEvent("MusicMoodChanged", EnumParsing.ToSnake(_musicMood));
+    }
+
+    public void SetAtmosphere(string? biome, float quietIntensity, int durationTicks)
+    {
+        _atmosphereBiome = biome;
+        _quietIntensity = quietIntensity;
+        _atmosphereDurationTicks = durationTicks;
+        EmitEvent(
+            "AtmosphereChanged",
+            $"{_atmosphereBiome ?? string.Empty}|{_quietIntensity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}");
+    }
+
+    public void SpawnVfxCue(StoryVfxKind vfxKind, string? target)
+    {
+        EmitEvent("VfxCue", $"{EnumParsing.ToSnake(vfxKind)}|{target ?? string.Empty}");
+    }
+
+    public void SetAiPaused(string? owner, bool paused) => ApplyAiPaused(owner, paused);
+
+    public void UnlockRoster(string kind, IReadOnlyList<string>? ids, string? owner)
+    {
+        var normalizedKind = string.IsNullOrWhiteSpace(kind) ? "units" : kind.Trim().ToLowerInvariant();
+        foreach (var id in ids ?? Array.Empty<string>())
+        {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                continue;
+            }
+
+            if (_rosterUnlockSet.Add(id))
+            {
+                _rosterUnlocks.Add(id);
+            }
+
+            _rosterUnlockEntries.Add(new StoryRosterUnlock(normalizedKind, id, owner, _storyTick));
+            EmitEvent("RosterUnlocked", $"{normalizedKind}|{id}|{owner ?? string.Empty}");
+        }
+    }
+
+    public void SetActorFacing(int unitId, float facingDeg, string source = "trigger")
+    {
+        UpdateOverride(unitId, source, current => current with { ForcedFacingDeg = facingDeg });
+    }
+
+    public void SetActorClip(int unitId, StoryAnimationClip clip, string source = "trigger")
+    {
+        UpdateOverride(unitId, source, current => current with { ForcedClip = clip });
+    }
+
+    public void SetActorWaypoints(int unitId, IReadOnlyList<Vec2> path, MatchSimulation? match = null, string source = "trigger")
+    {
+        UpdateOverride(unitId, source, current => current with { Waypoints = path });
+        if (match is not null)
+        {
+            var unit = match.Units.FirstOrDefault(candidate => candidate.Id == unitId);
+            if (unit is not null && unit.IsAlive && path.Count > 0)
+            {
+                unit.Body.SetPath(path);
+                unit.Order = UnitOrderKind.Move;
+                unit.ScriptedOrderLockUntilTick = Math.Max(unit.ScriptedOrderLockUntilTick, _simTick + 300);
+            }
+        }
+    }
+
+    public void SetActorInvulnerable(int unitId, bool invulnerable, string source = "trigger")
+    {
+        UpdateOverride(unitId, source, current => current with { Invulnerable = invulnerable });
+    }
+
+    public void TransferActorOwner(int unitId, int ownerId, MatchSimulation? match = null, string source = "trigger")
+    {
+        UpdateOverride(unitId, source, current => current with { TransferToOwnerId = ownerId });
+        SetUnitOwner(unitId, ownerId, match);
+        EmitEvent("TransferOwnership", $"{unitId}|{ownerId}");
+    }
+
+    private static void SetUnitOwner(int unitId, int ownerId, MatchSimulation? match)
+    {
+        match?.SetUnitOwner(unitId, ownerId);
+    }
+
+    public void ModifyLedgerFlag(string flagName, string? op, int value)
+    {
+        if (string.IsNullOrWhiteSpace(flagName))
+        {
+            return;
+        }
+
+        _ledgerFlags.TryGetValue(flagName, out var current);
+        var next = op?.Trim().ToLowerInvariant() switch
+        {
+            "add" or "+" => current + value,
+            "sub" or "-" or "subtract" => current - value,
+            _ => value
+        };
+        SetCampaignFlagInternal(flagName, next);
+    }
+
+    public bool ActivateObjective(string objectiveId, int tick = -1) =>
+        _objectiveTracker is not null
+            ? _objectiveTracker.TryActivateObjective(objectiveId, tick >= 0 ? tick : _simTick)
+            : (_localObjectiveStates[objectiveId] = StoryObjectiveState.Active) == StoryObjectiveState.Active;
+
+    public bool CompleteObjective(string objectiveId)
+    {
+        var result = _objectiveTracker?.CompleteObjective(objectiveId) ?? false;
+        _localObjectiveStates[objectiveId] = StoryObjectiveState.Completed;
+        return result || true;
+    }
+
+    public bool FailObjective(string objectiveId, string? status = null)
+    {
+        var result = _objectiveTracker?.FailObjective(objectiveId, status) ?? false;
+        _localObjectiveStates[objectiveId] = StoryObjectiveState.Failed;
+        return result || true;
+    }
+
+    public StoryObjectiveState GetObjectiveStatePublic(string objectiveId) => GetObjectiveState(objectiveId);
 
     public void StartSequence(string sequenceId)
     {
@@ -803,6 +1145,12 @@ public sealed class StoryDirector
         _atmosphereDurationTicks = active.PreviousAtmosphereDurationTicks;
 
         _activeSequences.Remove(active);
+        _sequenceFinishedCounts[sequenceId] = GetSequenceFinishedCount(sequenceId) + 1;
+        if (_externalInputLocks.Count > 0)
+        {
+            _externalInputLocks.Clear();
+            EmitEvent("InputUnlocked", null);
+        }
         EmitEvent("CameraShotEnded", null);
         EmitEvent("Letterbox", "false");
         EmitEvent("Hud", "true");
@@ -968,6 +1316,8 @@ public sealed class StoryDirector
 
             _activeSequences.RemoveAt(i);
             ClearOverridesForSequence(sequence.Definition.Id);
+            _sequenceFinishedCounts[sequence.Definition.Id] =
+                GetSequenceFinishedCount(sequence.Definition.Id) + 1;
             EmitEvent("SequenceFinished", sequence.Definition.Id);
         }
     }
@@ -992,7 +1342,17 @@ public sealed class StoryDirector
             case StoryStepConditionKind.IfVariable:
             {
                 var name = condition.VariableName ?? string.Empty;
-                return GetVariable(name) == condition.Value;
+                if (_variables.TryGetValue(name, out var variableValue))
+                {
+                    return variableValue == condition.Value;
+                }
+
+                if (_ledgerFlags.TryGetValue(name, out var ledgerValue))
+                {
+                    return ledgerValue == condition.Value;
+                }
+
+                return condition.Value == 0;
             }
             case StoryStepConditionKind.IfCampaignFlag:
             {
@@ -1123,9 +1483,14 @@ public sealed class StoryDirector
             case StorySequenceStepKind.UnitAnimate:
             {
                 var clip = step.Clip ?? StoryAnimationClip.Idle;
-                foreach (var (unitId, _) in ResolveTargetUnits(step, match))
+                foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
                     UpdateOverride(unitId, sequenceId, current => current with { ForcedClip = clip });
+                    if (unit is not null)
+                    {
+                        unit.ForcedClip = clip;
+                    }
+
                     EmitEvent("UnitAnimate", $"{unitId}|{EnumParsing.ToSnake(clip)}");
                 }
 
@@ -1151,9 +1516,14 @@ public sealed class StoryDirector
             }
             case StorySequenceStepKind.SetUnitInvulnerable:
             {
-                foreach (var (unitId, _) in ResolveTargetUnits(step, match))
+                foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
                     UpdateOverride(unitId, sequenceId, current => current with { Invulnerable = step.Invulnerable });
+                    if (unit is not null)
+                    {
+                        unit.StoryInvulnerable = step.Invulnerable;
+                    }
+
                     EmitEvent("UnitInvulnerable", $"{unitId}|{step.Invulnerable.ToString().ToLowerInvariant()}");
                 }
 
@@ -1165,9 +1535,13 @@ public sealed class StoryDirector
                 foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
                     UpdateOverride(unitId, sequenceId, current => current with { TransferToOwnerId = ownerId });
-                    if (unit is not null && ownerId is int targetOwner)
+                    if (ownerId is int targetOwner)
                     {
-                        unit.OwnerId = targetOwner;
+                        SetUnitOwner(unitId, targetOwner, match);
+                        if (unit is not null && match is null)
+                        {
+                            unit.OwnerId = targetOwner;
+                        }
                     }
 
                     EmitEvent("TransferOwnership", $"{unitId}|{ownerId?.ToString() ?? step.Owner ?? string.Empty}");
@@ -1272,6 +1646,11 @@ public sealed class StoryDirector
 
             var facing = ComputeYaw(delta.Value);
             UpdateOverride(unitId, sequenceId, current => current with { ForcedFacingDeg = facing });
+            if (unit is not null)
+            {
+                unit.FacingDeg = facing;
+            }
+
             EmitEvent("UnitFace", $"{unitId}|{facing.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}");
         }
     }
@@ -1290,6 +1669,44 @@ public sealed class StoryDirector
         }
 
         return degrees;
+    }
+
+    private void CommitUnitFaceForSkip(
+        StorySequenceStepDefinition step,
+        MatchSimulation? match)
+    {
+        Vec2? lookAtPoint = step.LookAtPoint;
+        if (lookAtPoint is null && !string.IsNullOrWhiteSpace(step.LookAtAreaId))
+        {
+            if (_areasById.TryGetValue(step.LookAtAreaId!, out var area))
+            {
+                lookAtPoint = area.TargetPoint;
+            }
+            else if (_dynamicWorld?.GetQuietZone(step.LookAtAreaId!) is { } zone)
+            {
+                lookAtPoint = zone.TargetPoint;
+            }
+        }
+
+        foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
+        {
+            var delta = lookAtPoint is Vec2 point
+                ? unit is not null ? point - unit.Body.Position : point
+                : (Vec2?)null;
+            if (delta is null)
+            {
+                continue;
+            }
+
+            var facing = ComputeYaw(delta.Value);
+            _committedFacing[unitId] = facing;
+            if (unit is not null)
+            {
+                unit.FacingDeg = facing;
+            }
+
+            EmitEvent("UnitFace", $"{unitId}|{facing.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}");
+        }
     }
 
     private List<(int UnitId, MatchUnit? Unit)> ResolveTargetUnits(
@@ -1429,7 +1846,8 @@ public sealed class StoryDirector
 
     private void ApplyAiPaused(string? owner, bool paused)
     {
-        var token = string.IsNullOrWhiteSpace(owner) ? "all" : owner.Trim().ToLowerInvariant();
+        var normalizedOwner = string.IsNullOrWhiteSpace(owner) ? "all" : owner.Trim().ToLowerInvariant();
+        var token = normalizedOwner is "any" or "*" ? "all" : normalizedOwner;
         if (paused)
         {
             _pausedAiOwners.Add(token);
@@ -1602,13 +2020,19 @@ public sealed class StoryDirector
                 break;
             }
             case StorySequenceStepKind.UnitFace:
-                ExecuteUnitFace(sequenceId, step, match);
+                CommitUnitFaceForSkip(step, match);
                 break;
             case StorySequenceStepKind.UnitAnimate:
             {
                 var clip = step.Clip ?? StoryAnimationClip.Idle;
-                foreach (var (unitId, _) in ResolveTargetUnits(step, match))
+                foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
+                    if (unit is not null)
+                    {
+                        unit.ForcedClip = clip;
+                        unit.ForcedClip = null;
+                    }
+
                     EmitEvent("UnitAnimate", $"{unitId}|{EnumParsing.ToSnake(clip)}");
                 }
 
@@ -1634,9 +2058,14 @@ public sealed class StoryDirector
             }
             case StorySequenceStepKind.SetUnitInvulnerable:
             {
-                foreach (var (unitId, _) in ResolveTargetUnits(step, match))
+                foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
                     _committedInvulnerability[unitId] = step.Invulnerable;
+                    if (unit is not null)
+                    {
+                        unit.StoryInvulnerable = step.Invulnerable;
+                    }
+
                     EmitEvent("UnitInvulnerable", $"{unitId}|{step.Invulnerable.ToString().ToLowerInvariant()}");
                 }
 
@@ -1647,9 +2076,13 @@ public sealed class StoryDirector
                 var ownerId = ResolveOwnerId(step.Owner, match);
                 foreach (var (unitId, unit) in ResolveTargetUnits(step, match))
                 {
-                    if (unit is not null && ownerId is int targetOwner)
+                    if (ownerId is int targetOwner)
                     {
-                        unit.OwnerId = targetOwner;
+                        SetUnitOwner(unitId, targetOwner, match);
+                        if (unit is not null && match is null)
+                        {
+                            unit.OwnerId = targetOwner;
+                        }
                     }
 
                     EmitEvent("TransferOwnership", $"{unitId}|{ownerId?.ToString() ?? step.Owner ?? string.Empty}");
@@ -1886,10 +2319,16 @@ public sealed class StoryDirector
         var existing = _heroRuntimes.FirstOrDefault(hero => hero.UnitId == unitId);
         if (existing is not null)
         {
+            if (_forceHeroFailMission)
+            {
+                existing.Policy = StoryRevivePolicy.FailMission;
+            }
+
             return existing;
         }
 
-        var runtime = new HeroRuntime(unitId, policy, displayName, tag);
+        var effectivePolicy = _forceHeroFailMission ? StoryRevivePolicy.FailMission : policy;
+        var runtime = new HeroRuntime(unitId, effectivePolicy, displayName, tag);
         _heroRuntimes.Add(runtime);
         return runtime;
     }
@@ -2331,7 +2770,15 @@ public sealed class StoryDirector
             zoneSnapshot,
             _musicMood,
             _rosterUnlocks.ToArray(),
-            _events.ToArray());
+            _events.ToArray(),
+            Atmosphere,
+            _activeCameraShotId,
+            _letterbox,
+            _hudVisible,
+            BossStates,
+            HeroStates,
+            _dialogueHistory.ToArray(),
+            _dialogueQueue.Count);
     }
 
     public StoryObservation Observe() => BuildObservation();
@@ -2425,6 +2872,20 @@ public sealed class StoryDirector
         foreach (var id in _rosterUnlocks)
         {
             hasher.AddString(id);
+        }
+
+        hasher.AddInt(_sequenceFinishedCounts.Count);
+        foreach (var pair in _sequenceFinishedCounts.OrderBy(entry => entry.Key, StringComparer.Ordinal))
+        {
+            hasher.AddString(pair.Key);
+            hasher.AddInt(pair.Value);
+        }
+
+        hasher.AddInt(_committedFacing.Count);
+        foreach (var pair in _committedFacing.OrderBy(entry => entry.Key))
+        {
+            hasher.AddInt(pair.Key);
+            hasher.AddFloat(pair.Value);
         }
 
         hasher.AddInt(_actorOverrides.Count);

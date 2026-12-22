@@ -31,6 +31,10 @@ public sealed record SaveMetadata
     public long RejectedCommands { get; init; }
     public string SavedAtUtc { get; init; } = string.Empty;
     public int? HumanPlayerId { get; init; }
+    public Dictionary<string, int>? InitialLedgerFlags { get; init; }
+    public Dictionary<string, string>? SelectedDoctrineIds { get; init; }
+    public Dictionary<string, float>? DoctrineModifiers { get; init; }
+    public string? CampaignDifficulty { get; init; }
 }
 
 /// <summary>
@@ -80,6 +84,7 @@ public sealed class SaveGameDocument
     public SaveMetadata Metadata { get; init; } = new();
     public SaveParticipant[] Participants { get; init; } = Array.Empty<SaveParticipant>();
     public ReplayDocument Replay { get; init; } = new();
+    public StoryDirectorSaveState? StoryState { get; init; }
 
     public void Validate()
     {

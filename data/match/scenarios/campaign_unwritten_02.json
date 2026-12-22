@@ -1,63 +1,118 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_unwritten_02",
   "name": "Open Sea Hold",
   "biome": "thin_margin",
-  "width": 34,
-  "height": 18,
+  "width": 39,
+  "height": 23,
   "terrain": [
-    "...............ss.................",
-    "....sssss......ss.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............dd.................",
-    "...............dd.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............bb.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............dd.................",
-    "...............dd.................",
-    "...............ss.................",
-    ".....#####.....ss.................",
-    ".....#####.....ss.................",
-    "...............ss................."
+    ".......................................",
+    ".......................................",
+    "..................sss..................",
+    ".......sss.......sddds.................",
+    "..................sss..................",
+    ".......................................",
+    "................ss.....................",
+    "................bb.....................",
+    "................bb.....................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    "....................s..................",
+    ".....ssss.........sddds................",
+    "..................ssdss................",
+    ".......................................",
+    "......................................."
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "2222.....22^^........^^22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "222222222222^r......r^222222222222",
-    "2222222222222^.......2222222222222",
-    "2222222222222^^..^r..2222222222222",
-    "2222222222222^^..^r..2222222222222",
-    "2222222222222^r..rr..2222222222222",
-    "2222222222222^^..^r..2222222222222",
-    "2222222222222^^..^r..2222222222222",
-    "222222222222^rr..r..r^222222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222.....2^^........^^22222222222",
-    "22222.....2^^........^^22222222222",
-    "22222222222^^........^^22222222222"
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    ".......................................",
+    "......................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "The Open Sea redoubt — a patchwork margin defended under Choir claim."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 880,
+      "startingLumen": 280,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon"
+        ],
+        "upgrades": [
+          "unwritten.vision_1",
+          "unwritten.attack_1"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.416,
+        11.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        29.584,
+        11.5
       ]
     }
   ],
@@ -65,160 +120,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.455,
+        7.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.334,
+        8.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.946,
+        9.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.26,
+        10.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.26,
+        12.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.946,
+        13.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.334,
+        14.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.455,
+        15.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.377,
+        6.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.377,
+        16.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.545,
+        15.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.666,
+        14.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.054,
+        13.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.74,
+        12.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.74,
+        10.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.054,
+        9.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.666,
+        8.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.545,
+        7.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.623,
+        16.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.623,
+        6.3
       ],
       "amount": 600
     }
@@ -226,15 +281,859 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.0,
+        11.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        31.0,
+        11.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "unwritten_02_watch_1",
+      "position": [
+        13.8,
+        8.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "unwritten_02_watch_2",
+      "position": [
+        25.8,
+        13.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "unwritten_02_rock_1",
+      "position": [
+        13.8,
+        15.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "unwritten_02_rock_2",
+      "position": [
+        27.0,
+        8.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "quill_02",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        9.6,
+        12.0
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_02",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        10.8,
+        10.6
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman_guest",
+      "displayName": "the Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "open_sea_redoubt",
+      "name": "Open Sea Redoubt",
+      "shape": "circle",
+      "center": [
+        19.8,
+        11.6
+      ],
+      "radius": 2.8,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "margin_shoal",
+      "name": "Margin Shoal",
+      "shape": "circle",
+      "center": [
+        13.8,
+        8.6
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "choir_claim",
+      "name": "Choir Claim Line",
+      "shape": "circle",
+      "center": [
+        25.8,
+        13.4
+      ],
+      "radius": 2.4,
+      "color": "#86e08c"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 850
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2400
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "open_sea_redoubt",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "choir_claim_wave",
+      "name": "The Choir roots into the Margin claim",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 920
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetPosition": [
+            24.4,
+            14.2
+          ],
+          "tag": "choir_claim_packs",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "open_sea_redoubt"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Quill",
+          "text": "They are only trying to grow. We are only trying to stay possible. Hold the redoubt."
+        }
+      ]
+    },
+    {
+      "id": "choir_spitter_line",
+      "name": "Spitters take the shoal edge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1820
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.spitter",
+          "count": 2,
+          "targetPosition": [
+            24.8,
+            10.0
+          ],
+          "tag": "shoal_spitters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 1,
+          "targetPosition": [
+            26.2,
+            12.2
+          ],
+          "tag": "shoal_quillback"
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_02_theta",
+      "name": "Hearthline Ledger payoff — unwritten.theta_survivors_warned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.theta_survivors_warned",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        },
+        {
+          "kind": "reveal_area",
+          "owner": "player",
+          "targetAreaId": "open_sea_redoubt",
+          "radius": 9,
+          "durationTicks": 0
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.02",
+    "campaignGroup": "unwritten",
+    "act": "ACT I - THE SUMMONS",
+    "order": 2,
+    "title": "Open Sea Hold",
+    "subtitle": "Defend a possibility without becoming a wall",
+    "briefing": "The Choir and other powers move to claim the Margin while the Unwritten reel from Platform Theta. Hold the Open Sea redoubt through the claim, keep the redoubt anchored, and secure the margin shoal.",
+    "storyRecap": "Can a possibility be defended without turning into a wall?",
+    "levelKind": "defense_capture",
+    "race": "unwritten",
+    "enemyRace": "choir",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5300,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.34,
+        "enemyHpMultiplier": 0.78,
+        "enemyDamageMultiplier": 0.73,
+        "bonusTimerMultiplier": 1.27,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.9,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.93,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.82,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.83,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 880,
+      "lumen": 280
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal"
+      ],
+      "enemy": [
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.spitter",
+        "choir.quillback"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "open_sea_held",
+        "name": "The Open Sea Held",
+        "description": "The redoubt survives the Choir claim, anchors, and secures the shoal.",
+        "requiresObjectives": [
+          "hold_open_sea",
+          "anchor_redoubt",
+          "secure_margin_shoal"
+        ],
+        "nextMission": "unwritten.03",
+        "grantLedgerFlags": {
+          "unwritten.open_sea_redoubt_held": 2
+        }
+      },
+      {
+        "id": "open_sea_strained",
+        "name": "An Open Shore",
+        "description": "The redoubt holds and the Margin remains open, though the claim took its toll.",
+        "requiresObjectives": [],
+        "nextMission": "unwritten.03",
+        "grantLedgerFlags": {
+          "unwritten.open_sea_redoubt_held": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "unwritten.01"
+    ],
+    "cast": [
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "the_redactor",
+        "displayName": "the Redactor",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_redactor"
+      },
+      {
+        "id": "marginal_scout",
+        "displayName": "Marginal Scout",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_marginal"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      },
+      {
+        "id": "skirmisher_line",
+        "displayName": "Skirmisher Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_skirmisher"
+      },
+      {
+        "id": "eraser_column",
+        "displayName": "Eraser Column",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_eraser"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5300,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "secure_margin_shoal"
+    }
+  },
+  "props": [
+    {
+      "id": "open_sea_frame",
+      "propKind": "memory_monolith",
+      "position": [
+        19.8,
+        11.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "open_sea_frame",
+      "label": "Open Sea Frame",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "open_sea_shoal",
+      "propKind": "shrine",
+      "position": [
+        13.8,
+        8.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "margin_shoal_prop",
+      "label": "Margin Shoal",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "open_sea_claim",
+      "propKind": "quiet_scar",
+      "position": [
+        25.8,
+        13.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "choir_claim_prop",
+      "label": "Choir Root Claim",
+      "glowColor": "#86e08c"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "open_sea_quiet",
+      "name": "Open Sea Quiet Trench",
+      "shape": "circle",
+      "center": [
+        20.0,
+        11.8
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.26,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.0,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_open_sea",
+      "description": "Hold the Open Sea redoubt for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "anchor_redoubt",
+      "description": "Anchor the Open Sea Redoubt for 160 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "open_sea_redoubt",
+      "targetTicks": 160,
+      "targetCount": 1
+    },
+    {
+      "id": "secure_margin_shoal",
+      "description": "Secure the Margin Shoal for 110 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "margin_shoal",
+      "targetTicks": 110,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_02_spline",
+      "name": "Open Sea Hold — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.4,
+            12.5,
+            2.0
+          ],
+          "lookAt": [
+            19.8,
+            0.45,
+            11.6
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.9,
+            7.6,
+            1.6
+          ],
+          "lookAt": [
+            20.3,
+            0.45,
+            12.1
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            24.2,
+            5.2,
+            7.7
+          ],
+          "lookAt": [
+            20.6,
+            0.5,
+            12.4
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_02_pov",
+      "name": "Open Sea Hold — quill anchor point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "open_sea_redoubt"
+      },
+      "eyeHeightRatio": 0.83,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_02_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "Open Sea Hold — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.22,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_02_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "open_sea_redoubt"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Margin is still shaking from Platform Theta. Now the Choir comes to root their claim across it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_02_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "A possibility can be defended without becoming a wall. Hold the redoubt and keep its frame open.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "You should have unwritten their claim the moment it sprouted. Sentiment is a draft error.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "Open Sea Hold — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Marginal Scout",
+          "text": "Choir packs are crossing the shoal! They are growing roots through the water.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_marginal"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We do not need to erase them. We only need to keep the open sea from closing over us.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Draughtsman Crew",
+          "text": "Redoubt frame is holding. Every anchor we set here is a choice to be real.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_draughtsman"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We warned Theta's crew before the unwriting. That mercy is why I still believe in this redoubt.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.theta_survivors_warned",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We did not warn Theta's crew. I will not let this redoubt become another clean cut.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.theta_survivors_warned",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "Open Sea Hold — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The redoubt holds, and the sea is still open. No wall, just a frame people can step through.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "A defended possibility is still a possibility. Remember that.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "Open Sea Hold — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Open Sea Redoubt is awake. I can see three tomorrows in the water.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_02_bark_marginal",
+      "eventKind": "first_unit_trained",
+      "speaker": "Marginal Scout",
+      "text": "Marginal scouts aloft. Their eyes can read the Choir line across the water.",
+      "portraitOrFlipbookId": "units_unwritten_marginal",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_02_bark_redoubt",
+      "eventKind": "objective_halfway",
+      "speaker": "Skirmisher Line",
+      "text": "The redoubt is half-anchored! Keep the Choir roots off the frame!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_02_bark_quill",
+      "eventKind": "hero_low_hp",
+      "speaker": "Eraser Column",
+      "text": "Quill is fading under the roots! Cut them back before our scout disappears!",
+      "portraitOrFlipbookId": "units_unwritten_eraser",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "quill_anchor"
     }
   ]
 }

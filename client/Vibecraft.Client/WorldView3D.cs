@@ -2,6 +2,7 @@ using System.Text.Json;
 using Godot;
 using Vibecraft.Sim;
 using Vibecraft.Sim.Editor;
+using Vibecraft.Sim.Input;
 using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Terrain;
 
@@ -106,7 +107,38 @@ public partial class WorldView3D : Node2D
     private Node3D? _editorObjectsRoot;
     private readonly List<ResourceView> _editorResourceViews = new();
     private readonly List<WatchtowerView> _editorWatchtowers = new();
+    private readonly Dictionary<string, Node3D> _editorUnitPreviews = new(StringComparer.Ordinal);
+    private string? _editorPovExcludedId;
     private Camera3D? _camera;
+    private Camera3D? _cineCamera;
+    private SubViewportContainer? _pipContainer;
+    private SubViewport? _pipViewport;
+    private Camera3D? _pipCamera;
+    private readonly CameraDirector _cameraDirector = new();
+    private Vec2 _requestedCameraCenter;
+    private float _requestedCellSize = 26f;
+    private PlayerCameraState? _capturedPlayerCameraState;
+    private int _povExcludedUnitId = -1;
+    private bool _povExclusionApplied;
+    private bool _fogIgnoreOverride;
+    private bool _cinematicCameraModeInitialized;
+    private readonly List<ShaderMaterial> _atmosphereMaterials = new();
+    private readonly Dictionary<int, float> _cameraSmoothedYaw = new();
+    private readonly Dictionary<int, ConstructionVisualState> _constructionVisuals = new();
+    private float _atmosphereQuietIntensity;
+    private float _atmosphereQuietTarget;
+    private Vector3 _atmosphereTint = Vector3.One;
+    private Vector3 _atmosphereTintTarget = Vector3.One;
+    private float _atmosphereTintStrength;
+    private float _atmosphereTintStrengthTarget;
+    private float _atmosphereFogOverride;
+    private float _atmosphereFogOverrideTarget;
+    private Vector4[] _quietZoneCenters = new Vector4[8];
+    private Vector4[] _quietZoneRadii = new Vector4[8];
+    private int _activeQuietZoneCount;
+    private int _narrativePropCount;
+    private bool _cinematicLocked;
+    private AccessibilitySettings _cameraSettings = AccessibilitySettings.Default;
     private ImageTexture? _fogTexture;
     private TerrainField? _terrainField;
     private ImageTexture? _terrainMaskTexture;
@@ -448,7 +480,7 @@ public partial class WorldView3D : Node2D
                     !boundsElement.TryGetProperty("max", out var maxElement) ||
                     !TryReadVector3(maxElement, out _, out var maxHeight, out _) ||
                     !boundsElement.TryGetProperty("size", out var sizeElement) ||
-                    !TryReadVector3(sizeElement, out var sizeX, out _, out var sizeZ))
+                    !TryReadVector3(sizeElement, out var sizeX, out var sizeY, out var sizeZ))
                 {
                     continue;
                 }
@@ -460,7 +492,7 @@ public partial class WorldView3D : Node2D
                     continue;
                 }
 
-                _modelBoundsById[gameId] = new UnitModelBounds(maxHeight, footprintRadius);
+                _modelBoundsById[gameId] = new UnitModelBounds(maxHeight, footprintRadius, sizeY > 0.05f ? sizeY : maxHeight);
             }
         }
         catch
@@ -556,6 +588,13 @@ public partial class WorldView3D : Node2D
         _terrainHeightTexture = null;
         _terrainMaskPixels = null;
         _fogImage = null;
+        _cineCamera = null;
+        _pipContainer = null;
+        _pipViewport = null;
+        _pipCamera = null;
+        _atmosphereMaterials.Clear();
+        _constructionVisuals.Clear();
+        _cameraSmoothedYaw.Clear();
         _fogPixels = null;
         _fogDisplay = null;
         _fogExploredScratch = null;
@@ -594,6 +633,34 @@ public partial class WorldView3D : Node2D
     public Vector2I RenderStagePixelSize => _viewport?.Size ?? Vector2I.Zero;
 
     public Viewport.Msaa RenderStageMsaa => _viewport?.Msaa3D ?? Viewport.Msaa.Disabled;
+
+    /// <summary>True when the perspective cinematic camera is the active 3D camera (Director's Mode / preview).</summary>
+    public bool IsPerspectiveCameraCurrent => _cineCamera?.Current == true;
+
+    /// <summary>Captures the live 3D RenderStage (without editor/HUD controls) as a PNG-ready image.</summary>
+    public Image? CaptureStageImage()
+    {
+        try
+        {
+            if (_viewport is null || DisplayServer.GetName() == "headless")
+            {
+                return null;
+            }
+
+            var texture = _viewport.GetTexture();
+            var image = texture?.GetImage();
+            if (image is null || image.GetWidth() <= 0 || image.GetHeight() <= 0)
+            {
+                return null;
+            }
+
+            return image;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 
     public void GetImportedModelTextureMipmapStats(out int textureCount, out int mipmappedCount)
     {
@@ -847,6 +914,8 @@ public partial class WorldView3D : Node2D
         _editorObjectsRoot = null;
         _editorResourceViews.Clear();
         _editorWatchtowers.Clear();
+        _editorUnitPreviews.Clear();
+        _editorPovExcludedId = null;
         _buildingViews.Clear();
         _buildingBoundsByType.Clear();
         _unitViews.Clear();
@@ -918,6 +987,28 @@ public partial class WorldView3D : Node2D
             RotationDegrees = new Vector3(DefaultPitchDegrees, DefaultYawDegrees, 0f)
         };
         _root.AddChild(_camera);
+        EnsureCinematicCamera();
+        _cameraDirector.Reset();
+        _capturedPlayerCameraState = null;
+        _povExcludedUnitId = -1;
+        _povExclusionApplied = false;
+        _fogIgnoreOverride = false;
+        _atmosphereMaterials.Clear();
+        _atmosphereQuietIntensity = 0f;
+        _atmosphereQuietTarget = 0f;
+        _atmosphereTint = Vector3.One;
+        _atmosphereTintTarget = Vector3.One;
+        _atmosphereTintStrength = 0f;
+        _atmosphereTintStrengthTarget = 0f;
+        _atmosphereFogOverride = 0f;
+        _atmosphereFogOverrideTarget = 0f;
+        _quietZoneCenters = new Vector4[8];
+        _quietZoneRadii = new Vector4[8];
+        _activeQuietZoneCount = 0;
+        _cameraSmoothedYaw.Clear();
+        _constructionVisuals.Clear();
+        _requestedCameraCenter = Vec2.Zero;
+        _requestedCellSize = 26f;
 
         BuildFogState(grid);
         _terrainRoot = new Node3D { Name = "TerrainRoot" };
@@ -926,7 +1017,18 @@ public partial class WorldView3D : Node2D
         BuildTerrain(grid);
         BuildWater(grid);
         BuildBridgeProps(grid);
-        WorldDressing.Build(_terrainRoot, _terrainField, grid, match.Scenario, _biome, _fogTexture!, _terrainMaskPixels, _terrainMaskWidth, _terrainMaskHeight);
+        _atmosphereMaterials.Clear();
+        _narrativePropCount = WorldDressing.Build(
+            _terrainRoot,
+            _terrainField,
+            grid,
+            match.Scenario,
+            _biome,
+            _fogTexture!,
+            _terrainMaskPixels,
+            _terrainMaskWidth,
+            _terrainMaskHeight,
+            _atmosphereMaterials);
         BuildResourceNodes(match);
         _latticeMesh = new ImmediateMesh();
         _latticeMaterial = new StandardMaterial3D
@@ -968,7 +1070,18 @@ public partial class WorldView3D : Node2D
             _detailDelta = 0.0;
         }
 
-        UpdateCamera(cellSize, cameraCenter);
+        _requestedCameraCenter = cameraCenter;
+        _requestedCellSize = cellSize;
+        var story = observation.StoryObservation;
+        _cameraDirector.Configure(match.Catalog.TickRate, _cameraSettings);
+        _cameraDirector.IsInputLockedCinematic = _cinematicLocked || story?.InputLocked == true;
+        _cameraDirector.Update(match, story, delta, this);
+        if (!_cameraDirector.IsShotActive)
+        {
+            UpdateCamera(cellSize, cameraCenter);
+        }
+
+        ApplyStoryAtmosphere(story, delta);
         var syncNeeded = !ReferenceEquals(_lastSyncedMatch, match) ||
                          _lastSyncedTick != match.Tick ||
                          !ReferenceEquals(_lastSyncedObservation, observation);
@@ -993,6 +1106,7 @@ public partial class WorldView3D : Node2D
         {
             AnimateResources(match);
             AnimateBuildings(match, detailDelta);
+            AnimateConstructionVisuals(detailDelta);
             AnimateStandards(detailDelta);
             AnimateProcessionFields(detailDelta);
             AnimateSuppression(detailDelta);
@@ -1213,6 +1327,181 @@ public partial class WorldView3D : Node2D
 
     public float YawDegrees => _yawDegrees;
 
+    public CameraDirector CameraDirector => _cameraDirector;
+
+    public bool IsPerspectiveCameraActive => _cameraDirector.IsPerspectiveActive;
+
+    public bool IsCinematicShotActive => _cameraDirector.IsShotActive;
+
+    public bool IsWitnessModeActive => _cameraDirector.IsWitnessActive;
+
+    public WitnessCameraMode CurrentWitnessMode => _cameraDirector.WitnessMode;
+
+    public bool IsWitnessModeAllowed => true;
+
+    public int PovExcludedUnitId => _povExcludedUnitId;
+
+    public bool IsPovSelfExclusionActive => _povExcludedUnitId >= 0;
+
+    public bool PovExclusionApplied => _povExclusionApplied;
+
+    public bool ShouldSuppressWorldOverlays =>
+        _cameraDirector.ShouldSuppressOverlays || _cinematicLocked;
+
+    public bool ShouldSuppressStoryHud =>
+        _cameraDirector.SuppressHud ||
+        (_cameraDirector.IsPerspectiveActive && (_cinematicLocked || (_match?.StoryDirector.IsInputLocked == true)));
+
+    public bool IsCinematicLocked
+    {
+        get => _cinematicLocked;
+        set => _cinematicLocked = value;
+    }
+
+    public bool FogOverrideActive => _fogIgnoreOverride || _atmosphereFogOverrideTarget > 0.5f || _atmosphereFogOverride > 0.5f;
+
+    public float AtmosphereQuietIntensity => _atmosphereQuietIntensity;
+
+    public float AtmosphereQuietTarget => _atmosphereQuietTarget;
+
+    public float AtmosphereTintStrength => _atmosphereTintStrength;
+
+    public float AtmosphereFogOverride => _atmosphereFogOverride;
+
+    public int ActiveQuietZoneCount => _activeQuietZoneCount;
+
+    public int NarrativePropCount => _narrativePropCount;
+
+    public bool PipInsetVisible => _pipContainer?.Visible == true;
+
+    public bool HasCapturedPlayerState => _capturedPlayerCameraState is not null;
+
+    public PlayerCameraState CapturedPlayerCameraState =>
+        _capturedPlayerCameraState ?? throw new InvalidOperationException("Player camera state has not been captured.");
+
+    public Vec2 CurrentRequestedCameraCenter => _requestedCameraCenter;
+
+    public float CurrentRequestedCellSize => _requestedCellSize;
+
+    public bool OrthoCameraIsCurrent => _camera?.Current == true;
+
+    public Vector3 CameraFocusWorldPoint
+    {
+        get
+        {
+            if (_cameraDirector.HasValidPose)
+            {
+                return _cameraDirector.CurrentPose.LookAt;
+            }
+
+            return new Vector3(_requestedCameraCenter.X, TerrainHeightAt(_requestedCameraCenter), _requestedCameraCenter.Y);
+        }
+    }
+
+    public Vec2 CameraFocusPoint2D => new(CameraFocusWorldPoint.X, CameraFocusWorldPoint.Z);
+
+    public void SetAccessibilitySettings(AccessibilitySettings settings)
+    {
+        _cameraSettings = (settings ?? AccessibilitySettings.Default).Normalize();
+        _cameraDirector.Configure(Math.Max(1, _match?.Catalog.TickRate ?? 20), _cameraSettings);
+    }
+
+    public bool IsUnitPovExcluded(int unitId) => _povExcludedUnitId == unitId;
+
+    public bool IsUnitHiddenForPov(int unitId)
+    {
+        if (_povExcludedUnitId != unitId)
+        {
+            return false;
+        }
+
+        if (!_unitViews.TryGetValue(unitId, out var view))
+        {
+            return true;
+        }
+
+        if (view.Root is not null)
+        {
+            return !view.Root.Visible;
+        }
+
+        if (view.Batched is { FastTransforms.Length: > 0 } batched)
+        {
+            return batched.FastTransforms.All(transform => transform.X.LengthSquared() < 1e-8f);
+        }
+
+        return true;
+    }
+
+    public void ApplyAtmosphereForTest(StoryObservation? story, double delta)
+    {
+        ApplyStoryAtmosphere(story, delta);
+    }
+
+    /// <summary>Live Story Studio atmosphere/Quiet shader preview without a running match.</summary>
+    public void SetEditorAtmosphere(
+        string? biome,
+        float quietIntensity,
+        double delta,
+        IReadOnlyList<QuietZoneDefinition>? quietZones = null)
+    {
+        _atmosphereQuietTarget = Math.Clamp(quietIntensity, 0f, 1f);
+        _atmosphereTintTarget = Vector3.One;
+        _atmosphereTintStrengthTarget = 0f;
+        for (var i = 0; i < 8; i++)
+        {
+            _quietZoneCenters[i] = Vector4.Zero;
+            _quietZoneRadii[i] = Vector4.Zero;
+        }
+
+        _activeQuietZoneCount = 0;
+        if (!string.IsNullOrWhiteSpace(biome))
+        {
+            var look = WorldShaders.LookFor(biome);
+            var accent = look.AccentColor ?? look.Ramp;
+            var fog = look.FogColor ?? new Color(0.02f, 0.03f, 0.055f);
+            _atmosphereTintTarget = new Vector3(
+                0.65f + accent.R * 0.35f,
+                0.65f + accent.G * 0.35f,
+                0.65f + accent.B * 0.35f + fog.B * 0.15f);
+            _atmosphereTintStrengthTarget = 0.45f;
+        }
+
+        if (quietZones is not null)
+        {
+            foreach (var zone in quietZones)
+            {
+                if (!zone.EnabledInitially || _activeQuietZoneCount >= 8)
+                {
+                    continue;
+                }
+
+                var radius = zone.Shape == MapAreaShape.Rect
+                    ? MathF.Max(MathF.Abs(zone.Max.X - zone.Min.X), MathF.Abs(zone.Max.Y - zone.Min.Y)) * 0.5f
+                    : zone.Radius;
+                if (radius <= 0.01f)
+                {
+                    continue;
+                }
+
+                var center = zone.Shape == MapAreaShape.Rect ? zone.TargetPoint : zone.Center;
+                var idx = _activeQuietZoneCount++;
+                var severity = Math.Clamp(zone.Severity > 0f ? zone.Severity : 0.35f, 0.05f, 1f);
+                _quietZoneCenters[idx] = new Vector4(center.X, center.Y, radius, severity);
+                _quietZoneRadii[idx] = new Vector4(radius, severity, 0f, 0f);
+                _atmosphereQuietTarget = MathF.Max(_atmosphereQuietTarget, severity);
+            }
+        }
+
+        _atmosphereFogOverrideTarget = 0f;
+        var blend = delta <= 0.0 ? 1f : 1f - MathF.Exp(-(float)delta * 4.5f);
+        _atmosphereQuietIntensity = Mathf.Lerp(_atmosphereQuietIntensity, _atmosphereQuietTarget, blend);
+        _atmosphereTint = _atmosphereTint.Lerp(_atmosphereTintTarget, blend);
+        _atmosphereTintStrength = Mathf.Lerp(_atmosphereTintStrength, _atmosphereTintStrengthTarget, blend);
+        _atmosphereFogOverride = Mathf.Lerp(_atmosphereFogOverride, _atmosphereFogOverrideTarget, blend);
+        ApplyAtmosphereUniforms();
+    }
+
     public void RotateYaw(float deltaDegrees)
     {
         _yawDegrees = Mathf.PosMod(_yawDegrees + deltaDegrees, 360f);
@@ -1220,6 +1509,13 @@ public partial class WorldView3D : Node2D
 
     public void RefreshCamera(float cellSize, Vec2 cameraCenter)
     {
+        _requestedCameraCenter = cameraCenter;
+        _requestedCellSize = cellSize;
+        if (_cameraDirector.IsShotActive)
+        {
+            return;
+        }
+
         UpdateCamera(cellSize, cameraCenter);
     }
 
@@ -1228,6 +1524,22 @@ public partial class WorldView3D : Node2D
         if (_camera is null)
         {
             return;
+        }
+
+        _requestedCameraCenter = cameraCenter;
+        _requestedCellSize = cellSize;
+        if (_cameraDirector.IsShotActive)
+        {
+            return;
+        }
+
+        if (!_camera.Current)
+        {
+            _camera.Current = true;
+            if (_cineCamera is not null)
+            {
+                _cineCamera.Current = false;
+            }
         }
 
         var pitchDegrees = DefaultPitchDegrees;
@@ -1290,6 +1602,13 @@ public partial class WorldView3D : Node2D
 
     public Vector2 ProjectWorldToScreen(Vec2 world, float groundHeight, float height)
     {
+        if (_cameraDirector.IsPerspectiveActive && _cineCamera is not null && _cineCamera.Current)
+        {
+            var worldPos = new Vector3(world.X, groundHeight + height, world.Y);
+            var projected = _cineCamera.UnprojectPosition(worldPos);
+            return projected;
+        }
+
         if (!_projectionValid)
         {
             return WorldToScreen(world, height);
@@ -1303,6 +1622,11 @@ public partial class WorldView3D : Node2D
 
     public Vector2 WorldToScreen(Vec2 world, float height = 0f)
     {
+        if (_cameraDirector.IsPerspectiveActive && _cineCamera is not null && _cineCamera.Current)
+        {
+            return _cineCamera.UnprojectPosition(new Vector3(world.X, TerrainHeightAt(world) + height, world.Y));
+        }
+
         if (_camera is null || !_cameraCalibrated)
         {
             return WorldMapOrigin + WorldMapSize / 2f + new Vector2(world.X * 26f, world.Y * 26f);
@@ -1317,14 +1641,17 @@ public partial class WorldView3D : Node2D
     public bool TryScreenToWorld(Vector2 screen, out Vec2 world)
     {
         world = Vec2.Zero;
-        if (_camera is null || !_cameraCalibrated)
+        var activeCamera = _cameraDirector.IsPerspectiveActive && _cineCamera is not null
+            ? _cineCamera
+            : _camera;
+        if (activeCamera is null || (activeCamera == _camera && !_cameraCalibrated))
         {
             return false;
         }
 
         var local = screen - WorldMapOrigin;
-        var origin = _camera.ProjectRayOrigin(local);
-        var direction = _camera.ProjectRayNormal(local);
+        var origin = activeCamera.ProjectRayOrigin(local);
+        var direction = activeCamera.ProjectRayNormal(local);
         if (MathF.Abs(direction.Y) < 1e-6f)
         {
             return false;
@@ -1334,6 +1661,738 @@ public partial class WorldView3D : Node2D
         var point = origin + direction * t;
         world = new Vec2(point.X, point.Z);
         return true;
+    }
+
+    // ---------------------------------------------------------------------
+    // Phase 2 cinematic camera rig / PoV / atmosphere
+    // ---------------------------------------------------------------------
+
+    private void EnsureCinematicCamera()
+    {
+        if (_root is null)
+        {
+            return;
+        }
+
+        if (_cineCamera is not null && IsInstanceValid(_cineCamera))
+        {
+            return;
+        }
+
+        _cineCamera = new Camera3D
+        {
+            Name = "CinematicCamera",
+            Projection = Camera3D.ProjectionType.Perspective,
+            Current = false,
+            Fov = 55f,
+            Near = 0.08f,
+            Far = 220f
+        };
+        _root.AddChild(_cineCamera);
+        _cineCamera.Current = false;
+        EnsurePipInset();
+    }
+
+    private void EnsurePipInset()
+    {
+        if (_pipContainer is not null && IsInstanceValid(_pipContainer))
+        {
+            return;
+        }
+
+        _pipContainer = new SubViewportContainer
+        {
+            Name = "CinematicPipInset",
+            Position = new Vector2(1018f, 86f),
+            Size = new Vector2(244f, 138f),
+            Stretch = true,
+            StretchShrink = 1,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Visible = false,
+            ZIndex = 6,
+            ZAsRelative = false
+        };
+        AddChild(_pipContainer);
+        _pipViewport = new SubViewport
+        {
+            Name = "CinematicPipViewport",
+            Size = new Vector2I(320, 180),
+            Size2DOverride = new Vector2I(320, 180),
+            Size2DOverrideStretch = true,
+            Msaa3D = Viewport.Msaa.Msaa2X,
+            RenderTargetUpdateMode = SubViewport.UpdateMode.Always,
+            HandleInputLocally = false,
+            OwnWorld3D = false
+        };
+        _pipContainer.AddChild(_pipViewport);
+        _pipCamera = new Camera3D
+        {
+            Name = "CinematicPipCamera",
+            Projection = Camera3D.ProjectionType.Perspective,
+            Current = true,
+            Fov = 62f,
+            Near = 0.08f,
+            Far = 220f
+        };
+        _pipViewport.AddChild(_pipCamera);
+        SyncPipWorld();
+    }
+
+    private void SyncPipWorld()
+    {
+        if (_pipViewport is null || _viewport is null)
+        {
+            return;
+        }
+
+        var world = _viewport.FindWorld3D();
+        if (world is not null && _pipViewport.World3D != world)
+        {
+            _pipViewport.OwnWorld3D = false;
+            _pipViewport.World3D = world;
+        }
+    }
+
+    public void SetCinematicCameraMode(bool perspective, bool orthoTacticalFocus)
+    {
+        EnsureCinematicCamera();
+        if (_camera is null)
+        {
+            return;
+        }
+
+        if (perspective && _cineCamera is not null)
+        {
+            _camera.Current = false;
+            _cineCamera.Current = true;
+            _projectionValid = false;
+        }
+        else
+        {
+            if (_cineCamera is not null)
+            {
+                _cineCamera.Current = false;
+            }
+
+            _camera.Current = true;
+            if (!orthoTacticalFocus)
+            {
+                _cinematicCameraModeInitialized = false;
+            }
+        }
+    }
+
+    public void ApplyPerspectivePose(CameraPose pose)
+    {
+        EnsureCinematicCamera();
+        if (_cineCamera is null)
+        {
+            return;
+        }
+
+        if (!_cineCamera.Current)
+        {
+            if (_camera is not null)
+            {
+                _camera.Current = false;
+            }
+
+            _cineCamera.Current = true;
+        }
+
+        var position = pose.Position;
+        var lookAt = pose.LookAt;
+        LookAtSafely(_cineCamera, position, lookAt);
+        if (MathF.Abs(pose.Roll) > 0.001f)
+        {
+            _cineCamera.RotateObjectLocal(Vector3.Back, Mathf.DegToRad(pose.Roll));
+        }
+
+        _cineCamera.Fov = CameraDirector.ClampFov(pose.Fov);
+        _projectionValid = false;
+    }
+
+    private static void LookAtSafely(Camera3D camera, Vector3 position, Vector3 lookAt)
+    {
+        var direction = lookAt - position;
+        if (direction.LengthSquared() < 0.0001f)
+        {
+            lookAt = position + Vector3.Forward;
+            direction = lookAt - position;
+        }
+
+        var normalized = direction.Normalized();
+        var up = Vector3.Up;
+        if (MathF.Abs(normalized.Dot(up)) > 0.999f)
+        {
+            var candidate = MathF.Abs(normalized.Dot(Vector3.Right)) < 0.9f ? Vector3.Right : Vector3.Forward;
+            up = candidate - normalized * candidate.Dot(normalized);
+            up = up.LengthSquared() < 1e-6f ? Vector3.Back : up.Normalized();
+        }
+
+        camera.Position = position;
+        camera.LookAt(lookAt, up);
+    }
+
+    public void ApplyOrthoTacticalFocus(Vec2 center, float cellSize, float yawDegrees)
+    {
+        if (_camera is null)
+        {
+            return;
+        }
+
+        if (!_camera.Current)
+        {
+            _camera.Current = true;
+            if (_cineCamera is not null)
+            {
+                _cineCamera.Current = false;
+            }
+        }
+
+        _camera.RotationDegrees = new Vector3(DefaultPitchDegrees, yawDegrees, 0f);
+        var basis = Basis.FromEuler(new Vector3(
+            DefaultPitchDegrees * MathF.PI / 180f,
+            yawDegrees * MathF.PI / 180f,
+            0f));
+        var direction = basis * new Vector3(0f, 0f, -1f);
+        var target = new Vector3(center.X, 0f, center.Y);
+        _camera.Position = target - direction * 30f;
+        if (_cameraCalibrated)
+        {
+            _camera.Size = _calibratedSize * _calibratedCellSize / MathF.Max(1f, cellSize);
+        }
+        else
+        {
+            _camera.Size = MathF.Max(2f, cellSize);
+        }
+
+        UpdateProjectionCoefficients();
+    }
+
+    public void SetPipInset(bool visible, CameraPose? pose)
+    {
+        if (_pipContainer is null || _pipViewport is null || _pipCamera is null)
+        {
+            if (visible)
+            {
+                EnsurePipInset();
+            }
+
+            if (_pipContainer is null || _pipViewport is null || _pipCamera is null)
+            {
+                return;
+            }
+        }
+
+        _pipContainer.Visible = visible;
+        if (!visible)
+        {
+            return;
+        }
+
+        SyncPipWorld();
+        var target = pose ?? new CameraPose(
+            new Vector3(_requestedCameraCenter.X + 8f, 9f, _requestedCameraCenter.Y + 8f),
+            new Vector3(_requestedCameraCenter.X, 0f, _requestedCameraCenter.Y),
+            58f,
+            0f);
+        LookAtSafely(_pipCamera, target.Position, target.LookAt);
+        _pipCamera.Fov = CameraDirector.ClampFov(target.Fov + 12f);
+    }
+
+    public void SetFogOverride(bool ignore)
+    {
+        if (_fogIgnoreOverride == ignore)
+        {
+            return;
+        }
+
+        _fogIgnoreOverride = ignore;
+        _fogLastTick = -1;
+        _fogNeedsFullUpdate = true;
+        _lastSyncedObservation = null;
+    }
+
+    public void CapturePlayerCameraState()
+    {
+        if (_capturedPlayerCameraState is not null || _camera is null)
+        {
+            return;
+        }
+
+        _capturedPlayerCameraState = new PlayerCameraState(
+            _requestedCameraCenter,
+            _requestedCellSize,
+            _yawDegrees,
+            _camera.Current,
+            _camera.Size,
+            _camera.Transform);
+    }
+
+    public void RestorePlayerCameraState()
+    {
+        if (_camera is null)
+        {
+            return;
+        }
+
+        if (_capturedPlayerCameraState is { } state)
+        {
+            _yawDegrees = state.YawDegrees;
+            _requestedCameraCenter = state.Center;
+            _requestedCellSize = state.CellSize;
+            _camera.Transform = state.OrthoTransform;
+            _camera.Size = state.OrthoSize;
+            _camera.Current = true;
+            if (_cineCamera is not null)
+            {
+                _cineCamera.Current = false;
+            }
+
+            _capturedPlayerCameraState = null;
+            UpdateProjectionCoefficients();
+            return;
+        }
+
+        if (_camera is not null)
+        {
+            _camera.Current = true;
+        }
+
+        if (_cineCamera is not null)
+        {
+            _cineCamera.Current = false;
+        }
+    }
+
+    public float CameraMinimumHeightAt(float x, float z)
+    {
+        var terrain = TerrainHeightAt(new Vec2(x, z));
+        var water = TerrainField.WaterLevel;
+        return MathF.Max(terrain, water) + 0.25f;
+    }
+
+    public float UnitSpeedForPov(int unitId)
+    {
+        var unit = _match?.Units.FirstOrDefault(candidate => candidate.Id == unitId && candidate.IsAlive);
+        return unit?.Body.Velocity.Length ?? 0f;
+    }
+
+    public void SetPovExcludedUnit(int? unitId)
+    {
+        var next = unitId ?? -1;
+        if (_povExcludedUnitId == next)
+        {
+            return;
+        }
+
+        _povExcludedUnitId = next;
+        _povExclusionApplied = false;
+    }
+
+    /// <summary>Hides a pre-placed editor unit preview during a Unit PoV camera preview (self-exclusion).</summary>
+    public void SetEditorPovExcludedUnit(string? preplacedUnitId)
+    {
+        if (string.Equals(_editorPovExcludedId, preplacedUnitId, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(_editorPovExcludedId) &&
+            _editorUnitPreviews.TryGetValue(_editorPovExcludedId!, out var previous) &&
+            IsInstanceValid(previous))
+        {
+            previous.Visible = true;
+        }
+
+        _editorPovExcludedId = string.IsNullOrWhiteSpace(preplacedUnitId) ? null : preplacedUnitId;
+        if (_editorPovExcludedId is not null &&
+            _editorUnitPreviews.TryGetValue(_editorPovExcludedId, out var current) &&
+            IsInstanceValid(current))
+        {
+            current.Visible = false;
+        }
+    }
+
+    public string? EditorPovExcludedUnit => _editorPovExcludedId;
+
+    public float ModelHeightOf(string typeId, UnitDefinition definition)
+    {
+        var scale = UnitVisualScale(definition);
+        if (TryGetUnitModelBounds(typeId, out var bounds))
+        {
+            var sizeY = bounds.SizeY > 0.001f ? bounds.SizeY : bounds.MaxHeight;
+            return MathF.Max(0.1f, sizeY * scale);
+        }
+
+        return definition.MovementClass switch
+        {
+            MovementClass.Air => 1.05f,
+            MovementClass.Hover => 0.85f,
+            MovementClass.Aquatic => 0.50f,
+            MovementClass.Wading => 1.10f,
+            _ => 1.25f
+        };
+    }
+
+    public bool TryGetUnitPose(
+        MatchSimulation? match,
+        int unitId,
+        float eyeHeightRatio,
+        float? eyeHeightOverride,
+        float forwardOffset,
+        out UnitCameraPose pose)
+    {
+        pose = null!;
+        var unit = match?.Units.FirstOrDefault(candidate => candidate.Id == unitId && candidate.IsAlive);
+        if (unit is null)
+        {
+            return false;
+        }
+
+        var definition = unit.Definition;
+        var position = unit.Body.Position;
+        var groundY = TerrainHeightAt(position);
+        var flight = definition.MovementClass switch
+        {
+            MovementClass.Air => 0.62f,
+            MovementClass.Hover => 0.20f,
+            _ => 0f
+        };
+        var worldY = groundY + flight;
+        if (definition.MovementClass == MovementClass.Aquatic)
+        {
+            worldY = MathF.Min(groundY, -0.04f);
+        }
+
+        var targetYaw = unit.Body.Velocity.Length > 0.05f
+            ? MathF.Atan2(unit.Body.Velocity.X, unit.Body.Velocity.Y)
+            : unit.FacingDeg * MathF.PI / 180f;
+        if (!_cameraSmoothedYaw.TryGetValue(unitId, out var smoothedYaw))
+        {
+            smoothedYaw = targetYaw;
+        }
+        else
+        {
+            var delta = Mathf.Wrap(targetYaw - smoothedYaw, -MathF.PI, MathF.PI);
+            smoothedYaw += delta * 0.35f;
+        }
+
+        _cameraSmoothedYaw[unitId] = smoothedYaw;
+        var forward = new Vector3(MathF.Sin(smoothedYaw), 0f, MathF.Cos(smoothedYaw));
+        var right = new Vector3(MathF.Cos(smoothedYaw), 0f, -MathF.Sin(smoothedYaw));
+        var scale = UnitVisualScale(definition);
+        var modelHeight = ModelHeightOf(unit.TypeId, definition);
+        var ratio = float.IsFinite(eyeHeightRatio) && eyeHeightRatio > 0f ? eyeHeightRatio : 0.82f;
+        var eyeHeight = eyeHeightOverride is float overrideHeight && float.IsFinite(overrideHeight) && overrideHeight > 0f
+            ? overrideHeight
+            : modelHeight * ratio;
+        eyeHeight = MathF.Max(0.25f, eyeHeight + (float.IsFinite(forwardOffset) ? forwardOffset : 0f));
+        var worldPosition = new Vector3(position.X, worldY, position.Y);
+        var headPosition = worldPosition + Vector3.Up * eyeHeight;
+        pose = new UnitCameraPose(
+            unit.Id,
+            unit.TypeId,
+            unit.Tag,
+            worldPosition,
+            groundY,
+            flight,
+            smoothedYaw,
+            scale,
+            modelHeight,
+            eyeHeight,
+            headPosition,
+            forward,
+            right,
+            unit.IsAlive);
+        return true;
+    }
+
+    public bool TryGetTaggedUnitPose(
+        MatchSimulation? match,
+        string tag,
+        float eyeHeightRatio,
+        float? eyeHeightOverride,
+        float forwardOffset,
+        out UnitCameraPose pose)
+    {
+        pose = null!;
+        if (match is null || string.IsNullOrWhiteSpace(tag))
+        {
+            return false;
+        }
+
+        var unit = match.Units
+            .Where(candidate => candidate.IsAlive && string.Equals(candidate.Tag, tag, StringComparison.Ordinal))
+            .OrderBy(candidate => candidate.Id)
+            .FirstOrDefault();
+        return unit is not null &&
+               TryGetUnitPose(match, unit.Id, eyeHeightRatio, eyeHeightOverride, forwardOffset, out pose);
+    }
+
+    public bool TryResolveCameraTarget(
+        MatchSimulation? match,
+        CameraShotDefinition shot,
+        out Vector3 point,
+        out UnitCameraPose unitPose,
+        out bool hasUnitPose,
+        out int targetUnitId)
+    {
+        unitPose = null!;
+        hasUnitPose = false;
+        targetUnitId = -1;
+        var target = shot.Target;
+        if (TryResolveStoryTarget(
+                match,
+                target,
+                shot,
+                out point,
+                out unitPose,
+                out hasUnitPose,
+                out targetUnitId))
+        {
+            return true;
+        }
+
+        if (target is not null)
+        {
+            return false;
+        }
+
+        if (shot.Mode is CameraShotMode.Fixed or CameraShotMode.Establishing or CameraShotMode.Dolly or CameraShotMode.Spline)
+        {
+            if (shot.Keyframes is { Count: > 0 })
+            {
+                var keyLookAt = shot.Keyframes[0].LookAt;
+                point = new Vector3(keyLookAt.X, keyLookAt.Y, keyLookAt.Z);
+                return true;
+            }
+
+            if (shot.LookAt is not null &&
+                TryResolveStoryTarget(match, shot.LookAt, shot, out point, out _, out _, out _))
+            {
+                return true;
+            }
+
+            if (match is not null)
+            {
+                var center = new Vec2(match.Grid.Width * 0.5f, match.Grid.Height * 0.5f);
+                point = new Vector3(center.X, TerrainHeightAt(center) + 0.5f, center.Y);
+                return true;
+            }
+        }
+
+        point = Vector3.Zero;
+        return false;
+    }
+
+    public bool TryResolveShotLookAt(
+        MatchSimulation? match,
+        CameraShotDefinition shot,
+        StoryCameraTarget? lookAt,
+        out Vector3 point)
+    {
+        point = Vector3.Zero;
+        if (lookAt is null)
+        {
+            return false;
+        }
+
+        return TryResolveStoryTarget(match, lookAt, shot, out point, out _, out _, out _);
+    }
+
+    private bool TryResolveStoryTarget(
+        MatchSimulation? match,
+        StoryCameraTarget? target,
+        CameraShotDefinition shot,
+        out Vector3 point,
+        out UnitCameraPose unitPose,
+        out bool hasUnitPose,
+        out int targetUnitId)
+    {
+        point = Vector3.Zero;
+        unitPose = null!;
+        hasUnitPose = false;
+        targetUnitId = -1;
+        if (target is null)
+        {
+            return false;
+        }
+
+        var ratio = shot.EyeHeightRatio <= 0f ? 0.82f : shot.EyeHeightRatio;
+        switch (target.Kind)
+        {
+            case StoryCameraTargetKind.Unit:
+            {
+                if (match is null || string.IsNullOrWhiteSpace(target.UnitId))
+                {
+                    return false;
+                }
+
+                var unit = match.Units
+                    .Where(candidate => candidate.IsAlive)
+                    .FirstOrDefault(candidate =>
+                        candidate.Id.ToString(System.Globalization.CultureInfo.InvariantCulture) == target.UnitId ||
+                        string.Equals(candidate.Tag, target.UnitId, StringComparison.Ordinal) ||
+                        string.Equals(candidate.DisplayName, target.UnitId, StringComparison.Ordinal));
+                if (unit is null ||
+                    !TryGetUnitPose(match, unit.Id, ratio, shot.EyeHeightOverride, shot.ForwardOffset, out unitPose))
+                {
+                    return false;
+                }
+
+                hasUnitPose = true;
+                targetUnitId = unit.Id;
+                point = unitPose.HeadPosition;
+                return true;
+            }
+            case StoryCameraTargetKind.Tag:
+            {
+                if (match is null ||
+                    !TryGetTaggedUnitPose(match, target.Tag ?? string.Empty, ratio, shot.EyeHeightOverride, shot.ForwardOffset, out unitPose))
+                {
+                    return false;
+                }
+
+                hasUnitPose = true;
+                targetUnitId = unitPose.UnitId;
+                point = unitPose.HeadPosition;
+                return true;
+            }
+            case StoryCameraTargetKind.Area:
+            {
+                var area = match?.Scenario.Areas.FirstOrDefault(candidate =>
+                    string.Equals(candidate.Id, target.AreaId, StringComparison.Ordinal));
+                if (area is null)
+                {
+                    return false;
+                }
+
+                var areaPoint = area.TargetPoint;
+                point = new Vector3(areaPoint.X, TerrainHeightAt(areaPoint) + 0.55f, areaPoint.Y);
+                return true;
+            }
+            case StoryCameraTargetKind.Prop:
+            {
+                var prop = match?.Scenario.Props.FirstOrDefault(candidate =>
+                    string.Equals(candidate.Id, target.PropId, StringComparison.Ordinal));
+                if (prop is null)
+                {
+                    return false;
+                }
+
+                point = new Vector3(prop.Position.X, TerrainHeightAt(prop.Position) + 0.55f, prop.Position.Y);
+                return true;
+            }
+            case StoryCameraTargetKind.Point:
+            {
+                if (target.Point is not { } p)
+                {
+                    return false;
+                }
+
+                point = new Vector3(p.X, TerrainHeightAt(p) + 0.55f, p.Y);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void ApplyStoryAtmosphere(StoryObservation? story, double delta)
+    {
+        _atmosphereQuietTarget = 0f;
+        _atmosphereTintTarget = Vector3.One;
+        _atmosphereTintStrengthTarget = 0f;
+        for (var i = 0; i < 8; i++)
+        {
+            _quietZoneCenters[i] = Vector4.Zero;
+            _quietZoneRadii[i] = Vector4.Zero;
+        }
+
+        _activeQuietZoneCount = 0;
+        if (story is not null)
+        {
+            var atmosphere = story.Atmosphere;
+            if (atmosphere is not null)
+            {
+                _atmosphereQuietTarget = Math.Clamp(atmosphere.QuietIntensity, 0f, 1f);
+                if (!string.IsNullOrWhiteSpace(atmosphere.Biome))
+                {
+                    var look = WorldShaders.LookFor(atmosphere.Biome);
+                    var accent = look.AccentColor ?? look.Ramp;
+                    var fog = look.FogColor ?? new Color(0.02f, 0.03f, 0.055f);
+                    _atmosphereTintTarget = new Vector3(
+                        0.65f + accent.R * 0.35f,
+                        0.65f + accent.G * 0.35f,
+                        0.65f + accent.B * 0.35f + fog.B * 0.15f);
+                    _atmosphereTintStrengthTarget = 0.45f;
+                }
+            }
+
+            var zones = story.QuietZones;
+            for (var i = 0; i < zones.Count && _activeQuietZoneCount < 8; i++)
+            {
+                var zone = zones[i];
+                if (!zone.Enabled)
+                {
+                    continue;
+                }
+
+                var radius = zone.Shape == MapAreaShape.Rect
+                    ? MathF.Max(MathF.Abs(zone.Max.X - zone.Min.X), MathF.Abs(zone.Max.Y - zone.Min.Y)) * 0.5f
+                    : zone.CurrentRadius;
+                if (radius <= 0.01f)
+                {
+                    continue;
+                }
+
+                var center = zone.Shape == MapAreaShape.Rect ? zone.TargetPoint : zone.Center;
+                var idx = _activeQuietZoneCount++;
+                _quietZoneCenters[idx] = new Vector4(center.X, center.Y, radius, Math.Clamp(zone.Severity, 0f, 1f));
+                _quietZoneRadii[idx] = new Vector4(radius, Math.Clamp(zone.Severity, 0f, 1f), 0f, 0f);
+                _atmosphereQuietTarget = MathF.Max(
+                    _atmosphereQuietTarget,
+                    Math.Clamp(zone.Severity > 0f ? zone.Severity : 0.35f, 0.10f, 1f));
+            }
+        }
+
+        if (_cameraDirector.IgnoreFogRequested)
+        {
+            _atmosphereFogOverrideTarget = 1f;
+        }
+        else
+        {
+            _atmosphereFogOverrideTarget = 0f;
+        }
+
+        var blend = delta <= 0.0 ? 1f : 1f - MathF.Exp(-(float)delta * 4.5f);
+        _atmosphereQuietIntensity = Mathf.Lerp(_atmosphereQuietIntensity, _atmosphereQuietTarget, blend);
+        _atmosphereTint = _atmosphereTint.Lerp(_atmosphereTintTarget, blend);
+        _atmosphereTintStrength = Mathf.Lerp(_atmosphereTintStrength, _atmosphereTintStrengthTarget, blend);
+        _atmosphereFogOverride = Mathf.Lerp(_atmosphereFogOverride, _atmosphereFogOverrideTarget, blend);
+        ApplyAtmosphereUniforms();
+    }
+
+    private void ApplyAtmosphereUniforms()
+    {
+        for (var i = _atmosphereMaterials.Count - 1; i >= 0; i--)
+        {
+            var material = _atmosphereMaterials[i];
+            if (material is null || !GodotObject.IsInstanceValid(material))
+            {
+                _atmosphereMaterials.RemoveAt(i);
+                continue;
+            }
+
+            material.SetShaderParameter("u_quiet_intensity", _atmosphereQuietIntensity);
+            material.SetShaderParameter("u_tint_override", _atmosphereTint);
+            material.SetShaderParameter("u_tint_strength", _atmosphereTintStrength);
+            material.SetShaderParameter("u_fog_override", MathF.Max(_atmosphereFogOverride, _fogIgnoreOverride ? 1f : 0f));
+            material.SetShaderParameter("u_quiet_zone_centers", _quietZoneCenters);
+            material.SetShaderParameter("u_quiet_zone_radii", _quietZoneRadii);
+        }
     }
 
     // ---------------------------------------------------------------------
@@ -1453,6 +2512,15 @@ public partial class WorldView3D : Node2D
             RotationDegrees = new Vector3(DefaultPitchDegrees, DefaultYawDegrees, 0f)
         };
         _root.AddChild(_camera);
+        EnsureCinematicCamera();
+        _cameraDirector.Reset();
+        _capturedPlayerCameraState = null;
+        _povExcludedUnitId = -1;
+        _povExclusionApplied = false;
+        _fogIgnoreOverride = false;
+        _atmosphereMaterials.Clear();
+        _cameraSmoothedYaw.Clear();
+        _constructionVisuals.Clear();
 
         _grid = doc.BuildGrid();
         BuildFogState(_grid);
@@ -1506,7 +2574,8 @@ public partial class WorldView3D : Node2D
         BuildBridgeProps(_grid);
         if (includeDressing)
         {
-            WorldDressing.Build(
+            var editorMaterials = new List<ShaderMaterial>();
+            _narrativePropCount = WorldDressing.Build(
                 _terrainRoot,
                 _terrainField,
                 _grid,
@@ -1515,7 +2584,9 @@ public partial class WorldView3D : Node2D
                 _fogTexture!,
                 _terrainMaskPixels,
                 _terrainMaskWidth,
-                _terrainMaskHeight);
+                _terrainMaskHeight,
+                editorMaterials);
+            _atmosphereMaterials.AddRange(editorMaterials);
         }
     }
 
@@ -1542,6 +2613,7 @@ public partial class WorldView3D : Node2D
         _root.AddChild(_editorObjectsRoot);
         _editorResourceViews.Clear();
         _editorWatchtowers.Clear();
+        _editorUnitPreviews.Clear();
         var objectsRoot = _editorObjectsRoot;
 
         for (var i = 0; i < doc.Nodes.Count; i++)
@@ -1573,7 +2645,15 @@ public partial class WorldView3D : Node2D
 
         foreach (var unit in doc.PreplacedUnits)
         {
-            objectsRoot.AddChild(CreateEditorUnitPreview(unit));
+            var unitPreview = CreateEditorUnitPreview(unit);
+            if (!string.IsNullOrWhiteSpace(_editorPovExcludedId) &&
+                string.Equals(_editorPovExcludedId, unit.Id, StringComparison.Ordinal))
+            {
+                unitPreview.Visible = false;
+            }
+
+            _editorUnitPreviews[unit.Id] = unitPreview;
+            objectsRoot.AddChild(unitPreview);
         }
 
         foreach (var building in doc.PreplacedBuildings)
@@ -1924,6 +3004,19 @@ public partial class WorldView3D : Node2D
         }
 
         _fogLastTick = match.Tick;
+        if (_fogIgnoreOverride && _fogNeedsFullUpdate)
+        {
+            Array.Clear(_fogDisplay, 0, _fogDisplay.Length);
+            Array.Clear(_fogPixels, 0, _fogPixels.Length);
+            for (var i = 3; i < _fogPixels.Length; i += 4)
+            {
+                _fogPixels[i] = 255;
+            }
+
+            _fogImage.SetData(_grid.Width, _grid.Height, false, Image.Format.Rgba8, _fogPixels);
+            _fogTexture.Update(_fogImage);
+            _fogNeedsFullUpdate = false;
+        }
         var cellCount = _grid.Width * _grid.Height;
         if (_fogVisibilityScratch is null || _fogVisibilityScratch.Length < cellCount)
         {
@@ -1938,7 +3031,7 @@ public partial class WorldView3D : Node2D
         }
 
         var visibility = _fogVisibilityScratch;
-        var allVision = _spectator && _spectatorPerspectivePlayerId is null;
+        var allVision = _fogIgnoreOverride || (_spectator && _spectatorPerspectivePlayerId is null);
         if (!allVision)
         {
             var viewerId = _spectator ? _spectatorPerspectivePlayerId!.Value : _localPlayerId;
@@ -2033,6 +3126,7 @@ public partial class WorldView3D : Node2D
             Shader = new Shader { Code = WorldShaders.Terrain },
             RenderPriority = 0
         };
+        _atmosphereMaterials.Add(material);
         material.SetShaderParameter("fog_tex", _fogTexture!);
         material.SetShaderParameter("fog_world_size", new Vector2(grid.Width, grid.Height));
         material.SetShaderParameter("terrain_mask_tex", _terrainMaskTexture!);
@@ -2096,6 +3190,7 @@ public partial class WorldView3D : Node2D
             Shader = new Shader { Code = WorldShaders.Water },
             RenderPriority = 1
         };
+        _atmosphereMaterials.Add(material);
         material.SetShaderParameter("fog_tex", _fogTexture!);
         material.SetShaderParameter("fog_world_size", new Vector2(grid.Width, grid.Height));
         var waterFog = look.FogColor ?? new Color(0.018f, 0.028f, 0.044f);
@@ -3232,7 +4327,7 @@ public partial class WorldView3D : Node2D
             footprint = 0.5f;
         }
 
-        _buildingBoundsByType[typeId] = new UnitModelBounds(max.Y, footprint);
+        _buildingBoundsByType[typeId] = new UnitModelBounds(max.Y, footprint, max.Y);
     }
 
     private BuildingView? TryCreateImportedBuilding(MatchBuilding building, Color owner)
@@ -3465,6 +4560,11 @@ public partial class WorldView3D : Node2D
         MatchUnit? unit = null,
         bool useVisibleScratch = false)
     {
+        if (_fogIgnoreOverride)
+        {
+            return false;
+        }
+
         if (!_spectator)
         {
             if (ownerId == _localPlayerId || !match.ArePlayersHostile(_localPlayerId, ownerId))
@@ -3564,6 +4664,444 @@ public partial class WorldView3D : Node2D
                 batchedBuilding.Position = building.Position;
                 batchedBuilding.GroundY = view.Root.Position.Y;
                 batchedBuilding.HeightScale = view.Root.Scale.Y;
+            }
+
+            UpdateConstructionVisual(building, view, match, progress);
+        }
+    }
+
+    private void UpdateConstructionVisual(MatchBuilding building, BuildingView view, MatchSimulation match, float progress)
+    {
+        if (building.IsComplete)
+        {
+            if (_constructionVisuals.TryGetValue(building.Id, out var existing))
+            {
+                existing.Root.Visible = false;
+                _constructionVisuals.Remove(building.Id);
+            }
+
+            return;
+        }
+
+        if (!_constructionVisuals.TryGetValue(building.Id, out var state))
+        {
+            state = CreateConstructionVisual(view.Root, building);
+            _constructionVisuals[building.Id] = state;
+        }
+
+        state.Root.Visible = true;
+        state.Progress = progress;
+        state.PowerStalled = building.IsPowerStalled;
+        state.DraftStalled = building.IsDraftStalled;
+        state.InCanopy = building.ConstructionMode == ConstructionMode.WorkerMutate
+            ? match.IsInOwnCanopy(building.OwnerId, building.Position)
+            : false;
+        state.InFrame = building.ConstructionMode == ConstructionMode.EchoDraft &&
+                        match.IsInOwnFrame(building.OwnerId, building.Position);
+    }
+
+    private ConstructionVisualState CreateConstructionVisual(Node3D parent, MatchBuilding building)
+    {
+        var root = new Node3D { Name = "ConstructionVfx" };
+        parent.AddChild(root);
+        var mode = building.ConstructionMode;
+        var radius = MathF.Max(0.75f, building.Radius);
+        var materials = new List<StandardMaterial3D>();
+        StandardMaterial3D Emissive(Color color, float energy, float alpha = 1f)
+        {
+            var material = new StandardMaterial3D
+            {
+                AlbedoColor = new Color(color.R, color.G, color.B, alpha),
+                Roughness = 0.42f,
+                Metallic = 0.10f,
+                EmissionEnabled = true,
+                Emission = color,
+                EmissionEnergyMultiplier = energy,
+                Transparency = alpha < 0.999f ? BaseMaterial3D.TransparencyEnum.Alpha : BaseMaterial3D.TransparencyEnum.Disabled,
+                ShadingMode = alpha < 0.999f ? BaseMaterial3D.ShadingModeEnum.Unshaded : BaseMaterial3D.ShadingModeEnum.PerPixel
+            };
+            materials.Add(material);
+            return material;
+        }
+
+        var state = new ConstructionVisualState
+        {
+            Root = root,
+            Mode = mode,
+            Materials = materials,
+            BuildingId = building.Id,
+            Phase = (building.Id % 9) * 0.7f
+        };
+
+        switch (mode)
+        {
+            case ConstructionMode.WorkerMutate:
+            case ConstructionMode.CanopySeed:
+            {
+                var podColor = mode == ConstructionMode.WorkerMutate ? new Color("8cffb4") : new Color("a8e66f");
+                var podMaterial = Emissive(podColor, 1.6f);
+                var tendrilMaterial = Emissive(new Color("4f9c62"), 0.65f);
+                var core = AddSphere(root, radius * 0.44f, new Vector3(0f, radius * 0.42f, 0f), podColor, new Vector3(1f, 0.84f, 1f));
+                core.MaterialOverride = podMaterial;
+                state.PodCore = core;
+                state.Parts.Add(core);
+                for (var i = 0; i < 5; i++)
+                {
+                    var angle = i * MathF.Tau / 5f + 0.3f;
+                    var dir = new Vector3(MathF.Cos(angle), 0f, MathF.Sin(angle));
+                    var tendril = AddCylinder(
+                        root,
+                        radius * 0.07f,
+                        radius * 0.13f,
+                        radius * (0.60f + (i % 2) * 0.18f),
+                        dir * radius * 0.48f + new Vector3(0f, radius * 0.28f, 0f),
+                        new Color("4f9c62"),
+                        6,
+                        new Vector3(MathF.Sin(angle) * 32f, 0f, -MathF.Cos(angle) * 32f));
+                    tendril.MaterialOverride = tendrilMaterial;
+                    state.SparkParts.Add(tendril);
+                }
+
+                var budMaterial = Emissive(new Color("d8ff9a"), 1.1f);
+                for (var i = 0; i < 3; i++)
+                {
+                    var angle = i * MathF.Tau / 3f + 0.8f;
+                    var bud = AddSphere(
+                        root,
+                        radius * 0.16f,
+                        new Vector3(MathF.Cos(angle) * radius * 0.55f, radius * 0.56f + i * 0.12f, MathF.Sin(angle) * radius * 0.55f),
+                        new Color("d8ff9a"));
+                    bud.MaterialOverride = budMaterial;
+                    state.SparkParts.Add(bud);
+                }
+
+                var beacon = AddSphere(root, 0.10f, new Vector3(0f, radius * 1.10f, 0f), new Color("ffb36b"));
+                beacon.MaterialOverride = Emissive(new Color("ffb36b"), 2.2f);
+                beacon.Visible = false;
+                state.StalledBeacon = beacon;
+                break;
+            }
+            case ConstructionMode.AutonomousWarp:
+            {
+                var ghostMaterial = Emissive(new Color("ffe6a3"), 1.0f, 0.28f);
+                var ghost = AddBox(
+                    root,
+                    new Vector3(radius * 1.1f, radius * 1.25f, radius * 1.1f),
+                    new Vector3(0f, radius * 0.64f, 0f),
+                    new Color("ffe6a3"));
+                ghost.MaterialOverride = ghostMaterial;
+                state.GhostSilhouette = ghost;
+                state.Parts.Add(ghost);
+                var cap = AddCylinder(
+                    root,
+                    radius * 0.25f,
+                    radius * 0.62f,
+                    radius * 0.55f,
+                    new Vector3(0f, radius * 1.48f, 0f),
+                    new Color("ffe6a3"),
+                    6);
+                cap.MaterialOverride = ghostMaterial;
+                state.Parts.Add(cap);
+                for (var i = 0; i < 4; i++)
+                {
+                    var angle = i * MathF.Tau / 4f + 0.4f;
+                    var pillar = AddCylinder(
+                        root,
+                        radius * 0.055f,
+                        radius * 0.075f,
+                        radius * 1.3f,
+                        new Vector3(MathF.Cos(angle) * radius * 0.85f, radius * 0.65f, MathF.Sin(angle) * radius * 0.85f),
+                        new Color("ffe6a3"),
+                        5);
+                    pillar.MaterialOverride = ghostMaterial;
+                    state.Parts.Add(pillar);
+                }
+
+                var beacon = AddSphere(root, 0.12f, new Vector3(0f, radius * 1.75f, 0f), new Color("ffb347"));
+                beacon.MaterialOverride = Emissive(new Color("ffb347"), 3.0f);
+                beacon.Visible = false;
+                state.StalledBeacon = beacon;
+                break;
+            }
+            case ConstructionMode.EchoDraft:
+            case ConstructionMode.FrameRemote:
+            {
+                var wireMaterial = Emissive(new Color("8fe6ff"), 1.5f);
+                var ghostMaterial = Emissive(new Color("8fe6ff"), 0.7f, 0.20f);
+                var w = radius * 1.05f;
+                var h = radius * 1.15f;
+                var centerY = h * 0.5f + 0.08f;
+                var ghost = AddBox(
+                    root,
+                    new Vector3(w, h, w),
+                    new Vector3(0f, centerY, 0f),
+                    new Color("8fe6ff"));
+                ghost.MaterialOverride = ghostMaterial;
+                state.GhostSilhouette = ghost;
+                state.Parts.Add(ghost);
+
+                void AddEdge(Vector3 size, Vector3 position)
+                {
+                    var edge = AddBox(root, size, position, new Color("8fe6ff"));
+                    edge.MaterialOverride = wireMaterial;
+                    edge.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+                    state.Parts.Add(edge);
+                }
+
+                var hw = w * 0.5f;
+                var hz = w * 0.5f;
+                foreach (var x in new[] { -hw, hw })
+                {
+                    foreach (var z in new[] { -hz, hz })
+                    {
+                        AddEdge(new Vector3(0.035f, h, 0.035f), new Vector3(x, centerY, z));
+                    }
+                }
+
+                foreach (var y in new[] { 0.08f, h + 0.08f })
+                {
+                    foreach (var z in new[] { -hz, hz })
+                    {
+                        AddEdge(new Vector3(w, 0.035f, 0.035f), new Vector3(0f, y, z));
+                    }
+
+                    foreach (var x in new[] { -hw, hw })
+                    {
+                        AddEdge(new Vector3(0.035f, 0.035f, w), new Vector3(x, y, 0f));
+                    }
+                }
+
+                var echoMaterial = Emissive(new Color("d6f8ff"), 1.5f, 0.58f);
+                var echo = AddCapsule(
+                    root,
+                    0.15f,
+                    0.62f,
+                    new Vector3(radius * 0.72f, 0.42f, radius * 0.34f),
+                    new Color("d6f8ff"));
+                echo.MaterialOverride = echoMaterial;
+                state.EchoSilhouette = echo;
+                state.Parts.Add(echo);
+
+                var frameMaterial = Emissive(new Color("8fe6ff"), 1.2f, 0.25f);
+                var frameGlow = AddCylinder(
+                    root,
+                    radius * 1.42f,
+                    radius * 1.42f,
+                    0.025f,
+                    new Vector3(0f, 0.055f, 0f),
+                    new Color("8fe6ff"),
+                    28);
+                frameGlow.MaterialOverride = frameMaterial;
+                frameGlow.Visible = false;
+                state.FrameGlow = frameGlow;
+                state.Parts.Add(frameGlow);
+
+                var beacon = AddSphere(root, 0.10f, new Vector3(0f, h + 0.32f, 0f), new Color("ffb36b"));
+                beacon.MaterialOverride = Emissive(new Color("ffb36b"), 2.4f);
+                beacon.Visible = false;
+                state.StalledBeacon = beacon;
+                break;
+            }
+            default:
+            {
+                // Earthans WorkerChannel: lacquer scaffolding/frame + worker build sparks.
+                var scaffoldMaterial = Emissive(new Color("8f5a3a"), 0.35f);
+                var lacquerMaterial = Emissive(new Color("c77045"), 0.55f);
+                var goldMaterial = Emissive(new Color("e2b85f"), 0.85f);
+                var height = radius * 1.45f;
+                foreach (var x in new[] { -radius * 0.78f, radius * 0.78f })
+                {
+                    foreach (var z in new[] { -radius * 0.78f, radius * 0.78f })
+                    {
+                        var post = AddCylinder(root, 0.055f, 0.075f, height, new Vector3(x, height * 0.5f, z), new Color("8f5a3a"), 6);
+                        post.MaterialOverride = scaffoldMaterial;
+                        state.Parts.Add(post);
+                    }
+                }
+
+                foreach (var y in new[] { height * 0.32f, height * 0.78f })
+                {
+                    foreach (var z in new[] { -radius * 0.78f, radius * 0.78f })
+                    {
+                        var beam = AddBox(root, new Vector3(radius * 1.64f, 0.065f, 0.065f), new Vector3(0f, y, z), new Color("c77045"));
+                        beam.MaterialOverride = lacquerMaterial;
+                        state.Parts.Add(beam);
+                    }
+
+                    foreach (var x in new[] { -radius * 0.78f, radius * 0.78f })
+                    {
+                        var beam = AddBox(root, new Vector3(0.065f, 0.065f, radius * 1.64f), new Vector3(x, y, 0f), new Color("c77045"));
+                        beam.MaterialOverride = lacquerMaterial;
+                        state.Parts.Add(beam);
+                    }
+                }
+
+                for (var i = 0; i < 4; i++)
+                {
+                    var angle = i * MathF.Tau / 4f + 0.3f;
+                    var spark = AddSphere(
+                        root,
+                        0.065f,
+                        new Vector3(MathF.Cos(angle) * radius * 0.72f, height * 0.62f + i * 0.08f, MathF.Sin(angle) * radius * 0.72f),
+                        new Color("ffd27a"));
+                    spark.MaterialOverride = goldMaterial;
+                    spark.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+                    state.SparkParts.Add(spark);
+                }
+
+                _ = scaffoldMaterial;
+                _ = lacquerMaterial;
+                _ = goldMaterial;
+                break;
+            }
+        }
+
+        return state;
+    }
+
+    private void AnimateConstructionVisuals(double delta)
+    {
+        foreach (var pair in _constructionVisuals)
+        {
+            var state = pair.Value;
+            if (state.Root is null || !GodotObject.IsInstanceValid(state.Root) || !state.Root.Visible)
+            {
+                continue;
+            }
+
+            if (state.Root.GetParent() is Node3D parent && parent.Scale.Y > 0.01f)
+            {
+                state.Root.Scale = new Vector3(1f, 1f / parent.Scale.Y, 1f);
+            }
+
+            state.Phase += (float)delta;
+            var phase = state.Phase;
+            var pulse = 0.5f + 0.5f * MathF.Sin(phase * 3.2f);
+            switch (state.Mode)
+            {
+                case ConstructionMode.WorkerMutate:
+                case ConstructionMode.CanopySeed:
+                {
+                    if (state.PodCore is not null)
+                    {
+                        var beat = 1f + MathF.Sin(phase * 3.6f) * 0.11f;
+                        state.PodCore.Scale = new Vector3(beat, beat * 0.86f, beat);
+                    }
+
+                    var strong = state.InCanopy ? 2.4f : 1.5f;
+                    foreach (var material in state.Materials)
+                    {
+                        material.EmissionEnergyMultiplier = material.Emission == new Color("ffb36b")
+                            ? (state.DraftStalled ? 1.2f + pulse * 2.4f : 0.2f)
+                            : strong * (0.72f + pulse * 0.5f);
+                    }
+
+                    if (state.StalledBeacon is not null)
+                    {
+                        state.StalledBeacon.Visible = state.DraftStalled;
+                    }
+
+                    break;
+                }
+                case ConstructionMode.AutonomousWarp:
+                {
+                    var stalled = state.PowerStalled;
+                    foreach (var material in state.Materials)
+                    {
+                        if (material.Emission == new Color("ffb347"))
+                        {
+                            material.EmissionEnergyMultiplier = stalled ? 1.4f + pulse * 3.2f : 0.2f;
+                            continue;
+                        }
+
+                        var baseColor = new Color("ffe6a3");
+                        var stallColor = new Color("ffb347");
+                        material.Emission = stalled ? baseColor.Lerp(stallColor, 0.55f + 0.45f * pulse) : baseColor;
+                        material.AlbedoColor = new Color(material.Emission.R, material.Emission.G, material.Emission.B, 0.22f + 0.12f * pulse);
+                        material.EmissionEnergyMultiplier = stalled ? 1.2f + pulse * 1.8f : 0.85f + pulse * 0.35f;
+                    }
+
+                    if (state.GhostSilhouette is not null)
+                    {
+                        var scale = stalled ? 0.97f + 0.05f * MathF.Sin(phase * 28f) : 0.96f + 0.05f * pulse;
+                        state.GhostSilhouette.Scale = new Vector3(scale, 0.96f + 0.08f * pulse, scale);
+                    }
+
+                    if (state.StalledBeacon is not null)
+                    {
+                        state.StalledBeacon.Visible = stalled;
+                        state.StalledBeacon.Position = new Vector3(0f, state.StalledBeacon.Position.Y + (stalled ? MathF.Sin(phase * 18f) * 0.02f : 0f), 0f);
+                    }
+
+                    break;
+                }
+                case ConstructionMode.EchoDraft:
+                case ConstructionMode.FrameRemote:
+                {
+                    var stalled = state.DraftStalled;
+                    foreach (var material in state.Materials)
+                    {
+                        if (material.Emission == new Color("ffb36b"))
+                        {
+                            material.EmissionEnergyMultiplier = stalled ? 1.2f + pulse * 2.6f : 0.2f;
+                            continue;
+                        }
+
+                        if (material.Transparency == BaseMaterial3D.TransparencyEnum.Alpha && material.AlbedoColor.B > material.AlbedoColor.R)
+                        {
+                            material.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+                        }
+
+                        var color = stalled ? new Color("ffb36b") : new Color("8fe6ff");
+                        material.Emission = material.Emission == new Color("d6f8ff")
+                            ? new Color("d6f8ff").Lerp(new Color("ffb36b"), stalled ? 0.6f : 0f)
+                            : color;
+                        material.EmissionEnergyMultiplier = (stalled ? 0.9f : 1.2f + pulse * 0.5f) + (state.InFrame ? 0.55f : 0f);
+                    }
+
+                    if (state.EchoSilhouette is not null)
+                    {
+                        state.EchoSilhouette.Position = new Vector3(
+                            state.EchoSilhouette.Position.X,
+                            0.42f + MathF.Sin(phase * 2.7f) * 0.08f,
+                            state.EchoSilhouette.Position.Z);
+                        state.EchoSilhouette.RotateY((float)delta * (stalled ? 0.4f : 1.4f));
+                    }
+
+                    if (state.GhostSilhouette is not null)
+                    {
+                        state.GhostSilhouette.Scale = Vector3.One * (stalled ? 0.97f + 0.03f * MathF.Sin(phase * 24f) : 1f);
+                    }
+
+                    if (state.FrameGlow is not null)
+                    {
+                        state.FrameGlow.Visible = state.InFrame;
+                        var glow = 1f + MathF.Sin(phase * 2.1f) * 0.03f;
+                        state.FrameGlow.Scale = new Vector3(glow, 1f, glow);
+                    }
+
+                    if (state.StalledBeacon is not null)
+                    {
+                        state.StalledBeacon.Visible = stalled;
+                    }
+
+                    break;
+                }
+                default:
+                {
+                    foreach (var spark in state.SparkParts)
+                    {
+                        var s = 0.65f + 0.55f * (0.5f + 0.5f * MathF.Sin(phase * 9f + spark.Position.X * 3.1f));
+                        spark.Scale = Vector3.One * s;
+                    }
+
+                    foreach (var material in state.Materials)
+                    {
+                        material.EmissionEnergyMultiplier = 0.55f + pulse * 0.75f;
+                    }
+
+                    break;
+                }
             }
         }
     }
@@ -7544,6 +9082,28 @@ public partial class WorldView3D : Node2D
 
             var worldPosition = new Vector3(position.X, y, position.Y);
 
+            if (_povExcludedUnitId == unit.Id)
+            {
+                if (view.Batched is { } excludedBatched)
+                {
+                    UpdateBatchedUnit(excludedBatched, view, worldPosition, speed, attacking, (float)frameDelta);
+                    ZeroBatchedUnitTransforms(excludedBatched);
+                    _povExclusionApplied = true;
+                    continue;
+                }
+
+                if (view.Root is not null)
+                {
+                    view.Root.Visible = false;
+                    _povExclusionApplied = true;
+                    continue;
+                }
+            }
+            else if (view.Root is not null && !view.Root.Visible)
+            {
+                view.Root.Visible = true;
+            }
+
             if (view.Batched is { } batched)
             {
                 if (speed > 0.08f)
@@ -7942,6 +9502,14 @@ public partial class WorldView3D : Node2D
         return MathF.Min(time, clip.Length);
     }
 
+    private static void ZeroBatchedUnitTransforms(BatchedUnitState state)
+    {
+        for (var i = 0; i < state.FastTransforms.Length; i++)
+        {
+            state.FastTransforms[i] = new FastTransform(Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero);
+        }
+    }
+
     private static void UpdateBatchedUnit(
         BatchedUnitState state,
         UnitView view,
@@ -8329,6 +9897,7 @@ public partial class WorldView3D : Node2D
         views.Remove(id);
         if (view is BuildingView building)
         {
+            _constructionVisuals.Remove(id);
             if (building.Batched is not null)
             {
                 ReleaseBatchedBuilding(building.Batched);
@@ -8354,7 +9923,36 @@ public partial class WorldView3D : Node2D
         }
     }
 
-    private readonly record struct UnitModelBounds(float MaxHeight, float FootprintRadius);
+    private readonly record struct UnitModelBounds(float MaxHeight, float FootprintRadius, float SizeY = 0f);
+
+    public sealed record PlayerCameraState(
+        Vec2 Center,
+        float CellSize,
+        float YawDegrees,
+        bool OrthoWasCurrent,
+        float OrthoSize,
+        Transform3D OrthoTransform);
+
+    private sealed class ConstructionVisualState
+    {
+        public required Node3D Root { get; init; }
+        public required ConstructionMode Mode { get; init; }
+        public required List<StandardMaterial3D> Materials { get; init; }
+        public required int BuildingId { get; init; }
+        public List<MeshInstance3D> Parts { get; init; } = new();
+        public List<MeshInstance3D> SparkParts { get; init; } = new();
+        public MeshInstance3D? EchoSilhouette { get; set; }
+        public MeshInstance3D? StalledBeacon { get; set; }
+        public MeshInstance3D? GhostSilhouette { get; set; }
+        public MeshInstance3D? PodCore { get; set; }
+        public MeshInstance3D? FrameGlow { get; set; }
+        public float Progress { get; set; }
+        public bool PowerStalled { get; set; }
+        public bool DraftStalled { get; set; }
+        public bool InCanopy { get; set; }
+        public bool InFrame { get; set; }
+        public float Phase { get; set; }
+    }
 
     private sealed record PulsingMaterial(StandardMaterial3D Material, float BaseEnergy);
 

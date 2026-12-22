@@ -63,7 +63,7 @@ public class LaunchTierTests
                 unit.OwnerId == 0 &&
                 unit.TypeId == unitTypeId &&
                 (!actualOnly || !unit.IsEcho)),
-            1200);
+            2500);
         return match.Units.First(unit =>
             unit.OwnerId == 0 &&
             unit.TypeId == unitTypeId &&

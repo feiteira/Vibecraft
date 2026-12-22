@@ -85,19 +85,26 @@ public class MapFormatV2Tests
     public void AllBuiltInMaps_LoadAsV2WithExplicitBiome()
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
-        Assert.Equal(39, library.Scenarios.Count);
+        Assert.Equal(52, library.Scenarios.Count);
         Assert.All(library.Scenarios, scenario =>
         {
-            Assert.Equal(2, scenario.FormatVersion);
+            var expectedVersion = scenario.Id.StartsWith("campaign_", StringComparison.Ordinal) ? 3 : 2;
+            Assert.Equal(expectedVersion, scenario.FormatVersion);
             Assert.False(string.IsNullOrWhiteSpace(scenario.Biome));
         });
+        Assert.Equal(44, library.Scenarios.Count(scenario => scenario.FormatVersion == 3));
 
         var coop = CoopCampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
         Assert.Equal(10, coop.Scenarios.Count);
         Assert.All(coop.Scenarios.Values, scenario =>
         {
-            Assert.Equal(2, scenario.FormatVersion);
+            Assert.Equal(3, scenario.FormatVersion);
             Assert.False(string.IsNullOrWhiteSpace(scenario.Biome));
+            Assert.True(scenario.CameraShots.Count >= 2);
+            Assert.True(scenario.StorySequences.Count >= 2);
+            Assert.True(scenario.StoryBarks.Count >= 2);
+            Assert.NotEmpty(scenario.Props);
+            Assert.NotEmpty(scenario.QuietZones);
         });
     }
 

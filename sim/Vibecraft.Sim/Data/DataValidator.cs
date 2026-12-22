@@ -270,10 +270,25 @@ public static class DataValidator
             {
                 TryRun(issues, $"scenario-placement:{scenario.Id}", $"match/scenarios/{scenario.Id}.json", () =>
                 {
-                    var setups = scenario.Starts
-                        .OrderBy(start => start.Slot)
-                        .Select(start => new PlayerSetup(start.Slot, "earthans", start.Slot))
-                        .ToArray();
+                    var setups = scenario.Starts.Count > 0
+                        ? scenario.Starts
+                            .OrderBy(start => start.Slot)
+                            .Select(start => new PlayerSetup(start.Slot, "earthans", start.Slot))
+                            .ToArray()
+                        : scenario.PlayerSlots
+                            .OrderBy(slot => slot.Slot)
+                            .Select((slot, index) => new PlayerSetup(
+                                index,
+                                slot.DefaultRace ?? "earthans",
+                                slot.Slot,
+                                slot.TeamId ?? (index == 0 ? 0 : 1),
+                                SpawnDefaultHeadquarters: slot.SpawnDefaultHeadquarters))
+                            .ToArray();
+                    if (setups.Length == 0)
+                    {
+                        return;
+                    }
+
                     _ = new MatchSimulation(catalog, scenario, setups, table, movement);
                 });
             }
@@ -441,7 +456,14 @@ public static class DataValidator
             throw new FormatException("Scenario metadata must be an object.");
         }
 
-        var layout = ReadCompetitiveString(metadata, "layout");
+        if (!metadata.TryGetProperty("layout", out var layoutElement) ||
+            layoutElement.ValueKind != JsonValueKind.String ||
+            string.IsNullOrWhiteSpace(layoutElement.GetString()))
+        {
+            return;
+        }
+
+        var layout = layoutElement.GetString()!;
         if (layout == "pve_4p")
         {
             ValidatePve4PlayerScenarioMetadata(scenario, metadata, table);
@@ -450,7 +472,8 @@ public static class DataValidator
 
         if (layout != "competitive")
         {
-            throw new FormatException($"Unsupported scenario metadata layout '{layout}'.");
+            // Campaign/co-op/custom layouts keep their own v3 authoring rules.
+            return;
         }
 
         var symmetry = ReadCompetitiveString(metadata, "symmetry");
@@ -1277,7 +1300,8 @@ public static class DataValidator
                 throw new FormatException($"Duplicate pre-placed unit id '{unit.Id}'.");
             }
 
-            if (!startSlots.Contains(unit.OwnerSlot))
+            if (!startSlots.Contains(unit.OwnerSlot) &&
+                !(scenario.FormatVersion >= 3 && playerSlots.Contains(unit.OwnerSlot)))
             {
                 throw new FormatException($"Pre-placed unit '{unit.Id}' owner slot {unit.OwnerSlot} has no start location.");
             }
@@ -1316,7 +1340,8 @@ public static class DataValidator
                 throw new FormatException($"Duplicate pre-placed building id '{building.Id}'.");
             }
 
-            if (!startSlots.Contains(building.OwnerSlot))
+            if (!startSlots.Contains(building.OwnerSlot) &&
+                !(scenario.FormatVersion >= 3 && playerSlots.Contains(building.OwnerSlot)))
             {
                 throw new FormatException(
                     $"Pre-placed building '{building.Id}' owner slot {building.OwnerSlot} has no start location.");
@@ -1476,6 +1501,18 @@ public static class DataValidator
             AllowTrailingCommas = true
         });
         var root = document.RootElement;
+        var noEconomyStoryMap = scenario.FormatVersion >= 3 &&
+                                scenario.Starts.Count == 0 &&
+                                scenario.Nodes.Count == 0 &&
+                                scenario.PlayerSlots.Count > 0 &&
+                                scenario.PlayerSlots.All(slot => !slot.SpawnDefaultHeadquarters) &&
+                                scenario.PreplacedUnits.Count > 0 &&
+                                scenario.Objectives.Count > 0;
+        if (noEconomyStoryMap)
+        {
+            return;
+        }
+
         if (!root.TryGetProperty("baseSites", out var sitesElement) ||
             sitesElement.ValueKind != JsonValueKind.Array || sitesElement.GetArrayLength() == 0)
         {

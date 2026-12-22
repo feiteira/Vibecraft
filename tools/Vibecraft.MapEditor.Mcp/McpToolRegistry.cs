@@ -82,6 +82,11 @@ public sealed partial class McpToolRegistry
                 return Ok(HandleBridgeControl(new ToolArgs(arguments)));
             }
 
+            if (string.Equals(name, "capture_shot_preview", StringComparison.Ordinal))
+            {
+                return Ok(HandleCaptureShotPreview(new ToolArgs(arguments)));
+            }
+
             if (_bridge.IsConnected)
             {
                 var forwarded = _bridge.ForwardToolCall(name, arguments);
@@ -284,7 +289,8 @@ public sealed partial class McpToolRegistry
     };
 
     // ---------------------------------------------------------------------
-    // Tool definitions (33 named tools across the 24 MCP tool rows)
+    // Tool definitions (64 named tools: 33 legacy + 26 Tier 1 Story Architect
+    // CRUD/campaign tools + 5 Tier 2 AI-native diagnostics)
     // ---------------------------------------------------------------------
 
     private static Dictionary<string, object?> Schema(Dictionary<string, object?> properties, params string[] required)
@@ -361,7 +367,7 @@ public sealed partial class McpToolRegistry
         var shapes = new[] { "cells", "rect", "circle", "line" };
         var symmetries = new[] { "none", "rotational_180", "rotational_90", "mirror_x", "mirror_y" };
 
-        return new List<McpToolDefinition>
+        var tools = new List<McpToolDefinition>
         {
             new(
                 "list_maps",
@@ -573,7 +579,19 @@ public sealed partial class McpToolRegistry
                     ["x"] = Num("Unit X in world units."),
                     ["y"] = Num("Unit Y in world units."),
                     ["tag"] = Str("Optional trigger selector tag."),
-                    ["initialOrder"] = EnumSchema("Initial order.", "idle", "hold")
+                    ["initialOrder"] = EnumSchema("Initial order.", "idle", "hold"),
+                    ["displayName"] = Str("Story display name shown in dialogue/HUD."),
+                    ["storyRole"] = EnumSchema("Story role.", "hero", "guest", "boss", "escort", "quiet_anomaly"),
+                    ["invulnerable"] = Bool("Whether the unit starts invulnerable."),
+                    ["revivePolicy"] = EnumSchema("Hero revive policy.", "fail_mission", "retreat_and_recover", "bleedout_rescue"),
+                    ["hpMultiplier"] = Num("Max HP multiplier (default 1)."),
+                    ["damageMultiplier"] = Num("Outgoing damage multiplier (default 1)."),
+                    ["facingDeg"] = Num("Initial facing angle in degrees."),
+                    ["bossPhases"] = Arr("Boss phase definitions.", Obj("Boss phase", new Dictionary<string, object?>
+                    {
+                        ["name"] = Str("Phase name."),
+                        ["healthPercentThreshold"] = Num("Health percent threshold 0..1.")
+                    }, "name", "healthPercentThreshold"))
                 }, "id", "ownerSlot", "unitType", "x", "y")),
             new(
                 "remove_unit",
@@ -609,7 +627,14 @@ public sealed partial class McpToolRegistry
                         ["controller"] = EnumSchema("Slot controller.", "default", "human", "ai", "scripted"),
                         ["startingLoam"] = Int("Starting loam override."),
                         ["startingLumen"] = Int("Starting lumen override."),
-                        ["spawnDefaultHeadquarters"] = Bool("Spawn a default HQ and starting workers (default true).")
+                        ["spawnDefaultHeadquarters"] = Bool("Spawn a default HQ and starting workers (default true)."),
+                        ["roster"] = Obj("Optional per-slot mission roster allowlist (null/omitted = unrestricted).", new Dictionary<string, object?>
+                        {
+                            ["units"] = Arr("Allowed unit ids.", Str("Unit id.")),
+                            ["buildings"] = Arr("Allowed building ids.", Str("Building id.")),
+                            ["upgrades"] = Arr("Allowed upgrade ids.", Str("Upgrade id.")),
+                            ["addons"] = Arr("Allowed addon ids.", Str("Addon id."))
+                        })
                     }, "slot"))
                 }, "players")),
             new(
@@ -674,14 +699,28 @@ public sealed partial class McpToolRegistry
                         ["targetX"] = Num("Target X in world units."),
                         ["targetY"] = Num("Target Y in world units."),
                         ["targetAreaId"] = Str("Alternative target area id.")
-                    }))
+                    })),
+                    ["difficulty"] = EnumSchema("Campaign difficulty tier.", "story", "standard", "veteran", "master"),
+                    ["ledgerFlags"] = Obj("Simulated initial Hearthline Ledger flags.", new Dictionary<string, object?>()),
+                    ["doctrines"] = new Dictionary<string, object?>
+                    {
+                        ["description"] = "Simulated campaign Register Doctrine selections (doctrineId -> optionId map or array)."
+                    },
+                    ["storyCommands"] = Arr("Synthetic story commands.", Schema(new Dictionary<string, object?>
+                    {
+                        ["tick"] = Int("Tick at which to submit the command."),
+                        ["playerId"] = Int("Issuing player id (default 0)."),
+                        ["kind"] = EnumSchema("Story command kind.", "advance_story", "skip_sequence", "choose_option"),
+                        ["sequenceId"] = Str("Sequence id for skip_sequence."),
+                        ["optionId"] = Str("Choice option id for choose_option.")
+                    }, "kind"))
                 })),
             new(
                 "bridge_control",
                 "Inspect or control an optional live in-game Godot editor bridge over loopback TCP.",
                 Schema(new Dictionary<string, object?>
                 {
-                    ["action"] = EnumSchema("Bridge action.", "status", "connect", "disconnect", "focus_camera", "start_playtest", "stop_playtest"),
+                    ["action"] = EnumSchema("Bridge action.", "status", "connect", "disconnect", "focus_camera", "start_playtest", "stop_playtest", "preview_camera_shot", "preview_unit_pov", "play_selected_sequence", "scrub_sequence_tick", "stop_preview", "preview_atmosphere", "capture_shot_preview"),
                     ["host"] = Str("Bridge host (default 127.0.0.1)."),
                     ["port"] = Int("Bridge port (default discovery file or 47710)."),
                     ["token"] = Str("Bridge session token."),
@@ -690,5 +729,7 @@ public sealed partial class McpToolRegistry
                     ["zoom"] = Num("Camera zoom for focus_camera.")
                 }, "action"))
         };
+        tools.AddRange(BuildStoryToolDefinitions());
+        return tools;
     }
 }

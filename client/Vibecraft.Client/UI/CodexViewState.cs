@@ -26,7 +26,8 @@ public enum CodexTab
     Units,
     Buildings,
     Upgrades,
-    Manual
+    Manual,
+    Campaign
 }
 
 public enum CodexNodeTone
@@ -100,7 +101,50 @@ public sealed record CodexDetailState(
     IReadOnlyList<CodexLinkGroup> LinkGroups,
     IReadOnlyList<string> Notes,
     bool ShowViewInTree,
-    bool ShowOpenDetails);
+    bool ShowOpenDetails,
+    string? UnlockBadge = null,
+    IReadOnlyList<string>? LedgerNotes = null,
+    IReadOnlyList<CodexCustomLoreEntry>? CustomLore = null);
+
+public sealed record CodexChroniclePerspective(
+    string MissionId,
+    string MissionName,
+    string RaceId,
+    string Label,
+    bool Unlocked,
+    bool Completed,
+    string? LedgerNote,
+    string EchoFlag);
+
+public sealed record CodexChronicleEvent(
+    string Id,
+    string Name,
+    string Description,
+    IReadOnlyList<string> SharedAnchors,
+    IReadOnlyList<CodexChroniclePerspective> Perspectives);
+
+public sealed record CodexLedgerChoice(
+    string Flag,
+    int Value,
+    string Source);
+
+public sealed record CodexCustomLoreEntry(
+    string Id,
+    string Title,
+    string Kind,
+    string Body,
+    string? PortraitId,
+    string? RaceId);
+
+public sealed record CodexCampaignChronicleState(
+    string Title,
+    string Summary,
+    IReadOnlyList<CodexChronicleEvent> Events,
+    IReadOnlyList<CodexLedgerChoice> LedgerChoices,
+    IReadOnlyList<CodexCustomLoreEntry> CustomEntries,
+    IReadOnlyList<string> CompletedTrials,
+    bool CustomCampaignActive,
+    string? CustomCampaignTitle);
 
 public sealed record CodexGuideState(
     int Index,
@@ -132,4 +176,5 @@ public sealed record CodexViewState(
     IReadOnlyList<CodexListRow> ListRows,
     CodexDetailState? Detail,
     IReadOnlyList<TutorialPageData>? ManualPages,
-    int ManualPage);
+    int ManualPage,
+    CodexCampaignChronicleState? Chronicle = null);

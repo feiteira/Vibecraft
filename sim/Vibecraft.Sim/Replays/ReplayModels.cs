@@ -30,6 +30,10 @@ public sealed record ReplayMetadata
     public string FinalHash { get; init; } = string.Empty;
     public long AcceptedCommands { get; init; }
     public long RejectedCommands { get; init; }
+    public Dictionary<string, int>? InitialLedgerFlags { get; init; }
+    public Dictionary<string, string>? SelectedDoctrineIds { get; init; }
+    public Dictionary<string, float>? DoctrineModifiers { get; init; }
+    public string? CampaignDifficulty { get; init; }
 }
 
 /// <summary>Serializable form of a player setup needed to rebuild a match.</summary>
@@ -83,6 +87,8 @@ public sealed class ReplayCommandDto
     public string? BiomeId { get; set; }
     public string? OptionId { get; set; }
     public string? SequenceId { get; set; }
+    public string? StorySequenceId { get; set; }
+    public string? StoryOptionId { get; set; }
     public float? X { get; set; }
     public float? Y { get; set; }
     public int? Loam { get; set; }
@@ -115,12 +121,14 @@ public sealed record ReplayObservationSnapshot(
     int AdvanceDebtLoam,
     int AdvanceDebtLumen)
 {
-    public static ReplayObservationSnapshot FromObservation(Match.MatchObservation observation)
+    public static ReplayObservationSnapshot FromObservation(
+        Match.MatchObservation observation,
+        int? tickOverride = null)
     {
         ArgumentNullException.ThrowIfNull(observation);
         var economy = observation.Economy;
         return new ReplayObservationSnapshot(
-            observation.Tick,
+            tickOverride ?? observation.Tick,
             observation.PlayerId,
             economy.Loam,
             economy.Lumen,

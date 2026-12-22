@@ -91,6 +91,15 @@ public enum MapEditorChangeKind
     Resize = 1 << 10,
     Camera = 1 << 11,
     Open = 1 << 12,
+    Story = 1 << 13,
+    Objectives = 1 << 14,
+    Sequences = 1 << 15,
+    CameraShots = 1 << 16,
+    Barks = 1 << 17,
+    Props = 1 << 18,
+    QuietZones = 1 << 19,
+    Roster = 1 << 20,
+    Manifest = 1 << 21,
     All = ~0
 }
 
@@ -147,7 +156,15 @@ public partial class MapEditorView : Control
         "Watchtower Controlled",
         "Destructible Destroyed",
         "Variable Compare",
-        "Trigger Fired"
+        "Trigger Fired",
+        "Objective State",
+        "Story Sequence Finished",
+        "Unit Health % Below",
+        "Unit Dead",
+        "Story Choice Selected",
+        "Campaign Flag Compare",
+        "Difficulty Compare",
+        "Quiet Zone State"
     };
 
     private static readonly string[] TaskKindNames =
@@ -166,7 +183,32 @@ public partial class MapEditorView : Control
         "Reveal Area",
         "Set Variable",
         "Set Trigger Enabled",
-        "End Match"
+        "End Match",
+        "Play Story Sequence",
+        "Show Dialogue",
+        "Show Story Choice",
+        "Play Bark",
+        "Camera Shot",
+        "End Camera Shot",
+        "Letterbox",
+        "Fade Screen",
+        "Set HUD Visible",
+        "Play Audio",
+        "Set Music Mood",
+        "Set Atmosphere",
+        "Spawn VFX Cue",
+        "Lock Input",
+        "Unlock Input",
+        "Add Objective",
+        "Complete Objective",
+        "Fail Objective",
+        "Update Objective Counter",
+        "Choreograph Units",
+        "Set AI Paused",
+        "Unlock Roster",
+        "Set Campaign Flag",
+        "Modify Terrain",
+        "Set Quiet Zone"
     };
 
     private static readonly string[] OperatorTokens = { ">=", ">", "==", "!=", "<=", "<" };
@@ -416,9 +458,19 @@ public partial class MapEditorView : Control
         }
 
         RefreshRightDock();
+        RefreshStoryBottomDrawer();
         if (_statusLabel is not null)
         {
             _statusLabel.Text = _statusText;
+        }
+    }
+
+    public void SetActiveToolTab(EditorToolTab tab)
+    {
+        _activeTab = tab;
+        if (_built)
+        {
+            RefreshLeftDock();
         }
     }
 
@@ -734,6 +786,7 @@ public partial class MapEditorView : Control
         _modalLayer = null;
         _modalPanel = null;
         _modalPaneHost = null;
+        ResetStoryStudioShellReferences();
 
         // Top toolbar (48px tall, stops mouse input).
         var topPanel = HearthlineUi.Panel(_palette, new Color(_palette.PanelSolid, 0.96f), new Color(_palette.PanelBorder, 0.95f), 1, 0);
@@ -746,6 +799,7 @@ public partial class MapEditorView : Control
         var topRow = new HBoxContainer { Position = new Vector2(6, 6), Size = new Vector2(1268, 36) };
         topRow.AddThemeConstantOverride("separation", 4);
         topPanel.AddChild(topRow);
+        _topRow = topRow;
 
         topRow.AddChild(TopButton("NEW", () => OnNewRequested?.Invoke(), 44));
         topRow.AddChild(TopButton("OPEN", () => OnOpenRequested?.Invoke(), 48));
@@ -765,6 +819,8 @@ public partial class MapEditorView : Control
         topRow.AddChild(_areasOverlayButton);
         _triggersOverlayButton = TopButton("TRIGGERS", () => ToggleOverlay(3), 64);
         topRow.AddChild(_triggersOverlayButton);
+        _storyButton = TopButton("STORY", () => SetStoryStudioMode(!_storyStudioMode), 58);
+        topRow.AddChild(_storyButton);
         _validateButton = TopButton("VALIDATE", () =>
         {
             _validationExpanded = !_validationExpanded;
@@ -784,6 +840,7 @@ public partial class MapEditorView : Control
         leftPanel.Size = new Vector2(268, 672);
         leftPanel.MouseFilter = MouseFilterEnum.Stop;
         AddChild(leftPanel);
+        _leftPanel = leftPanel;
         _leftScroll = new ScrollContainer
         {
             Position = Vector2.Zero,
@@ -807,6 +864,7 @@ public partial class MapEditorView : Control
         rightPanel.Size = new Vector2(220, 672);
         rightPanel.MouseFilter = MouseFilterEnum.Stop;
         AddChild(rightPanel);
+        _rightPanel = rightPanel;
         var rightScroll = new ScrollContainer
         {
             Position = Vector2.Zero,
@@ -815,6 +873,7 @@ public partial class MapEditorView : Control
             MouseFilter = MouseFilterEnum.Stop
         };
         rightPanel.AddChild(rightScroll);
+        _rightScroll = rightScroll;
         _rightBox = new VBoxContainer
         {
             CustomMinimumSize = new Vector2(206, 0),
@@ -837,6 +896,33 @@ public partial class MapEditorView : Control
         _validationHost.AddThemeConstantOverride("separation", 3);
         _rightBox.AddChild(_validationHost);
 
+        // Bottom Timeline / Visual Narrative Node Graph drawer (Story Studio only).
+        _bottomPanel = HearthlineUi.Panel(_palette, new Color(_palette.PanelSolid, 0.95f), new Color(_palette.PanelBorder, 0.92f), 1, 0);
+        SetPanelMargins(_bottomPanel, 0, 0, 0, 0);
+        _bottomPanel.Position = new Vector2(220, 540);
+        _bottomPanel.Size = new Vector2(820, 180);
+        _bottomPanel.MouseFilter = MouseFilterEnum.Stop;
+        _bottomPanel.Visible = false;
+        AddChild(_bottomPanel);
+        var bottomBox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        bottomBox.AddThemeConstantOverride("separation", 2);
+        _bottomPanel.AddChild(bottomBox);
+        _bottomHeader = new HBoxContainer { CustomMinimumSize = new Vector2(0, 24) };
+        _bottomHeader.AddThemeConstantOverride("separation", 4);
+        bottomBox.AddChild(_bottomHeader);
+        _bottomHost = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, ClipContents = true };
+        bottomBox.AddChild(_bottomHost);
+        _bottomScroll = new ScrollContainer
+        {
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        _bottomContent = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        _bottomContent.AddThemeConstantOverride("separation", 4);
+        _bottomScroll.AddChild(_bottomContent);
+        _bottomHost.AddChild(_bottomScroll);
+
         _statusLabel = HearthlineUi.Label(_palette, _fonts, _statusText, 11, _palette.GoldBright);
         _statusLabel.Position = new Vector2(282, 54);
         _statusLabel.Size = new Vector2(760, 20);
@@ -858,6 +944,7 @@ public partial class MapEditorView : Control
         SetPanelMargins(_modalPanel, 16, 12, 16, 12);
         _modalLayer.AddChild(_modalPanel);
 
+        ApplyWorkspaceLayout();
         if (_session is not null && _validation is not null)
         {
             Refresh(_session, _validation, _entries, _selection, _bridgeRunning, _bridgePort, rebuildMinimap: true, rebuildLeft: true);
@@ -956,6 +1043,12 @@ public partial class MapEditorView : Control
         {
             _mcpButton.Text = _bridgeRunning ? $"MCP: :{_bridgePort}" : "MCP: OFF";
             RestyleButton(_mcpButton, selected: _bridgeRunning);
+        }
+
+        if (_storyButton is not null)
+        {
+            _storyButton.Text = _storyStudioMode ? "STORY ●" : "STORY";
+            RestyleButton(_storyButton, selected: _storyStudioMode);
         }
     }
 
@@ -1225,6 +1318,12 @@ public partial class MapEditorView : Control
         }
 
         HearthlineUi.ClearChildren(_leftContent);
+        if (_storyStudioMode)
+        {
+            RefreshStoryLeftDock();
+            return;
+        }
+
         var tabGrid = ButtonGrid(4);
         _leftContent.AddChild(Section("TOOLS"));
         foreach (var (tab, label) in new[]
@@ -1761,7 +1860,7 @@ public partial class MapEditorView : Control
         }
     }
 
-    private PanelContainer BuildConditionCard(string triggerId, int index, TriggerConditionDefinition condition)
+    private PanelContainer BuildConditionCardLegacy(string triggerId, int index, TriggerConditionDefinition condition)
     {
         var panel = CardPanel();
         var box = new VBoxContainer();
@@ -1861,7 +1960,7 @@ public partial class MapEditorView : Control
         return panel;
     }
 
-    private PanelContainer BuildTaskCard(string triggerId, int index, TriggerTaskDefinition task)
+    private PanelContainer BuildTaskCardLegacy(string triggerId, int index, TriggerTaskDefinition task)
     {
         var panel = CardPanel();
         var box = new VBoxContainer();
@@ -2179,6 +2278,22 @@ public partial class MapEditorView : Control
                 NotifyDocument(MapEditorChangeKind.Metadata);
             }
         }, "Map name")));
+        root.AddChild(LabeledRow("Author", MakeLineEdit(doc.Metadata?.Author ?? string.Empty, value =>
+        {
+            _session.SetMetadata(author: NullIfEmpty(value));
+            NotifyDocument(MapEditorChangeKind.Metadata);
+        }, "Author")));
+        root.AddChild(LabeledRow("Layout", MakeLineEdit(doc.Metadata?.Layout ?? "custom", value =>
+        {
+            _session.SetMetadata(layout: NullIfEmpty(value));
+            NotifyDocument(MapEditorChangeKind.Metadata);
+        }, "custom / campaign / competitive")));
+        root.AddChild(Section("DESCRIPTION"));
+        root.AddChild(MakeLineEdit(doc.Metadata?.Description ?? string.Empty, value =>
+        {
+            _session.SetMetadata(description: NullIfEmpty(value));
+            NotifyDocument(MapEditorChangeKind.Metadata);
+        }, "Map description / briefing"));
 
         root.AddChild(Section("BIOME (LIVE 3D SWAP)"));
         var biomeIndex = Array.IndexOf(BiomeIds, doc.Biome);
@@ -2286,6 +2401,13 @@ public partial class MapEditorView : Control
     {
         if (_inspectorHost is null || _validationHost is null || _session is null)
         {
+            return;
+        }
+
+        if (_storyStudioMode)
+        {
+            RefreshStoryInspector();
+            RefreshValidation();
             return;
         }
 
@@ -2620,13 +2742,20 @@ public partial class MapEditorView : Control
         var list = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         list.AddThemeConstantOverride("separation", 3);
         scroll.AddChild(list);
-        foreach (var issue in _validation.Issues)
+        for (var issueIndex = 0; issueIndex < _validation.Issues.Count; issueIndex++)
         {
-            var captured = issue;
-            var isError = issue.Severity == MapValidationSeverity.Error;
-            var label = $"{(isError ? "E" : "W")} {issue.Code}: {issue.Message}";
+            var captured = _validation.Issues[issueIndex];
+            var capturedIndex = issueIndex;
+            var isError = captured.Severity == MapValidationSeverity.Error;
+            var label = $"{(isError ? "E" : "W")} {captured.Code}: {captured.Message}";
             var button = MakeButton(label, () =>
             {
+                if (_storyStudioMode)
+                {
+                    _storySelection = new StorySelection(StorySelectionKind.ValidationIssue, captured.Code, capturedIndex);
+                    RefreshRightDock();
+                }
+
                 if (captured.FocusPoint is Vec2 focus)
                 {
                     OnFocusWorld?.Invoke(focus);
@@ -2636,7 +2765,7 @@ public partial class MapEditorView : Control
             button.Alignment = HorizontalAlignment.Left;
             button.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             button.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            button.TooltipText = issue.Message;
+            button.TooltipText = captured.Message;
             list.AddChild(button);
         }
     }

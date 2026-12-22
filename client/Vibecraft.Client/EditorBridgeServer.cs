@@ -445,7 +445,10 @@ public sealed class EditorBridgeServer : IDisposable
         }
 
         var action = actionElement.GetString()!.Trim().ToLowerInvariant();
-        if (action is "focus_camera" or "start_playtest" or "stop_playtest")
+        if (action is "focus_camera" or "start_playtest" or "stop_playtest" or
+            "preview_camera_shot" or "preview_unit_pov" or "play_selected_sequence" or
+            "scrub_sequence_tick" or "stop_preview" or "preview_atmosphere" or
+            "capture_shot_preview")
         {
             if (ControlHandler is null)
             {

@@ -4,7 +4,7 @@
 
 ![Vibecraft 3D skirmish battlefield](docs/images/vibecraft-3d.png)
 
-> **Status:** Early playable POC — campaign, skirmish, mid-match saves, AI matches, replays, and peer-to-peer online PvP/co-op. No accounts or central servers.
+> **Status:** Playable POC — 44-mission solo campaign (Releases A+B), 10-chapter co-op v3, Story Studio map editor + 64 MCP tools, skirmish, mid-match saves, AI matches, replays, and peer-to-peer online PvP/co-op. No accounts or central servers.
 
 ## Welcome to the Hearthline
 
@@ -17,15 +17,18 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 
 ## What you can play
 
-- **Campaign — 31 missions.** Each race has its own seven-mission story with a branching mission pair and an ending; all four converge in the shared three-mission Finale. Objectives include base assault, defense, capture, escort and boss fights, with progress saved locally.
+- **Campaign — 44 missions (Release A “Voices” + Release B “Branches”).** Each race has an Act 0 squad prologue, a nine-mission arc with branching 05a/05b paths deepened by 05a2/05b2 missions, and an ending; all four converge in the four-mission Finale (`finale.00`–`finale.03`, three endings mirroring co-op). Objectives include base assault, defense, capture, escort, boss fights, dynamic terrain and Quiet hazards, with progressive roster unlocks, 4 difficulty tiers, Hearthline Ledger cross-mission consequences, mastery `parTicks`, and a dual-clock `StoryDirector` driving spline/PoV camera shots, animated flipbook comms, reactive barks, structured choices and F7 story log.
+- **The Living Hearthline.** Between-mission **Command Decks** with cast conversations and re-specpable campaign-only **Register Doctrines** (24 options, isolated from skirmish), the cross-perspective **Hinge Chronicle**, **Curator's Trials** mutator challenges, and **The Margin Workshop** — validated `.vccamp` community campaign packs with localization overlays, custom portraits/codex and a sample pack.
+- **Story Studio & AI-native MCP.** Map Format v3 authoring in the in-game editor: 7-page viewport-first Story Studio, Director's Mode spline recording, 3D gizmos, 13 objective kinds, roster/doctrine editors, story playtest + F3 debugger, and 64 MCP tools including Tier 2 Story Architect diagnostics (`capture_shot_preview`, `simulate_branch_matrix`, `analyze_mission_pacing`, `audit_campaign_continuity`, `generate_storyboard_report`).
+- **Asymmetric Four-Race Construction.** Each race builds differently — Earthans cooperative on-site assist, Choir Forager root-mutation on Living Canopy, Rorgh Procession warp-in inside Relay power, Unwritten Echo-Drafting with a killable Drafting Echo — fully data-driven and balanced across the 16-pairing matrix and FFA9/1v8 soaks.
 - **Dedicated after-action report.** Every battle ends on a full-screen Mission Report instead of an overlay, with **Summary** and **Comparison** tabs covering outcome/objectives/highlights and side-by-side player statistics: APM, accepted/rejected commands, Loam/Lumen gathered, workers and units trained/lost, buildings completed/lost, supply, live units and upgrades. Campaign reports offer **Next Mission**, **Replay/Retry Mission** and **Campaign Menu**; skirmish reports offer **Play Again/Rematch** and **Skirmish Lobby**; online and co-op reports return to the lobby or advance the co-op room to the next chapter.
 - **Skirmish — play your way.** Take on one AI, up to eight allied AIs (1vN), or a 9-player free-for-all. Pick Easy, Normal or Hard; watch 2–9 AIs battle with a difficulty for each; or unwind in the Experiment sandbox with free resources and no win condition.
 - **Online multiplayer — PvP & Co-op PvE (up to 8 players).** Host or join rooms with Syncthing-style cryptographic Device IDs, mutual-TLS certificate pinning, automatic LAN discovery, STUN/UPnP NAT helpers and an opaque end-to-end-encrypted relay fallback. Share one invite code, mix humans and AI in any team layout, and reconnect mid-match with automatic catch-up and optional AI takeover.
-- **2-Player Online Co-op Campaign — *The Two-Voice Register*.** A handcrafted 10-chapter story (3 Acts, 2 branching forks, 3 endings) for two online commanders, each flying a different faction with their own commander role. Hold joint objectives *together*, trade twin-commander banter, drop tactical pings and bounce straight into the next chapter without leaving the room.
+- **2-Player Online Co-op Campaign — *The Two-Voice Register* (Co-op v3).** A handcrafted 10-chapter v3 story (3 Acts, 2 branching forks, 3 endings) for two online commanders, each flying a different faction with their own commander role, animated flipbook comms, choreographed camera sequences and shared story runtime. Hold joint objectives *together*, trade twin-commander banter, drop tactical pings and bounce straight into the next chapter without leaving the room.
 - **Race-defining warfare.** 46 units, 32 buildings, 35 upgrades and 32 active abilities across four races, with two resources (Loam and Lumen), add-ons, tech trees, capital ships and distinct racial mechanics.
 - **Eight large race-styled battlefields.** Six competitive 1v1 maps (80×52, 6 bases per player) drawn from four race map styles — Origin Land (Earthans), Heartgrove (Choir), Chorus Sanctum (Rorgh) and Thin Margin (Unwritten) — plus the 96×96 four-player Fourfold Verge and the 104×104 nine-player Ninefold Basin, with multi-tier elevation, high-ground vision, water routes, bridges, watchtowers and destructible rocks. Every base follows the shared **8–12 Loam / 2–3 Hearthwell (4:1)** rule — 8/2 or 12/3 only, with main bases always one of those two profiles.
 - **Replays & spectator mode.** Every match is recorded deterministically so you can rewatch with timeline seeking, speed controls and fog-of-war perspectives.
-- **Save & restore.** F5 quick-saves and F9 quick-loads an in-progress battle; the HUD and main-menu **LOAD GAME** browser manage save files (leaving a battle auto-saves). Campaign objectives, AI opponents and the exact deterministic match state resume at the saved tick.
+- **Save & restore.** F5 quick-saves and F9 quick-loads an in-progress battle; the in-game menu (Esc/M) groups Save Game, Load Game, Resume, Surrender and Return to Lobby/Main Menu, and the main-menu **LOAD GAME** browser manages save files (leaving a battle auto-saves). Campaign objectives, AI opponents and the exact deterministic match state resume at the saved tick.
 - **Help & Codex.** Interactive tech trees, guided build paths, browsable units and buildings with live rotating 3D models, lore, and a full field manual.
 - **Comfort and polish.** Remappable hotkeys with two slots per action, UI scaling from 75% to 150%, a high-contrast palette, rich tooltips and an in-game command log. All models, portraits, icons, music and sound are original project assets.
 
@@ -39,7 +42,7 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 | Campaign hub | Campaign mission |
 |:---:|:---:|
 | [![Campaign hub](docs/images/vibecraft-campaign-hub.png)](docs/images/vibecraft-campaign-hub.png) | [![Campaign mission](docs/images/vibecraft-campaign-mission.png)](docs/images/vibecraft-campaign-mission.png) |
-| *31 missions across four race campaigns and the shared Finale* | *Live objectives, capture zones, escort and boss overlays* |
+| *44 missions across four race campaigns and the shared four-mission Finale* | *Live objectives, capture zones, escort and boss overlays* |
 
 | Help & Codex | Replay archive |
 |:---:|:---:|
@@ -164,7 +167,7 @@ Every race also has attack, armor and vision upgrades, plus add-on-gated tier-2 
 | Fourfold Verge | 4 · 96×96 | Ninefold Sanctum | Central Sanctuary lagoon and bridge hub; 5 bases per player, 8 watchtowers and 8 destructibles |
 | Ninefold Basin | up to 9 · 104×104 | Ninefold Sanctum | Nine radial capitals plus 2nd/3rd bases each around a central Sanctuary island |
 
-All maps feature multi-tier elevation, ramps, high-ground sightlines and distinct race-styled terrain, water, sky and procedural dressing. The campaign adds 31 unique mission maps re-skinned to their race styles.
+All maps feature multi-tier elevation, ramps, high-ground sightlines and distinct race-styled terrain, water, sky and procedural dressing. The campaign adds 44 unique v3 mission maps plus 10 co-op v3 maps re-skinned to their race styles.
 
 ## Get started
 
@@ -196,10 +199,11 @@ Nightly packages for Linux, Windows, and macOS are built automatically from `mai
 | Stop / Hold / Patrol | `S` / `H` / `P`, then left-click for patrol |
 | Control groups | `Ctrl+1`–`0` assign, `1`–`0` recall, Shift add, Alt steal |
 | Camera | Arrow keys pan, mouse wheel zooms, `Q`/`E` rotate, minimap click/drag |
-| Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `F5` quick save, `F9` quick load, `M` menu |
+| Match | Space pause, `[` / `]` change speed, `Tab` toggle AI control, `R` restart, `F5` quick save, `F9` quick load, `Esc` / `M` in-game menu (Save, Load, Surrender, Return) |
 | Mission Report | `Tab`/`←`/`→` switch Summary/Comparison, `Enter` default action, `R` replay/rematch, `M` menu/lobby |
 | Online match | Space requests a host-synced pause, `Enter` opens chat, `M` leaves the match (auto-saves the replay) |
 | Co-op campaign | `Alt` + right-click drops a tactical ping for your partner; `F7` toggles the story transmission log |
+| Story & witness | `F7` story log (solo + co-op), `Ctrl+V` Witness Mode (Tactical → Over-Shoulder → Unit PoV) on a selected unit in replays/spectator/live, `F3` performance/story-debug overlay |
 | Interface | `F8` command log, `F10` hotkey drawer, `F3` performance overlay, `Esc` cancel |
 
 Every hotkey can be rebound in **Settings & Hotkeys**.
@@ -207,6 +211,7 @@ Every hotkey can be rebound in **Settings & Hotkeys**.
 ## Learn more
 
 - **World & rules:** [Vision](docs/00-vision.md) · [Factions](docs/20-factions.md) · [Story](docs/30-story.md) · [Economy](docs/55-economy.md) · [Maps, terrain & water](docs/50-maps-and-water.md) · [Input & hotkeys](docs/40-input-and-hotkeys.md) · [Roster matrix](docs/roster-matrix.md)
+- **Balance & sign-off:** [Balance Review Report](docs/design/BALANCE_REVIEW_REPORT.md) · [Asymmetric Construction ADR](docs/design/ADR-asymmetric-construction.md) · [Roster matrix](docs/roster-matrix.md)
 - **Engineering:** [Tech architecture](docs/70-tech-architecture.md) · [AI](docs/60-ai-poc.md) · [Movement & crowds](docs/90-movement-and-crowds.md) · [Development & project status](docs/DEVELOPMENT.md) · [Roadmap](docs/80-roadmap.md) · [Master plan](docs/MASTER_PLAN.md)
 - **Project:** [Contributing](CONTRIBUTING.md) · [Modding](docs/MODDING.md) · [Packaging](docs/PACKAGING.md) · [Versioning](docs/VERSIONING.md) · [Asset credits](docs/asset-credits.md) · [Changelog](CHANGELOG.md)
 

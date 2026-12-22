@@ -1,0 +1,1308 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_unwritten_05a2",
+  "name": "Letters to Tomorrow",
+  "biome": "thin_margin",
+  "width": 45,
+  "height": 28,
+  "terrain": [
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    ".................bbbbbbb.....................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    ".................bbbbbbb.....................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    ".................bbbbbbb.....................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................",
+    "..................sddds......................"
+  ],
+  "elevation": [
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    ".............................................",
+    "............................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Quill branch — actuality anchors and thin places under an expanding Quiet pull."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 360,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal",
+          "unwritten.surveyor",
+          "unwritten.redactor",
+          "unwritten.revisionist",
+          "unwritten.skyfold",
+          "unwritten.palewing"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon",
+          "unwritten.cathedral",
+          "unwritten.observatory",
+          "unwritten.palimpsest_hall"
+        ],
+        "upgrades": [
+          "unwritten.vision_1",
+          "unwritten.attack_1",
+          "unwritten.armor_1",
+          "unwritten.insight_architecture",
+          "unwritten.deep_script",
+          "unwritten.frame_anchors"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.216,
+        14.0
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        35.063,
+        14.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        9.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        10.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        11.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        13.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        14.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        16.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        17.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        18.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        8.8
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        19.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.677,
+        19.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.809,
+        18.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.08,
+        17.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.512,
+        16.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.122,
+        15.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.925,
+        14.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.925,
+        13.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.122,
+        12.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.512,
+        11.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.08,
+        10.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.809,
+        9.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.677,
+        8.777
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.877,
+        19.749
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.877,
+        8.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.337,
+        7.86
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.8,
+        14.0
+      ]
+    },
+    {
+      "center": [
+        36.2,
+        14.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "unwritten_05a2_watch_1",
+      "position": [
+        17.6,
+        11.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "unwritten_05a2_watch_2",
+      "position": [
+        29.4,
+        16.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "unwritten_05a2_rock_1",
+      "position": [
+        15.4,
+        16.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "unwritten_05a2_rock_2",
+      "position": [
+        27.4,
+        9.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "quill_letters",
+      "ownerSlot": 0,
+      "unitType": "unwritten.marginal",
+      "position": [
+        10.4,
+        13.8
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_letters",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        11.6,
+        14.8
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman_guest",
+      "displayName": "the Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "people_a",
+      "ownerSlot": 0,
+      "unitType": "unwritten.surveyor",
+      "position": [
+        10.0,
+        12.4
+      ],
+      "initialOrder": "idle",
+      "tag": "flickering_people",
+      "displayName": "Flickering Surveyor",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "people_b",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        11.0,
+        11.6
+      ],
+      "initialOrder": "idle",
+      "tag": "flickering_people",
+      "displayName": "Flickering Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "people_c",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        9.4,
+        15.4
+      ],
+      "initialOrder": "idle",
+      "tag": "flickering_people",
+      "displayName": "Flickering Skirmisher",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "tomorrow_anchor",
+      "name": "Tomorrow Anchor",
+      "shape": "circle",
+      "center": [
+        23.5,
+        13.5
+      ],
+      "radius": 2.8,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "thin_place_frame",
+      "name": "Thin-Place Frame",
+      "shape": "circle",
+      "center": [
+        17.6,
+        11.2
+      ],
+      "radius": 2.4,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "expanding_quiet",
+      "name": "Expanding Quiet Pull",
+      "shape": "circle",
+      "center": [
+        29.4,
+        16.2
+      ],
+      "radius": 2.3,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1020
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "tomorrow_anchor",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "thin_place_surge",
+      "name": "Thin-place erasure constructs test the frame",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetAreaId": "thin_place_frame",
+          "tag": "thin_place_raiders",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "tomorrow_anchor"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Quill",
+          "text": "They are not soldiers. They are what the Quiet sends when it wants a place to stop existing."
+        }
+      ]
+    },
+    {
+      "id": "quiet_pull_expands",
+      "name": "The Quiet pull widens across the thin place",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1450
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "set_quiet_zone",
+          "targetId": "thin_place_pull",
+          "state": "expand",
+          "intensity": 0.35
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "expanding_quiet"
+        }
+      ]
+    },
+    {
+      "id": "expanding_quiet_wave",
+      "name": "Erasure constructs pour from the expanding Quiet",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1950
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.eraser",
+          "count": 2,
+          "targetAreaId": "expanding_quiet",
+          "tag": "expanding_erasers"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 1,
+          "targetAreaId": "thin_place_frame",
+          "tag": "thin_place_revisor"
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_05a2_argument",
+      "name": "Hearthline Ledger payoff — unwritten.quill_argument_held",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.quill_argument_held",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.palewing",
+          "count": 1,
+          "targetAreaId": "tomorrow_anchor",
+          "tag": "ledger_argument_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.05a2",
+    "campaignGroup": "unwritten",
+    "act": "ACT II - THE PRUNING",
+    "order": 6,
+    "title": "Letters to Tomorrow",
+    "subtitle": "Quill branch — actuality anchors carried to thin places and expanding Quiet",
+    "briefing": "Quill carries actuality anchors to thin places where people flicker out of existence. Escort Quill to the Tomorrow Anchor, hold the frame against the Quiet's pull, and keep the flickering people alive.",
+    "storyRecap": "A letter sent to tomorrow only matters if someone is still real enough to read it.",
+    "levelKind": "escort_control_network",
+    "race": "unwritten",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5900,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 360
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.surveyor",
+        "unwritten.redactor",
+        "unwritten.revisionist",
+        "unwritten.skyfold",
+        "unwritten.palewing"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.marginal",
+        "unwritten.revisionist",
+        "unwritten.eraser"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "letters_delivered",
+        "name": "Letters to Tomorrow",
+        "description": "Quill reaches Tomorrow Anchor, the frame holds, and all three flickering people remain real.",
+        "requiresObjectives": [
+          "escort_quill",
+          "hold_tomorrow_frame",
+          "protect_actual_people"
+        ],
+        "nextMission": "unwritten.06",
+        "grantLedgerFlags": {
+          "unwritten.letters_delivered": 2
+        }
+      },
+      {
+        "id": "letters_posted",
+        "name": "The Letters Arrive",
+        "description": "The anchors reach Tomorrow Anchor and the frame holds against the Quiet pull.",
+        "requiresObjectives": [],
+        "nextMission": "unwritten.06",
+        "grantLedgerFlags": {
+          "unwritten.letters_delivered": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "unwritten.05a"
+    ],
+    "cast": [
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "marginal_scout",
+        "displayName": "Marginal Scout",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_marginal"
+      },
+      {
+        "id": "surveyor_line",
+        "displayName": "Surveyor Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_surveyor"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      },
+      {
+        "id": "skirmisher_line",
+        "displayName": "Skirmisher Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_skirmisher"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5900,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "protect_actual_people"
+    }
+  },
+  "props": [
+    {
+      "id": "tomorrow_anchor_frame",
+      "propKind": "memory_monolith",
+      "position": [
+        22.6,
+        13.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "tomorrow_anchor_frame",
+      "label": "Tomorrow Actuality Anchor",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "thin_place_letter",
+      "propKind": "beacon",
+      "position": [
+        17.6,
+        11.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "thin_place_letter",
+      "label": "Letter to Tomorrow",
+      "glowColor": "#f5e06b"
+    },
+    {
+      "id": "expanding_quiet_scar",
+      "propKind": "quiet_scar",
+      "position": [
+        29.4,
+        16.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "expanding_quiet_scar",
+      "label": "Expanding Quiet Scar",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "thin_place_pull",
+      "name": "Thin-Place Quiet Pull",
+      "shape": "circle",
+      "center": [
+        29.0,
+        16.0
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.27,
+      "expandPerTick": 0.0017,
+      "maxRadius": 5.4,
+      "anchorTag": "quill_anchor"
+    },
+    {
+      "id": "flickering_frame_quiet",
+      "name": "Flickering Frame Quiet",
+      "shape": "circle",
+      "center": [
+        17.4,
+        11.2
+      ],
+      "radius": 2.2,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.2,
+      "expandPerTick": 0.0008,
+      "maxRadius": 3.8,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_quill",
+      "description": "Escort Quill and the actuality anchors to Tomorrow Anchor",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "unwritten.marginal",
+      "targetTag": "quill_anchor",
+      "targetCount": 1,
+      "areaId": "tomorrow_anchor",
+      "failOnLoss": false
+    },
+    {
+      "id": "hold_tomorrow_frame",
+      "description": "Hold the Tomorrow Anchor frame for 150 ticks after Quill arrives",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "tomorrow_anchor",
+      "targetTicks": 150,
+      "targetCount": 1,
+      "requires": [
+        "escort_quill"
+      ]
+    },
+    {
+      "id": "protect_actual_people",
+      "description": "Keep all three flickering people alive",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "flickering_people",
+      "targetCount": 3
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_05a2_spline",
+      "name": "Letters to Tomorrow — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            13.55,
+            10.5,
+            4.45
+          ],
+          "lookAt": [
+            23.5,
+            0.45,
+            13.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.05,
+            7.6,
+            3.5
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            14.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.45,
+            5.2,
+            9.05
+          ],
+          "lookAt": [
+            24.3,
+            0.5,
+            14.3
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_05a2_pov",
+      "name": "Letters to Tomorrow — quill anchor point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "tomorrow_anchor"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_05a2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "Letters to Tomorrow — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_05a2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "tomorrow_anchor"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "These anchors carry a letter to tomorrow. If we deliver them, the people at the thin place stay real today.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_05a2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The Quiet is pulling at every frame between here and Tomorrow Anchor. Walk the letters through before it closes.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Marginal Scout",
+          "text": "Actual people are flickering near the camp. Every one of them still has a name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_marginal"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "Letters to Tomorrow — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Surveyor Line",
+          "text": "Thin-place constructs on the crossing! They are not attacking the frame; they are trying to forget it!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_surveyor"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Quiet pull is widening. Keep the anchors steady and the flickering people inside our line.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Every frame we hold is a tomorrow someone gets to wake up in. Hold it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The argument for actual lives held clean at the crossing. These letters carry that same choice.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.quill_argument_held",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The argument for actual lives held at the crossing. These letters carry that same choice.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.quill_argument_held",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "You saved actual people at the Draft Table. Keep these three names from flickering away.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.actual_people_saved",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The thin-place mirrors are steady. Let these anchors borrow that steadiness.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.mirrors_stabilized",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "Letters to Tomorrow — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The letters reached Tomorrow Anchor. The flickering people are still here, with names and mornings.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The Quiet pulled, and the frame held. That is what actuality is: a choice that did not flicker.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "Letters to Tomorrow — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Tomorrow Anchor is ahead. I can hear the letters being read in a morning that has not happened yet.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_05a2_bark_skyfold",
+      "eventKind": "first_unit_trained",
+      "speaker": "Draughtsman Crew",
+      "text": "Skyfold lifting actuality anchors. The letters can cross a thin place in one lift.",
+      "portraitOrFlipbookId": "units_unwritten_skyfold",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_05a2_bark_frame",
+      "eventKind": "objective_halfway",
+      "speaker": "Marginal Scout",
+      "text": "The Tomorrow frame is half-held. Keep the Quiet from pulling the names out of it!",
+      "portraitOrFlipbookId": "units_unwritten_marginal",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_05a2_bark_quill",
+      "eventKind": "hero_low_hp",
+      "speaker": "Skirmisher Line",
+      "text": "Quill is fading! Keep the erasure constructs off the actuality anchors!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "quill_anchor"
+    }
+  ]
+}

@@ -1,63 +1,184 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_finale_02",
-  "name": "Fifth Register Archive",
-  "biome": "ninefold_sanctum",
-  "width": 34,
-  "height": 18,
+  "name": "The Unwritten Page",
+  "biome": "heartgrove",
+  "width": 48,
+  "height": 32,
   "terrain": [
-    "..................................",
-    "..................................",
-    "............sddds..##.............",
-    "...........sddddds.##.............",
-    "...........sddddds................",
-    "............ddddds................",
-    ".............ddds.................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "............sddds.................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "........##.sddddds................",
-    "........##..sddds.................",
-    ".................................."
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sd...............",
+    "................bbbb...........s................",
+    "................sds............s................",
+    ".................ds.............................",
+    ".................ds.............................",
+    ".................ds.............................",
+    ".................ds.............................",
+    ".................ds.............................",
+    ".................ds.............................",
+    "................sds............s................",
+    "................sds...........bb................",
+    "................sds............sd...............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds..............",
+    "................sds............sds.............."
   ],
   "elevation": [
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^^^^^^^^...........",
-    "...........^.....^^..^^r..........",
-    "..................^..^^r..........",
-    "..................^^^^^...........",
-    "..................^^^^............",
-    ".................^^^^.............",
-    ".................rrrr.............",
-    "..................................",
-    "..................................",
-    ".............rrrrrrrr.............",
-    ".............^^^^^^^^.............",
-    ".................^^^^^............",
-    "..................^^^^^...........",
-    "..................^^^^^...........",
-    "..................^^^^^...........",
-    "...........^.....^^^^^^...........",
-    "...........^^^^^^^^^^^^..........."
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Finale 02 — the Unwritten Page held by a coalition while all four registers write."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1180,
+      "startingLumen": 450,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.quillback",
+          "choir.scythe_mantis",
+          "choir.tide_serpent",
+          "choir.skyherd",
+          "choir.spitter",
+          "choir.blastcap_beetle",
+          "choir.rootweaver",
+          "choir.storm_owl",
+          "choir.chorister",
+          "choir.hornet_cloud",
+          "choir.mammoth"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom",
+          "choir.hearttree",
+          "choir.cloud_roost",
+          "choir.elder_glade",
+          "choir.spore_spire"
+        ],
+        "upgrades": [
+          "choir.attack_1",
+          "choir.armor_1",
+          "choir.vision_1",
+          "choir.attack_2",
+          "choir.armor_2",
+          "choir.pack_instincts",
+          "choir.brood_pulse",
+          "choir.succession_mastery"
+        ],
+        "addons": [
+          "choir.molt_chamber"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 2,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 4,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        10.337,
+        16.0
       ]
     },
     {
-      "slot": 1,
+      "slot": 4,
       "center": [
-        27.708,
-        10.226
+        37.663,
+        16.0
       ]
     }
   ],
@@ -65,176 +186,1366 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.723,
+        10.777
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.591,
+        11.482
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.32,
+        12.329
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.888,
+        13.292
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        15.278,
+        14.34
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        15.475,
+        15.441
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        15.475,
+        16.559
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        15.278,
+        17.66
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.888,
+        18.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.32,
+        19.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.591,
+        20.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.723,
+        21.223
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        11.523,
+        10.251
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        11.523,
+        21.749
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        10.063,
+        22.14
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.277,
+        21.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.409,
+        20.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.68,
+        19.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.112,
+        18.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.722,
+        17.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.525,
+        16.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.525,
+        15.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.722,
+        14.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.112,
+        13.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.68,
+        12.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.409,
+        11.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.277,
+        10.777
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        36.477,
+        21.749
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.477,
+        10.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.937,
+        9.86
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        9.2,
+        16.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        38.8,
+        16.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "finale_02_watch_1",
+      "position": [
+        19.5,
+        15.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "finale_02_watch_2",
+      "position": [
+        29.4,
+        17.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "finale_02_rock_1",
+      "position": [
+        15.5,
+        20.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "finale_02_rock_2",
+      "position": [
+        30.6,
+        12.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "sable_f2",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        10.8,
+        16.4
+      ],
+      "initialOrder": "idle",
+      "tag": "sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "thistle_f2",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        12.0,
+        15.0
+      ],
+      "initialOrder": "idle",
+      "tag": "matriarch",
+      "displayName": "Mother Thistle",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "ally_earthans_ye_f2",
+      "ownerSlot": 1,
+      "unitType": "earthans.augur",
+      "position": [
+        11.8,
+        17.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_a",
+      "ownerSlot": 1,
+      "unitType": "earthans.dragon_cannon",
+      "position": [
+        13.0,
+        16.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Dragon Cannon",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_b",
+      "ownerSlot": 1,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        13.0,
+        15.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Banner Guard",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_voice_f2",
+      "ownerSlot": 2,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.4,
+        14.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh_voice",
+      "displayName": "the First Voice",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_a",
+      "ownerSlot": 2,
+      "unitType": "rorgh.willbearer",
+      "position": [
+        12.6,
+        14.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Willbearer",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_rorgh_b",
+      "ownerSlot": 2,
+      "unitType": "rorgh.chanter",
+      "position": [
+        13.0,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_rorgh",
+      "displayName": "Coalition Chanter",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_quill_f2",
+      "ownerSlot": 3,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.0,
+        17.8
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten_quill",
+      "displayName": "Quill",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_a",
+      "ownerSlot": 3,
+      "unitType": "unwritten.eraser",
+      "position": [
+        12.2,
+        18.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Eraser",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_b",
+      "ownerSlot": 3,
+      "unitType": "unwritten.marginal",
+      "position": [
+        13.2,
+        17.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Marginal",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "unwritten_page",
+      "name": "The Unwritten Page",
+      "shape": "circle",
+      "center": [
+        24.0,
+        16.0
+      ],
+      "radius": 3.0,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "page_margin",
+      "name": "Page Margin",
+      "shape": "circle",
+      "center": [
+        24.8,
+        20.0
+      ],
+      "radius": 2.4,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "curator_scriptorium",
+      "name": "Curator Scriptorium",
+      "shape": "circle",
+      "center": [
+        33.4,
+        12.0
+      ],
+      "radius": 2.5,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1320
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "unwritten_page",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "page_erasure_wave",
+      "name": "Curator scriptorium erases the page edge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1350
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetPosition": [
+            31.4,
+            15.2
+          ],
+          "tag": "page_erasure",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "unwritten_page"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "the Understory",
+          "text": "I will ask before I cut. So I am asking all of you: hold this page with me!"
+        }
+      ]
+    },
+    {
+      "id": "page_marginals_wave",
+      "name": "Marginals bleed out of the Scriptorium",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2550
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.marginal",
+          "count": 2,
+          "targetPosition": [
+            30.6,
+            11.4
+          ],
+          "tag": "page_marginals"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.surveyor",
+          "count": 1,
+          "targetPosition": [
+            32.4,
+            13.4
+          ],
+          "tag": "page_surveyor"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "unwritten_page"
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_02_earthans_coalition",
+      "name": "Hearthline Ledger payoff — earthans.sanctuary_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.sanctuary_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetAreaId": "unwritten_page",
+          "tag": "ledger_earthans_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_02_rorgh_coalition",
+      "name": "Hearthline Ledger payoff — rorgh.one_choir_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.one_choir_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "unwritten_page",
+          "tag": "ledger_rorgh_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_02_unwritten_coalition",
+      "name": "Hearthline Ledger payoff — unwritten.open_sea_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.open_sea_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetAreaId": "unwritten_page",
+          "tag": "ledger_unwritten_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_02_red_canopy",
+      "name": "Hearthline Ledger payoff — choir.red_canopy_taken",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.red_canopy_taken",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "choir.mammoth",
+          "count": 1,
+          "targetAreaId": "unwritten_page",
+          "tag": "ledger_red_canopy_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "finale.02",
+    "campaignGroup": "finale",
+    "act": "FINALE - THE FIFTH REGISTER",
+    "order": 2,
+    "title": "The Unwritten Page",
+    "subtitle": "The Succession Register — Choir perspective",
+    "briefing": "The Understory tells the Curator: 'I will ask before I cut.' Hold the Unwritten Page long enough for all four registers to write, keep the grove alive for 2600 ticks, and keep the page margin clear.",
+    "storyRecap": "Succession is care, not appetite—even at the end of the world.",
+    "levelKind": "finale_coalition",
+    "race": "choir",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 7100,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.34,
+        "enemyHpMultiplier": 0.78,
+        "enemyDamageMultiplier": 0.73,
+        "bonusTimerMultiplier": 1.27,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.9,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.93,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.82,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.83,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1180,
+      "lumen": 450
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.quillback",
+        "choir.rootweaver",
+        "choir.chorister",
+        "choir.blastcap_beetle",
+        "choir.mammoth",
+        "choir.storm_owl",
+        "choir.skyherd"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.marginal",
+        "unwritten.marginal",
+        "unwritten.eraser",
+        "unwritten.surveyor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "page_aligned",
+        "name": "The Page Aligned",
+        "description": "All four registers write on the Unwritten Page while the living grove holds.",
+        "requiresObjectives": [
+          "hold_unwritten_page",
+          "keep_grove_alive",
+          "keep_page_margin_clear"
+        ],
+        "nextMission": "finale.03",
+        "grantLedgerFlags": {
+          "finale.succession_register_tended": 2
+        }
+      },
+      {
+        "id": "page_frayed",
+        "name": "The Page Holds",
+        "description": "The page holds long enough for all four registers to write, though its margin frays.",
+        "requiresObjectives": [],
+        "nextMission": "finale.03",
+        "grantLedgerFlags": {
+          "finale.succession_register_tended": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "finale.01"
+    ],
+    "cast": [
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "the_curator",
+        "displayName": "the Curator",
+        "role": "character",
+        "factionAccent": "curator",
+        "portraitId": "the_curator"
+      },
+      {
+        "id": "wolfpack_scout",
+        "displayName": "Wolfpack Scout",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_wolfpack"
+      },
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "brood_grove",
+        "displayName": "Brood Grove",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "buildings_choir_brood_grove"
+      },
+      {
+        "id": "quillback_elder",
+        "displayName": "Quillback Elder",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_quillback"
+      }
+    ],
+    "mastery": {
+      "parTicks": 7100,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "keep_page_margin_clear"
+    },
+    "alliedAi": [
+      "earthans",
+      "rorgh",
+      "unwritten"
+    ]
+  },
+  "props": [
+    {
+      "id": "unwritten_page_prop",
+      "propKind": "memory_monolith",
+      "position": [
+        24.0,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 2.0,
+      "blocking": false,
+      "tag": "unwritten_page_prop",
+      "label": "The Unwritten Page",
+      "glowColor": "#f5e06b"
+    },
+    {
+      "id": "page_margin_prop",
+      "propKind": "shrine",
+      "position": [
+        24.8,
+        20.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "page_margin_prop",
+      "label": "Page Margin",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "curator_scriptorium_wreck",
+      "propKind": "wreck",
+      "position": [
+        35.0,
+        17.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "curator_scriptorium_wreck",
+      "label": "Curator Scriptorium Wreck",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "unwritten_page_quiet",
+      "name": "Unwritten Page Quiet Veil",
+      "shape": "circle",
+      "center": [
+        33.2,
+        17.8
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.0,
+      "anchorTag": "sable"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_unwritten_page",
+      "description": "Hold the Unwritten Page for 180 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "unwritten_page",
+      "targetTicks": 180,
+      "targetCount": 1
+    },
+    {
+      "id": "keep_grove_alive",
+      "description": "Keep the living page alive for 2600 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2600
+    },
+    {
+      "id": "keep_page_margin_clear",
+      "description": "Keep the Page Margin clear for 120 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "page_margin",
+      "targetTicks": 120,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "finale_02_spline",
+      "name": "The Unwritten Page — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.05,
+            12.5,
+            6.95
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            16.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.55,
+            8.6,
+            6.0
+          ],
+          "lookAt": [
+            24.5,
+            0.45,
+            16.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.95,
+            5.2,
+            11.55
+          ],
+          "lookAt": [
+            24.8,
+            0.5,
+            16.8
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "finale_02_pov",
+      "name": "The Unwritten Page — sable point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "sable"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "unwritten_page"
+      },
+      "eyeHeightRatio": 0.83,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "finale_02_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Unwritten Page — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "heartgrove",
+          "quietIntensity": 0.22,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "finale_02_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "sable",
+          "lookAtAreaId": "unwritten_page"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "sable",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "I will ask before I cut. So I am asking all four peoples to write beside me.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "finale_02_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Hold the Unwritten Page while the registers wake. No one gets edited out of this grove.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Curator",
+          "text": "A page that everyone writes becomes a palimpsest. Nothing can be read for certain.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_curator"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Unwritten Page — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Wolfpack Scout",
+          "text": "Curator skirmishers at the page edge! They are erasing the margin as we write!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_wolfpack"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register is speaking through the page. Hold it steady, Sable!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The forest remembered everyone. Let this page remember everyone's name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register opened cleanly. Its names are already settling into this page.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.memory_register_opened",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Memory Register opened under fire. Its names are rough, but they are written.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "finale.memory_register_opened",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The Great Bloom remembered everyone. Let this page carry their names into the Fifth Register.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.great_bloom_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The Great Bloom cost us names we could not keep. Let this page keep them.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.great_bloom_promise",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Unwritten Page — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The page is held, and the grove is alive. All four registers wrote in the same ink.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The forest remembered everyone. Let us learn every name before the story closes.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Unwritten Page — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Unwritten Page is open. Every register is writing at once, and none is erasing.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "finale_02_bark_hearttree",
+      "eventKind": "first_building_built",
+      "speaker": "Brood Grove",
+      "text": "Hearttree grown at the Garden. Its canopy shelters the whole Unwritten Page.",
+      "portraitOrFlipbookId": "buildings_choir_hearttree",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_02_bark_sable",
+      "eventKind": "hero_low_hp",
+      "speaker": "Wolfpack Scout",
+      "text": "Sable is low! Keep the page margin clear until the Chorister recovers!",
+      "portraitOrFlipbookId": "units_choir_chorister",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "sable"
+    },
+    {
+      "id": "finale_02_bark_mammoth",
+      "eventKind": "objective_halfway",
+      "speaker": "Quillback Elder",
+      "text": "Unwritten Page is half-held! The coalition is holding the bridges!",
+      "portraitOrFlipbookId": "units_choir_mammoth",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

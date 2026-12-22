@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_07a_highland_threshold",
   "name": "The Weight of Names",
   "biome": "origin_land",
@@ -540,6 +540,36 @@
       ],
       "tag": "threshold_arbiter",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_07a_commander_1",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        9.9,
+        8.5
+      ],
+      "tag": "coop_07a_cmdr_a",
+      "displayName": "Chancellor Wen Sora",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_07a_commander_2",
+      "ownerSlot": 1,
+      "unitType": "choir.chorister",
+      "position": [
+        9.9,
+        23.5
+      ],
+      "tag": "coop_07a_cmdr_b",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [
@@ -797,6 +827,357 @@
           "lockTicks": 300
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 480
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_07a_sanctum_gate_prop",
+      "propKind": "shrine",
+      "position": [
+        24.0,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.8,
+      "blocking": false,
+      "tag": "coop_sanctum_gate_prop",
+      "label": "Inner Sanctum Gate",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "coop_07a_threshold_bastion",
+      "propKind": "ark_bulkhead",
+      "position": [
+        15.5,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "coop_threshold_bastion_prop",
+      "label": "Threshold Bastion",
+      "glowColor": "#7fe0a5"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_07a_gate_quiet",
+      "name": "Gate of Names Quiet Hush",
+      "shape": "circle",
+      "center": [
+        24.5,
+        16.5
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.23,
+      "expandPerTick": 0.001,
+      "maxRadius": 4.6,
+      "anchorTag": "coop_07a_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_07a_spline",
+      "name": "coop.07a \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.5,
+            10.5,
+            8.5
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            16.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.5,
+            7.4,
+            7.0
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            16.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.0,
+            5.4,
+            11.5
+          ],
+          "lookAt": [
+            24.6,
+            0.5,
+            16.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_07a_pov",
+      "name": "coop.07a \u2014 Chancellor Wen Sora point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_07a_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "sanctum_gate"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_07a_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.07a \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "origin_land",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_07a_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_07a_cmdr_a",
+          "lookAtAreaId": "sanctum_gate"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07a_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_07a_cmdr_b",
+          "lookAtAreaId": "sanctum_gate"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The Threshold Citadels are raised and the Inner Sanctum gate is shut against every register.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07a_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Then we force it together and let the Weight of Names answer.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_07a_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "My standards will hold the western bastion. Bring the Choir roots up the terraces.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.07a \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Threshold Arbiter Weavers are on the inner island! They are binding the gate shut!",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_07a_cmdr_b",
+          "lookAtAreaId": "sanctum_gate"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07a_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_07a_cmdr_a",
+          "lookAtAreaId": "sanctum_gate"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07a_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Hold the Sanctum Gate with both commanders. The citadel must fall to a question, not a siege.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_07a_bark_1",
+      "eventKind": "objective_halfway",
+      "speaker": "Chancellor Wen Sora",
+      "text": "The Sanctum Gate is half-held. Keep both commanders on the inner causeway!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_07a_bark_2",
+      "eventKind": "boss_spotted",
+      "speaker": "Sable-of-Nine-Flights",
+      "text": "Threshold Arbiters are awake on the inner island!",
+      "portraitOrFlipbookId": "units_choir_wolfpack",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

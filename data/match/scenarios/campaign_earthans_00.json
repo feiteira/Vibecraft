@@ -1,0 +1,994 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_earthans_00",
+  "name": "Ark Seed Deck — River of Stars",
+  "biome": "origin_land",
+  "width": 30,
+  "height": 19,
+  "terrain": [
+    "..............................",
+    "..............................",
+    "..............................",
+    ".......................ss.....",
+    "......................sdds....",
+    ".......................ss.....",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    ".............................."
+  ],
+  "elevation": [
+    "..............................",
+    "..............................",
+    "..........^^^^^^^^^^..........",
+    ".........r^^^^^^^^^^..........",
+    "..........^^^^^^^^^^..........",
+    ".^^^^.........r...............",
+    ".^^^^.........................",
+    ".^^^^.........................",
+    "r^^^^.........................",
+    ".^^^^.........................",
+    ".^^^^.........................",
+    ".^^^^.........................",
+    ".^^^^.........................",
+    "..r...........................",
+    "...........^^^^^^^^^^^^.......",
+    "..........r^^^^^^^^^^^^.......",
+    "...........^^^^^^^^^^^^.......",
+    "................r.............",
+    ".............................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Act 0 prologue — the River of Stars seed deck before the Summons."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard"
+        ],
+        "buildings": [],
+        "upgrades": [],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "scripted",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    }
+  ],
+  "starts": [],
+  "nodes": [],
+  "preplacedUnits": [
+    {
+      "id": "ye",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        8.4,
+        9.1
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "lin",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        7.3,
+        8.6
+      ],
+      "initialOrder": "idle",
+      "tag": "guard_line",
+      "displayName": "Watch Captain Lin",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "artisan_a",
+      "ownerSlot": 0,
+      "unitType": "earthans.artisan",
+      "position": [
+        6.9,
+        9.9
+      ],
+      "initialOrder": "idle",
+      "tag": "crews",
+      "displayName": "Deck Artisan",
+      "facingDeg": 0
+    },
+    {
+      "id": "artisan_b",
+      "ownerSlot": 0,
+      "unitType": "earthans.artisan",
+      "position": [
+        6.7,
+        8.3
+      ],
+      "initialOrder": "idle",
+      "tag": "crews",
+      "displayName": "Deck Artisan",
+      "facingDeg": 0
+    },
+    {
+      "id": "guard_a",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        9.4,
+        10.1
+      ],
+      "initialOrder": "idle",
+      "tag": "banner_line",
+      "displayName": "Deck Warden",
+      "facingDeg": 0
+    },
+    {
+      "id": "guard_b",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        9.7,
+        7.9
+      ],
+      "initialOrder": "idle",
+      "tag": "banner_line",
+      "displayName": "Deck Warden",
+      "facingDeg": 0
+    },
+    {
+      "id": "quiet_echo_a",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        18.6,
+        10.6
+      ],
+      "initialOrder": "hold",
+      "tag": "quiet_anomalies",
+      "displayName": "Unremembered Echo",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180
+    },
+    {
+      "id": "quiet_echo_b",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        19.9,
+        8.2
+      ],
+      "initialOrder": "hold",
+      "tag": "quiet_anomalies",
+      "displayName": "Unremembered Echo",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180
+    },
+    {
+      "id": "deck_warden_a",
+      "ownerSlot": 1,
+      "unitType": "unwritten.eraser",
+      "position": [
+        17.1,
+        7.5
+      ],
+      "initialOrder": "hold",
+      "tag": "deck_wardens",
+      "displayName": "Glitched Deck Warden",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.8
+    },
+    {
+      "id": "quiet_mote_far",
+      "ownerSlot": 1,
+      "unitType": "unwritten.marginal",
+      "position": [
+        26.8,
+        15.8
+      ],
+      "initialOrder": "hold",
+      "tag": "quiet_reserve",
+      "displayName": "Distant Quiet Mote",
+      "storyRole": "quiet_anomaly",
+      "invulnerable": true,
+      "facingDeg": 180
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "seed_vault",
+      "name": "Seed Archive Vault",
+      "shape": "circle",
+      "center": [
+        14.2,
+        8.8
+      ],
+      "radius": 2.7,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "evac_beacon",
+      "name": "Evacuation Beacon",
+      "shape": "circle",
+      "center": [
+        23.4,
+        9.6
+      ],
+      "radius": 2.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "ark_deck_mid",
+      "name": "Mid-Deck Watch",
+      "shape": "circle",
+      "center": [
+        9.0,
+        9.4
+      ],
+      "radius": 2.4,
+      "color": "#8fe6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 520
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1400
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "seed_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "ark_seal_anchor_1",
+      "name": "Anchor seal secured",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "seed_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "seal_cores",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ark_seal_anchor_2",
+      "name": "Anchor seal secured",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 300
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "seed_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "seal_cores",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ark_seal_anchor_3",
+      "name": "Anchor seal secured",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 600
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "seed_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "seal_cores",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "deck_quiet_pulse",
+      "name": "A sealed seal frees a cold echo",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 240
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "seed_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 1,
+          "targetPosition": [
+            17.2,
+            11.1
+          ],
+          "tag": "quiet_surge",
+          "storyRole": "quiet_anomaly"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "seed_vault"
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.00",
+    "campaignGroup": "earthans",
+    "act": "ACT 0 - BEFORE THE SUMMONS",
+    "order": 0,
+    "title": "The Long Watch",
+    "subtitle": "Ark River of Stars — seed deck",
+    "briefing": "On the ark-fleet's last quiet watch, a Quiet micro-breach starts unremembering the seed archive. Hold the deck with Artisans and Banner Guards while Archivist Ye anchors three memory-seals and carries the archive to the beacon.",
+    "storyRecap": "Before the Hearthline answers, the Concord keeps a promise to people not yet born.",
+    "levelKind": "prologue",
+    "race": "earthans",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 3000,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 0,
+      "lumen": 0
+    },
+    "startingForces": {
+      "player": [
+        "earthans.augur",
+        "earthans.banner_guard",
+        "earthans.artisan",
+        "earthans.artisan"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.eraser"
+      ]
+    },
+    "failOnHeadquartersLoss": false,
+    "outcomes": [
+      {
+        "id": "long_watch_perfect",
+        "name": "Unbroken Memory",
+        "description": "All three seals hold, Ye reaches the beacon, and both Artisans survive to carry the archive.",
+        "requiresObjectives": [
+          "seal_cores",
+          "save_ye",
+          "zero_loss"
+        ],
+        "nextMission": "earthans.01",
+        "grantLedgerFlags": {
+          "earthans.cores_saved": 2
+        }
+      },
+      {
+        "id": "long_watch_held",
+        "name": "The Long Watch",
+        "description": "The cores are saved and Ye answers the impossible signal, though the deck paid a price.",
+        "requiresObjectives": [
+          "seal_cores",
+          "save_ye"
+        ],
+        "nextMission": "earthans.01",
+        "grantLedgerFlags": {
+          "earthans.cores_saved": 1
+        }
+      },
+      {
+        "id": "long_watch_fragment",
+        "name": "Fragments of the Watch",
+        "description": "The beacon answers with whatever memory survived the quiet breach.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.01",
+        "grantLedgerFlags": {
+          "earthans.cores_saved": 0
+        }
+      }
+    ],
+    "requiresMissions": [],
+    "cast": [
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "ark_artisan",
+        "displayName": "Ark Artisan",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_artisan"
+      }
+    ],
+    "mastery": {
+      "parTicks": 3000,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "zero_loss"
+    }
+  },
+  "props": [
+    {
+      "id": "ark_vault_ring",
+      "propKind": "memory_monolith",
+      "position": [
+        14.2,
+        8.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "seed_vault_prop",
+      "label": "Ark Seed Archive",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "ark_bulkhead_west",
+      "propKind": "ark_bulkhead",
+      "position": [
+        3.0,
+        9.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "west_bulkhead",
+      "label": "West Deck Bulkhead"
+    },
+    {
+      "id": "quiet_scar_deck",
+      "propKind": "quiet_scar",
+      "position": [
+        19.4,
+        9.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "quiet_breach_prop",
+      "label": "Quiet Micro-Breach",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "quiet_breach_alpha",
+      "name": "Deck Quiet Micro-Breach",
+      "shape": "circle",
+      "center": [
+        19.2,
+        9.0
+      ],
+      "radius": 3.1,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.42,
+      "expandPerTick": 0.002,
+      "maxRadius": 6.2,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "seal_cores",
+      "description": "Anchor the 3 Seed-Archive Seals from the vault ring",
+      "kind": "custom_counter",
+      "primary": true,
+      "targetCount": 3,
+      "variableName": "seals_anchored",
+      "counterLabel": "Seals Anchored",
+      "areaId": "seed_vault",
+      "showProgressBar": true
+    },
+    {
+      "id": "save_ye",
+      "description": "Bring Archivist Ye to the Evacuation Beacon",
+      "kind": "reach_area",
+      "primary": true,
+      "targetTag": "archivist_ye",
+      "targetCount": 1,
+      "areaId": "evac_beacon",
+      "requires": [
+        "seal_cores"
+      ]
+    },
+    {
+      "id": "zero_loss",
+      "description": "Keep both Deck Artisans alive until the seals hold",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "crews",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_00_spline",
+      "name": "The Long Watch — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            5.35,
+            10.5,
+            1.0
+          ],
+          "lookAt": [
+            14.2,
+            0.45,
+            8.8
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            11.85,
+            8.6,
+            1.0
+          ],
+          "lookAt": [
+            14.7,
+            0.45,
+            9.3
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            18.05,
+            5.2,
+            5.45
+          ],
+          "lookAt": [
+            15.0,
+            0.5,
+            9.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_00_pov",
+      "name": "The Long Watch — archivist ye point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "seed_vault"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_00_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Long Watch — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "origin_land",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_00_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "seed_vault"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The seed vault is forgetting itself. Hold the deck while we anchor the cores.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_00_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "No one has fired a shot in nine years. Keep this quiet breach contained.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Banner Guard, form on the Artisans. Every core is a promise to the living.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Long Watch — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Unremembered echoes on the deck! They wear faces we have not met yet.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Ark Artisan",
+          "text": "Seal anchors are holding. Give us another breath to lock the vault.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_artisan"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "I hear a signal under the quiet—a garden calling back through the dark.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Long Watch — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The watch holds. Carry those cores to the beacon before the deck forgets our names.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Whatever answered us is not lost. It is waiting at the edge of Hearth.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Long Watch — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The vault ring is awake. Its memory-cores still remember Earth.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_00_bark_seals",
+      "eventKind": "objective_halfway",
+      "speaker": "Ark Artisan",
+      "text": "Two seals down! Keep the echoes off the ring while we seat the third.",
+      "portraitOrFlipbookId": "units_earthans_artisan",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "seal_cores"
+    },
+    {
+      "id": "earthans_00_bark_ye",
+      "eventKind": "hero_low_hp",
+      "speaker": "Banner Guard",
+      "text": "Ring around Archivist Ye! The archive keys do not leave this deck!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "archivist_ye"
+    },
+    {
+      "id": "earthans_00_bark_breach",
+      "eventKind": "quiet_surge",
+      "speaker": "Banner Guard",
+      "text": "The Quiet just swelled across the deck. Stand clear of the grey edge!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

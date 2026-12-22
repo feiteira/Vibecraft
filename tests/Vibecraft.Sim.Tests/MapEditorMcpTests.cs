@@ -13,7 +13,17 @@ public class MapEditorMcpTests
         "stamp_base", "upsert_watchtower", "remove_watchtower", "upsert_destructible",
         "remove_destructible", "place_unit", "remove_unit", "place_building", "remove_building",
         "configure_players", "upsert_area", "remove_area", "upsert_trigger", "remove_trigger",
-        "list_catalog", "validate_map", "simulate_playtest", "bridge_control"
+        "list_catalog", "validate_map", "simulate_playtest", "bridge_control",
+        "get_story", "set_mission_story", "get_player_roster", "set_player_roster",
+        "upsert_objective", "remove_objective", "list_objectives",
+        "upsert_camera_shot", "remove_camera_shot", "list_camera_shots",
+        "upsert_story_sequence", "remove_story_sequence", "list_story_sequences",
+        "upsert_story_bark", "remove_story_bark", "list_story_barks",
+        "upsert_narrative_prop", "remove_narrative_prop", "upsert_quiet_zone", "remove_quiet_zone",
+        "upsert_campaign_manifest", "upsert_intermission", "upsert_doctrine",
+        "validate_campaign", "export_campaign_pack", "import_campaign_pack",
+        "capture_shot_preview", "simulate_branch_matrix", "analyze_mission_pacing",
+        "audit_campaign_continuity", "generate_storyboard_report"
     };
 
     [Fact]
@@ -46,7 +56,7 @@ public class MapEditorMcpTests
         Assert.Empty(pong);
 
         var tools = client.Call("tools/list")!.AsObject()["tools"]!.AsArray();
-        Assert.Equal(33, tools.Count);
+        Assert.Equal(64, tools.Count);
         var names = tools.Select(tool => tool!["name"]!.GetValue<string>()).ToHashSet();
         Assert.Equal(ExpectedTools.ToHashSet(), names);
         foreach (var tool in tools)
@@ -80,8 +90,8 @@ public class MapEditorMcpTests
             {
                 var catalog = payload!.AsObject();
                 Assert.True(catalog["races"]!.AsArray().Count >= 3);
-                Assert.Equal(10, catalog["conditionKinds"]!.AsArray().Count);
-                Assert.Equal(15, catalog["taskKinds"]!.AsArray().Count);
+                Assert.Equal(18, catalog["conditionKinds"]!.AsArray().Count);
+                Assert.Equal(40, catalog["taskKinds"]!.AsArray().Count);
                 Assert.Contains("unit_in_area", catalog["conditionKinds"]!.AsArray().Select(node => node!.GetValue<string>()));
                 Assert.Contains(
                     "order_units_attack_move",
@@ -90,7 +100,7 @@ public class MapEditorMcpTests
             else if (uri == "vibecraft://maps/list")
             {
                 var count = payload!.AsObject()["count"]!.GetValue<int>();
-                Assert.True(count >= 49, $"Expected at least 49 discovered maps, got {count}.");
+                Assert.True(count >= 54, $"Expected at least 54 discovered maps, got {count}.");
             }
         }
 
@@ -403,7 +413,7 @@ public class MapEditorMcpTests
         Assert.Equal(3, reopened["map"]!["counts"]!["preplacedUnits"]!.GetValue<int>());
 
         var allMaps = client.CallTool("list_maps");
-        Assert.Equal(50, allMaps["count"]!.GetValue<int>());
+        Assert.Equal(63, allMaps["count"]!.GetValue<int>());
     }
 
     [Fact]
@@ -411,9 +421,9 @@ public class MapEditorMcpTests
     {
         using var client = McpTestClient.Start();
 
-        Assert.Equal(49, client.CallTool("list_maps")["count"]!.GetValue<int>());
+        Assert.Equal(62, client.CallTool("list_maps")["count"]!.GetValue<int>());
         Assert.Equal(8, client.CallTool("list_maps", new JsonObject { ["category"] = "skirmish" })["count"]!.GetValue<int>());
-        Assert.Equal(31, client.CallTool("list_maps", new JsonObject { ["category"] = "campaign" })["count"]!.GetValue<int>());
+        Assert.Equal(44, client.CallTool("list_maps", new JsonObject { ["category"] = "campaign" })["count"]!.GetValue<int>());
         Assert.Equal(10, client.CallTool("list_maps", new JsonObject { ["category"] = "coop" })["count"]!.GetValue<int>());
         Assert.Equal(0, client.CallTool("list_maps", new JsonObject { ["category"] = "custom" })["count"]!.GetValue<int>());
 
@@ -422,8 +432,8 @@ public class MapEditorMcpTests
         Assert.Contains("earthans.artisan", catalog["units"]!.AsArray().Select(node => node!.GetValue<string>()));
         Assert.Contains("earthans.artisan", catalog["unitsByRace"]!["earthans"]!.AsArray().Select(node => node!.GetValue<string>()));
         var firstEarthansBuilding = catalog["buildingsByRace"]!["earthans"]!.AsArray()[0]!.GetValue<string>();
-        Assert.Equal(10, catalog["conditionKinds"]!.AsArray().Count);
-        Assert.Equal(15, catalog["taskKinds"]!.AsArray().Count);
+        Assert.Equal(18, catalog["conditionKinds"]!.AsArray().Count);
+        Assert.Equal(40, catalog["taskKinds"]!.AsArray().Count);
         Assert.Equal(5, catalog["terrainKinds"]!.AsArray().Count);
 
         var created = client.CallTool("new_map", new JsonObject

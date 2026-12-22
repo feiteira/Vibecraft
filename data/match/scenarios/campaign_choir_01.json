@@ -1,63 +1,114 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_choir_01",
-  "name": "First Root",
+  "name": "A Song for the Dying",
   "biome": "heartgrove",
-  "width": 34,
-  "height": 18,
+  "width": 38,
+  "height": 23,
   "terrain": [
-    "..................................",
-    "..................................",
-    "..............sd....sssss.........",
-    "....................ss............",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..............##..................",
-    "..............##..................",
-    "..............##..................",
-    "..............##..................",
-    "..................................",
-    "..................................",
-    "...................#..............",
-    "...................###............",
-    "....sssss.....ds...###............",
-    "..................................",
-    ".................................."
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    ".................bbbbbb...............",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    ".................bbbbbb...............",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................",
+    "..................sdds................"
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "22222222222^^........^^22222222222",
-    "22222222222r^r...........222222222",
-    "22222222222r^r........r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "222222222222^r......r^222222222222",
-    "2222222222222^.......2222222222222",
-    "2222222222222^..^^r..2222222222222",
-    "2222222222222^..^^r..2222222222222",
-    "2222222222222^..^^r..2222222222222",
-    "2222222222222^..^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "222222222222^rrrrr..r^222222222222",
-    "22222222222r^r.......^r22222222222",
-    "22222222222r^r........r22222222222",
-    "2222.....22^^.........^22222222222",
-    "22222222222^^........^^22222222222",
-    "22222222222^^........^^22222222222"
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Ashfall Landing — the Choir's root defense against Concord surveyors."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 720,
+      "startingLumen": 180,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.spitter"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom"
+        ],
+        "upgrades": [],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.016,
+        11.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        28.984,
+        11.5
       ]
     }
   ],
@@ -65,160 +116,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.055,
+        7.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        12.934,
+        8.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.546,
+        9.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        13.86,
+        10.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        13.86,
+        12.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.546,
+        13.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        12.934,
+        14.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.055,
+        15.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        10.977,
+        6.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        10.977,
+        16.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.945,
+        15.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.066,
+        14.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.454,
+        13.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.14,
+        12.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.14,
+        10.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.454,
+        9.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.066,
+        8.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.945,
+        7.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.023,
+        16.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        27.023,
+        6.3
       ],
       "amount": 600
     }
@@ -226,15 +277,865 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        7.6,
+        11.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        30.4,
+        11.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "choir_01_watch_1",
+      "position": [
+        15.4,
+        11.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "choir_01_watch_2",
+      "position": [
+        26.4,
+        12.0
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "choir_01_rock_1",
+      "position": [
+        13.4,
+        14.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "choir_01_rock_2",
+      "position": [
+        24.6,
+        8.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "sable_01",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        9.4,
+        11.8
+      ],
+      "initialOrder": "idle",
+      "tag": "sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "thistle_01",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        10.8,
+        10.0
+      ],
+      "initialOrder": "idle",
+      "tag": "matriarch",
+      "displayName": "Mother Thistle",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.7,
+      "damageMultiplier": 0.6
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "first_hearthroot_area",
+      "name": "First Hearthroot",
+      "shape": "circle",
+      "center": [
+        20.4,
+        7.8
+      ],
+      "radius": 2.4,
+      "color": "#86e08c"
+    },
+    {
+      "id": "root_line",
+      "name": "Root Line",
+      "shape": "circle",
+      "center": [
+        15.4,
+        11.6
+      ],
+      "radius": 2.6,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "eastern_grove",
+      "name": "Eastern Grove",
+      "shape": "circle",
+      "center": [
+        26.4,
+        15.4
+      ],
+      "radius": 2.6,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 760
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2200
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "first_hearthroot_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "surveyor_burn_wave",
+      "name": "Concord surveyors burn the outer roots",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 760
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "root_line",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetPosition": [
+            18.2,
+            12.4
+          ],
+          "tag": "burn_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "root_line"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "They brought fire to a living root. Show them what the grove remembers!"
+        }
+      ]
+    },
+    {
+      "id": "burned_grove_fire",
+      "name": "Fire spreads through the eastern grove",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1650
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetPosition": [
+            25.8,
+            15.4
+          ],
+          "tag": "burn_crossbows"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "eastern_grove"
+        }
+      ]
+    },
+    {
+      "id": "ledger_choir_01_consent",
+      "name": "Hearthline Ledger payoff — choir.consent_pact",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.consent_pact",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "choir.01",
+    "campaignGroup": "choir",
+    "act": "ACT I - THE SUMMONS",
+    "order": 1,
+    "title": "A Song for the Dying",
+    "subtitle": "Ashfall Landing — root defense against the Concord burn",
+    "briefing": "Earthan surveyors answer the Garden like a resource and begin burning outer roots. Root a Brood Grove on the Hearthroot's Living Canopy, hold the first Hearthroot, and drive the Concord from the grove.",
+    "storyRecap": "The Choir roots its first world and calls it defense; the Earthans call it ambush.",
+    "levelKind": "base_establishment",
+    "race": "choir",
+    "enemyRace": "earthans",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 4400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.33,
+        "enemyHpMultiplier": 0.79,
+        "enemyDamageMultiplier": 0.74,
+        "bonusTimerMultiplier": 1.26,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.91,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.94,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.83,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.84,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 720,
+      "lumen": 180
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "first_root_awakened",
+        "name": "The First Root",
+        "description": "A Brood Grove is rooted, the Concord is driven off, and the first Hearthroot holds.",
+        "requiresObjectives": [
+          "root_brood_grove",
+          "break_earthan_chancery",
+          "hold_first_heart"
+        ],
+        "nextMission": "choir.02",
+        "grantLedgerFlags": {
+          "choir.first_root_awakened": 2
+        }
+      },
+      {
+        "id": "first_root_held",
+        "name": "A Root in the Ash",
+        "description": "The first world is defended, though the landing cost the grove dearly.",
+        "requiresObjectives": [],
+        "nextMission": "choir.02",
+        "grantLedgerFlags": {
+          "choir.first_root_awakened": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "choir.00"
+    ],
+    "cast": [
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "forager_choir",
+        "displayName": "Forager Choir",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_forager"
+      },
+      {
+        "id": "wolfpack_scout",
+        "displayName": "Wolfpack Scout",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_wolfpack"
+      },
+      {
+        "id": "brood_grove",
+        "displayName": "Brood Grove",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "buildings_choir_brood_grove"
+      },
+      {
+        "id": "spitter_clutch",
+        "displayName": "Spitter Clutch",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_spitter"
+      }
+    ],
+    "mastery": {
+      "parTicks": 4400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_first_heart"
+    },
+    "hingeEventId": "ashfall_landing"
+  },
+  "props": [
+    {
+      "id": "choir_crater_ridge",
+      "propKind": "wreck",
+      "position": [
+        15.6,
+        8.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "crater_ridge",
+      "label": "Crater Ridge",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "choir_landing_beacon",
+      "propKind": "beacon",
+      "position": [
+        20.4,
+        7.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "landing_beacon",
+      "label": "Landing Beacon",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "choir_burned_grove",
+      "propKind": "quiet_scar",
+      "position": [
+        26.4,
+        15.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "burned_eastern_grove",
+      "label": "Burned Eastern Grove",
+      "glowColor": "#ff7043"
+    },
+    {
+      "id": "choir_heartroot_ring",
+      "propKind": "shrine",
+      "position": [
+        10.6,
+        11.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "hearthroot_clearing",
+      "label": "First Hearthroot",
+      "glowColor": "#86e08c"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "ash_root_rot",
+      "name": "Ashfall Root Rot",
+      "shape": "circle",
+      "center": [
+        25.6,
+        15.0
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.25,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.0,
+      "anchorTag": "sable"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "root_brood_grove",
+      "description": "Root a Brood Grove on the Hearthroot's Living Canopy",
+      "kind": "produce_entity",
+      "primary": true,
+      "buildingType": "choir.brood_grove",
+      "targetCount": 1
+    },
+    {
+      "id": "break_earthan_chancery",
+      "description": "Drive the Concord from the first Hearthroot",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "hold_first_heart",
+      "description": "Hold the First Hearthroot for 110 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "first_hearthroot_area",
+      "targetTicks": 110,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "choir_01_spline",
+      "name": "A Song for the Dying — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.55,
+            11.5,
+            1.0
+          ],
+          "lookAt": [
+            20.4,
+            0.45,
+            7.8
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            18.05,
+            7.6,
+            1.0
+          ],
+          "lookAt": [
+            20.9,
+            0.45,
+            8.3
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            24.25,
+            6.2,
+            4.45
+          ],
+          "lookAt": [
+            21.2,
+            0.5,
+            8.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "choir_01_pov",
+      "name": "A Song for the Dying — sable point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "sable"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "first_hearthroot_area"
+      },
+      "eyeHeightRatio": 0.815,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "choir_01_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "A Song for the Dying — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "heartgrove",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "choir_01_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "sable",
+          "lookAtAreaId": "first_hearthroot_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "sable",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Concord surveyors have crossed the brook. They look at roots and see timber.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "choir_01_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "They burn the eastern grove to clear a landing. My packs will not let them touch the Hearthroot.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "Root a Brood Grove on my canopy, Sable. Let one forager become a home for many.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "A Song for the Dying — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Forager Choir",
+          "text": "A forager has stepped onto the canopy. The Brood Grove is taking root!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_forager"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Wolfpack Scout",
+          "text": "Banner Guards on the bridge! They are trying to reach the first Hearthroot.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_wolfpack"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Hold the roots. Every acre we lose here is a song no one will ever sing.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "You asked before I pruned in the nursery. I will ask before I cut here too.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The nursery taught us to pause. I am trying to remember that lesson.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "A Song for the Dying — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The first world is rooted. Let the Concord call it ambush if they must.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "We grew here before they came. We will still be here when they leave.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "A Song for the Dying — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The first Hearthroot is awake. I can feel every root answering through the soil.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "choir_01_bark_grove",
+      "eventKind": "first_building_built",
+      "speaker": "Brood Grove",
+      "text": "Brood Grove rooted on the canopy. Foragers have a living cradle now.",
+      "portraitOrFlipbookId": "buildings_choir_brood_grove",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_01_bark_spitter",
+      "eventKind": "first_unit_trained",
+      "speaker": "Spitter Clutch",
+      "text": "Spitters hatched and facing the brook. Give us a line to burn.",
+      "portraitOrFlipbookId": "units_choir_spitter",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_01_bark_sable",
+      "eventKind": "hero_low_hp",
+      "speaker": "Wolfpack Scout",
+      "text": "Sable is hurt! Keep the Concord off the speaker before the roots falter!",
+      "portraitOrFlipbookId": "units_choir_wolfpack",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "sable"
     }
   ]
 }

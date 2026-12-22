@@ -26,88 +26,123 @@ public class CampaignAdvancedTests
         new("survive", "Survive forever", CampaignObjectiveKind.SurviveTicks, 100_000, true);
 
     [Fact]
-    public void CampaignCatalog_UsesRegionTriggersAndAllAdvancedObjectiveKinds()
+    public void CampaignCatalog_UsesV3StoryTriggersAndAllAdvancedObjectiveKinds()
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
         var catalog = CampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
+        var scenarioObjectives = new List<(CampaignMissionDefinition Mission, StoryObjectiveDefinition Objective, int Index)>();
 
         foreach (var mission in catalog.Missions)
         {
-            var regionTriggers = mission.Triggers!
-                .Where(trigger => trigger.Kind == CampaignTriggerKind.RegionEnter)
-                .ToArray();
-            Assert.NotEmpty(regionTriggers);
-            Assert.All(regionTriggers, trigger =>
+            var scenario = library.GetScenario(mission.ScenarioId);
+            Assert.Equal(3, scenario.FormatVersion);
+            Assert.NotNull(scenario.Story);
+            Assert.Equal(mission.Id, scenario.Story!.MissionId);
+            Assert.Equal(mission.RaceId, scenario.Story.Race);
+            Assert.Equal(mission.EnemyRace, scenario.Story.EnemyRace);
+            Assert.NotEmpty(scenario.Objectives);
+            Assert.NotEmpty(scenario.StorySequences);
+            Assert.NotEmpty(scenario.CameraShots);
+            Assert.NotEmpty(scenario.StoryBarks);
+            Assert.NotEmpty(scenario.Triggers);
+            Assert.Contains(scenario.Triggers, trigger =>
+                trigger.TaskList.Any(task => task.Kind == TriggerTaskKind.PlayStorySequence));
+            Assert.All(scenario.Objectives, objective =>
+                Assert.False(string.IsNullOrWhiteSpace(objective.Description)));
+            for (var index = 0; index < scenario.Objectives.Count; index++)
             {
-                Assert.NotNull(trigger.Region);
-                Assert.NotNull(trigger.Action);
-                Assert.Contains(trigger.Owner, new[] { "player", "enemy" });
-                Assert.Contains(trigger.Action!.Kind, new[] { CampaignTriggerKind.SpawnWave, CampaignTriggerKind.Dialogue });
-            });
+                scenarioObjectives.Add((mission, scenario.Objectives[index], index));
+            }
         }
 
-        var escortMissions = catalog.Missions
-            .Where(mission => mission.Objectives.Any(objective => objective.Kind == CampaignObjectiveKind.Escort))
-            .ToArray();
-        Assert.Contains(escortMissions, mission => mission.Id == "earthans.02");
-        Assert.Contains(escortMissions, mission => mission.Id == "unwritten.02");
-        Assert.All(escortMissions, mission =>
-        {
-            var escort = mission.Objectives.Single(objective => objective.Kind == CampaignObjectiveKind.Escort);
-            Assert.True(escort.Primary);
-            Assert.True(escort.FailOnLoss);
-            Assert.NotNull(escort.UnitTypeId);
-            Assert.Equal(mission.RaceId, library.Catalog.GetUnit(escort.UnitTypeId!).RaceId);
-            Assert.True(escort.HasRegion);
-            Assert.Contains(escort.UnitTypeId!, mission.PlayerStartingUnits!);
-        });
+        var kinds = scenarioObjectives.Select(entry => entry.Objective.Kind).Distinct().ToArray();
+        Assert.Contains(StoryObjectiveKind.Capture, kinds);
+        Assert.Contains(StoryObjectiveKind.Boss, kinds);
+        Assert.Contains(StoryObjectiveKind.Escort, kinds);
+        Assert.Contains(StoryObjectiveKind.SurviveTicks, kinds);
+        Assert.Contains(StoryObjectiveKind.KillEnemyUnits, kinds);
+        Assert.Contains(StoryObjectiveKind.DestroyEnemyHeadquarters, kinds);
+        Assert.Contains(StoryObjectiveKind.DestroyAllEnemyBuildings, kinds);
+        Assert.Contains(StoryObjectiveKind.DestroyTaggedBuildings, kinds);
+        Assert.Contains(StoryObjectiveKind.ReachArea, kinds);
+        Assert.Contains(StoryObjectiveKind.ProtectTaggedUnits, kinds);
+        Assert.Contains(StoryObjectiveKind.ProduceEntity, kinds);
+        Assert.Contains(StoryObjectiveKind.CustomCounter, kinds);
 
-        var captureObjectives = catalog.Missions
-            .SelectMany(mission => mission.Objectives)
-            .Where(objective => objective.Kind == CampaignObjectiveKind.Capture)
+        var escortMissions = scenarioObjectives
+            .Where(entry => entry.Objective.Kind == StoryObjectiveKind.Escort)
             .ToArray();
-        Assert.Contains(captureObjectives, objective => objective.Primary);
-        Assert.Contains(captureObjectives, objective => !objective.Primary);
-        Assert.All(captureObjectives, objective =>
+        Assert.Contains(escortMissions, entry => entry.Mission.Id == "earthans.02");
+        Assert.Contains(escortMissions, entry => entry.Mission.Id == "rorgh.02");
+        Assert.All(escortMissions, entry =>
         {
-            Assert.True(objective.TargetTicks > 0);
-            Assert.True(objective.TargetCount >= 1);
-            Assert.True(objective.HasRegion);
-        });
-
-        var bossObjectives = catalog.Missions
-            .SelectMany(mission => mission.Objectives)
-            .Where(objective => objective.Kind == CampaignObjectiveKind.Boss)
-            .ToArray();
-        Assert.Contains(bossObjectives, objective => objective.Primary);
-        Assert.Contains(bossObjectives, objective => !objective.Primary);
-        Assert.All(bossObjectives, objective =>
-        {
-            Assert.True(objective.TargetCount >= 1);
+            var objective = entry.Objective;
+            Assert.True(objective.Primary);
             Assert.NotNull(objective.UnitTypeId);
-            Assert.Contains(library.Catalog.Units.Values, unit => unit.Id == objective.UnitTypeId);
+            Assert.Equal(entry.Mission.RaceId, library.Catalog.GetUnit(objective.UnitTypeId!).RaceId);
+            Assert.True(objective.HasRegion || !string.IsNullOrWhiteSpace(objective.AreaId));
         });
 
-        var rorghBossMission = catalog.GetMission("rorgh.02");
-        Assert.Contains(
-            rorghBossMission.Triggers!,
-            trigger => trigger.Kind == CampaignTriggerKind.SpawnWave &&
-                       trigger.UnitTypeId == "earthans.dragon_cannon");
+        var captureObjectives = scenarioObjectives
+            .Where(entry => entry.Objective.Kind == StoryObjectiveKind.Capture)
+            .ToArray();
+        Assert.Contains(captureObjectives, entry => entry.Objective.Primary);
+        Assert.Contains(captureObjectives, entry => !entry.Objective.Primary);
+        Assert.All(captureObjectives, entry =>
+        {
+            Assert.True(entry.Objective.TargetTicks > 0);
+            Assert.True(entry.Objective.TargetCount >= 1);
+            Assert.True(entry.Objective.HasRegion || !string.IsNullOrWhiteSpace(entry.Objective.AreaId));
+        });
 
-        var stagedObjectives = catalog.Missions
-            .SelectMany(mission => mission.Objectives.Select((objective, index) => (mission, objective, index)))
-            .Where(entry => entry.objective.RequiresObjectiveId is not null)
+        var bossObjectives = scenarioObjectives
+            .Where(entry => entry.Objective.Kind == StoryObjectiveKind.Boss)
+            .ToArray();
+        Assert.Contains(bossObjectives, entry => entry.Objective.Primary);
+        Assert.Contains(bossObjectives, entry => !entry.Objective.Primary);
+        Assert.All(bossObjectives, entry =>
+        {
+            Assert.True(entry.Objective.TargetCount >= 1);
+            Assert.NotNull(entry.Objective.UnitTypeId);
+            Assert.Contains(library.Catalog.Units.Values, unit => unit.Id == entry.Objective.UnitTypeId);
+        });
+
+        var actZeroMissions = catalog.Missions
+            .Where(mission => mission.Id.EndsWith(".00", StringComparison.Ordinal) &&
+                              !string.Equals(mission.EffectiveGroupId, "finale", StringComparison.Ordinal))
+            .ToArray();
+        Assert.Equal(4, actZeroMissions.Length);
+        Assert.All(actZeroMissions, mission =>
+        {
+            var scenario = library.GetScenario(mission.ScenarioId);
+            Assert.Empty(scenario.Starts);
+            Assert.Empty(scenario.Nodes);
+            Assert.Empty(scenario.BaseSites);
+            Assert.All(scenario.PlayerSlots, slot => Assert.False(slot.SpawnDefaultHeadquarters));
+            Assert.Contains(scenario.Objectives, objective =>
+                objective.Kind is StoryObjectiveKind.CustomCounter or StoryObjectiveKind.ReachArea or
+                    StoryObjectiveKind.ProtectTaggedUnits or StoryObjectiveKind.Escort);
+            Assert.All(
+                scenario.PreplacedUnits.Where(unit => unit.OwnerSlot == 1),
+                unit => Assert.Equal(StoryUnitRole.QuietAnomaly, unit.StoryRole));
+        });
+
+        var stagedObjectives = scenarioObjectives
+            .Where(entry => entry.Objective.RequirementIds.Count > 0)
             .ToArray();
         Assert.NotEmpty(stagedObjectives);
         Assert.All(stagedObjectives, entry =>
         {
-            var requiredIndex = entry.mission.Objectives
-                .Select((objective, index) => (objective, index))
-                .Where(candidate => candidate.objective.Id == entry.objective.RequiresObjectiveId)
-                .Select(candidate => candidate.index)
-                .DefaultIfEmpty(-1)
-                .Single();
-            Assert.InRange(requiredIndex, 0, entry.index - 1);
+            var scenario = library.GetScenario(entry.Mission.ScenarioId);
+            var requiredIndices = entry.Objective.RequirementIds
+                .Select(requiredId => scenario.Objectives
+                    .Select((objective, index) => (objective, index))
+                    .Where(candidate => string.Equals(candidate.objective.Id, requiredId, StringComparison.Ordinal))
+                    .Select(candidate => candidate.index)
+                    .DefaultIfEmpty(-1)
+                    .Single())
+                .ToArray();
+            Assert.All(requiredIndices, index => Assert.InRange(index, 0, entry.Index - 1));
         });
     }
 
@@ -122,16 +157,20 @@ public class CampaignAdvancedTests
         {
             var scenario = library.GetScenario(mission.ScenarioId);
             var setups = mission.CreatePlayerSetups(scenario);
+            Assert.NotEmpty(setups);
             var match = new MatchSimulation(library.Catalog, scenario, setups, table, settings);
             var state = new CampaignMissionState(mission, match);
-            Assert.Equal(
-                6 + (mission.PlayerStartingUnits?.Count ?? 0),
-                match.Units.Count(unit => unit.IsAlive && !unit.IsEcho && unit.OwnerId == 0));
-            Assert.Equal(
-                mission.EnemyAiCount * (6 + (mission.EnemyStartingUnits?.Count ?? 0)),
-                match.Units.Count(unit => unit.IsAlive && !unit.IsEcho && unit.OwnerId != 0));
-            Assert.Equal(mission.Objectives.Count, state.Objectives.Count);
+            Assert.Equal(scenario.Objectives.Count, state.Objectives.Count);
+            Assert.True(state.UsesSharedStoryTracker);
+            Assert.NotNull(match.ObjectiveTracker);
+            Assert.True(match.Units.Count(unit => unit.IsAlive && !unit.IsEcho && unit.OwnerId == 0) > 0);
+            Assert.True(match.Units.Count(unit => unit.IsAlive && !unit.IsEcho && unit.OwnerId != 0) > 0);
             Assert.False(state.IsDecided);
+            if (!mission.Id.EndsWith(".00", StringComparison.Ordinal))
+            {
+                Assert.Contains(match.Buildings, building =>
+                    building.IsAlive && building.OwnerId == 0 && building.Definition.Role == BuildingRole.Headquarters);
+            }
         }
     }
 
@@ -517,7 +556,7 @@ public class CampaignAdvancedTests
     }
 
     [Fact]
-    public void EarthansMission01_RegionAmbushFiresWhenPlayerReachesCrossing()
+    public void EarthansMission01_V3StoryTriggersAndEscortObjectivesAreWired()
     {
         var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
         var catalog = CampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
@@ -531,26 +570,175 @@ public class CampaignAdvancedTests
             TestData.LoadMovementTable(),
             TestData.LoadMovementSettings());
         var state = new CampaignMissionState(mission, match);
-        Assert.DoesNotContain("relay_ambush", state.ProcessedTriggerIds);
-        var enemyBefore = match.Units.Count(unit => unit.IsAlive && unit.OwnerId == 1);
+        Assert.True(state.UsesSharedStoryTracker);
+        Assert.DoesNotContain(match.TriggerRuntime!.ExecutionLog, record => record.TriggerId == "story_intro");
+        MatchTestSupport.RunUntil(match, () => match.Tick >= 5, 10);
+        Assert.Contains(match.TriggerRuntime.ExecutionLog, record => record.TriggerId == "story_intro");
+        Assert.Contains(match.StoryDirector.ActiveSequenceIds, id => id == "intro");
 
-        var vanguard = match.Units
-            .Where(unit => unit.IsAlive && unit.OwnerId == 0 && unit.TypeId == "earthans.banner_guard")
-            .OrderBy(unit => unit.Id)
-            .First();
-        match.Submit(new MoveUnitsCommand(0, new[] { vanguard.Id }, new Vec2(12f, 9f)));
-        MatchTestSupport.RunUntil(match, () => state.ProcessedTriggerIds.Contains("relay_ambush"), 900);
-
-        Assert.Contains("relay_ambush", state.ProcessedTriggerIds);
-        Assert.Contains("relay_warning", state.ProcessedTriggerIds);
-        Assert.Contains("Sunken Relay", state.CurrentDialogue?.Text);
-        Assert.Equal(enemyBefore + 2, match.Units.Count(unit => unit.IsAlive && unit.OwnerId == 1));
+        MatchTestSupport.RunUntil(match, () => match.Tick >= 730, 760);
+        Assert.Contains(match.TriggerRuntime.ExecutionLog, record => record.TriggerId == "story_escalation");
 
         var escortMission = catalog.GetMission("earthans.02");
         Assert.Contains(escortMission.Objectives, objective =>
             objective.Kind == CampaignObjectiveKind.Escort &&
             objective.Primary &&
-            objective.FailOnLoss &&
-            objective.UnitTypeId == "earthans.augur");
+            objective.UnitTypeId == "earthans.augur" &&
+            objective.TargetTag == "archivist_ye");
     }
+
+    [Fact]
+    public void CampaignCatalog_ProgressiveRosterRevealAuditCoversEveryCatalogEntry()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
+        var catalog = CampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
+        var suffixes = new[] { "00", "01", "02", "03", "04", "05a", "05a2", "05b", "05b2", "06" };
+        foreach (var race in RaceOrder(library))
+        {
+            var missions = catalog.GetMissionsForRace(race);
+            var rosters = new Dictionary<string, ScenarioRosterRestriction>(StringComparer.Ordinal);
+            foreach (var mission in missions)
+            {
+                var scenario = library.GetScenario(mission.ScenarioId);
+                var roster = scenario.PlayerSlots.First(slot => slot.Slot == 0).Roster;
+                Assert.NotNull(roster);
+                var suffix = mission.Id.Split('.')[1];
+                rosters[suffix] = roster!;
+                Assert.DoesNotContain(roster!.Units ?? Array.Empty<string>(), id => library.Catalog.GetUnit(id).RaceId != race);
+            }
+
+            var opening = rosters["00"];
+            Assert.Equal(2, opening.Units!.Distinct(StringComparer.Ordinal).Count());
+            Assert.Empty(opening.Buildings ?? Array.Empty<string>());
+            Assert.Empty(opening.Upgrades ?? Array.Empty<string>());
+            Assert.Empty(opening.Addons ?? Array.Empty<string>());
+            var mainLine = new[] { "00", "01", "02", "03", "04" };
+            for (var index = 1; index < mainLine.Length; index++)
+            {
+                AssertSuperset(rosters[mainLine[index]], rosters[mainLine[index - 1]], $"main roster {race}.{mainLine[index]}");
+            }
+
+            AssertSuperset(rosters["05a"], rosters["04"], $"{race}.05a roster");
+            AssertSuperset(rosters["05b"], rosters["04"], $"{race}.05b roster");
+            AssertSuperset(rosters["05a2"], rosters["05a"], $"{race}.05a2 roster");
+            AssertSuperset(rosters["05b2"], rosters["05b"], $"{race}.05b2 roster");
+            Assert.True(
+                (rosters["05a"].Units ?? Array.Empty<string>()).Except(rosters["05b"].Units ?? Array.Empty<string>(), StringComparer.Ordinal).Any(),
+                $"{race}.05a needs a unique specialty unlock over 05b");
+            Assert.True(
+                (rosters["05b"].Units ?? Array.Empty<string>()).Except(rosters["05a"].Units ?? Array.Empty<string>(), StringComparer.Ordinal).Any(),
+                $"{race}.05b needs a unique specialty unlock over 05a");
+
+            var fullUnits = library.Catalog.GetRace(race).UnitIds.ToHashSet(StringComparer.Ordinal);
+            var fullBuildings = library.Catalog.GetBuildingsForRace(race).Select(building => building.Id)
+                .ToHashSet(StringComparer.Ordinal);
+            var fullUpgrades = library.Catalog.Upgrades.Values.Where(upgrade => upgrade.RaceId == race)
+                .Select(upgrade => upgrade.Id).ToHashSet(StringComparer.Ordinal);
+            var fullAddons = library.Catalog.Addons.Values.Where(addon => addon.RaceId == race)
+                .Select(addon => addon.Id).ToHashSet(StringComparer.Ordinal);
+            foreach (var suffix in new[] { "06", "finale" })
+            {
+                ScenarioRosterRestriction roster;
+                if (suffix == "finale")
+                {
+                    var finale = catalog.GetMissionsForGroup("finale").Single(mission => mission.RaceId == race);
+                    roster = library.GetScenario(finale.ScenarioId).PlayerSlots.First(slot => slot.Slot == 0).Roster!;
+                }
+                else
+                {
+                    roster = rosters[suffix];
+                }
+
+                Assert.Equal(fullUnits.OrderBy(id => id), (roster.Units ?? Array.Empty<string>()).OrderBy(id => id));
+                Assert.Equal(fullBuildings.OrderBy(id => id), (roster.Buildings ?? Array.Empty<string>()).OrderBy(id => id));
+                Assert.Equal(fullUpgrades.OrderBy(id => id), (roster.Upgrades ?? Array.Empty<string>()).OrderBy(id => id));
+                Assert.Equal(fullAddons.OrderBy(id => id), (roster.Addons ?? Array.Empty<string>()).OrderBy(id => id));
+            }
+        }
+    }
+
+    private static IEnumerable<string> RaceOrder(MatchLibrary library) =>
+        new[] { "earthans", "choir", "rorgh", "unwritten" };
+
+    private static void AssertSuperset(
+        ScenarioRosterRestriction later,
+        ScenarioRosterRestriction earlier,
+        string label)
+    {
+        Assert.True((earlier.Units ?? Array.Empty<string>()).All(id => (later.Units ?? Array.Empty<string>()).Contains(id)),
+            $"{label} lost units");
+        Assert.True((earlier.Buildings ?? Array.Empty<string>()).All(id => (later.Buildings ?? Array.Empty<string>()).Contains(id)),
+            $"{label} lost buildings");
+        Assert.True((earlier.Upgrades ?? Array.Empty<string>()).All(id => (later.Upgrades ?? Array.Empty<string>()).Contains(id)),
+            $"{label} lost upgrades");
+        Assert.True((earlier.Addons ?? Array.Empty<string>()).All(id => (later.Addons ?? Array.Empty<string>()).Contains(id)),
+            $"{label} lost addons");
+    }
+
+    [Fact]
+    public void CampaignCatalog_CanonContinuityAndHingeEventAuditPasses()
+    {
+        var library = MatchLibrary.LoadFromDataRoot(TestData.DataRoot);
+        var catalog = CampaignCatalog.LoadFromDataRoot(TestData.DataRoot, library.Catalog, library);
+        Assert.Equal(4, catalog.HingeEvents.Count);
+        Assert.Equal(
+            new[] { "ashfall_landing", "unwriting_of_platform_theta", "understory_cull", "forced_welcomes" },
+            catalog.HingeEvents.Select(hinge => hinge.Id).ToArray());
+
+        foreach (var mission in catalog.Missions)
+        {
+            var scenario = library.GetScenario(mission.ScenarioId);
+            var story = scenario.Story!;
+            Assert.NotNull(story);
+            Assert.NotEmpty(story.CastList);
+            Assert.All(story.CastList, member =>
+            {
+                Assert.False(string.IsNullOrWhiteSpace(member.DisplayName));
+                Assert.False(string.IsNullOrWhiteSpace(member.PortraitId) && string.IsNullOrWhiteSpace(member.FlipbookId));
+            });
+            Assert.True(mission.MissionOutcomes.Any(outcome => outcome.GrantLedgerFlags is { Count: > 0 }),
+                $"{mission.Id} needs at least one outcome granting Ledger flags");
+
+            var sequenceDialogue = scenario.StorySequences
+                .SelectMany(sequence => sequence.StepList)
+                .Count(step => step.Kind == StorySequenceStepKind.Dialogue);
+            var triggerDialogue = scenario.Triggers
+                .SelectMany(trigger => trigger.TaskList)
+                .Count(task => task.Kind == TriggerTaskKind.ShowDialogue);
+            Assert.True(sequenceDialogue >= 8, $"{mission.Id} has only {sequenceDialogue} story dialogue beats");
+            Assert.True(sequenceDialogue + triggerDialogue >= 8);
+            Assert.True(scenario.StoryBarks.Count >= 2, $"{mission.Id} needs at least two reactive barks");
+            Assert.True(scenario.CameraShots.Count >= 2, $"{mission.Id} needs at least two camera shots");
+            Assert.Contains(scenario.CameraShots, shot =>
+                shot.Mode is CameraShotMode.Spline or CameraShotMode.Establishing);
+            Assert.Contains(scenario.CameraShots, shot =>
+                (shot.Mode is CameraShotMode.UnitPov or CameraShotMode.OverShoulder) &&
+                shot.Target is not null &&
+                shot.FallbackShotId is not null);
+            Assert.Contains(scenario.StorySequences.SelectMany(sequence => sequence.StepList),
+                step => step.Kind == StorySequenceStepKind.UnitFace);
+            Assert.Contains(scenario.StorySequences.SelectMany(sequence => sequence.StepList),
+                step => step.Kind == StorySequenceStepKind.UnitAnimate);
+        }
+
+        foreach (var hinge in catalog.HingeEvents)
+        {
+            Assert.NotEmpty(hinge.Perspectives ?? Array.Empty<HingeEventPerspective>());
+            foreach (var perspective in hinge.Perspectives!)
+            {
+                var mission = catalog.GetMission(perspective.MissionId);
+                Assert.Equal(hinge.Id, mission.HingeEventId);
+                var scenario = library.GetScenario(mission.ScenarioId);
+                foreach (var anchor in hinge.SharedAnchors ?? Array.Empty<string>())
+                {
+                    Assert.True(
+                        scenario.Props.Any(prop =>
+                            prop.Id == anchor || prop.Tag == anchor || prop.Label == anchor) ||
+                        scenario.Areas.Any(area => area.Id == anchor || area.Name == anchor),
+                        $"Hinge {hinge.Id} anchor '{anchor}' missing from {mission.Id}");
+                }
+            }
+        }
+    }
+
 }

@@ -1,63 +1,154 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_rorgh_06",
-  "name": "One Choir Sanctum",
+  "name": "The One Choir",
   "biome": "chorus_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 50,
+  "height": 31,
   "terrain": [
-    "..................................",
-    "..................................",
-    "............ssdss.................",
-    "............sddds.................",
-    "............ddddd.................",
-    "............sddds.................",
-    ".............sdss.................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "............ssdss.................",
-    "............sddds.................",
-    "............ddddd.................",
-    "............s##ds.................",
-    "............s##ss.................",
-    ".................................."
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................sssssssssssssssss................",
+    ".................sddddddddddddddds................",
+    ".................sddddddddddddddds................",
+    ".................sddd.........ddd.................",
+    ".................bbbb.........bbb.................",
+    ".................bbbb.........bbb.................",
+    ".................sddd.........ddd.................",
+    ".................sddd.........ddd.................",
+    ".................sddddddddddddddds................",
+    ".................sddddddddddddddds................",
+    ".................sssssssssssssssss................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
   ],
   "elevation": [
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^.......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^........r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^"
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "One Choir Sanctum — the last Rorgh fortress against the Unwritten argument."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1150,
+      "startingLumen": 430,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.shepherd",
+          "rorgh.herald",
+          "rorgh.seraph",
+          "rorgh.hymn",
+          "rorgh.weaver"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate",
+          "rorgh.nexus_beacon",
+          "rorgh.radiance_spire"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine",
+          "rorgh.lattice_communion",
+          "rorgh.processional_industry",
+          "rorgh.radiance_doctrine",
+          "rorgh.attack_2",
+          "rorgh.armor_2"
+        ],
+        "addons": [
+          "rorgh.chorus_amplifier"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        10.137,
+        15.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        39.863,
+        15.5
       ]
     }
   ],
@@ -65,176 +156,1244 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.523,
+        10.277
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.391,
+        10.982
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.12,
+        11.829
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.688,
+        12.792
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        15.078,
+        13.84
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        15.275,
+        14.941
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        15.275,
+        16.059
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        15.078,
+        17.16
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.688,
+        18.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.12,
+        19.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.391,
+        20.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.523,
+        20.723
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        11.323,
+        9.751
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        11.323,
+        21.249
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        9.863,
+        21.64
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.477,
+        20.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.609,
+        20.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.88,
+        19.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.312,
+        18.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.922,
+        17.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.725,
+        16.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.725,
+        14.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.922,
+        13.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.312,
+        12.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.88,
+        11.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.609,
+        10.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.477,
+        10.277
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        38.677,
+        21.249
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.677,
+        9.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        40.137,
+        9.36
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        9.0,
+        15.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        41.0,
+        15.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_06_watch_1",
+      "position": [
+        21.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_06_watch_2",
+      "position": [
+        33.5,
+        17.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_06_rock_1",
+      "position": [
+        20.5,
+        21.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_06_rock_2",
+      "position": [
+        30.5,
+        9.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_06",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.4,
+        15.8
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_06",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        11.6,
+        14.4
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_redactor",
+      "ownerSlot": 1,
+      "unitType": "unwritten.redactor",
+      "position": [
+        34.5,
+        19.5
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_redactor",
+      "displayName": "The Redactor",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.35,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Clean Cut",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Final Redline",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "one_choir_sanctum",
+      "name": "One Choir Sanctum",
+      "shape": "circle",
+      "center": [
+        25.1,
+        15.5
+      ],
+      "radius": 3.0,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "willing_gate",
+      "name": "Willing Gate",
+      "shape": "circle",
+      "center": [
+        26.5,
+        17.5
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "unwritten_gate",
+      "name": "Unwritten Gate",
+      "shape": "circle",
+      "center": [
+        34.5,
+        19.5
+      ],
+      "radius": 2.5,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1270
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "one_choir_sanctum",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "unwritten_argument_wave",
+      "name": "Unwritten drafts test the Sanctum gate",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1320
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetPosition": [
+            31.6,
+            18.4
+          ],
+          "tag": "argument_skirmishers",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "one_choir_sanctum"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.marginal",
+          "count": 2,
+          "targetPosition": [
+            30.4,
+            20.6
+          ],
+          "tag": "argument_marginals"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Unwritten say we have closed every door. Hold one open for the willing!"
+        }
+      ]
+    },
+    {
+      "id": "redactor_final_cut",
+      "name": "The Redactor opens a margin cut",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2550
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.eraser",
+          "count": 1,
+          "targetPosition": [
+            29.4,
+            16.2
+          ],
+          "tag": "redactor_eraser",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "one_choir_sanctum"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "one_choir_sanctum"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_06_second_voice",
+      "name": "Hearthline Ledger payoff — rorgh.second_voice_honored",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.second_voice_honored",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.shepherd",
+          "count": 1,
+          "targetAreaId": "one_choir_sanctum",
+          "tag": "ledger_second_voice_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_06_silent_choir",
+      "name": "Hearthline Ledger payoff — rorgh.silent_choir_answered",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.silent_choir_answered",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.weaver",
+          "count": 1,
+          "targetAreaId": "one_choir_sanctum",
+          "tag": "ledger_silent_choir_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_06_refusal",
+      "name": "Hearthline Ledger payoff — rorgh.first_refusal_honored",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.first_refusal_honored",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 100
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_06_broadcast",
+      "name": "Hearthline Ledger payoff — rorgh.overchorus_broadcast_broken",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.overchorus_broadcast_broken",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        },
+        {
+          "kind": "reveal_area",
+          "owner": "player",
+          "targetAreaId": "one_choir_sanctum",
+          "radius": 9,
+          "durationTicks": 0
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.06",
+    "campaignGroup": "rorgh",
+    "act": "ACT III - THE LAST DRAFT",
+    "order": 9,
+    "title": "The One Choir",
+    "subtitle": "Solo ending — The One Choir / The Chorus's Cost",
+    "briefing": "The Harvest ends because there is no one left outside to prune. Break the Unwritten Scriptorium, defeat the Redactor, and keep the Sanctum open for 200 ticks to choose what the One Choir inherits.",
+    "storyRecap": "No one was alone. No one was only themselves.",
+    "levelKind": "fortress_boss",
+    "race": "rorgh",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 7000,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.34,
+        "enemyHpMultiplier": 0.78,
+        "enemyDamageMultiplier": 0.73,
+        "bonusTimerMultiplier": 1.27,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.9,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.93,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.82,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.83,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1150,
+      "lumen": 430
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.visitor",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.herald",
+        "rorgh.seraph",
+        "rorgh.weaver",
+        "rorgh.hymn"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.marginal",
+        "unwritten.marginal",
+        "unwritten.eraser"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "one_choir",
+        "name": "The One Choir",
+        "description": "No one was alone. No one was only themselves.",
+        "requiresObjectives": [
+          "break_unwritten_scriptorium",
+          "defeat_redactor",
+          "keep_sanctum_open"
+        ],
+        "grantLedgerFlags": {
+          "rorgh.one_choir_promise": 2
+        }
+      },
+      {
+        "id": "one_choir_cost",
+        "name": "The Chorus's Cost",
+        "description": "No one was alone, and some possible voices were never sung.",
+        "requiresObjectives": [],
+        "grantLedgerFlags": {
+          "rorgh.one_choir_promise": 1
+        }
+      }
+    ],
+    "requiresMissions": [],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "relay_warden",
+        "displayName": "Relay Warden",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_relay"
+      },
+      {
+        "id": "reliquary_bell",
+        "displayName": "Reliquary Bell",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_reliquary"
+      }
+    ],
+    "mastery": {
+      "parTicks": 7000,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "keep_sanctum_open"
+    }
+  },
+  "props": [
+    {
+      "id": "one_choir_bell",
+      "propKind": "shrine",
+      "position": [
+        25.1,
+        15.5
+      ],
+      "yawDeg": 0.0,
+      "scale": 2.0,
+      "blocking": false,
+      "tag": "one_choir_bell",
+      "label": "Bell of the One Choir",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "one_choir_gate",
+      "propKind": "beacon",
+      "position": [
+        26.0,
+        18.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "willing_gate_prop",
+      "label": "Gate for the Willing",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "one_choir_wreck",
+      "propKind": "wreck",
+      "position": [
+        36.0,
+        18.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "unwritten_scriptorium_wreck",
+      "label": "Unwritten Scriptorium Wreck",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "one_choir_quiet",
+      "name": "One Choir Quiet Veil",
+      "shape": "circle",
+      "center": [
+        33.6,
+        18.8
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.2,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_unwritten_scriptorium",
+      "description": "Break the Unwritten Scriptorium",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "defeat_redactor",
+      "description": "Defeat the Unwritten Redactor",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "unwritten.redactor",
+      "targetCount": 1
+    },
+    {
+      "id": "keep_sanctum_open",
+      "description": "Keep the Sanctum open to the willing for 200 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "one_choir_sanctum",
+      "targetTicks": 200,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_06_spline",
+      "name": "The One Choir — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            15.15,
+            13.5,
+            6.45
+          ],
+          "lookAt": [
+            25.1,
+            0.45,
+            15.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            21.65,
+            8.6,
+            5.5
+          ],
+          "lookAt": [
+            25.6,
+            0.45,
+            16.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            30.05,
+            6.2,
+            11.05
+          ],
+          "lookAt": [
+            25.9,
+            0.5,
+            16.3
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_06_pov",
+      "name": "The One Choir — first voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "one_choir_sanctum"
+      },
+      "eyeHeightRatio": 0.83,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_06_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The One Choir — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_06_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "one_choir_sanctum"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "No one is alone. No one is only themselves.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_06_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Unwritten say we have closed every door. Hold one open and prove them wrong.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "If the Harvest ends because no one is left outside, then let us make sure there is still a door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The One Choir — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Unwritten skirmishers at the Scriptorium gate! Their cuts are opening our lattice!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Redactor is drafting a final redline across the Sanctum. Break the draft before it hardens.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "We wanted an end to loneliness. Let us not purchase it with the end of every question.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You let refusal stand. That is why this Sanctum has a gate instead of a wall.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The open hand stayed open. Let this Sanctum remember its shape.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.open_hand_kept",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You unmade the forced chorus cleanly. Let the One Choir be something they can still leave.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_ascendant_sealed",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Second Voice was escorted home without being folded in. That is the chorus I want.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.second_voice_honored",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 840,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Silent Choir spire is quiet now. I unmade my hardliners without unmaking their names.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.silent_choir_answered",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The One Choir — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Sanctum holds. The Harvest is over, and the doors that remain are open to the willing.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "No one was alone. Some possible voices were never sung.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The One Choir — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Sanctum bell is ringing. Every voice that chose us is answering.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_06_bark_amplifier",
+      "eventKind": "first_building_built",
+      "speaker": "Relay Warden",
+      "text": "Chorus Amplifier built. Every production line in the Sanctum sings faster.",
+      "portraitOrFlipbookId": "buildings_rorgh_radiance_spire",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_06_bark_weaver",
+      "eventKind": "first_unit_trained",
+      "speaker": "Reliquary Bell",
+      "text": "Weavers have answered the bell. Their lattice will hold the gate line.",
+      "portraitOrFlipbookId": "units_rorgh_weaver",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_06_bark_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "The First Voice is low! Keep the Sanctum ring around our speaker!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
     }
   ]
 }

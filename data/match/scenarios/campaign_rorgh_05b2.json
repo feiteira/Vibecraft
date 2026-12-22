@@ -1,0 +1,1250 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_rorgh_05b2",
+  "name": "The Silent Choir",
+  "biome": "ember_basin",
+  "width": 49,
+  "height": 30,
+  "terrain": [
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "...............ds................s...............",
+    "...............bbb...............s...............",
+    "................s................................",
+    "................s................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    "................s................................",
+    "................s................................",
+    "...............ds................s...............",
+    "...............ds...............bb...............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds.............",
+    "..............sds................sds............."
+  ],
+  "elevation": [
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    "................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Overchorus branch — the forced-unity broadcast spire fortress under First Voice assault."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1080,
+      "startingLumen": 380,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.shepherd",
+          "rorgh.herald",
+          "rorgh.hymn"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate",
+          "rorgh.radiance_spire"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine",
+          "rorgh.lattice_communion",
+          "rorgh.radiance_doctrine"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.416,
+        15.0
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        38.863,
+        15.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        10.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        11.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        12.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        14.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.26,
+        15.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.946,
+        17.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.334,
+        18.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.455,
+        19.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        9.8
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.377,
+        20.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.477,
+        20.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.609,
+        19.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.88,
+        18.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.312,
+        17.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.922,
+        16.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.725,
+        15.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.725,
+        14.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.922,
+        13.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.312,
+        12.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.88,
+        11.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.609,
+        10.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.477,
+        9.777
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.677,
+        20.749
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.677,
+        9.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.137,
+        8.86
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        9.0,
+        15.0
+      ]
+    },
+    {
+      "center": [
+        40.0,
+        15.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_05b2_watch_1",
+      "position": [
+        20.4,
+        18.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_05b2_watch_2",
+      "position": [
+        31.2,
+        11.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_05b2_rock_1",
+      "position": [
+        15.5,
+        12.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_05b2_rock_2",
+      "position": [
+        33.2,
+        18.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_silent",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.4,
+        15.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_silent",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        11.6,
+        14.0
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_silent_herald",
+      "ownerSlot": 1,
+      "unitType": "rorgh.herald",
+      "position": [
+        25.8,
+        14.6
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_silent_choir",
+      "displayName": "The Silent Herald",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.25,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "One Forced Note",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "The Spire Falls Silent",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "silent_choir_spire",
+      "name": "Silent Choir Spire",
+      "shape": "circle",
+      "center": [
+        25.8,
+        14.6
+      ],
+      "radius": 2.9,
+      "color": "#ff8f6b"
+    },
+    {
+      "id": "broadcast_terrace",
+      "name": "Broadcast Terrace",
+      "shape": "circle",
+      "center": [
+        20.4,
+        18.4
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "unity_relay_yard",
+      "name": "Unity Relay Yard",
+      "shape": "circle",
+      "center": [
+        31.2,
+        11.6
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3300
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "silent_choir_spire",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "silent_choir_hardliner_wave",
+      "name": "Hardliners defend the broadcast spire",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1000
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "silent_choir_spire",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "unity_relay_yard",
+          "tag": "hardliner_guard",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "silent_choir_spire"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "the First Voice",
+          "text": "These were my own hardliners. I will not unmake their names to unmake their chorus."
+        }
+      ]
+    },
+    {
+      "id": "silent_choir_relay_wave",
+      "name": "The broadcast relay raises a compulsion chord",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2050
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetAreaId": "broadcast_terrace",
+          "tag": "relay_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.censer",
+          "count": 1,
+          "targetAreaId": "unity_relay_yard",
+          "tag": "relay_censer"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "silent_choir_spire"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_05b2_overchorus",
+      "name": "Hearthline Ledger payoff — rorgh.overchorus_ascendant_sealed",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.overchorus_ascendant_sealed",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.hymn",
+          "count": 1,
+          "targetAreaId": "silent_choir_spire",
+          "tag": "ledger_overchorus_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.05b2",
+    "campaignGroup": "rorgh",
+    "act": "ACT II - THE PRUNING",
+    "order": 8,
+    "title": "The Silent Choir",
+    "subtitle": "Overchorus branch — the First Voice assaults the forced-unity broadcast spire",
+    "briefing": "On the Overchorus path, the First Voice walks into the forced-unity broadcast spire to unmake his own hardliners. Break the Overchorus fortress headquarters, defeat the Silent Herald at the broadcast spire, and hold the spire terrace.",
+    "storyRecap": "To end a forced chorus, the First Voice must unmake his own hardliners without unmaking their names.",
+    "levelKind": "fortress_boss",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1080,
+      "lumen": 380
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.herald",
+        "rorgh.hymn"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "silent_choir_complete",
+        "name": "The Silent Choir",
+        "description": "The Overchorus fortress falls, the Silent Herald is defeated, and the Broadcast Terrace holds.",
+        "requiresObjectives": [
+          "break_silent_choir_fortress",
+          "defeat_silent_herald",
+          "hold_broadcast_terrace"
+        ],
+        "nextMission": "rorgh.06",
+        "grantLedgerFlags": {
+          "rorgh.silent_choir_answered": 2
+        }
+      },
+      {
+        "id": "silent_choir_cost",
+        "name": "The Spire Falls Quiet",
+        "description": "The forced-unity spire falls silent, though the hardliners will carry its echo.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.06",
+        "grantLedgerFlags": {
+          "rorgh.silent_choir_answered": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.05b"
+    ],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      },
+      {
+        "id": "relay_warden",
+        "displayName": "Relay Warden",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_relay"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_broadcast_terrace"
+    }
+  },
+  "props": [
+    {
+      "id": "silent_choir_spire_prop",
+      "propKind": "beacon",
+      "position": [
+        25.8,
+        14.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.8,
+      "blocking": false,
+      "tag": "silent_choir_spire",
+      "label": "Silent Choir Broadcast Spire",
+      "glowColor": "#ff8f6b"
+    },
+    {
+      "id": "unity_relay_wreck",
+      "propKind": "wreck",
+      "position": [
+        31.2,
+        11.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "unity_relay_wreck",
+      "label": "Overchorus Unity Relay",
+      "glowColor": "#ff7043"
+    },
+    {
+      "id": "first_voice_pulpit",
+      "propKind": "shrine",
+      "position": [
+        20.4,
+        18.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "first_voice_pulpit",
+      "label": "First Voice Pulpit",
+      "glowColor": "#f5c45b"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "silent_choir_field",
+      "name": "Silent Choir Forced-Unity Field",
+      "shape": "circle",
+      "center": [
+        26.0,
+        14.8
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "anchor_drain",
+      "severity": 0.28,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.2,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_silent_choir_fortress",
+      "description": "Break the Overchorus broadcast fortress headquarters",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "defeat_silent_herald",
+      "description": "Defeat the Silent Herald at the broadcast spire",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "rorgh.herald",
+      "targetTag": "boss_silent_choir",
+      "targetCount": 1
+    },
+    {
+      "id": "hold_broadcast_terrace",
+      "description": "Hold the Broadcast Terrace for 140 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "broadcast_terrace",
+      "targetTicks": 140,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_05b2_spline",
+      "name": "The Silent Choir — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            16.95,
+            11.5,
+            4.45
+          ],
+          "lookAt": [
+            25.8,
+            0.45,
+            14.6
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            23.45,
+            7.6,
+            4.6
+          ],
+          "lookAt": [
+            26.3,
+            0.45,
+            15.1
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.65,
+            6.2,
+            11.25
+          ],
+          "lookAt": [
+            26.6,
+            0.5,
+            15.4
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_05b2_pov",
+      "name": "The Silent Choir — first voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "silent_choir_spire"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_05b2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Silent Choir — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ember_basin",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05b2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "silent_choir_spire"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Overchorus built a spire that sings one note into every mind. I will walk in and unmake that note.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05b2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Your own hardliners guard it. Break the fortress, but leave them a name to come home to.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "The Silent Herald waits at the spire. Every voice in that yard is being folded into his.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Silent Choir — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Chanter Platform",
+          "text": "The Silent Herald is binding the spire guards into one chord! Break him before they fuse!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_chanter"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "I could end every argument by making one chorus. That is not communion; that is a sealed room.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Then silence the forced note and keep a door open even for the hardliners.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "We sealed the Overchorus spire cleanly once. Now I must silence the spire it left behind.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_ascendant_sealed",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "We sealed the Overchorus once. Now I must silence the spire it left behind.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_ascendant_sealed",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You honored refusal at the synod. Let even these hardliners hear a door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The first broadcast fell clean. This is the fortress that grew from its echo.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_broadcast_broken",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Silent Choir — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Silent Choir spire is quiet. The hardliners are unmade from the forced note, not from the people.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Unity survives because it can still ask. Let the One Choir remember that.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Silent Choir — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The broadcast spire is in front of us. I can hear my own old voice inside the chorus.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_05b2_bark_hymn",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Hymn platforms rolled out. Their resonance can crack the spire's forced chord.",
+      "portraitOrFlipbookId": "units_rorgh_hymn",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05b2_bark_spire",
+      "eventKind": "objective_halfway",
+      "speaker": "Relay Warden",
+      "text": "The broadcast terrace is half-held. Keep the hardliners from retuning the spire!",
+      "portraitOrFlipbookId": "buildings_rorgh_radiance_spire",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05b2_bark_herald",
+      "eventKind": "boss_spotted",
+      "speaker": "Willbearer Line",
+      "text": "The Silent Herald is at the spire! Break his chorus before it becomes one voice!",
+      "portraitOrFlipbookId": "units_rorgh_herald",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

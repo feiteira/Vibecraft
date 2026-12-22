@@ -13,7 +13,11 @@ public enum CampaignObjectiveKind
     Capture,
     Boss,
     DestroyTaggedBuildings,
-    DefendTaggedBuildings
+    DefendTaggedBuildings,
+    ReachArea,
+    ProtectTaggedUnits,
+    ProduceEntity,
+    CustomCounter
 }
 
 public sealed record CampaignObjectiveDefinition(
@@ -30,7 +34,12 @@ public sealed record CampaignObjectiveDefinition(
     string? RequiresObjectiveId = null,
     bool RequireBothPlayers = false,
     int? AssignedPlayerSlot = null,
-    string? TargetTag = null)
+    string? TargetTag = null,
+    string? AreaId = null,
+    string? VariableName = null,
+    string? CounterLabel = null,
+    string? BuildingTypeId = null,
+    string? UpgradeId = null)
 {
     public bool HasRegion => RegionCenter is not null && RegionRadius > 0f;
 
@@ -49,7 +58,8 @@ public sealed record CampaignOutcomeDefinition(
     string Name,
     string Description,
     IReadOnlyList<string> RequiresObjectiveIds,
-    string? NextMissionId = null);
+    string? NextMissionId = null,
+    IReadOnlyDictionary<string, int>? GrantLedgerFlags = null);
 
 public enum CampaignTriggerKind
 {
@@ -115,7 +125,12 @@ public sealed record CampaignMissionDefinition(
     string? StoryRecap = null,
     string? Commander1Role = null,
     string? Commander2Role = null,
-    string? LevelKind = null)
+    string? LevelKind = null,
+    string? HingeEventId = null,
+    IReadOnlyList<string>? AlliedAi = null,
+    CampaignDifficultyScaling? DifficultyScaling = null,
+    int? ParTicks = null,
+    int? Order = null)
 {
     public string EffectiveGroupId => string.IsNullOrWhiteSpace(GroupId) ? RaceId : GroupId!;
 
@@ -142,13 +157,7 @@ public sealed record CampaignMissionDefinition(
         }
 
         var total = 2 + EnemyAiCount;
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
-        if (starts.Length < total)
-        {
-            throw new InvalidOperationException(
-                $"Scenario '{scenario.Id}' has only {starts.Length} starts but mission '{Id}' needs {total}.");
-        }
-
+        var starts = ResolveStartSlots(scenario, total);
         var primaryRace = string.IsNullOrWhiteSpace(p1RaceOverride) ? RaceId : p1RaceOverride!;
         var partnerRace = string.IsNullOrWhiteSpace(p2RaceOverride) ? AllyRaceId! : p2RaceOverride!;
         var enemyRace2 = string.IsNullOrWhiteSpace(EnemyRace2) ? EnemyRace : EnemyRace2!;
@@ -157,7 +166,7 @@ public sealed record CampaignMissionDefinition(
         setups[0] = new PlayerSetup(
             0,
             primaryRace,
-            starts[0].Slot,
+            starts[0],
             0,
             ResolveCoopStartingUnits(primaryRace, RaceId, PlayerStartingUnits),
             PlayerStartingLoam,
@@ -165,7 +174,7 @@ public sealed record CampaignMissionDefinition(
         setups[1] = new PlayerSetup(
             1,
             partnerRace,
-            starts[1].Slot,
+            starts[1],
             0,
             ResolveCoopStartingUnits(partnerRace, AllyRaceId, AllyStartingUnits),
             AllyStartingLoam ?? PlayerStartingLoam,
@@ -180,7 +189,7 @@ public sealed record CampaignMissionDefinition(
             setups[slot] = new PlayerSetup(
                 slot,
                 race,
-                starts[slot].Slot,
+                starts[slot],
                 1,
                 (units ?? Array.Empty<string>()).ToArray());
         }
@@ -233,19 +242,94 @@ public sealed record CampaignMissionDefinition(
 
     private PlayerSetup[] CreateSoloPlayerSetups(MatchScenario scenario)
     {
-        var total = EnemyAiCount + 1;
-        var starts = scenario.Starts.OrderBy(start => start.Slot).Take(total).ToArray();
-        if (starts.Length < total)
+        if (AlliedAi is { Count: > 0 } &&
+            scenario.FormatVersion >= 3 &&
+            scenario.PlayerSlots.Count > 0)
         {
-            throw new InvalidOperationException(
-                $"Scenario '{scenario.Id}' has only {starts.Length} starts but mission '{Id}' needs {total}.");
+            var configured = scenario.PlayerSlots.OrderBy(slot => slot.Slot).ToArray();
+            var startSlots = scenario.Starts.Select(start => start.Slot).ToHashSet();
+            var primaryStart = scenario.Starts.OrderBy(start => start.Slot)
+                .Select(start => (int?)start.Slot).FirstOrDefault();
+            var primarySlot = primaryStart is int primary && configured.Any(slot => slot.Slot == primary)
+                ? primary
+                : configured[0].Slot;
+            var alliedSlots = configured
+                .Where(slot => slot.Slot != primarySlot && (slot.TeamId ?? 0) == 0)
+                .ToArray();
+            var enemySlots = configured
+                .Where(slot => slot.Slot != primarySlot && (slot.TeamId ?? 0) != 0)
+                .ToArray();
+            if (alliedSlots.Length == 0)
+            {
+                alliedSlots = configured.Where(slot => slot.Slot != primarySlot).Take(AlliedAi.Count).ToArray();
+            }
+
+            var alliedSetups = new List<PlayerSetup>
+            {
+                new(
+                    0,
+                    RaceId,
+                    primarySlot,
+                    0,
+                    (PlayerStartingUnits ?? Array.Empty<string>()).ToArray(),
+                    PlayerStartingLoam,
+                    PlayerStartingLumen)
+            };
+            var nextId = 1;
+            for (var index = 0; index < alliedSlots.Length; index++)
+            {
+                var allySlot = alliedSlots[index];
+                var allyRace = allySlot.DefaultRace ??
+                               (index < AlliedAi!.Count ? AlliedAi[index] : EnemyRace);
+                alliedSetups.Add(new PlayerSetup(
+                    nextId++,
+                    allyRace,
+                    allySlot.Slot,
+                    0,
+                    null,
+                    null,
+                    null,
+                    SpawnDefaultHeadquarters: false));
+            }
+
+            if (enemySlots.Length == 0)
+            {
+                var fallbackStart = scenario.Starts
+                    .Where(start => start.Slot != primarySlot)
+                    .OrderBy(start => start.Slot)
+                    .Select(start => (int?)start.Slot)
+                    .FirstOrDefault() ?? ResolveStartSlots(scenario, 2)[1];
+                alliedSetups.Add(new PlayerSetup(
+                    nextId,
+                    EnemyRace,
+                    fallbackStart,
+                    1,
+                    (EnemyStartingUnits ?? Array.Empty<string>()).ToArray()));
+            }
+            else
+            {
+                foreach (var enemySlot in enemySlots)
+                {
+                    alliedSetups.Add(new PlayerSetup(
+                        nextId++,
+                        EnemyRace,
+                        enemySlot.Slot,
+                        1,
+                        (EnemyStartingUnits ?? Array.Empty<string>()).ToArray(),
+                        SpawnDefaultHeadquarters: startSlots.Contains(enemySlot.Slot) && enemySlot.SpawnDefaultHeadquarters));
+                }
+            }
+
+            return alliedSetups.ToArray();
         }
 
+        var total = EnemyAiCount + 1;
+        var starts = ResolveStartSlots(scenario, total);
         var setups = new PlayerSetup[total];
         setups[0] = new PlayerSetup(
             0,
             RaceId,
-            starts[0].Slot,
+            starts[0],
             0,
             (PlayerStartingUnits ?? Array.Empty<string>()).ToArray(),
             PlayerStartingLoam,
@@ -255,12 +339,29 @@ public sealed record CampaignMissionDefinition(
             setups[slot] = new PlayerSetup(
                 slot,
                 EnemyRace,
-                starts[slot].Slot,
+                starts[slot],
                 1,
                 (EnemyStartingUnits ?? Array.Empty<string>()).ToArray());
         }
 
         return setups;
+    }
+
+    private int[] ResolveStartSlots(MatchScenario scenario, int total)
+    {
+        var startSlots = scenario.Starts.OrderBy(start => start.Slot).Take(total).Select(start => start.Slot).ToArray();
+        if (startSlots.Length >= total)
+        {
+            return startSlots;
+        }
+
+        if (scenario.FormatVersion >= 3 && scenario.PlayerSlots.Count >= total)
+        {
+            return scenario.PlayerSlots.OrderBy(slot => slot.Slot).Take(total).Select(slot => slot.Slot).ToArray();
+        }
+
+        throw new InvalidOperationException(
+            $"Scenario '{scenario.Id}' has only {startSlots.Length} starts but mission '{Id}' needs {total}.");
     }
 }
 
@@ -273,22 +374,133 @@ public sealed record CampaignObjectiveProgress(
 
 public sealed class CampaignCatalog
 {
-    private CampaignCatalog(IReadOnlyList<CampaignMissionDefinition> missions)
+    private CampaignCatalog(
+        IReadOnlyList<CampaignMissionDefinition> missions,
+        int schemaVersion = 1,
+        string title = "",
+        string author = "",
+        string version = "1.0.0",
+        string? description = null,
+        string? coverArtId = null,
+        IReadOnlyList<HingeEventDefinition>? hingeEvents = null,
+        IReadOnlyList<CampaignDifficultyPreset>? difficulties = null,
+        IReadOnlyList<CampaignDoctrineDefinition>? doctrines = null,
+        IReadOnlyList<CampaignIntermissionDefinition>? intermissions = null,
+        IReadOnlyList<CampaignTrialDefinition>? trials = null,
+        IReadOnlyList<CampaignIntermissionConversation>? intermissionConversations = null)
     {
         Missions = missions;
+        SchemaVersion = schemaVersion;
+        Title = title;
+        Author = author;
+        Version = version;
+        Description = description;
+        CoverArtId = coverArtId;
+        HingeEvents = hingeEvents ?? Array.Empty<HingeEventDefinition>();
+        Difficulties = difficulties ?? Array.Empty<CampaignDifficultyPreset>();
+        Doctrines = doctrines ?? Array.Empty<CampaignDoctrineDefinition>();
+        Intermissions = intermissions ?? Array.Empty<CampaignIntermissionDefinition>();
+        Trials = trials ?? Array.Empty<CampaignTrialDefinition>();
+        IntermissionConversations = intermissionConversations ?? Array.Empty<CampaignIntermissionConversation>();
     }
 
     /// <summary>
     /// Builds a catalog from an already-validated mission list (used by the co-op
     /// campaign loader, which reuses the shared campaign progress model).
     /// </summary>
-    internal static CampaignCatalog FromMissions(IReadOnlyList<CampaignMissionDefinition> missions)
+    public static CampaignCatalog FromMissions(
+        IReadOnlyList<CampaignMissionDefinition> missions,
+        IReadOnlyList<CampaignIntermissionConversation>? intermissionConversations = null)
     {
         ArgumentNullException.ThrowIfNull(missions);
-        return new CampaignCatalog(missions.ToArray());
+        return new CampaignCatalog(
+            missions.ToArray(),
+            intermissionConversations: intermissionConversations);
     }
 
+    public static CampaignCatalog Create(
+        IReadOnlyList<CampaignMissionDefinition> missions,
+        int schemaVersion = 2,
+        string title = "",
+        string author = "",
+        string version = "1.0.0",
+        string? description = null,
+        string? coverArtId = null,
+        IReadOnlyList<HingeEventDefinition>? hingeEvents = null,
+        IReadOnlyList<CampaignDifficultyPreset>? difficulties = null,
+        IReadOnlyList<CampaignDoctrineDefinition>? doctrines = null,
+        IReadOnlyList<CampaignIntermissionDefinition>? intermissions = null,
+        IReadOnlyList<CampaignTrialDefinition>? trials = null,
+        IReadOnlyList<CampaignIntermissionConversation>? intermissionConversations = null) =>
+        new(
+            missions,
+            schemaVersion,
+            title,
+            author,
+            version,
+            description,
+            coverArtId,
+            hingeEvents,
+            difficulties,
+            doctrines,
+            intermissions,
+            trials,
+            intermissionConversations);
+
+    public CampaignCatalog WithMissionsAndIntermissions(
+        IReadOnlyList<CampaignMissionDefinition> missions,
+        IReadOnlyList<CampaignIntermissionDefinition> intermissions) =>
+        new(
+            missions,
+            SchemaVersion,
+            Title,
+            Author,
+            Version,
+            Description,
+            CoverArtId,
+            HingeEvents,
+            Difficulties,
+            Doctrines,
+            intermissions,
+            Trials,
+            IntermissionConversations);
+
     public IReadOnlyList<CampaignMissionDefinition> Missions { get; }
+
+    public int SchemaVersion { get; }
+
+    public string Title { get; }
+
+    public string Author { get; }
+
+    public string Version { get; }
+
+    public string? Description { get; }
+
+    public string? CoverArtId { get; }
+
+    public IReadOnlyList<HingeEventDefinition> HingeEvents { get; }
+
+    public IReadOnlyList<CampaignDifficultyPreset> Difficulties { get; }
+
+    public IReadOnlyList<CampaignDoctrineDefinition> Doctrines { get; }
+
+    public IReadOnlyList<CampaignIntermissionDefinition> Intermissions { get; }
+
+    public IReadOnlyList<CampaignTrialDefinition> Trials { get; }
+
+    public IReadOnlyList<CampaignIntermissionConversation> IntermissionConversations { get; }
+
+    public CampaignIntermissionConversation? FindConversation(string? conversationId)
+    {
+        if (string.IsNullOrWhiteSpace(conversationId))
+        {
+            return null;
+        }
+
+        return IntermissionConversations.FirstOrDefault(conversation =>
+            string.Equals(conversation.Id, conversationId, StringComparison.Ordinal));
+    }
 
     public CampaignMissionDefinition GetMission(string id) =>
         Missions.FirstOrDefault(mission => mission.Id == id) ??
@@ -343,6 +555,14 @@ public sealed class CampaignCatalog
             throw new FormatException("Campaign file must contain a 'missions' array.");
         }
 
+        var schemaVersion = 1;
+        if (root.TryGetProperty("schemaVersion", out var schemaVersionElement) &&
+            schemaVersionElement.ValueKind == JsonValueKind.Number &&
+            schemaVersionElement.TryGetInt32(out var parsedSchemaVersion))
+        {
+            schemaVersion = parsedSchemaVersion;
+        }
+
         var missions = new List<CampaignMissionDefinition>();
         var ids = new HashSet<string>(StringComparer.Ordinal);
         foreach (var element in missionsElement.EnumerateArray())
@@ -353,24 +573,24 @@ public sealed class CampaignCatalog
                 throw new FormatException($"Duplicate campaign mission id '{id}'.");
             }
 
-            var raceId = ReadString(element, "race");
-            var enemyRace = ReadString(element, "enemyRace");
-            var scenarioId = ReadString(element, "scenario");
-            var groupId = raceId;
-            if (element.TryGetProperty("group", out var groupElement))
+            var scenarioId = ReadOptionalString(element, "scenario") ?? ReadString(element, "mapId");
+            var scenario = matchLibrary.GetScenario(scenarioId);
+            var story = scenario.Story;
+            var raceId = ReadOptionalString(element, "race") ?? story?.Race;
+            if (string.IsNullOrWhiteSpace(raceId))
             {
-                if (groupElement.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(groupElement.GetString()))
-                {
-                    throw new FormatException($"Campaign mission '{id}' group must be a non-empty string.");
-                }
-
-                groupId = groupElement.GetString()!;
-                if (!matchCatalog.Races.ContainsKey(groupId) &&
-                    !string.Equals(groupId, "finale", StringComparison.Ordinal))
-                {
-                    throw new FormatException($"Campaign mission '{id}' references unknown group '{groupId}'.");
-                }
+                throw new FormatException($"Campaign mission '{id}' is missing race.");
             }
+
+            var enemyRace = ReadOptionalString(element, "enemyRace") ?? story?.EnemyRace ?? raceId;
+            var groupId = ReadOptionalString(element, "group") ?? raceId;
+            if (!matchCatalog.Races.ContainsKey(groupId) &&
+                !string.Equals(groupId, "finale", StringComparison.Ordinal) &&
+                !string.Equals(groupId, CoopCampaignCatalog.GroupId, StringComparison.Ordinal))
+            {
+                throw new FormatException($"Campaign mission '{id}' references unknown group '{groupId}'.");
+            }
+
             if (!matchCatalog.Races.ContainsKey(raceId))
             {
                 throw new FormatException($"Campaign mission '{id}' references unknown race '{raceId}'.");
@@ -381,14 +601,14 @@ public sealed class CampaignCatalog
                 throw new FormatException($"Campaign mission '{id}' references unknown enemy race '{enemyRace}'.");
             }
 
-            var scenario = matchLibrary.GetScenario(scenarioId);
-            var enemyAiCount = ReadInt(element, "enemyAiCount");
-            if (enemyAiCount < 1 || enemyAiCount + 1 > scenario.MaxPlayers)
+            var enemyAiCount = ReadOptionalInt(element, "enemyAiCount", story?.EnemyAiCount ?? 1);
+            var hasStarts = scenario.Starts.Count > 0;
+            if (enemyAiCount < 1 || (hasStarts && enemyAiCount + 1 > scenario.MaxPlayers))
             {
                 throw new FormatException($"Campaign mission '{id}' enemyAiCount does not fit scenario '{scenarioId}'.");
             }
 
-            var difficulty = ReadString(element, "aiDifficulty");
+            var difficulty = ReadOptionalString(element, "aiDifficulty") ?? story?.AiDifficulty ?? "easy";
             if (difficulty is not ("easy" or "normal" or "hard"))
             {
                 throw new FormatException($"Campaign mission '{id}' has invalid aiDifficulty '{difficulty}'.");
@@ -396,12 +616,9 @@ public sealed class CampaignCatalog
 
             var objectives = new List<CampaignObjectiveDefinition>();
             var objectiveIds = new HashSet<string>(StringComparer.Ordinal);
-            if (!element.TryGetProperty("objectives", out var objectivesElement) ||
-                objectivesElement.ValueKind != JsonValueKind.Array)
+            if (element.TryGetProperty("objectives", out var objectivesElement) &&
+                objectivesElement.ValueKind == JsonValueKind.Array)
             {
-                throw new FormatException($"Campaign mission '{id}' is missing objectives.");
-            }
-
             foreach (var objectiveElement in objectivesElement.EnumerateArray())
             {
                 var objectiveId = ReadString(objectiveElement, "id");
@@ -427,7 +644,19 @@ public sealed class CampaignCatalog
                 var targetTicks = ReadOptionalInt(objectiveElement, "targetTicks", 0);
                 var targetCount = ReadOptionalInt(objectiveElement, "targetCount", 0);
                 var targetTag = ReadOptionalString(objectiveElement, "targetTag");
-                string? unitType = null;
+                var areaId = ReadOptionalString(objectiveElement, "areaId");
+                var variableName = ReadOptionalString(objectiveElement, "variableName");
+                var counterLabel = ReadOptionalString(objectiveElement, "counterLabel");
+                var buildingTypeId = ReadOptionalString(objectiveElement, "buildingType");
+                var upgradeId = ReadOptionalString(objectiveElement, "upgradeId");
+                string? unitType = ReadOptionalString(objectiveElement, "unitType");
+                if (objectiveElement.TryGetProperty("unitType", out var explicitUnitType) &&
+                    explicitUnitType.ValueKind == JsonValueKind.String)
+                {
+                    unitType = explicitUnitType.GetString();
+                }
+
+
                 Vec2? regionCenter = null;
                 float regionRadius = 0f;
                 if (objectiveElement.TryGetProperty("region", out _))
@@ -554,6 +783,24 @@ public sealed class CampaignCatalog
                             targetCount = 1;
                         }
                         break;
+                    case CampaignObjectiveKind.ProtectTaggedUnits:
+                        if (targetCount <= 0)
+                        {
+                            targetCount = 1;
+                        }
+                        break;
+                    case CampaignObjectiveKind.ProduceEntity:
+                        if (targetCount <= 0)
+                        {
+                            targetCount = 1;
+                        }
+                        break;
+                    case CampaignObjectiveKind.CustomCounter:
+                        if (targetCount <= 0)
+                        {
+                            targetCount = 1;
+                        }
+                        break;
                 }
 
                 objectives.Add(new CampaignObjectiveDefinition(
@@ -568,7 +815,50 @@ public sealed class CampaignCatalog
                     regionRadius,
                     failOnLoss,
                     requiresObjectiveId,
-                    TargetTag: targetTag));
+                    TargetTag: targetTag,
+                    AreaId: areaId,
+                    VariableName: variableName,
+                    CounterLabel: counterLabel,
+                    BuildingTypeId: buildingTypeId,
+                    UpgradeId: upgradeId));
+            }
+            }
+            else if (scenario.Objectives.Count > 0)
+            {
+                foreach (var storyObjective in scenario.Objectives)
+                {
+                    if (!Enum.TryParse<CampaignObjectiveKind>(storyObjective.Kind.ToString(), out var kind))
+                    {
+                        continue;
+                    }
+
+                    var generatedId = storyObjective.Id;
+                    if (!objectiveIds.Add(generatedId))
+                    {
+                        continue;
+                    }
+
+                    objectives.Add(new CampaignObjectiveDefinition(
+                        generatedId,
+                        storyObjective.Description,
+                        kind,
+                        storyObjective.TargetTicks,
+                        storyObjective.Primary,
+                        storyObjective.TargetCount,
+                        storyObjective.UnitTypeId,
+                        storyObjective.RegionCenter,
+                        storyObjective.RegionRadius,
+                        storyObjective.FailOnLoss,
+                        storyObjective.RequirementIds.FirstOrDefault(),
+                        storyObjective.RequireBothPlayers,
+                        storyObjective.AssignedPlayerSlot,
+                        storyObjective.TargetTag,
+                        storyObjective.AreaId,
+                        storyObjective.VariableName,
+                        storyObjective.CounterLabel,
+                        storyObjective.BuildingTypeId,
+                        storyObjective.UpgradeId));
+                }
             }
 
             var objectiveIndexById = objectives
@@ -590,7 +880,8 @@ public sealed class CampaignCatalog
                 }
             }
 
-            if (objectives.Count == 0 || objectives.All(objective => !objective.Primary))
+            if ((objectives.Count == 0 || objectives.All(objective => !objective.Primary)) &&
+                schemaVersion < 2 && scenario.Objectives.Count == 0)
             {
                 throw new FormatException($"Campaign mission '{id}' needs at least one primary objective.");
             }
@@ -690,12 +981,33 @@ public sealed class CampaignCatalog
                         nextMissionId = nextMissionElement.GetString()!;
                     }
 
+                    IReadOnlyDictionary<string, int>? outcomeFlags = null;
+                    if (outcomeElement.TryGetProperty("grantLedgerFlags", out var outcomeFlagsElement) &&
+                        outcomeFlagsElement.ValueKind == JsonValueKind.Object)
+                    {
+                        var parsedFlags = new Dictionary<string, int>(StringComparer.Ordinal);
+                        foreach (var flagProperty in outcomeFlagsElement.EnumerateObject())
+                        {
+                            if (flagProperty.Value.ValueKind == JsonValueKind.Number &&
+                                flagProperty.Value.TryGetInt32(out var flagValue))
+                            {
+                                parsedFlags[flagProperty.Name] = flagValue;
+                            }
+                        }
+
+                        if (parsedFlags.Count > 0)
+                        {
+                            outcomeFlags = parsedFlags;
+                        }
+                    }
+
                     outcomes.Add(new CampaignOutcomeDefinition(
                         outcomeId,
                         ReadString(outcomeElement, "name"),
                         ReadString(outcomeElement, "description"),
                         outcomeRequires.ToArray(),
-                        nextMissionId));
+                        nextMissionId,
+                        outcomeFlags));
                 }
 
                 if (outcomes.Count > 0 && outcomes.All(outcome => outcome.RequiresObjectiveIds.Count > 0))
@@ -839,17 +1151,55 @@ public sealed class CampaignCatalog
                 }
             }
 
-            var failOnHqLoss = element.TryGetProperty("failOnHeadquartersLoss", out var failElement) &&
-                               failElement.ValueKind == JsonValueKind.True;
+            var failOnHqLoss = (element.TryGetProperty("failOnHeadquartersLoss", out var failElement) &&
+                                failElement.ValueKind == JsonValueKind.True) ||
+                               (story?.FailOnHeadquartersLoss ?? false);
+            if (outcomes.Count == 0 && story is not null && story.OutcomeList.Count > 0)
+            {
+                foreach (var storyOutcome in story.OutcomeList)
+                {
+                    outcomes.Add(new CampaignOutcomeDefinition(
+                        storyOutcome.Id,
+                        storyOutcome.Name,
+                        storyOutcome.Description,
+                        storyOutcome.RequirementIds,
+                        storyOutcome.NextMissionId,
+                        storyOutcome.GrantLedgerFlags));
+                    if (!string.IsNullOrWhiteSpace(storyOutcome.NextMissionId) &&
+                        !requiresMissionIds.Contains(storyOutcome.NextMissionId!) &&
+                        !string.Equals(storyOutcome.NextMissionId, id, StringComparison.Ordinal))
+                    {
+                        // Outcome chains carry their own next-mission edges.
+                    }
+                }
+            }
+
+            var alliedAi = MapV3Schema.ReadOptionalStringArray(element, "alliedAi") ??
+                           (story?.AlliedAi is IReadOnlyList<string> storyAllies
+                               ? storyAllies.ToList()
+                               : null);
+            CampaignDifficultyScaling? difficultyScaling = null;
+            if (MapV3Schema.TryGetObject(element, "difficultyScaling", out var scalingElement))
+            {
+                difficultyScaling = MapV3Schema.ParseDifficultyScaling(scalingElement);
+            }
+            else
+            {
+                difficultyScaling = story?.DifficultyScaling;
+            }
+
+            var parTicks = MapV3Schema.ReadOptionalInt(element, "parTicks") ?? story?.ParTicks ??
+                           story?.Mastery?.ParTicks;
+            var order = MapV3Schema.ReadOptionalInt(element, "order") ?? story?.Order;
             missions.Add(new CampaignMissionDefinition(
                 id,
                 raceId,
-                ReadString(element, "name"),
+                ReadOptionalString(element, "name") ?? story?.Title ?? id,
                 scenarioId,
                 enemyRace,
                 enemyAiCount,
                 difficulty,
-                ReadString(element, "briefing"),
+                ReadOptionalString(element, "briefing") ?? story?.Briefing ?? string.Empty,
                 objectives.ToArray(),
                 dialogue.OrderBy(line => line.Tick).ToArray(),
                 playerStartingLoam,
@@ -860,7 +1210,20 @@ public sealed class CampaignCatalog
                 failOnHqLoss,
                 groupId,
                 requiresMissionIds.Count == 0 ? null : requiresMissionIds.ToArray(),
-                outcomes.Count == 0 ? null : outcomes.ToArray()));
+                outcomes.Count == 0 ? null : outcomes.ToArray(),
+                AllyRaceId: ReadOptionalString(element, "allyRace") ?? story?.AllyRace,
+                EnemyRace2: ReadOptionalString(element, "enemyRace2") ?? story?.EnemyRace2,
+                AllowRaceChoice: ReadOptionalBool(element, "allowRaceChoice") || (story?.AllowRaceChoice ?? false),
+                ActLabel: ReadOptionalString(element, "act") ?? story?.Act,
+                StoryRecap: ReadOptionalString(element, "storyRecap") ?? story?.StoryRecap,
+                Commander1Role: ReadOptionalString(element, "commander1Role"),
+                Commander2Role: ReadOptionalString(element, "commander2Role"),
+                LevelKind: ReadOptionalString(element, "levelKind") ?? story?.LevelKind,
+                HingeEventId: ReadOptionalString(element, "hingeEventId") ?? story?.HingeEventId,
+                AlliedAi: alliedAi,
+                DifficultyScaling: difficultyScaling,
+                ParTicks: parTicks,
+                Order: order));
         }
 
         var missionIndexById = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -899,13 +1262,258 @@ public sealed class CampaignCatalog
         foreach (var race in matchCatalog.Races.Values)
         {
             var count = missions.Count(mission => string.Equals(mission.EffectiveGroupId, race.Id, StringComparison.Ordinal));
-            if (count < 2)
+            if (count < 2 && schemaVersion < 2)
             {
                 throw new FormatException($"Race '{race.Id}' needs at least two campaign missions.");
             }
         }
 
-        return new CampaignCatalog(missions.ToArray());
+        return new CampaignCatalog(
+            missions.ToArray(),
+            schemaVersion,
+            ReadOptionalRootString(root, "title") ?? string.Empty,
+            ReadOptionalRootString(root, "author") ?? string.Empty,
+            ReadOptionalRootString(root, "version") ?? "1.0.0",
+            ReadOptionalRootString(root, "description"),
+            ReadOptionalRootString(root, "coverArtId"),
+            ParseHingeEvents(root),
+            ParseDifficultyPresets(root),
+            ParseDoctrines(root),
+            ParseIntermissions(root),
+            ParseTrials(root),
+            ParseIntermissionConversations(root));
+    }
+
+    private static string? ReadOptionalRootString(JsonElement root, string name) =>
+        root.TryGetProperty(name, out var element) && element.ValueKind == JsonValueKind.String
+            ? element.GetString()
+            : null;
+
+    private static IReadOnlyList<HingeEventDefinition>? ParseHingeEvents(JsonElement root)
+    {
+        if (!MapV3Schema.TryGetArray(root, "hingeEvents", out var array))
+        {
+            return null;
+        }
+
+        var list = new List<HingeEventDefinition>();
+        foreach (var element in array.EnumerateArray())
+        {
+            var perspectives = new List<HingeEventPerspective>();
+            if (MapV3Schema.TryGetArray(element, "perspectives", out var perspectiveArray))
+            {
+                foreach (var perspective in perspectiveArray.EnumerateArray())
+                {
+                    perspectives.Add(new HingeEventPerspective(
+                        ReadOptionalRootString(perspective, "missionId") ?? string.Empty,
+                        ReadOptionalRootString(perspective, "race") ?? string.Empty,
+                        ReadOptionalRootString(perspective, "label")));
+                }
+            }
+
+            list.Add(new HingeEventDefinition(
+                ReadOptionalRootString(element, "id") ?? string.Empty,
+                ReadOptionalRootString(element, "name") ?? string.Empty,
+                ReadOptionalRootString(element, "description"),
+                perspectives.Count > 0 ? perspectives : null,
+                MapV3Schema.ReadOptionalStringArray(element, "sharedAnchors")));
+        }
+
+        return list;
+    }
+
+    private static IReadOnlyList<CampaignDifficultyPreset>? ParseDifficultyPresets(JsonElement root)
+    {
+        if (!MapV3Schema.TryGetArray(root, "difficulties", out var array))
+        {
+            return null;
+        }
+
+        var list = new List<CampaignDifficultyPreset>();
+        foreach (var element in array.EnumerateArray())
+        {
+            var token = ReadOptionalRootString(element, "id") ?? "standard";
+            var difficulty = token.Replace("_", string.Empty).Trim().ToLowerInvariant() switch
+            {
+                "story" => CampaignDifficulty.Story,
+                "veteran" => CampaignDifficulty.Veteran,
+                "master" => CampaignDifficulty.Master,
+                _ => CampaignDifficulty.Standard
+            };
+            list.Add(new CampaignDifficultyPreset(
+                difficulty,
+                ReadOptionalRootString(element, "name") ?? token,
+                MapV3Schema.ReadOptionalFloat(element, "waveIntervalMultiplier") ?? 1f,
+                MapV3Schema.ReadOptionalFloat(element, "enemyHpMultiplier") ?? 1f,
+                MapV3Schema.ReadOptionalFloat(element, "enemyDamageMultiplier") ?? 1f,
+                MapV3Schema.ReadOptionalFloat(element, "bonusTimerMultiplier") ?? 1f,
+                MapV3Schema.ReadOptionalFloat(element, "heroDurabilityMultiplier") ?? 1f));
+        }
+
+        return list;
+    }
+
+    private static IReadOnlyList<CampaignDoctrineDefinition>? ParseDoctrines(JsonElement root)
+    {
+        if (!MapV3Schema.TryGetArray(root, "doctrines", out var array))
+        {
+            return null;
+        }
+
+        var list = new List<CampaignDoctrineDefinition>();
+        foreach (var element in array.EnumerateArray())
+        {
+            var options = new List<CampaignDoctrineOption>();
+            if (MapV3Schema.TryGetArray(element, "options", out var optionArray))
+            {
+                foreach (var optionElement in optionArray.EnumerateArray())
+                {
+                    var modifiers = new Dictionary<string, float>(StringComparer.Ordinal);
+                    if (MapV3Schema.TryGetObject(optionElement, "modifiers", out var modifierObject))
+                    {
+                        foreach (var property in modifierObject.EnumerateObject())
+                        {
+                            if (property.Value.ValueKind == JsonValueKind.Number &&
+                                property.Value.TryGetSingle(out var value))
+                            {
+                                modifiers[property.Name] = value;
+                            }
+                        }
+                    }
+
+                    options.Add(new CampaignDoctrineOption(
+                        ReadOptionalRootString(optionElement, "id") ?? string.Empty,
+                        ReadOptionalRootString(optionElement, "name") ?? string.Empty,
+                        ReadOptionalRootString(optionElement, "description") ?? string.Empty,
+                        modifiers));
+                }
+            }
+
+            list.Add(new CampaignDoctrineDefinition(
+                ReadOptionalRootString(element, "id") ?? string.Empty,
+                ReadOptionalRootString(element, "raceId") ?? ReadOptionalRootString(element, "race") ?? string.Empty,
+                MapV3Schema.ReadOptionalInt(element, "tier") ?? 1,
+                ReadOptionalRootString(element, "name") ?? string.Empty,
+                ReadOptionalRootString(element, "description") ?? string.Empty,
+                options,
+                ReadOptionalRootString(element, "unlockCriteria")));
+        }
+
+        return list;
+    }
+
+    private static IReadOnlyList<CampaignIntermissionDefinition>? ParseIntermissions(JsonElement root)
+    {
+        if (!MapV3Schema.TryGetArray(root, "intermissions", out var array))
+        {
+            return null;
+        }
+
+        var list = new List<CampaignIntermissionDefinition>();
+        foreach (var element in array.EnumerateArray())
+        {
+            StoryStepCondition? condition = null;
+            if (MapV3Schema.TryGetObject(element, "condition", out var conditionElement))
+            {
+                condition = MapV3Schema.ParseStepCondition(conditionElement);
+            }
+
+            list.Add(new CampaignIntermissionDefinition(
+                ReadOptionalRootString(element, "id") ?? string.Empty,
+                ReadOptionalRootString(element, "raceId") ?? string.Empty,
+                ReadOptionalRootString(element, "title") ?? string.Empty,
+                condition,
+                MapV3Schema.ReadOptionalStringArray(element, "conversationIds")));
+        }
+
+        return list;
+    }
+
+    public static IReadOnlyList<CampaignIntermissionConversation> ParseIntermissionConversations(JsonElement root)
+    {
+        var list = new List<CampaignIntermissionConversation>();
+        if (!MapV3Schema.TryGetObject(root, "intermissionConversations", out var conversations))
+        {
+            return list;
+        }
+
+        foreach (var property in conversations.EnumerateObject())
+        {
+            if (property.Value.ValueKind != JsonValueKind.Object)
+            {
+                continue;
+            }
+
+            var title = ReadOptionalRootString(property.Value, "title") ?? property.Name;
+            var lines = new List<CampaignConversationLine>();
+            if (MapV3Schema.TryGetArray(property.Value, "lines", out var linesArray))
+            {
+                foreach (var lineElement in linesArray.EnumerateArray())
+                {
+                    if (lineElement.ValueKind == JsonValueKind.Array &&
+                        lineElement.GetArrayLength() >= 2 &&
+                        lineElement[0].ValueKind == JsonValueKind.String &&
+                        lineElement[1].ValueKind == JsonValueKind.String)
+                    {
+                        lines.Add(new CampaignConversationLine(
+                            lineElement[0].GetString() ?? string.Empty,
+                            lineElement[1].GetString() ?? string.Empty));
+                    }
+                    else if (lineElement.ValueKind == JsonValueKind.Object)
+                    {
+                        var speaker = ReadOptionalRootString(lineElement, "speaker") ??
+                                      ReadOptionalRootString(lineElement, "who") ??
+                                      string.Empty;
+                        var text = ReadOptionalRootString(lineElement, "text") ??
+                                   ReadOptionalRootString(lineElement, "line") ??
+                                   string.Empty;
+                        if (!string.IsNullOrWhiteSpace(text))
+                        {
+                            lines.Add(new CampaignConversationLine(speaker, text));
+                        }
+                    }
+                }
+            }
+
+            list.Add(new CampaignIntermissionConversation(
+                property.Name,
+                title,
+                lines.ToArray()));
+        }
+
+        return list;
+    }
+
+    private static IReadOnlyList<CampaignTrialDefinition>? ParseTrials(JsonElement root)
+    {
+        if (!MapV3Schema.TryGetArray(root, "trials", out var array))
+        {
+            return null;
+        }
+
+        var list = new List<CampaignTrialDefinition>();
+        foreach (var element in array.EnumerateArray())
+        {
+            var mutators = new List<CampaignTrialMutator>();
+            if (MapV3Schema.TryGetArray(element, "mutators", out var mutatorArray))
+            {
+                foreach (var mutator in mutatorArray.EnumerateArray())
+                {
+                    mutators.Add(new CampaignTrialMutator(
+                        ReadOptionalRootString(mutator, "kind") ?? string.Empty,
+                        MapV3Schema.ReadOptionalFloat(mutator, "amount") ?? 0f));
+                }
+            }
+
+            list.Add(new CampaignTrialDefinition(
+                ReadOptionalRootString(element, "id") ?? string.Empty,
+                ReadOptionalRootString(element, "name") ?? string.Empty,
+                ReadOptionalRootString(element, "description") ?? string.Empty,
+                ReadOptionalRootString(element, "unlockRequirement"),
+                mutators.Count > 0 ? mutators : null));
+        }
+
+        return list;
     }
 
     private static CampaignTriggerAction ReadTriggerAction(
@@ -1195,6 +1803,8 @@ public sealed class CampaignMissionState
 
     private readonly CampaignMissionDefinition _mission;
     private readonly MatchSimulation _match;
+    private readonly ObjectiveTracker _objectiveTracker;
+    private readonly ObjectiveTracker? _sharedTracker;
     private readonly List<CampaignObjectiveProgress> _objectives;
     private readonly HashSet<string> _processedTriggerIds = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _captureProgress = new(StringComparer.Ordinal);
@@ -1219,9 +1829,24 @@ public sealed class CampaignMissionState
         _alliedPlayerIds = alliedPlayerIds is { Count: > 0 }
             ? alliedPlayerIds.ToArray()
             : new[] { humanPlayerId };
-        _objectives = mission.Objectives
-            .Select(objective => new CampaignObjectiveProgress(objective, false))
-            .ToList();
+        var scenario = match.Scenario;
+        var useSharedStoryTracker = scenario.FormatVersion >= 3 &&
+                                    match.ObjectiveTracker is not null &&
+                                    (scenario.Objectives.Count > 0 || scenario.Story is not null);
+        if (useSharedStoryTracker)
+        {
+            _sharedTracker = match.ObjectiveTracker;
+            _objectiveTracker = match.ObjectiveTracker!;
+            _objectives = new List<CampaignObjectiveProgress>();
+        }
+        else
+        {
+            _objectives = mission.Objectives
+                .Select(objective => new CampaignObjectiveProgress(objective, false))
+                .ToList();
+            _objectiveTracker = ObjectiveTracker.FromCampaignMission(mission, humanPlayerId, _alliedPlayerIds);
+        }
+
         match.RegisterPostTickHook(Update);
         Update();
     }
@@ -1229,6 +1854,21 @@ public sealed class CampaignMissionState
     public CampaignMissionDefinition Mission => _mission;
 
     public IReadOnlyList<CampaignObjectiveProgress> Objectives => _objectives;
+
+    public ObjectiveTracker ObjectiveTracker => _objectiveTracker;
+
+    public bool UsesSharedStoryTracker => _sharedTracker is not null;
+
+    public MissionMasteryRecord? Mastery => _sharedTracker?.Mastery;
+
+    public IReadOnlyDictionary<string, int> GrantedLedgerFlags =>
+        _sharedTracker?.GrantedLedgerFlags ?? (IReadOnlyDictionary<string, int>)new Dictionary<string, int>();
+
+    public ObjectiveTracker Tracker => _objectiveTracker;
+
+    public IReadOnlyList<StoryObjectiveProgress> StoryObjectives => _objectiveTracker.Objectives;
+
+    public IReadOnlyList<StoryObjectiveProgress> TrackerObjectives => _objectiveTracker.Objectives;
 
     /// <summary>
     /// Every timed and triggered dialogue line surfaced so far, oldest first, so
@@ -1261,6 +1901,13 @@ public sealed class CampaignMissionState
 
     public void Update()
     {
+        if (_sharedTracker is not null)
+        {
+            UpdateSharedStoryState();
+            return;
+        }
+
+        _objectiveTracker.Update(_match);
         UpdateDialogue();
         if (!IsDecided)
         {
@@ -1295,6 +1942,110 @@ public sealed class CampaignMissionState
         {
             IsVictory = true;
             ResolvedOutcome = ResolveOutcome();
+        }
+    }
+
+
+    private void UpdateSharedStoryState()
+    {
+        UpdateDialogue();
+        SyncSharedObjectives();
+        var trackerVictory = _sharedTracker!.IsVictory;
+        var trackerDefeat = _sharedTracker.IsDefeat;
+        if (!trackerVictory && !trackerDefeat)
+        {
+            if (AllAlliedPlayersEliminated() ||
+                (_mission.FailOnHeadquartersLoss && !AnyAlliedHeadquartersAlive()))
+            {
+                trackerDefeat = true;
+            }
+        }
+
+        IsDefeat = trackerDefeat;
+        IsVictory = trackerVictory && !IsDefeat;
+        if (IsVictory)
+        {
+            var outcome = _sharedTracker.ResolvedOutcome;
+            ResolvedOutcome = outcome is null
+                ? null
+                : new CampaignOutcomeDefinition(
+                    outcome.Id,
+                    outcome.Name,
+                    outcome.Description,
+                    outcome.RequirementIds,
+                    outcome.NextMissionId,
+                    outcome.GrantLedgerFlags);
+            if (ResolvedOutcome is not null && _mission.FindOutcome(ResolvedOutcome.Id) is { } defined)
+            {
+                ResolvedOutcome = defined;
+            }
+        }
+    }
+
+    private void SyncSharedObjectives()
+    {
+        var snapshots = _sharedTracker!.Objectives;
+        if (_objectives.Count == snapshots.Count)
+        {
+            var same = true;
+            for (var i = 0; i < snapshots.Count; i++)
+            {
+                if (!string.Equals(_objectives[i].Definition.Id, snapshots[i].Definition.Id, StringComparison.Ordinal))
+                {
+                    same = false;
+                    break;
+                }
+            }
+
+            if (same)
+            {
+                for (var i = 0; i < snapshots.Count; i++)
+                {
+                    var snapshot = snapshots[i];
+                    _objectives[i] = new CampaignObjectiveProgress(
+                        _objectives[i].Definition,
+                        snapshot.Completed,
+                        snapshot.Progress,
+                        snapshot.Goal,
+                        snapshot.Status);
+                }
+
+                return;
+            }
+        }
+
+        _objectives.Clear();
+        foreach (var snapshot in snapshots)
+        {
+            var definition = snapshot.Definition;
+            var kind = Enum.TryParse<CampaignObjectiveKind>(definition.Kind.ToString(), out var parsed)
+                ? parsed
+                : CampaignObjectiveKind.DestroyEnemyHeadquarters;
+            _objectives.Add(new CampaignObjectiveProgress(
+                new CampaignObjectiveDefinition(
+                    definition.Id,
+                    definition.Description,
+                    kind,
+                    definition.TargetTicks,
+                    definition.Primary,
+                    definition.TargetCount,
+                    definition.UnitTypeId,
+                    definition.RegionCenter,
+                    definition.RegionRadius,
+                    definition.FailOnLoss,
+                    definition.RequirementIds.FirstOrDefault(),
+                    definition.RequireBothPlayers,
+                    definition.AssignedPlayerSlot,
+                    definition.TargetTag,
+                    definition.AreaId,
+                    definition.VariableName,
+                    definition.CounterLabel,
+                    definition.BuildingTypeId,
+                    definition.UpgradeId),
+                snapshot.Completed,
+                snapshot.Progress,
+                snapshot.Goal,
+                snapshot.Status));
         }
     }
 
@@ -1823,9 +2574,21 @@ public sealed class CampaignMissionState
             return;
         }
 
+        var waveIntervalMultiplier = Math.Clamp(
+            _match.GetTrialModifier("wave_interval_multiplier", 1f),
+            0.1f,
+            4f);
         foreach (var trigger in triggers.OrderBy(trigger => trigger.AtTick).ThenBy(trigger => trigger.Id, StringComparer.Ordinal))
         {
-            if (trigger.AtTick > _match.Tick || _processedTriggerIds.Contains(trigger.Id))
+            var effectiveTick = trigger.AtTick;
+            if (waveIntervalMultiplier < 1f &&
+                trigger.Kind == CampaignTriggerKind.SpawnWave &&
+                (trigger.Owner is "enemy" or "enemy1" or "enemy2"))
+            {
+                effectiveTick = Math.Max(0, (int)MathF.Floor(effectiveTick * waveIntervalMultiplier));
+            }
+
+            if (effectiveTick > _match.Tick || _processedTriggerIds.Contains(trigger.Id))
             {
                 continue;
             }

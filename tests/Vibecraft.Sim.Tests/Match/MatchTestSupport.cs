@@ -133,4 +133,14 @@ internal static class MatchTestSupport
         match.Buildings.Single(building =>
             building.OwnerId == playerId &&
             building.Definition.Role == BuildingRole.Headquarters);
+
+    public static void SetUnitHp(MatchUnit unit, int hp)
+    {
+        typeof(MatchUnit).GetProperty(nameof(MatchUnit.Hp))!.SetValue(unit, hp);
+    }
+
+    public static void SetUnitAlive(MatchUnit unit, bool alive)
+    {
+        typeof(MatchUnit).GetProperty(nameof(MatchUnit.IsAlive))!.SetValue(unit, alive);
+    }
 }

@@ -130,6 +130,8 @@ public sealed class DynamicWorldRuntime
     private int _lastStoryTick;
     private int _pathingRevision;
     private string? _lastRebuiltAreaId;
+    private float _trialExpandMultiplier = 1f;
+    private float _trialSeverityMultiplier = 1f;
 
     public DynamicWorldRuntime(MatchScenario scenario, IReadOnlyList<QuietZoneDefinition>? quietZones = null, MovementTable? movementTable = null)
         : this(
@@ -187,6 +189,20 @@ public sealed class DynamicWorldRuntime
     public int PathingRevision => _pathingRevision;
 
     public string? LastRebuiltAreaId => _lastRebuiltAreaId;
+
+    public float TrialExpandMultiplier => _trialExpandMultiplier;
+
+    public float TrialSeverityMultiplier => _trialSeverityMultiplier;
+
+    /// <summary>
+    /// Applies deterministic Curator's Trial scaling to all existing and future
+    /// Quiet zones (Accelerating Quiet).
+    /// </summary>
+    public void ApplyTrialModifiers(float expandMultiplier, float severityMultiplier)
+    {
+        _trialExpandMultiplier = MathF.Max(0.1f, expandMultiplier);
+        _trialSeverityMultiplier = MathF.Max(0.1f, severityMultiplier);
+    }
 
     public int LastStoryTick => _lastStoryTick;
 
@@ -363,17 +379,18 @@ public sealed class DynamicWorldRuntime
 
             runtime.AnchoredByTag = HasAnchorUnit(match, runtime);
             var anchored = runtime.Anchored;
+            var effectiveExpand = runtime.Definition.ExpandPerTick * _trialExpandMultiplier;
             if (anchored)
             {
                 runtime.IsExpanding = false;
-                if (runtime.Definition.ExpandPerTick > 0f)
+                if (effectiveExpand > 0f)
                 {
-                    ShrinkZone(runtime, runtime.Definition.ExpandPerTick);
+                    ShrinkZone(runtime, effectiveExpand);
                 }
             }
-            else if (runtime.Definition.ExpandPerTick > 0f)
+            else if (effectiveExpand > 0f)
             {
-                ExpandZone(runtime, runtime.Definition.ExpandPerTick);
+                ExpandZone(runtime, effectiveExpand);
                 runtime.IsExpanding = CanExpand(runtime);
             }
             else
@@ -606,7 +623,7 @@ public sealed class DynamicWorldRuntime
                 ? MathF.Max(runtime.Max.X - runtime.Min.X, runtime.Max.Y - runtime.Min.Y) * 0.5f
                 : runtime.Radius,
             runtime.Enabled && runtime.Anchored,
-            definition.Severity,
+            Math.Clamp(definition.Severity * _trialSeverityMultiplier, 0f, 1f),
             runtime.Enabled && runtime.IsExpanding,
             runtime.Min,
             runtime.Max);
@@ -897,6 +914,13 @@ public sealed class DynamicWorldRuntime
         hasher.AddInt(_lastStoryTick);
         hasher.AddInt(_pathingRevision);
         hasher.AddString(_lastRebuiltAreaId ?? string.Empty);
+        if (MathF.Abs(_trialExpandMultiplier - 1f) > 1e-5f ||
+            MathF.Abs(_trialSeverityMultiplier - 1f) > 1e-5f)
+        {
+            hasher.AddString("trial");
+            hasher.AddFloat(_trialExpandMultiplier);
+            hasher.AddFloat(_trialSeverityMultiplier);
+        }
         hasher.AddInt(_grid.Width);
         hasher.AddInt(_grid.Height);
         for (var y = 0; y < _grid.Height; y++)

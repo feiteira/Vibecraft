@@ -1,63 +1,147 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_choir_05b",
-  "name": "Red Harvest Hollow",
-  "biome": "heartgrove",
-  "width": 34,
-  "height": 18,
+  "name": "The Red Harvest",
+  "biome": "drowned_terrace",
+  "width": 48,
+  "height": 29,
   "terrain": [
-    "..................................",
-    "..................................",
-    "..............ssdss...............",
-    "..............sddds...............",
-    "..............ddddd...............",
-    "..............sddds...............",
-    "..............ssdss...............",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..............ssdss...............",
-    "..............sddds...............",
-    "..............ddddd...............",
-    "...........##.sddds...............",
-    "...........##.ssdss...............",
-    ".................................."
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    ".....................bbbbbbb....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    ".....................bbbbbbb....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds.....................",
+    "......................sddds....................."
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "22222222222^^........^^22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^^......r^r22222222222",
-    "222222222222^^......r^222222222222",
-    "2222222222222^.......2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "222222222222^^......r^222222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222r^r......r^r22222222222",
-    "22222222222..........^^22222222222",
-    "22222222222..........^^22222222222",
-    "22222222222^^........^^22222222222"
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Cull branch — drowned terraces and the granary road to the Earthan breadbasket."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 360,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.quillback",
+          "choir.skyherd",
+          "choir.scythe_mantis",
+          "choir.rootweaver",
+          "choir.blastcap_beetle",
+          "choir.chorister",
+          "choir.hornet_cloud",
+          "choir.mammoth"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom",
+          "choir.hearttree",
+          "choir.cloud_roost",
+          "choir.elder_glade"
+        ],
+        "upgrades": [
+          "choir.attack_1",
+          "choir.vision_1",
+          "choir.armor_1",
+          "choir.pack_instincts",
+          "choir.attack_2",
+          "choir.armor_2",
+          "choir.succession_mastery"
+        ],
+        "addons": [
+          "choir.molt_chamber"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        10.216,
+        14.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        38.063,
+        14.5
       ]
     }
   ],
@@ -65,176 +149,1098 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        13.255,
+        10.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        14.134,
+        11.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.746,
+        12.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        15.06,
+        13.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        15.06,
+        15.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.746,
+        16.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        14.134,
+        17.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        13.255,
+        18.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        12.177,
+        9.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        12.177,
+        19.7
       ],
       "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.677,
+        19.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.809,
+        19.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.08,
+        18.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.512,
+        17.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.122,
+        16.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.925,
+        15.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.925,
+        13.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.122,
+        12.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.512,
+        11.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.08,
+        10.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.809,
+        9.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.677,
+        9.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.877,
+        20.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.877,
+        8.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.337,
+        8.36
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.8,
+        14.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        39.2,
+        14.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "choir_05b_watch_1",
+      "position": [
+        20.5,
+        8.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "choir_05b_watch_2",
+      "position": [
+        30.0,
+        17.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "choir_05b_rock_1",
+      "position": [
+        18.4,
+        16.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "choir_05b_rock_2",
+      "position": [
+        31.0,
+        15.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "thistle_05b",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        10.4,
+        14.8
+      ],
+      "initialOrder": "idle",
+      "tag": "mother_thistle",
+      "displayName": "Mother Thistle",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "hpMultiplier": 0.85,
+      "damageMultiplier": 0.75
+    },
+    {
+      "id": "sable_05b",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        11.8,
+        13.2
+      ],
+      "initialOrder": "idle",
+      "tag": "sable_escort",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_cannon",
+      "ownerSlot": 1,
+      "unitType": "earthans.dragon_cannon",
+      "position": [
+        35.0,
+        11.2
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_cannon",
+      "displayName": "Breadbasket Dragon Cannon",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.15,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Granary Bombard",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Last Ember",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "red_hollow",
+      "name": "Red Hollow",
+      "shape": "circle",
+      "center": [
+        21.5,
+        15.5
+      ],
+      "radius": 2.9,
+      "color": "#ff8f6b"
+    },
+    {
+      "id": "harvest_crossing",
+      "name": "Harvest Crossing",
+      "shape": "circle",
+      "center": [
+        21.4,
+        8.4
+      ],
+      "radius": 2.4,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "granary_ruin",
+      "name": "Granary Ruin",
+      "shape": "circle",
+      "center": [
+        35.0,
+        11.2
+      ],
+      "radius": 2.6,
+      "color": "#f5c45b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "red_hollow",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "harvest_firecart_wave",
+      "name": "Earthan firecarts roll onto the crossing",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1080
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "harvest_crossing",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "targetPosition": [
+            28.4,
+            10.8
+          ],
+          "tag": "firecart_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "harvest_crossing"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Remember them, even the ones we chose against. Now hold the Hollow."
+        }
+      ]
+    },
+    {
+      "id": "granary_bombard",
+      "name": "The Dragon Cannon begins its bombard",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2200
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetPosition": [
+            33.0,
+            13.4
+          ],
+          "tag": "granary_guard"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "red_hollow"
+        }
+      ]
+    },
+    {
+      "id": "ledger_choir_05b_root",
+      "name": "Hearthline Ledger payoff — choir.first_root_awakened",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.first_root_awakened",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "choir.hornet_cloud",
+          "count": 1,
+          "targetAreaId": "red_hollow",
+          "tag": "ledger_root_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "choir.05b",
+    "campaignGroup": "choir",
+    "act": "ACT II - THE PRUNING",
+    "order": 7,
+    "title": "The Red Harvest",
+    "subtitle": "Cull branch — the arithmetic holds, and something living is lost",
+    "briefing": "The Understory's cull is carried out, and the Choir carries its grief into open war with the Earthans. Tear down the Earthan forward structures across the tidal crossing, hold the Red Hollow, and silence the Dragon Cannon.",
+    "storyRecap": "A canopy can grow over a grave and still remember the cost.",
+    "levelKind": "assault_capture",
+    "race": "choir",
+    "enemyRace": "earthans",
+    "aiDifficulty": "easy",
+    "enemyAiCount": 1,
+    "parTicks": 6200,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.33,
+        "enemyHpMultiplier": 0.79,
+        "enemyDamageMultiplier": 0.74,
+        "bonusTimerMultiplier": 1.26,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.91,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.94,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.83,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.84,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 360
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.spitter",
+        "choir.rootweaver",
+        "choir.blastcap_beetle",
+        "choir.chorister",
+        "choir.mammoth",
+        "choir.hornet_cloud"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "harvest_complete",
+        "name": "The Harvest",
+        "description": "The Earthan forward line falls, the Hollow holds, and the Dragon Cannon goes silent.",
+        "requiresObjectives": [
+          "tear_down_earthan_structures",
+          "hold_red_hollow",
+          "silence_dragon_cannon"
+        ],
+        "nextMission": "choir.05b2",
+        "grantLedgerFlags": {
+          "choir.red_harvest_reckoning": 2
+        }
+      },
+      {
+        "id": "harvest_paid",
+        "name": "The Harvest Paid",
+        "description": "The system lives, and the Understory remembers the cost.",
+        "requiresObjectives": [],
+        "nextMission": "choir.05b2",
+        "grantLedgerFlags": {
+          "choir.red_harvest_reckoning": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "choir.04"
+    ],
+    "cast": [
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "wolfpack_scout",
+        "displayName": "Wolfpack Scout",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_wolfpack"
+      },
+      {
+        "id": "forager_choir",
+        "displayName": "Forager Choir",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_forager"
+      },
+      {
+        "id": "quillback_elder",
+        "displayName": "Quillback Elder",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_quillback"
+      },
+      {
+        "id": "spitter_clutch",
+        "displayName": "Spitter Clutch",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_spitter"
+      },
+      {
+        "id": "brood_grove",
+        "displayName": "Brood Grove",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "buildings_choir_brood_grove"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6200,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "silence_dragon_cannon"
+    }
+  },
+  "props": [
+    {
+      "id": "harvest_hollow_stone",
+      "propKind": "shrine",
+      "position": [
+        24.4,
+        14.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "red_hollow_stone",
+      "label": "Red Hollow Stone",
+      "glowColor": "#ff8f6b"
+    },
+    {
+      "id": "harvest_bridge_wreck",
+      "propKind": "wreck",
+      "position": [
+        21.4,
+        8.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "harvest_bridge_wreck",
+      "label": "Harvest Bridge Wreck",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "harvest_granary",
+      "propKind": "ruined_ark",
+      "position": [
+        35.0,
+        11.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "granary_ruin_prop",
+      "label": "Earthan Granary Ruin"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "red_harvest_mire",
+      "name": "Red Harvest Mire",
+      "shape": "circle",
+      "center": [
+        23.8,
+        14.8
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.26,
+      "expandPerTick": 0.0016,
+      "maxRadius": 5.2,
+      "anchorTag": "mother_thistle"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "tear_down_earthan_structures",
+      "description": "Tear down the Earthan forward structures",
+      "kind": "destroy_all_enemy_buildings",
+      "primary": true
+    },
+    {
+      "id": "hold_red_hollow",
+      "description": "Hold the Red Hollow for 150 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "red_hollow",
+      "targetTicks": 150,
+      "targetCount": 1
+    },
+    {
+      "id": "silence_dragon_cannon",
+      "description": "Silence the Breadbasket Dragon Cannon",
+      "kind": "boss",
+      "primary": false,
+      "unitType": "earthans.dragon_cannon",
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "choir_05b_spline",
+      "name": "The Red Harvest — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.55,
+            12.5,
+            6.45
+          ],
+          "lookAt": [
+            21.5,
+            0.45,
+            15.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            18.05,
+            9.6,
+            5.5
+          ],
+          "lookAt": [
+            22.0,
+            0.45,
+            16.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            26.45,
+            5.2,
+            11.05
+          ],
+          "lookAt": [
+            22.3,
+            0.5,
+            16.3
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "choir_05b_pov",
+      "name": "The Red Harvest — mother thistle point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "mother_thistle"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "red_hollow"
+      },
+      "eyeHeightRatio": 0.815,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "choir_05b_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Red Harvest — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "drowned_terrace",
+          "quietIntensity": 0.22,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "choir_05b_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "mother_thistle",
+          "lookAtAreaId": "red_hollow"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "mother_thistle",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The weak branch was pruned. The canopy survives, and I will carry that arithmetic forever.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "choir_05b_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Remember them. Even the ones we chose against.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Earthans are digging in across the drowned terraces. Break their granary line.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Red Harvest — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Wolfpack Scout",
+          "text": "Firecarts on the crossing! The bridge is burning under our packs!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_wolfpack"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "Hold the Red Hollow. Let the Earthans see the cost of burning a living world.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Forager Choir",
+          "text": "The Dragon Cannon is ranging the Hollow. We cannot hold the crossing under fire!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_forager"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "We did not spare the rebel packs. I will not pretend this Hollow is clean.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.rebel_pack_spared",
+            "value": 0
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "There was no pact of consent on the cull path. Only my arithmetic and its cost.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Red Harvest — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Hollow is ours. Let the forest remember the names we could not save.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "I asked the forest once. It answered, and I have not stopped hearing it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Red Harvest — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Red Hollow is open. Its soil is red with more than clay.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "choir_05b_bark_mammoth",
+      "eventKind": "first_unit_trained",
+      "speaker": "Quillback Elder",
+      "text": "The Mammoth herd is awake and moving. Nothing on the bridge will hold them.",
+      "portraitOrFlipbookId": "units_choir_mammoth",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05b_bark_hornet",
+      "eventKind": "first_unit_trained",
+      "speaker": "Spitter Clutch",
+      "text": "Hornet clouds are up. Their sting will find the Earthan crews.",
+      "portraitOrFlipbookId": "units_choir_hornet_cloud",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_05b_bark_boss",
+      "eventKind": "boss_spotted",
+      "speaker": "Brood Grove",
+      "text": "The Dragon Cannon is firing from the granary! It has our range!",
+      "portraitOrFlipbookId": "buildings_choir_elder_glade",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

@@ -127,7 +127,8 @@ public static class CampaignPackArchive
         WriteIndented = true,
         ReadCommentHandling = JsonCommentHandling.Skip,
         AllowTrailingCommas = true,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Converters = { new JsonStringEnumConverter() }
     };
 
     private static readonly JsonDocumentOptions DocumentOptions = new()
@@ -523,24 +524,40 @@ public static class CampaignPackArchive
     {
         ArgumentNullException.ThrowIfNull(pack);
         var entries = new List<CampaignPackFile>();
+        var writtenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "campaign.json" };
         var manifestBytes = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(pack.Manifest, SerializerOptions));
         entries.Add(new CampaignPackFile("campaign.json", manifestBytes));
 
         foreach (var pair in pack.Maps.OrderBy(entry => entry.Key, StringComparer.Ordinal))
         {
             var path = NormalizeOutputPath(pair.Key, "maps", ".vcmap.json");
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
             entries.Add(new CampaignPackFile(path, Encoding.UTF8.GetBytes(pair.Value)));
         }
 
         foreach (var pair in pack.Codex.OrderBy(entry => entry.Key, StringComparer.Ordinal))
         {
             var path = NormalizeOutputPath(pair.Key, "codex", ".json");
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
             entries.Add(new CampaignPackFile(path, Encoding.UTF8.GetBytes(pair.Value)));
         }
 
         foreach (var pair in pack.Portraits.OrderBy(entry => entry.Key, StringComparer.Ordinal))
         {
             var path = NormalizeOutputPath(pair.Key, "portraits", ".png");
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
             entries.Add(new CampaignPackFile(path, pair.Value));
         }
 
@@ -551,6 +568,11 @@ public static class CampaignPackArchive
                 ? pair.Key
                 : $"strings/{pair.Key}{(pair.Key.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? string.Empty : ".json")}";
             localizationWritten.Add(path);
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
             entries.Add(new CampaignPackFile(path, Encoding.UTF8.GetBytes(pair.Value)));
         }
 
@@ -568,6 +590,11 @@ public static class CampaignPackArchive
                 ["strings"] = pair.Value.OrderBy(entry => entry.Key, StringComparer.Ordinal)
                     .ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.Ordinal)
             };
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
             entries.Add(new CampaignPackFile(path, Encoding.UTF8.GetBytes(JsonSerializer.Serialize(payload, SerializerOptions))));
             localizationWritten.Add(path);
         }
@@ -581,11 +608,22 @@ public static class CampaignPackArchive
                 ["strings"] = pack.Strings.OrderBy(entry => entry.Key, StringComparer.Ordinal)
                     .ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.Ordinal)
             };
-            entries.Add(new CampaignPackFile("strings/en.json", Encoding.UTF8.GetBytes(JsonSerializer.Serialize(payload, SerializerOptions))));
+            const string path = "strings/en.json";
+            if (!writtenPaths.Add(path))
+            {
+                entries.RemoveAll(existing => string.Equals(existing.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+
+            entries.Add(new CampaignPackFile(path, Encoding.UTF8.GetBytes(JsonSerializer.Serialize(payload, SerializerOptions))));
         }
 
         foreach (var pair in pack.Files.OrderBy(entry => entry.Key, StringComparer.Ordinal))
         {
+            if (!writtenPaths.Add(pair.Key))
+            {
+                continue;
+            }
+
             entries.Add(new CampaignPackFile(pair.Key, pair.Value));
         }
 

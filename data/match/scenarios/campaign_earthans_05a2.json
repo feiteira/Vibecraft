@@ -1,0 +1,1241 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_earthans_05a2",
+  "name": "The Long Table",
+  "biome": "hearthline_meadow",
+  "width": 44,
+  "height": 27,
+  "terrain": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "...............ssssssssssssss...............",
+    "................dddddddddddd................",
+    "................dddddddddddd................",
+    "................dd.........d................",
+    ".................b..........................",
+    ".................b..........................",
+    ".................d..........................",
+    "................dd.........d................",
+    "................dddddddddddd................",
+    "................dddddddddddd................",
+    "...............ssssssssssssss...............",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "elevation": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Open-sanctuary branch — a refugee council island under a hardliner raid."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 360,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur",
+          "earthans.dragon_cannon",
+          "earthans.sky_lantern",
+          "earthans.sky_kite"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery",
+          "earthans.attack_2",
+          "earthans.armor_2",
+          "earthans.quartermaster"
+        ],
+        "addons": [
+          "earthans.drill_yard",
+          "earthans.conscription_post"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.216,
+        13.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.063,
+        13.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        9.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        10.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        11.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        12.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        14.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        15.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        16.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        17.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        8.3
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        18.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.677,
+        18.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.809,
+        18.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.08,
+        17.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.512,
+        16.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.122,
+        15.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.925,
+        14.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.925,
+        12.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.122,
+        11.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.512,
+        10.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.08,
+        9.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.809,
+        8.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.677,
+        8.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.877,
+        19.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.877,
+        7.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.337,
+        7.36
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.8,
+        13.5
+      ]
+    },
+    {
+      "center": [
+        35.2,
+        13.5
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_05a2_watch_1",
+      "position": [
+        15.5,
+        17.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_05a2_watch_2",
+      "position": [
+        28.5,
+        10.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_05a2_rock_1",
+      "position": [
+        15.5,
+        10.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_05a2_rock_2",
+      "position": [
+        30.8,
+        17.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ye_long_table",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        10.0,
+        13.8
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "earthan_envoy",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        10.8,
+        14.8
+      ],
+      "initialOrder": "idle",
+      "tag": "council_envoys",
+      "displayName": "Chancellor Wen Sora",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "choir_envoy",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        10.2,
+        12.4
+      ],
+      "initialOrder": "idle",
+      "tag": "council_envoys",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.7,
+      "damageMultiplier": 0.65
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "long_table_sanctuary",
+      "name": "The Long Table",
+      "shape": "circle",
+      "center": [
+        22.5,
+        12.6
+      ],
+      "radius": 2.7,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "refugee_border",
+      "name": "Refugee Border",
+      "shape": "circle",
+      "center": [
+        15.2,
+        17.0
+      ],
+      "radius": 2.4,
+      "color": "#9ee493"
+    },
+    {
+      "id": "table_garden",
+      "name": "Table Garden",
+      "shape": "circle",
+      "center": [
+        28.2,
+        9.0
+      ],
+      "radius": 2.3,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 980
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "long_table_sanctuary",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "hardliner_fire_raid",
+      "name": "Protectorate hardliners strike the council",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "refugee_border",
+          "tag": "hardliner_raid",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "long_table_sanctuary"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "table_garden"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Archivist Ye",
+          "text": "Hardliners on the border! We did not keep this table open to watch it burn."
+        }
+      ]
+    },
+    {
+      "id": "hardliner_fire_second",
+      "name": "The accord is tested a second time",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1750
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetAreaId": "table_garden",
+          "tag": "hardliner_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.visitor",
+          "count": 1,
+          "targetAreaId": "long_table_sanctuary",
+          "tag": "hardliner_visitor"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_05a2_open_gate",
+      "name": "Hearthline Ledger payoff — earthans.open_gate_kept",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.open_gate_kept",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.sky_kite",
+          "count": 1,
+          "targetAreaId": "long_table_sanctuary",
+          "tag": "ledger_open_gate_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.05a2",
+    "campaignGroup": "earthans",
+    "act": "ACT II - THE PRUNING",
+    "order": 6,
+    "title": "The Long Table",
+    "subtitle": "Open Sanctuary — the refugee council under the long table",
+    "briefing": "Under the Open Sanctuary, Earthan and Choir delegates argue over land and memory while Protectorate hardliners try to burn the accord. Escort Archivist Ye to the Long Table, keep the council alive through the raid, and protect both envoys from the fire.",
+    "storyRecap": "A table long enough for enemies is a harder defense than any wall.",
+    "levelKind": "fortress_defense",
+    "race": "earthans",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5600,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 360
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.augur",
+        "earthans.sky_lantern",
+        "earthans.sky_kite"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.visitor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "long_table_kept",
+        "name": "The Long Table Holds",
+        "description": "Ye reaches the table, both envoys survive, and the council outlasts the hardliner raid.",
+        "requiresObjectives": [
+          "escort_ye",
+          "keep_long_table",
+          "protect_council_envoys"
+        ],
+        "nextMission": "earthans.06",
+        "grantLedgerFlags": {
+          "earthans.long_table_kept": 2
+        }
+      },
+      {
+        "id": "long_table_survived",
+        "name": "The Council Endures",
+        "description": "The table holds against the raid, though not every voice around it survived.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.06",
+        "grantLedgerFlags": {
+          "earthans.long_table_kept": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.05a"
+    ],
+    "cast": [
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "augur_circle",
+        "displayName": "Augur Circle",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_augur"
+      },
+      {
+        "id": "chancery_clerk",
+        "displayName": "Chancery Clerk",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_chancery"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5600,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "protect_council_envoys"
+    }
+  },
+  "props": [
+    {
+      "id": "long_table_hall",
+      "propKind": "shrine",
+      "position": [
+        22.5,
+        12.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "long_table_hall",
+      "label": "The Long Table",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "envoy_standard",
+      "propKind": "beacon",
+      "position": [
+        28.2,
+        9.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "envoy_standard",
+      "label": "Two-People Standard",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "burned_accord",
+      "propKind": "quiet_scar",
+      "position": [
+        17.2,
+        9.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "burned_accord",
+      "label": "Hardliner Burn Scar",
+      "glowColor": "#9d7cff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "long_table_quiet",
+      "name": "Long Table Quiet Drift",
+      "shape": "circle",
+      "center": [
+        29.2,
+        16.8
+      ],
+      "radius": 2.5,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.22,
+      "expandPerTick": 0.0011,
+      "maxRadius": 4.5,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_ye",
+      "description": "Escort Archivist Ye to the Long Table",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "earthans.augur",
+      "targetTag": "archivist_ye",
+      "targetCount": 1,
+      "areaId": "long_table_sanctuary",
+      "failOnLoss": false
+    },
+    {
+      "id": "keep_long_table",
+      "description": "Keep the Long Table open through the hardliner raid for 2400 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2400
+    },
+    {
+      "id": "protect_council_envoys",
+      "description": "Keep both Earthan and Choir envoys alive at the council",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "council_envoys",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_05a2_spline",
+      "name": "The Long Table — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.35,
+            10.5,
+            5.75
+          ],
+          "lookAt": [
+            22.5,
+            0.45,
+            12.6
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.85,
+            7.6,
+            2.6
+          ],
+          "lookAt": [
+            23.0,
+            0.45,
+            13.1
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.65,
+            5.2,
+            5.95
+          ],
+          "lookAt": [
+            23.3,
+            0.5,
+            13.4
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_05a2_pov",
+      "name": "The Long Table — archivist ye point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "long_table_sanctuary"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_05a2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Long Table — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "hearthline_meadow",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_05a2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "long_table_sanctuary"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Long Table is set for two peoples. Protectorate hardliners mean to burn it before the first argument ends.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_05a2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Let them argue over land and memory. A table long enough for enemies is a harder defense than a wall.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "I will hold the approaches. You keep the envoys breathing and the accord alive.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Long Table — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Hardliners on the refugee border! They are carrying fire toward the table!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "I can hear the Choir envoy's voice shaking and she has not stopped speaking. That is courage.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "If this table burns, the Sanctuary will remember only the worst thing we could have been.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The open gate held clean before this. That is why both envoys believed a table would wait for them.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.open_gate_kept",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The open gate held before this. That is why the envoys believed there would be a table to sit at.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.open_gate_kept",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The Choir envoy says the Asking Grove held. Let this council answer the same way.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.asking_grove_held",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "We saved civilians at the beachhead. Let this be the promise that kept them alive.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.civilians_evacuated",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Long Table — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Long Table stands. Neither envoy left, and neither envoy was made to agree.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We have kept the open gate. Now keep the same mercy in the Sanctuary.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Long Table — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "I am at the Long Table. Both envoys are still speaking to each other.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_05a2_bark_table",
+      "eventKind": "objective_halfway",
+      "speaker": "Banner Guard",
+      "text": "The Long Table is half-held. Envoys are still talking through the smoke!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05a2_bark_ye",
+      "eventKind": "hero_low_hp",
+      "speaker": "Augur Circle",
+      "text": "Archivist Ye is hurt! Close the line around the envoys before the table breaks!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "archivist_ye"
+    },
+    {
+      "id": "earthans_05a2_bark_kite",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chancery Clerk",
+      "text": "Sky Kites aloft. They can spot the hardliner fire-teams before the border.",
+      "portraitOrFlipbookId": "units_earthans_sky_kite",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

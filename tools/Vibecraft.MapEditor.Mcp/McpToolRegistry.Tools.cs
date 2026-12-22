@@ -45,6 +45,37 @@ public sealed partial class McpToolRegistry
         "validate_map" => BuildValidationPayload(_session.Validate(_catalog, _movementTable)),
         "simulate_playtest" => SimulatePlaytest(args),
         "bridge_control" => HandleBridgeControl(args),
+        "get_story" => GetStory(args),
+        "set_mission_story" => SetMissionStory(args),
+        "get_player_roster" => GetPlayerRoster(args),
+        "set_player_roster" => SetPlayerRoster(args),
+        "upsert_objective" => UpsertObjective(args),
+        "remove_objective" => RemoveObjective(args),
+        "list_objectives" => ListObjectives(args),
+        "upsert_camera_shot" => UpsertCameraShot(args),
+        "remove_camera_shot" => RemoveCameraShot(args),
+        "list_camera_shots" => ListCameraShots(args),
+        "upsert_story_sequence" => UpsertStorySequence(args),
+        "remove_story_sequence" => RemoveStorySequence(args),
+        "list_story_sequences" => ListStorySequences(args),
+        "upsert_story_bark" => UpsertStoryBark(args),
+        "remove_story_bark" => RemoveStoryBark(args),
+        "list_story_barks" => ListStoryBarks(args),
+        "upsert_narrative_prop" => UpsertNarrativeProp(args),
+        "remove_narrative_prop" => RemoveNarrativeProp(args),
+        "upsert_quiet_zone" => UpsertQuietZone(args),
+        "remove_quiet_zone" => RemoveQuietZone(args),
+        "upsert_campaign_manifest" => UpsertCampaignManifest(args),
+        "upsert_intermission" => UpsertIntermission(args),
+        "upsert_doctrine" => UpsertDoctrine(args),
+        "validate_campaign" => ValidateCampaign(args),
+        "export_campaign_pack" => ExportCampaignPack(args),
+        "import_campaign_pack" => ImportCampaignPack(args),
+        "capture_shot_preview" => HandleCaptureShotPreview(args),
+        "simulate_branch_matrix" => SimulateBranchMatrix(args),
+        "analyze_mission_pacing" => AnalyzeMissionPacing(args),
+        "audit_campaign_continuity" => AuditCampaignContinuity(args),
+        "generate_storyboard_report" => GenerateStoryboardReport(args),
         _ => throw new McpToolException($"Unknown tool '{name}'.")
     };
 
@@ -598,7 +629,33 @@ public sealed partial class McpToolRegistry
         var position = args.RequireXY("x", "y");
         var tag = args.GetString("tag");
         var initialOrder = args.GetString("initialOrder") ?? "idle";
-        _session.UpsertPreplacedUnit(id, ownerSlot, unitType, position, tag, initialOrder);
+        var displayName = args.GetString("displayName");
+        var storyRole = args.Has("storyRole")
+            ? (StoryUnitRole?)ParseStoryUnitRole(args.GetString("storyRole") ?? string.Empty)
+            : null;
+        var invulnerable = args.GetBool("invulnerable", false);
+        var revivePolicy = args.Has("revivePolicy")
+            ? (StoryRevivePolicy?)ParseStoryRevivePolicy(args.GetString("revivePolicy") ?? string.Empty)
+            : null;
+        var hpMultiplier = args.GetFloat("hpMultiplier", 1f);
+        var damageMultiplier = args.GetFloat("damageMultiplier", 1f);
+        var facingDeg = args.GetFloat("facingDeg", 0f);
+        var bossPhases = ParseBossPhases(args);
+        _session.UpsertPreplacedUnit(
+            id,
+            ownerSlot,
+            unitType,
+            position,
+            tag,
+            initialOrder,
+            displayName,
+            storyRole,
+            invulnerable,
+            revivePolicy,
+            hpMultiplier,
+            damageMultiplier,
+            facingDeg,
+            bossPhases);
         var response = BaseResponse();
         response["units"] = SerializePreplacedUnits(_session.Document);
         return response;
@@ -768,12 +825,15 @@ public sealed partial class McpToolRegistry
             args.GetInt("ticks", 0),
             args.GetString("resourceKind"),
             args.GetInt("amount", 0),
-            args.GetString("targetId") ?? args.GetString("targetTriggerId"),
-            args.GetString("variableName"),
+            args.GetString("targetId") ?? args.GetString("targetTriggerId") ?? args.GetString("sequenceId")
+                ?? args.GetString("objectiveId") ?? args.GetString("quietZoneId"),
+            args.GetString("variableName") ?? args.GetString("flagName"),
             args.GetInt("value", 1),
             args.GetBool("negate", false),
             args.GetBool("excludeEchoes", true),
-            args.GetBool("onlyIdle", false));
+            args.GetBool("onlyIdle", false),
+            args.GetString("state") ?? args.GetString("stateToken")
+                ?? args.GetString("objectiveState") ?? args.GetString("difficulty"));
     }
 
     private static TriggerTaskDefinition ParseTask(JsonElement element)
@@ -785,11 +845,23 @@ public sealed partial class McpToolRegistry
 
         var args = new ToolArgs(element);
         var kind = ParseTaskKind(args.RequireString("kind"));
+        var targetId = args.GetString("targetId") ?? args.GetString("targetTriggerId")
+            ?? args.GetString("sequenceId") ?? args.GetString("shotId") ?? args.GetString("barkId")
+            ?? args.GetString("objectiveId") ?? args.GetString("quietZoneId");
+        var stateToken = args.GetString("state") ?? args.GetString("stateToken")
+            ?? args.GetString("rosterKind") ?? args.GetString("action") ?? args.GetString("mood")
+            ?? args.GetString("biome") ?? args.GetString("vfxKind") ?? args.GetString("terrainKind");
+        var text = args.GetString("text") ?? args.GetString("color") ?? args.GetString("assetId")
+            ?? args.GetString("audioId") ?? args.GetString("sfxId");
+        var options = ParseChoiceOptionsArray(args.GetRaw("options"));
+        var ids = ParseStringListRaw(args.GetRaw("ids") ?? args.GetRaw("rosterIds"));
+        var storyRole = args.Has("storyRole") ? (StoryUnitRole?)ParseStoryUnitRole(args.GetString("storyRole") ?? string.Empty) : null;
+        var revivePolicy = args.Has("revivePolicy") ? (StoryRevivePolicy?)ParseStoryRevivePolicy(args.GetString("revivePolicy") ?? string.Empty) : null;
         return new TriggerTaskDefinition(
             kind,
             args.GetString("owner") ?? "any",
             args.GetString("sourceAreaId") ?? args.GetString("sourceArea"),
-            args.GetString("targetAreaId") ?? args.GetString("targetArea"),
+            args.GetString("targetAreaId") ?? args.GetString("targetArea") ?? args.GetString("areaId"),
             args.GetPosition("targetPosition"),
             args.GetString("unitTypeId") ?? args.GetString("unitType"),
             args.GetString("buildingTypeId") ?? args.GetString("buildingType"),
@@ -799,21 +871,33 @@ public sealed partial class McpToolRegistry
             args.GetString("postSpawnOrder"),
             args.GetString("orderTargetAreaId") ?? args.GetString("orderTargetArea"),
             args.GetPosition("orderTargetPosition"),
-            args.GetString("killMode"),
+            args.GetString("killMode") ?? args.GetString("strandedPolicy"),
             args.GetInt("loam", 0),
             args.GetInt("lumen", 0),
             args.GetString("speaker"),
-            args.GetString("text"),
+            text,
             args.GetInt("durationTicks", 0),
             args.GetString("pingKind"),
             args.GetFloat("radius", 0f),
-            args.GetString("variableName"),
+            args.GetString("variableName") ?? args.GetString("flagName"),
             args.GetString("op") ?? args.GetString("variableOp"),
             args.GetInt("value", 0),
-            args.GetString("targetTriggerId"),
-            args.GetBool("enabledValue", true),
+            args.GetString("targetTriggerId") ?? targetId,
+            args.HasProperty("enabledValue")
+                ? args.GetBool("enabledValue", true)
+                : args.Has("paused") ? args.GetBool("paused", true) : args.GetBool("enabled", true),
             args.GetBool("excludeEchoes", true),
-            args.GetBool("onlyIdle", false));
+            args.GetBool("onlyIdle", false),
+            targetId,
+            args.GetString("portraitOrFlipbookId") ?? args.GetString("flipbookId") ?? args.GetString("portraitId"),
+            stateToken,
+            args.GetFloat("intensity", args.GetFloat("quietIntensity", args.GetFloat("amount", 0f))),
+            options,
+            ids,
+            args.GetString("displayName"),
+            storyRole,
+            args.GetFloat("facingDeg", 0f),
+            revivePolicy);
     }
 
     private static MapAreaDefinition ParseArea(ToolArgs args)
@@ -883,6 +967,15 @@ public sealed partial class McpToolRegistry
         var startingLoam = args.GetNullableInt("startingLoam");
         var startingLumen = args.GetNullableInt("startingLumen");
         var spawnHq = args.GetBool("spawnDefaultHeadquarters", true);
+        ScenarioRosterRestriction? roster = null;
+        if (args.HasProperty("roster"))
+        {
+            var raw = args.GetRaw("roster");
+            roster = raw is null || raw.Value.ValueKind == JsonValueKind.Null
+                ? null
+                : ParseRosterRestriction(raw.Value);
+        }
+
         return new ScenarioPlayerSlotDefinition(
             slot,
             string.IsNullOrWhiteSpace(defaultRace) ? null : defaultRace,
@@ -890,7 +983,8 @@ public sealed partial class McpToolRegistry
             controller,
             startingLoam,
             startingLumen,
-            spawnHq);
+            spawnHq,
+            roster);
     }
 
     // ---------------------------------------------------------------------
@@ -941,23 +1035,25 @@ public sealed partial class McpToolRegistry
             case "focus_camera":
             case "start_playtest":
             case "stop_playtest":
+            case "preview_camera_shot":
+            case "preview_unit_pov":
+            case "play_selected_sequence":
+            case "scrub_sequence_tick":
+            case "stop_preview":
+            case "preview_atmosphere":
+            case "capture_shot_preview":
             {
                 var extras = new Dictionary<string, object?>();
-                if (action == "focus_camera")
+                foreach (var name in new[]
+                         {
+                             "x", "y", "zoom", "shotId", "sampleT", "outputPath", "sequenceId",
+                             "tick", "unitId", "biome", "quietIntensity", "atmosphere", "durationTicks"
+                         })
                 {
-                    if (args.GetNullableDouble("x") is double x)
+                    var raw = args.GetRaw(name);
+                    if (raw is not null && raw.Value.ValueKind != JsonValueKind.Null)
                     {
-                        extras["x"] = x;
-                    }
-
-                    if (args.GetNullableDouble("y") is double y)
-                    {
-                        extras["y"] = y;
-                    }
-
-                    if (args.GetNullableDouble("zoom") is double zoom)
-                    {
-                        extras["zoom"] = zoom;
+                        extras[name] = JsonValueFromElement(raw.Value);
                     }
                 }
 
@@ -1057,8 +1153,27 @@ public sealed partial class McpToolRegistry
                 ["preplacedBuildings"] = document.PreplacedBuildings.Count,
                 ["areas"] = document.Areas.Count,
                 ["triggers"] = document.Triggers.Count,
-                ["playerSlots"] = document.PlayerSlots.Count
+                ["playerSlots"] = document.PlayerSlots.Count,
+                ["props"] = document.Props.Count,
+                ["quietZones"] = document.QuietZones.Count,
+                ["objectives"] = document.Objectives.Count,
+                ["cameraShots"] = document.CameraShots.Count,
+                ["storySequences"] = document.StorySequences.Count,
+                ["storyBarks"] = document.StoryBarks.Count,
+                ["rosterRestrictedSlots"] = document.PlayerSlots.Count(slot => slot.Roster is not null),
+                ["story"] = document.Story is null ? 0 : 1,
+                ["hasStory"] = document.Story is not null,
+                ["hasV3Content"] = document.HasV3Content
             },
+            ["formatVersion"] = document.EffectiveFormatVersion,
+            ["hasV3Content"] = document.HasV3Content,
+            ["story"] = document.Story is null ? null : SerializeStory(document.Story),
+            ["props"] = document.Props.Select(SerializeProp).ToArray(),
+            ["quietZones"] = document.QuietZones.Select(SerializeQuietZone).ToArray(),
+            ["objectives"] = document.Objectives.Select(SerializeObjective).ToArray(),
+            ["cameraShots"] = document.CameraShots.Select(SerializeCameraShot).ToArray(),
+            ["storySequences"] = document.StorySequences.Select(SerializeStorySequence).ToArray(),
+            ["storyBarks"] = document.StoryBarks.Select(SerializeStoryBark).ToArray(),
             ["playerSlots"] = document.PlayerSlots
                 .OrderBy(slot => slot.Slot)
                 .Select(SerializePlayerSlot)
@@ -1150,6 +1265,11 @@ public sealed partial class McpToolRegistry
         if (slot.TeamId is int team) data["team"] = team;
         if (slot.StartingLoam is int loam) data["startingLoam"] = loam;
         if (slot.StartingLumen is int lumen) data["startingLumen"] = lumen;
+        if (slot.Roster is not null)
+        {
+            data["roster"] = SerializeRoster(slot.Roster);
+        }
+
         return data;
     }
 
@@ -1214,6 +1334,22 @@ public sealed partial class McpToolRegistry
                     ["initialOrder"] = unit.InitialOrder
                 };
                 AddIfNotNull(data, "tag", unit.Tag);
+                AddIfNotNull(data, "displayName", unit.DisplayName);
+                if (unit.StoryRole is StoryUnitRole role) data["storyRole"] = StoryUnitRoleToken(role);
+                if (unit.Invulnerable) data["invulnerable"] = true;
+                if (unit.RevivePolicy is StoryRevivePolicy revive) data["revivePolicy"] = StoryRevivePolicyToken(revive);
+                if (MathF.Abs(unit.HpMultiplier - 1f) > 1e-6f) data["hpMultiplier"] = unit.HpMultiplier;
+                if (MathF.Abs(unit.DamageMultiplier - 1f) > 1e-6f) data["damageMultiplier"] = unit.DamageMultiplier;
+                if (MathF.Abs(unit.FacingDeg) > 1e-6f) data["facingDeg"] = unit.FacingDeg;
+                if (unit.BossPhases is { Count: > 0 } phases)
+                {
+                    data["bossPhases"] = phases.Select(phase => new Dictionary<string, object?>
+                    {
+                        ["name"] = phase.Name,
+                        ["healthPercentThreshold"] = phase.HealthPercentThreshold
+                    }).ToArray();
+                }
+
                 return data;
             })
             .ToArray();
@@ -1294,6 +1430,7 @@ public sealed partial class McpToolRegistry
         AddIfNotNull(data, "resourceKind", condition.ResourceKind);
         AddIfNotNull(data, "targetId", condition.TargetId);
         AddIfNotNull(data, "variableName", condition.VariableName);
+        AddIfNotNull(data, "state", condition.StateToken);
         return data;
     }
 
@@ -1330,6 +1467,19 @@ public sealed partial class McpToolRegistry
         AddIfNotNull(data, "variableName", task.VariableName);
         AddIfNotNull(data, "op", task.VariableOp);
         AddIfNotNull(data, "targetTriggerId", task.TargetTriggerId);
+        AddIfNotNull(data, "targetId", task.TargetId);
+        AddIfNotNull(data, "portraitOrFlipbookId", task.PortraitOrFlipbookId);
+        AddIfNotNull(data, "state", task.StateToken);
+        if (MathF.Abs(task.Intensity) > 1e-6f) data["intensity"] = task.Intensity;
+        if (task.Options is { Count: > 0 } options)
+        {
+            data["options"] = options.Select(SerializeChoiceOption).ToArray();
+        }
+        if (task.Ids is { Count: > 0 } ids) data["ids"] = ids.ToArray();
+        AddIfNotNull(data, "displayName", task.DisplayName);
+        if (task.StoryRole is StoryUnitRole role) data["storyRole"] = StoryUnitRoleToken(role);
+        if (MathF.Abs(task.FacingDeg) > 1e-6f) data["facingDeg"] = task.FacingDeg;
+        if (task.RevivePolicy is StoryRevivePolicy revive) data["revivePolicy"] = StoryRevivePolicyToken(revive);
         return data;
     }
 
@@ -1515,6 +1665,14 @@ public sealed partial class McpToolRegistry
         "destructible_destroyed" or "destructibledestroyed" => TriggerConditionKind.DestructibleDestroyed,
         "variable_compare" or "variablecompare" => TriggerConditionKind.VariableCompare,
         "trigger_fired" or "triggerfired" => TriggerConditionKind.TriggerFired,
+        "objective_state" or "objectivestate" => TriggerConditionKind.ObjectiveState,
+        "story_sequence_finished" or "storysequencefinished" => TriggerConditionKind.StorySequenceFinished,
+        "unit_health_percent_below" or "unithealthpercentbelow" => TriggerConditionKind.UnitHealthPercentBelow,
+        "unit_dead" or "unitdead" => TriggerConditionKind.UnitDead,
+        "story_choice_selected" or "storychoiceselected" => TriggerConditionKind.StoryChoiceSelected,
+        "campaign_flag_compare" or "campaignflagcompare" => TriggerConditionKind.CampaignFlagCompare,
+        "difficulty_compare" or "difficultycompare" => TriggerConditionKind.DifficultyCompare,
+        "quiet_zone_state" or "quietzonestate" => TriggerConditionKind.QuietZoneState,
         _ => throw new McpToolException($"Unknown trigger condition kind '{token}'.")
     };
 
@@ -1530,6 +1688,14 @@ public sealed partial class McpToolRegistry
         TriggerConditionKind.DestructibleDestroyed => "destructible_destroyed",
         TriggerConditionKind.VariableCompare => "variable_compare",
         TriggerConditionKind.TriggerFired => "trigger_fired",
+        TriggerConditionKind.ObjectiveState => "objective_state",
+        TriggerConditionKind.StorySequenceFinished => "story_sequence_finished",
+        TriggerConditionKind.UnitHealthPercentBelow => "unit_health_percent_below",
+        TriggerConditionKind.UnitDead => "unit_dead",
+        TriggerConditionKind.StoryChoiceSelected => "story_choice_selected",
+        TriggerConditionKind.CampaignFlagCompare => "campaign_flag_compare",
+        TriggerConditionKind.DifficultyCompare => "difficulty_compare",
+        TriggerConditionKind.QuietZoneState => "quiet_zone_state",
         _ => "unit_in_area"
     };
 
@@ -1550,6 +1716,31 @@ public sealed partial class McpToolRegistry
         "set_variable" or "setvariable" => TriggerTaskKind.SetVariable,
         "set_trigger_enabled" or "settriggerenabled" or "toggle_trigger" => TriggerTaskKind.SetTriggerEnabled,
         "end_match" or "endmatch" => TriggerTaskKind.EndMatch,
+        "play_story_sequence" or "playstorysequence" or "start_sequence" => TriggerTaskKind.PlayStorySequence,
+        "show_dialogue" or "showdialogue" or "dialogue" => TriggerTaskKind.ShowDialogue,
+        "show_story_choice" or "showstorychoice" or "story_choice" => TriggerTaskKind.ShowStoryChoice,
+        "play_bark" or "playbark" or "bark" => TriggerTaskKind.PlayBark,
+        "camera_shot" or "camerashot" => TriggerTaskKind.CameraShot,
+        "end_camera_shot" or "endcamerashot" => TriggerTaskKind.EndCameraShot,
+        "letterbox" => TriggerTaskKind.Letterbox,
+        "fade_screen" or "fadescreen" or "fade" => TriggerTaskKind.FadeScreen,
+        "set_hud_visible" or "sethudvisible" or "hud" => TriggerTaskKind.SetHudVisible,
+        "play_audio" or "playaudio" or "audio" => TriggerTaskKind.PlayAudio,
+        "set_music_mood" or "setmusicmood" or "music_mood" => TriggerTaskKind.SetMusicMood,
+        "set_atmosphere" or "setatmosphere" or "atmosphere" => TriggerTaskKind.SetAtmosphere,
+        "spawn_vfx_cue" or "spawnvfxcue" or "vfx_cue" => TriggerTaskKind.SpawnVfxCue,
+        "lock_input" or "lockinput" => TriggerTaskKind.LockInput,
+        "unlock_input" or "unlockinput" => TriggerTaskKind.UnlockInput,
+        "add_objective" or "addobjective" => TriggerTaskKind.AddObjective,
+        "complete_objective" or "completeobjective" => TriggerTaskKind.CompleteObjective,
+        "fail_objective" or "failobjective" => TriggerTaskKind.FailObjective,
+        "update_objective_counter" or "updateobjectivecounter" => TriggerTaskKind.UpdateObjectiveCounter,
+        "choreograph_units" or "choreographunits" or "choreograph" => TriggerTaskKind.ChoreographUnits,
+        "set_ai_paused" or "setaipaused" or "pause_ai" => TriggerTaskKind.SetAiPaused,
+        "unlock_roster" or "unlockroster" => TriggerTaskKind.UnlockRoster,
+        "set_campaign_flag" or "setcampaignflag" or "campaign_flag" => TriggerTaskKind.SetCampaignFlag,
+        "modify_terrain" or "modifyterrain" => TriggerTaskKind.ModifyTerrain,
+        "set_quiet_zone" or "setquietzone" => TriggerTaskKind.SetQuietZone,
         _ => throw new McpToolException($"Unknown trigger task kind '{token}'.")
     };
 
@@ -1570,6 +1761,31 @@ public sealed partial class McpToolRegistry
         TriggerTaskKind.SetVariable => "set_variable",
         TriggerTaskKind.SetTriggerEnabled => "set_trigger_enabled",
         TriggerTaskKind.EndMatch => "end_match",
+        TriggerTaskKind.PlayStorySequence => "play_story_sequence",
+        TriggerTaskKind.ShowDialogue => "show_dialogue",
+        TriggerTaskKind.ShowStoryChoice => "show_story_choice",
+        TriggerTaskKind.PlayBark => "play_bark",
+        TriggerTaskKind.CameraShot => "camera_shot",
+        TriggerTaskKind.EndCameraShot => "end_camera_shot",
+        TriggerTaskKind.Letterbox => "letterbox",
+        TriggerTaskKind.FadeScreen => "fade_screen",
+        TriggerTaskKind.SetHudVisible => "set_hud_visible",
+        TriggerTaskKind.PlayAudio => "play_audio",
+        TriggerTaskKind.SetMusicMood => "set_music_mood",
+        TriggerTaskKind.SetAtmosphere => "set_atmosphere",
+        TriggerTaskKind.SpawnVfxCue => "spawn_vfx_cue",
+        TriggerTaskKind.LockInput => "lock_input",
+        TriggerTaskKind.UnlockInput => "unlock_input",
+        TriggerTaskKind.AddObjective => "add_objective",
+        TriggerTaskKind.CompleteObjective => "complete_objective",
+        TriggerTaskKind.FailObjective => "fail_objective",
+        TriggerTaskKind.UpdateObjectiveCounter => "update_objective_counter",
+        TriggerTaskKind.ChoreographUnits => "choreograph_units",
+        TriggerTaskKind.SetAiPaused => "set_ai_paused",
+        TriggerTaskKind.UnlockRoster => "unlock_roster",
+        TriggerTaskKind.SetCampaignFlag => "set_campaign_flag",
+        TriggerTaskKind.ModifyTerrain => "modify_terrain",
+        TriggerTaskKind.SetQuietZone => "set_quiet_zone",
         _ => "show_message"
     };
 
@@ -1666,6 +1882,10 @@ internal sealed class ToolArgs
     }
 
     public bool Has(string name) => TryGet(name, out var value) && value.ValueKind != JsonValueKind.Null;
+
+    public bool HasProperty(string name) => TryGet(name, out _);
+
+    public JsonElement? GetRaw(string name) => TryGet(name, out var value) ? value.Clone() : null;
 
     public string? GetString(string name)
     {

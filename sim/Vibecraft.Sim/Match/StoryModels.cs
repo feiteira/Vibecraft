@@ -601,7 +601,31 @@ public sealed record StoryObservation(
     IReadOnlyList<QuietZoneState> QuietZones,
     StoryMusicMood MusicMood,
     IReadOnlyList<string> RosterUnlocks,
-    IReadOnlyList<StoryEvent> EventsSinceLastTick);
+    IReadOnlyList<StoryEvent> EventsSinceLastTick,
+    StoryAtmosphereState? Atmosphere = null,
+    string? ActiveCameraShotId = null,
+    bool Letterbox = false,
+    bool HudVisible = true,
+    IReadOnlyList<BossPhaseState>? BossStates = null,
+    IReadOnlyList<StoryHeroState>? HeroStates = null,
+    IReadOnlyList<StoryLine>? DialogueHistory = null,
+    int DialogueQueueCount = 0)
+{
+    public IReadOnlyList<BossPhaseState> BossPhaseStates => BossStates ?? Array.Empty<BossPhaseState>();
+
+    public IReadOnlyList<StoryHeroState> HeroStatuses => HeroStates ?? Array.Empty<StoryHeroState>();
+
+    public IReadOnlyList<StoryLine> History => DialogueHistory ?? Array.Empty<StoryLine>();
+
+    public bool HasActiveStoryPresentation =>
+        CurrentDialogue is not null ||
+        ActiveChoice is not null ||
+        ActiveBarks.Count > 0 ||
+        ActiveSequenceIds.Count > 0 ||
+        InputLocked ||
+        Letterbox ||
+        !HudVisible;
+}
 
 // ---------------------------------------------------------------------------
 // Campaign Manifest v2 & Progress v2 models (RFC §6.1 / §6.2)
@@ -653,6 +677,13 @@ public sealed record CampaignIntermissionDefinition(
     StoryStepCondition? Condition = null,
     IReadOnlyList<string>? ConversationIds = null);
 
+public sealed record CampaignConversationLine(string Speaker, string Text);
+
+public sealed record CampaignIntermissionConversation(
+    string Id,
+    string Title,
+    IReadOnlyList<CampaignConversationLine> Lines);
+
 public sealed record CampaignTrialMutator(string Kind, float Amount);
 
 public sealed record CampaignTrialDefinition(
@@ -674,7 +705,8 @@ public sealed record CampaignManifestDefinition(
     IReadOnlyList<CampaignDifficultyPreset>? Difficulties = null,
     IReadOnlyList<CampaignDoctrineDefinition>? Doctrines = null,
     IReadOnlyList<CampaignIntermissionDefinition>? Intermissions = null,
-    IReadOnlyList<CampaignTrialDefinition>? Trials = null);
+    IReadOnlyList<CampaignTrialDefinition>? Trials = null,
+    string? Id = null);
 
 public sealed record MissionMasteryRecord(
     bool Ideal = false,

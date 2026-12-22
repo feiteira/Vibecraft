@@ -37,8 +37,8 @@ public class DataValidatorTests
         Assert.Equal(35, snapshot.Counts.Upgrades);
         Assert.Equal(32, snapshot.Counts.Abilities);
         Assert.Equal(22, snapshot.Counts.StatusEffects);
-        Assert.Equal(39, snapshot.Counts.Scenarios);
-        Assert.Equal(31, snapshot.Counts.CampaignMissions);
+        Assert.Equal(52, snapshot.Counts.Scenarios);
+        Assert.Equal(44, snapshot.Counts.CampaignMissions);
         Assert.Equal(88, snapshot.Counts.HotkeyActions);
         Assert.Equal(1, snapshot.Counts.HotkeyProfiles);
         Assert.Equal(1, snapshot.Counts.Maps);
@@ -584,6 +584,14 @@ public class DataValidatorTests
         var profilesSeen = new HashSet<(int Loam, int Lumen)>();
         foreach (var scenario in allScenarios)
         {
+            if (scenario.Starts.Count == 0 && scenario.Nodes.Count == 0 && scenario.BaseSites.Count == 0)
+            {
+                Assert.Equal(3, scenario.FormatVersion);
+                Assert.NotNull(scenario.Story);
+                Assert.True(scenario.PreplacedUnits.Count > 0);
+                continue;
+            }
+
             var violations = BaseLayoutRules.Validate(
                 scenario.Starts,
                 scenario.BaseSites,

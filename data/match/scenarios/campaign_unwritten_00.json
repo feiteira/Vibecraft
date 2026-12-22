@@ -1,0 +1,1011 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_unwritten_00",
+  "name": "The Margin Between",
+  "biome": "thin_margin",
+  "width": 28,
+  "height": 18,
+  "terrain": [
+    "............................",
+    "............................",
+    "............................",
+    ".....sss............sdds....",
+    ".....ddd...........sddds....",
+    "......s.......ss............",
+    "..............bb............",
+    "..............bb............",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "....sdss............sdds....",
+    "....sdds............sdds....",
+    "............................",
+    "............................",
+    "............................"
+  ],
+  "elevation": [
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................",
+    "............................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Act 0 prologue — a possible village drawn in the thin Margin."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher"
+        ],
+        "buildings": [],
+        "upgrades": [],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "scripted",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    }
+  ],
+  "starts": [],
+  "nodes": [],
+  "preplacedUnits": [
+    {
+      "id": "quill_00",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        5.4,
+        8.8
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_00",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        5.8,
+        10.2
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman",
+      "displayName": "the Draughtsman",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8
+    },
+    {
+      "id": "line_a",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        4.8,
+        9.8
+      ],
+      "initialOrder": "idle",
+      "tag": "skirmish_line",
+      "displayName": "Skirmisher Line",
+      "facingDeg": 0
+    },
+    {
+      "id": "line_b",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        4.6,
+        8.2
+      ],
+      "initialOrder": "idle",
+      "tag": "skirmish_line",
+      "displayName": "Skirmisher Line",
+      "facingDeg": 0
+    },
+    {
+      "id": "crew_a",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        6.2,
+        9.0
+      ],
+      "initialOrder": "idle",
+      "tag": "sketch_crews",
+      "displayName": "Draughtsman Crew",
+      "facingDeg": 0
+    },
+    {
+      "id": "echo_a",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        7.2,
+        8.4
+      ],
+      "initialOrder": "idle",
+      "tag": "margin_echoes",
+      "displayName": "Margin Echo",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "echo_b",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        7.2,
+        10.8
+      ],
+      "initialOrder": "idle",
+      "tag": "margin_echoes",
+      "displayName": "Margin Echo",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "draft_a",
+      "ownerSlot": 1,
+      "unitType": "unwritten.eraser",
+      "position": [
+        15.4,
+        9.8
+      ],
+      "initialOrder": "hold",
+      "tag": "erasure_drafts",
+      "displayName": "Erasure Draft",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.85
+    },
+    {
+      "id": "draft_b",
+      "ownerSlot": 1,
+      "unitType": "unwritten.eraser",
+      "position": [
+        16.0,
+        7.4
+      ],
+      "initialOrder": "hold",
+      "tag": "erasure_drafts",
+      "displayName": "Erasure Draft",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180,
+      "hpMultiplier": 0.85
+    },
+    {
+      "id": "marker_a",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        14.2,
+        11.4
+      ],
+      "initialOrder": "hold",
+      "tag": "redactor_markers",
+      "displayName": "Redactor's Marker",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180
+    },
+    {
+      "id": "marker_b",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        17.2,
+        12.8
+      ],
+      "initialOrder": "hold",
+      "tag": "redactor_markers",
+      "displayName": "Redactor's Marker",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180
+    },
+    {
+      "id": "redundant_far",
+      "ownerSlot": 1,
+      "unitType": "unwritten.marginal",
+      "position": [
+        25.4,
+        15.4
+      ],
+      "initialOrder": "hold",
+      "tag": "quiet_reserve",
+      "displayName": "Redundant Draft",
+      "storyRole": "quiet_anomaly",
+      "invulnerable": true,
+      "facingDeg": 180
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "village_frame",
+      "name": "Village Frame",
+      "shape": "circle",
+      "center": [
+        18.4,
+        9.2
+      ],
+      "radius": 2.6,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "real_morning",
+      "name": "Real Morning",
+      "shape": "circle",
+      "center": [
+        22.2,
+        11.4
+      ],
+      "radius": 2.2,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "margin_edge",
+      "name": "Margin Edge",
+      "shape": "circle",
+      "center": [
+        13.6,
+        7.0
+      ],
+      "radius": 2.2,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 560
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1500
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "village_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "margin_frame_pin_1",
+      "name": "Village frame point pinned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "village_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "pin_frame",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "margin_frame_pin_2",
+      "name": "Village frame point pinned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 280
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "village_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "pin_frame",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "margin_frame_pin_3",
+      "name": "Village frame point pinned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 560
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "village_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "update_objective_counter",
+          "targetId": "pin_frame",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "margin_erasure_surge",
+      "name": "The Redactor's drafts rush the frame",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 320
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "village_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.eraser",
+          "count": 1,
+          "targetPosition": [
+            15.2,
+            10.6
+          ],
+          "tag": "erasure_surge",
+          "storyRole": "quiet_anomaly"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "village_frame"
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.00",
+    "campaignGroup": "unwritten",
+    "act": "ACT 0 - BEFORE THE SUMMONS",
+    "order": 0,
+    "title": "The Margin Between",
+    "subtitle": "Half-sketched Margin village — Erasure Drafts",
+    "briefing": "Quill discovers a possible village the Redactor's automated Erasure Drafts have marked redundant. Hold the collapsing margin with Skirmishers and Echoes while the Draughtsman pins the village frame and reaches the real morning.",
+    "storyRecap": "Possibility needs someone to choose it.",
+    "levelKind": "prologue",
+    "race": "unwritten",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 3200,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 0,
+      "lumen": 0
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.skirmisher",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.draughtsman"
+      ],
+      "enemy": [
+        "unwritten.eraser",
+        "unwritten.marginal"
+      ]
+    },
+    "failOnHeadquartersLoss": false,
+    "outcomes": [
+      {
+        "id": "village_anchored",
+        "name": "The Village Anchored",
+        "description": "Three frame pins hold, Quill reaches the real morning, and both Echoes survive.",
+        "requiresObjectives": [
+          "pin_frame",
+          "reach_morning",
+          "hold_margin_echoes"
+        ],
+        "nextMission": "unwritten.01",
+        "grantLedgerFlags": {
+          "unwritten.village_anchored": 2
+        }
+      },
+      {
+        "id": "village_sketched",
+        "name": "A Morning Chosen",
+        "description": "The village frame holds and one real morning dawns, though the Margin paid a price.",
+        "requiresObjectives": [],
+        "nextMission": "unwritten.01",
+        "grantLedgerFlags": {
+          "unwritten.village_anchored": 1
+        }
+      }
+    ],
+    "requiresMissions": [],
+    "cast": [
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "the_redactor",
+        "displayName": "the Redactor",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_redactor"
+      },
+      {
+        "id": "skirmisher_line",
+        "displayName": "Skirmisher Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_skirmisher"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      }
+    ],
+    "mastery": {
+      "parTicks": 3200,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_margin_echoes"
+    }
+  },
+  "props": [
+    {
+      "id": "margin_village_frame",
+      "propKind": "memory_monolith",
+      "position": [
+        18.4,
+        9.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "village_frame_prop",
+      "label": "Possible Village Frame",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "margin_erasure_mark",
+      "propKind": "quiet_scar",
+      "position": [
+        13.8,
+        7.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "erasure_mark",
+      "label": "Redactor Erasure Mark",
+      "glowColor": "#9d7cff"
+    },
+    {
+      "id": "margin_morning_door",
+      "propKind": "shrine",
+      "position": [
+        22.2,
+        11.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "morning_door",
+      "label": "Door to One Real Morning",
+      "glowColor": "#f5e06b"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "margin_fade",
+      "name": "Margin Fade",
+      "shape": "circle",
+      "center": [
+        18.2,
+        9.4
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.34,
+      "expandPerTick": 0.0017,
+      "maxRadius": 5.4,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pin_frame",
+      "description": "Pin the 3 village frame points",
+      "kind": "custom_counter",
+      "primary": true,
+      "targetCount": 3,
+      "variableName": "frame_pins",
+      "counterLabel": "Frame Pins Set",
+      "areaId": "village_frame",
+      "showProgressBar": true
+    },
+    {
+      "id": "reach_morning",
+      "description": "Bring Quill to the real morning",
+      "kind": "reach_area",
+      "primary": true,
+      "targetTag": "quill_anchor",
+      "targetCount": 1,
+      "areaId": "real_morning",
+      "requires": [
+        "pin_frame"
+      ]
+    },
+    {
+      "id": "hold_margin_echoes",
+      "description": "Keep both Margin Echoes alive until the frame holds",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "margin_echoes",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_00_spline",
+      "name": "The Margin Between — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            7.9,
+            10.5,
+            1.0
+          ],
+          "lookAt": [
+            18.4,
+            0.45,
+            9.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            14.4,
+            8.6,
+            1.0
+          ],
+          "lookAt": [
+            18.9,
+            0.45,
+            9.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            23.9,
+            5.2,
+            4.2
+          ],
+          "lookAt": [
+            19.2,
+            0.5,
+            10.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_00_pov",
+      "name": "The Margin Between — quill anchor point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "village_frame"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_00_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Margin Between — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_00_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "village_frame"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "There is a village here, half-sketched and breathing. The Redactor marked it redundant.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_00_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Possibility needs someone to choose it. Pin the frame and it will have one real morning.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "Redundant drafts consume Margin. Do not confuse a sketch with a life.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Margin Between — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Skirmisher Line",
+          "text": "Erasure Drafts are cutting the margin edges! Hold them off the frame!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_skirmisher"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Draughtsman Crew",
+          "text": "Frame pins are holding. We can finish this village if the sketches stay open.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_draughtsman"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "They are real enough to bleed when the Drafts cut them. That is enough for me.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Margin Between — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The frame is pinned, and the village has a morning. It is small and it is real.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Every future starts as a draft someone refuses to erase.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Margin Between — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The village frame is open. I can see doorways that were not there a moment ago.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_00_bark_frame",
+      "eventKind": "objective_halfway",
+      "speaker": "Draughtsman Crew",
+      "text": "Half the frame is pinned! Keep the Erasure Drafts off the sketch crews!",
+      "portraitOrFlipbookId": "units_unwritten_draughtsman",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_00_bark_quill",
+      "eventKind": "hero_low_hp",
+      "speaker": "Skirmisher Line",
+      "text": "Quill is fading at the edge! Hold the margin around our scout!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "quill_anchor"
+    },
+    {
+      "id": "unwritten_00_bark_margin",
+      "eventKind": "quiet_surge",
+      "speaker": "the Draughtsman",
+      "text": "The Margin is thinning fast. Anchor on the frame before the village slips!",
+      "portraitOrFlipbookId": "buildings_unwritten_drafting_hall",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    }
+  ]
+}

@@ -68,9 +68,10 @@ public static class ReplayCommandCodec
             case CensusCommand:
                 dto.Kind = "census";
                 break;
-            case ChooseStoryOptionCommand chooseStory:
+            case ChooseStoryOptionCommand chooseStoryOption:
                 dto.Kind = "choose_story_option";
-                dto.OptionId = chooseStory.OptionId;
+                dto.OptionId = chooseStoryOption.OptionId;
+                dto.StoryOptionId = chooseStoryOption.OptionId;
                 break;
             case ConsolidateEchoCommand consolidate:
                 dto.Kind = "consolidate_echo";
@@ -166,6 +167,7 @@ public static class ReplayCommandCodec
             case SkipStorySequenceCommand skipStory:
                 dto.Kind = "skip_story_sequence";
                 dto.SequenceId = skipStory.SequenceId;
+                dto.StorySequenceId = skipStory.SequenceId;
                 break;
             case StopUnitsCommand stop:
                 dto.Kind = "stop_units";
@@ -229,7 +231,9 @@ public static class ReplayCommandCodec
                     RequireText(dto.AbilityId, "abilityId"),
                     dto.TargetEntityId ?? -1),
                 "census" => new CensusCommand(dto.PlayerId),
-                "choose_story_option" => new ChooseStoryOptionCommand(dto.PlayerId, RequireText(dto.OptionId, "optionId")),
+                "choose_story_option" => new ChooseStoryOptionCommand(
+                    dto.PlayerId,
+                    RequireText(dto.StoryOptionId ?? dto.OptionId, "optionId")),
                 "consolidate_echo" => new ConsolidateEchoCommand(dto.PlayerId, Require(dto.UnitId, "unitId")),
                 "decamp_building" => new DecampBuildingCommand(dto.PlayerId, Require(dto.BuildingId, "buildingId"), RequirePoint(dto)),
                 "encamp_building" => new EncampBuildingCommand(dto.PlayerId, Require(dto.BuildingId, "buildingId")),
@@ -264,7 +268,9 @@ public static class ReplayCommandCodec
                     Require(dto.Lumen, "lumen")),
                 "set_edict" => new SetEdictCommand(dto.PlayerId, RequireText(dto.EdictId, "edictId")),
                 "set_succession" => new SetSuccessionCommand(dto.PlayerId, RequireText(dto.BiomeId, "biomeId")),
-                "skip_story_sequence" => new SkipStorySequenceCommand(dto.PlayerId, RequireText(dto.SequenceId, "sequenceId")),
+                "skip_story_sequence" => new SkipStorySequenceCommand(
+                    dto.PlayerId,
+                    RequireText(dto.StorySequenceId ?? dto.SequenceId, "sequenceId")),
                 "stop_units" => new StopUnitsCommand(dto.PlayerId, RequireIds(dto.UnitIds, "unitIds")),
                 "swap_reading" => new SwapReadingCommand(dto.PlayerId, Require(dto.UnitId, "unitId")),
                 "survey" => new SurveyCommand(dto.PlayerId, RequirePoint(dto)),

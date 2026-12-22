@@ -72,6 +72,21 @@ public class CoopCampaignTests
         foreach (var mission in catalog.Missions)
         {
             var scenario = catalog.GetScenario(mission.ScenarioId, library);
+            Assert.Equal(3, scenario.FormatVersion);
+            Assert.True(scenario.CameraShots.Count >= 2, $"{mission.Id} needs v3 camera shots");
+            Assert.Contains(scenario.CameraShots, shot => shot.Mode is CameraShotMode.Spline or CameraShotMode.Establishing);
+            Assert.Contains(scenario.CameraShots, shot =>
+                shot.Mode is CameraShotMode.UnitPov or CameraShotMode.OverShoulder && shot.Target is not null);
+            Assert.True(scenario.StorySequences.Count >= 2, $"{mission.Id} needs v3 story sequences");
+            var steps = scenario.StorySequences.SelectMany(sequence => sequence.StepList).ToArray();
+            Assert.Contains(steps, step => step.Kind == StorySequenceStepKind.CameraShot);
+            Assert.Contains(steps, step => step.Kind == StorySequenceStepKind.UnitFace);
+            Assert.Contains(steps, step => step.Kind == StorySequenceStepKind.UnitAnimate);
+            Assert.Contains(steps, step => step.Kind == StorySequenceStepKind.Dialogue);
+            Assert.True(scenario.StoryBarks.Count >= 2, $"{mission.Id} needs v3 flipbook barks");
+            Assert.All(scenario.StoryBarks, bark => Assert.False(string.IsNullOrWhiteSpace(bark.PortraitOrFlipbookId)));
+            Assert.NotEmpty(scenario.Props);
+            Assert.NotEmpty(scenario.QuietZones);
             Assert.InRange(scenario.Grid.Width, 44, 48);
             Assert.InRange(scenario.Grid.Height, 28, 32);
             Assert.Equal(4, scenario.Starts.Count);

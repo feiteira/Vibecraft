@@ -1,63 +1,139 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_earthans_05a",
-  "name": "Open Gate Crossing",
-  "biome": "origin_land",
-  "width": 34,
-  "height": 18,
+  "name": "The Open Gate",
+  "biome": "hearthline_meadow",
+  "width": 40,
+  "height": 26,
   "terrain": [
-    "..................................",
-    "..................................",
-    "..................................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "............ddddds..##............",
-    "....................#.............",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "...........sddddds................",
-    "..................................",
-    ".................................."
+    "........................................",
+    "........................................",
+    "........................................",
+    "..................sdds..................",
+    ".......ssss.......sdds..................",
+    "..........ds................ss..........",
+    "........................................",
+    "................ss......................",
+    "................bb......................",
+    "................ss......................",
+    "................bb......................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "....sd............................ss....",
+    ".....ssss..........ssss.................",
+    "..................sdddss................",
+    "...................sss..................",
+    "........................................",
+    "........................................"
   ],
   "elevation": [
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^^^^^^^^r..........",
-    "..................^^^^^r..........",
-    "..................^^^^^...........",
-    "..................^^..............",
-    ".............^^^^^^^..............",
-    ".............rrrrrrr..............",
-    "..................................",
-    "..................................",
-    ".............rrrrrrrr.............",
-    ".............^^^^^^^^.............",
-    "............^^^^^^^^^^............",
-    "..................^^^^^...........",
-    "..................^^^^^...........",
-    "..................^^^^^...........",
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^^^^^^^^..........."
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Forced Welcomes — the Concord's open gate and refugee corridor."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 350,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur",
+          "earthans.dragon_cannon",
+          "earthans.sky_lantern",
+          "earthans.sky_kite"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery",
+          "earthans.attack_2",
+          "earthans.armor_2",
+          "earthans.quartermaster"
+        ],
+        "addons": [
+          "earthans.drill_yard",
+          "earthans.conscription_post"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.416,
+        13.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        30.584,
+        13.0
       ]
     }
   ],
@@ -65,160 +141,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.455,
+        8.545
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.334,
+        9.648
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.946,
+        10.919
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.26,
+        12.295
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.26,
+        13.705
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.946,
+        15.081
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.334,
+        16.352
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.455,
+        17.455
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.377,
+        7.8
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.377,
+        18.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.545,
+        17.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.666,
+        16.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.054,
+        15.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.74,
+        13.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.74,
+        12.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.054,
+        10.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        26.666,
+        9.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.545,
+        8.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        28.623,
+        18.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        28.623,
+        7.8
       ],
       "amount": 600
     }
@@ -226,15 +302,840 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.0,
+        13.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        32.0,
+        13.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_05a_watch_1",
+      "position": [
+        16.8,
+        11.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_05a_watch_2",
+      "position": [
+        28.0,
+        11.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_05a_rock_1",
+      "position": [
+        14.2,
+        16.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_05a_rock_2",
+      "position": [
+        26.4,
+        15.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ye_gate",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        9.4,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "gate_warden",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        10.6,
+        12.0
+      ],
+      "initialOrder": "idle",
+      "tag": "gate_warden",
+      "displayName": "Gate Warden",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "open_gate_area",
+      "name": "The Open Gate",
+      "shape": "circle",
+      "center": [
+        21.0,
+        13.2
+      ],
+      "radius": 2.7,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "refugee_corridor",
+      "name": "Refugee Corridor",
+      "shape": "circle",
+      "center": [
+        16.8,
+        11.8
+      ],
+      "radius": 2.4,
+      "color": "#9ee493"
+    },
+    {
+      "id": "east_watch",
+      "name": "East Watch Ridge",
+      "shape": "circle",
+      "center": [
+        28.0,
+        11.4
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "open_gate_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "communion_test_wave",
+      "name": "Communion pilgrims test the open gate",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            27.2,
+            14.4
+          ],
+          "tag": "gate_test",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "open_gate_area"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Archivist Ye",
+          "text": "They are not attacking the refugees. They are trying to welcome them past our line."
+        }
+      ]
+    },
+    {
+      "id": "sky_lantern_patrol",
+      "name": "Sky Lanterns spot a flanking choir",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1850
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.visitor",
+          "count": 1,
+          "targetPosition": [
+            25.6,
+            7.6
+          ],
+          "tag": "flank_visitor"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "targetPosition": [
+            26.4,
+            9.0
+          ],
+          "tag": "flank_chanter"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_05a_grove",
+      "name": "Hearthline Ledger payoff — earthans.grove_spared",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.grove_spared",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.sky_lantern",
+          "count": 1,
+          "targetAreaId": "open_gate_area",
+          "tag": "ledger_grove_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.05a",
+    "campaignGroup": "earthans",
+    "act": "ACT II - THE PRUNING",
+    "order": 5,
+    "title": "The Open Gate",
+    "subtitle": "Open Sanctuary branch — refugees pass unbroken",
+    "briefing": "The Concord opens its gates to refugees while the Communion insists on welcoming everyone first. Escort Archivist Ye to the open gate, keep it open through the assault, and hold the refugee corridor.",
+    "storyRecap": "An open gate is a promise that must be defended.",
+    "levelKind": "escort_defense",
+    "race": "earthans",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5600,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 350
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.augur",
+        "earthans.sky_lantern"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.visitor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "open_gate_complete",
+        "name": "Gate Held Open",
+        "description": "Ye reaches the gate, the corridor holds, and the refugees pass through unbroken.",
+        "requiresObjectives": [
+          "escort_ye",
+          "keep_gate_open",
+          "hold_refugee_corridor"
+        ],
+        "nextMission": "earthans.05a2",
+        "grantLedgerFlags": {
+          "earthans.open_gate_kept": 2
+        }
+      },
+      {
+        "id": "open_gate_strained",
+        "name": "The Gate Strained",
+        "description": "The refugees passed, though the gate did not stay open every hour.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.05a2",
+        "grantLedgerFlags": {
+          "earthans.open_gate_kept": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.04"
+    ],
+    "cast": [
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "augur_circle",
+        "displayName": "Augur Circle",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_augur"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5600,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_refugee_corridor"
+    },
+    "hingeEventId": "forced_welcomes"
+  },
+  "props": [
+    {
+      "id": "open_gate_spire",
+      "propKind": "beacon",
+      "position": [
+        21.0,
+        13.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "chorus_relay_spire",
+      "label": "Chorus Relay Spire",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "open_gate_sanctuary",
+      "propKind": "shrine",
+      "position": [
+        29.4,
+        14.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "holdout_sanctuary",
+      "label": "Earthan Holdout Sanctuary",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "refugee_standard",
+      "propKind": "shrine",
+      "position": [
+        13.8,
+        13.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "refugee_standard",
+      "label": "Refugee Welcome Standard"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "corridor_quiet",
+      "name": "Corridor Quiet Drift",
+      "shape": "circle",
+      "center": [
+        17.0,
+        12.0
+      ],
+      "radius": 2.4,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.24,
+      "expandPerTick": 0.0012,
+      "maxRadius": 4.5,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_ye",
+      "description": "Escort Archivist Ye to the Open Gate",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "earthans.augur",
+      "targetTag": "archivist_ye",
+      "targetCount": 1,
+      "areaId": "open_gate_area",
+      "failOnLoss": false
+    },
+    {
+      "id": "keep_gate_open",
+      "description": "Keep the Open Gate open against the Communion for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "hold_refugee_corridor",
+      "description": "Hold the Refugee Corridor for 120 ticks after Ye arrives",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "refugee_corridor",
+      "targetTicks": 120,
+      "targetCount": 1,
+      "requires": [
+        "escort_ye"
+      ]
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_05a_spline",
+      "name": "The Open Gate — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.05,
+            11.5,
+            4.15
+          ],
+          "lookAt": [
+            21.0,
+            0.45,
+            13.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            17.55,
+            7.6,
+            3.2
+          ],
+          "lookAt": [
+            21.5,
+            0.45,
+            13.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            25.95,
+            6.2,
+            8.75
+          ],
+          "lookAt": [
+            21.8,
+            0.5,
+            14.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_05a_pov",
+      "name": "The Open Gate — archivist ye point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "open_gate_area"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_05a_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Open Gate — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "hearthline_meadow",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_05a_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "open_gate_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The gate is open. Let them choose whether to enter, and let us mean it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_05a_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Every refugee who walks through is a promise the Concord keeps in daylight.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The Communion is coming to welcome them first. Hold the corridor, not the people.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Open Gate — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Willbearers on the ridge! They are singing and advancing in step.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "They think we are cruel to offer a choice. I think we are finally being honest.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Gate is under pressure. Keep the standards spaced and the road open!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "You spared the grove at the crossing. That mercy taught these refugees they can trust a gate.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.grove_spared",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Open Gate — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The refugees passed unbroken. Not one was folded into someone else's welcome.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "An open gate costs more than a wall. It is also worth more.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Open Gate — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "I am at the open gate. Its beacon is answering every name on the road.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_05a_bark_lantern",
+      "eventKind": "first_unit_trained",
+      "speaker": "Augur Circle",
+      "text": "Sky Lantern aloft. We can see the Communion forming beyond the eastern watch.",
+      "portraitOrFlipbookId": "units_earthans_sky_lantern",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05a_bark_gate",
+      "eventKind": "objective_halfway",
+      "speaker": "Banner Guard",
+      "text": "Gate line is half-held. Refugees are still coming through the corridor!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05a_bark_ye",
+      "eventKind": "hero_low_hp",
+      "speaker": "Archivist Ye",
+      "text": "I am still moving. Keep the gate open even if I have to crawl through it!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "archivist_ye"
     }
   ]
 }

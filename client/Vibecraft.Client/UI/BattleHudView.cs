@@ -39,7 +39,11 @@ public sealed record BattleHudSnapshot(
     Color TaskProgressColor = default,
     IReadOnlyList<BattleHudUnitChip>? UnitChips = null,
     string SubgroupSummary = "",
-    PortraitAnimation? PortraitVideo = null);
+    PortraitAnimation? PortraitVideo = null,
+    IReadOnlyList<string>? AllowedUnits = null,
+    IReadOnlyList<string>? AllowedBuildings = null,
+    IReadOnlyList<string>? AllowedUpgrades = null,
+    IReadOnlyList<string>? AllowedAddons = null);
 
 public partial class BattleHudView : Control
 {
@@ -86,6 +90,11 @@ public partial class BattleHudView : Control
     private string _skinRace = "earthans";
     private bool _built;
     private GridContainer? _unitGrid;
+    private IReadOnlyList<string>? _allowedUnits;
+    private IReadOnlyList<string>? _allowedBuildings;
+    private IReadOnlyList<string>? _allowedUpgrades;
+    private IReadOnlyList<string>? _allowedAddons;
+    public int RosterLockedCommandCount { get; private set; }
     private readonly List<UnitChipCell> _unitChipCells = new();
     private int _lastChipSignatureHash;
     private bool _hasChipSignature;
@@ -110,6 +119,31 @@ public partial class BattleHudView : Control
     public bool HasResourceGlyphs { get; private set; }
     public int VisibleUnitChipCount { get; private set; }
     public string CurrentSignature => _signatureLabel?.Text ?? string.Empty;
+
+    public bool UserRosterAllows(string kind, string id)
+    {
+        var allowed = kind switch
+        {
+            "units" => _allowedUnits,
+            "buildings" => _allowedBuildings,
+            "upgrades" => _allowedUpgrades,
+            "addons" => _allowedAddons,
+            _ => null
+        };
+        return allowed is null || allowed.Contains(id, StringComparer.Ordinal);
+    }
+
+    public void SetRosterAllowlists(
+        IReadOnlyList<string>? units,
+        IReadOnlyList<string>? buildings,
+        IReadOnlyList<string>? upgrades,
+        IReadOnlyList<string>? addons)
+    {
+        _allowedUnits = units;
+        _allowedBuildings = buildings;
+        _allowedUpgrades = upgrades;
+        _allowedAddons = addons;
+    }
 
     public static Rect2 CommandCellRect(int slot)
     {
@@ -424,6 +458,14 @@ public partial class BattleHudView : Control
         }
 
         Visible = snapshot.Visible;
+        long lockedGateCount = 0;
+        if (snapshot.AllowedUnits is { } allowedUnits)
+        {
+            lockedGateCount += allowedUnits.Count;
+        }
+
+        RosterLockedCommandCount = (int)lockedGateCount;
+        SetRosterAllowlists(snapshot.AllowedUnits, snapshot.AllowedBuildings, snapshot.AllowedUpgrades, snapshot.AllowedAddons);
         if (!snapshot.Visible)
         {
             VisibleUnitChipCount = 0;

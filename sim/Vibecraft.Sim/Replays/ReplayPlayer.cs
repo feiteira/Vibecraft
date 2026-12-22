@@ -19,6 +19,9 @@ public sealed class ReplayPlayer
     private readonly Dictionary<int, ReplayHashCheckpoint> _checkpointsByTick;
     private readonly Dictionary<int, ReplayObservationSnapshot[]> _observationsByTick;
     private readonly List<string> _mismatchMessages = new();
+    private readonly Action<MatchSimulation>? _savedStatePatch;
+    private readonly int _savedStatePatchTick;
+    private bool _savedStatePatchApplied;
     private int _nextCommandIndex;
 
     public ReplayPlayer(
@@ -26,12 +29,16 @@ public sealed class ReplayPlayer
         MatchLibrary library,
         MovementTable table,
         MovementSettings settings,
-        CampaignCatalog? campaignCatalog = null)
+        CampaignCatalog? campaignCatalog = null,
+        Action<MatchSimulation>? savedStatePatch = null,
+        int savedStatePatchTick = -1)
     {
         _document = document ?? throw new ArgumentNullException(nameof(document));
         _library = library ?? throw new ArgumentNullException(nameof(library));
         _table = table ?? throw new ArgumentNullException(nameof(table));
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        _savedStatePatch = savedStatePatch;
+        _savedStatePatchTick = savedStatePatchTick;
         document.Validate();
         if (document.Metadata.TickRate != library.Catalog.TickRate)
         {
@@ -68,7 +75,7 @@ public sealed class ReplayPlayer
 
     public int TotalTicks => _document.Metadata.FinalTick;
 
-    public int CurrentTick => Simulation.Tick;
+    public int CurrentTick => Simulation.StoryTick;
 
     public bool IsAtEnd => CurrentTick >= TotalTicks || Simulation.Outcome != MatchOutcome.Ongoing;
 
@@ -102,20 +109,21 @@ public sealed class ReplayPlayer
             return false;
         }
 
-        var before = Simulation.Tick;
-        AdvanceTo(Simulation.Tick + 1);
-        return Simulation.Tick > before;
+        var before = Simulation.StoryTick;
+        AdvanceTo(Simulation.StoryTick + 1);
+        return Simulation.StoryTick > before;
     }
 
     private void AdvanceTo(int targetTick)
     {
-        while (Simulation.Tick < targetTick)
+        while (Simulation.StoryTick < targetTick)
         {
             ApplyDueCommands();
-            var before = Simulation.Tick;
+            var before = Simulation.StoryTick;
             Simulation.Step();
+            ApplySavedStatePatchIfNeeded();
             CheckCurrentTick();
-            if (Simulation.Tick == before)
+            if (Simulation.StoryTick == before)
             {
                 // The simulation decided the match before the requested tick.
                 break;
@@ -126,23 +134,35 @@ public sealed class ReplayPlayer
     private void ApplyDueCommands()
     {
         var commands = _document.Commands;
-        while (_nextCommandIndex < commands.Length && commands[_nextCommandIndex].Tick == Simulation.Tick)
+        while (_nextCommandIndex < commands.Length && commands[_nextCommandIndex].Tick == Simulation.StoryTick)
         {
             var entry = commands[_nextCommandIndex];
             Simulation.Submit(ReplayCommandCodec.Decode(entry.Command));
             _nextCommandIndex++;
         }
 
-        while (_nextCommandIndex < commands.Length && commands[_nextCommandIndex].Tick < Simulation.Tick)
+        while (_nextCommandIndex < commands.Length && commands[_nextCommandIndex].Tick < Simulation.StoryTick)
         {
             throw new FormatException(
-                $"Replay command at tick {commands[_nextCommandIndex].Tick} could not be applied at tick {Simulation.Tick}.");
+                $"Replay command at tick {commands[_nextCommandIndex].Tick} could not be applied at tick {Simulation.StoryTick}.");
         }
+    }
+
+    private void ApplySavedStatePatchIfNeeded()
+    {
+        if (_savedStatePatch is null || _savedStatePatchApplied || _savedStatePatchTick != Simulation.StoryTick)
+        {
+            return;
+        }
+
+        _savedStatePatch(Simulation);
+        _savedStatePatchApplied = true;
     }
 
     private void RebuildSimulation()
     {
         _nextCommandIndex = 0;
+        _savedStatePatchApplied = false;
         CheckpointsChecked = 0;
         CheckpointMismatches = 0;
         ObservationSamplesChecked = 0;
@@ -165,13 +185,18 @@ public sealed class ReplayPlayer
                 .OrderBy(player => player.PlayerId)
                 .Select(player => player.ToPlayerSetup())
                 .ToArray();
+            var doctrineSet = BuildDoctrineSet(_document.Metadata);
+            var difficulty = ParseCampaignDifficulty(_document.Metadata.CampaignDifficulty);
             Simulation = new MatchSimulation(
                 _library.Catalog,
                 scenario,
                 setups,
                 _table,
                 _settings,
-                _document.Metadata.Sandbox);
+                _document.Metadata.Sandbox,
+                difficulty,
+                doctrineSet,
+                _document.Metadata.InitialLedgerFlags);
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
         {
@@ -190,12 +215,13 @@ public sealed class ReplayPlayer
                     StringComparison.Ordinal)
                     ? new[] { 0, 1 }
                     : null);
+        ApplySavedStatePatchIfNeeded();
         CheckCurrentTick();
     }
 
     private void CheckCurrentTick()
     {
-        var tick = Simulation.Tick;
+        var tick = Simulation.StoryTick;
         if (_checkpointsByTick.TryGetValue(tick, out var checkpoint))
         {
             CheckpointsChecked++;
@@ -219,7 +245,7 @@ public sealed class ReplayPlayer
         foreach (var expected in snapshots)
         {
             ObservationSamplesChecked++;
-            var actual = ReplayObservationSnapshot.FromObservation(Simulation.Observe(expected.PlayerId));
+            var actual = ReplayObservationSnapshot.FromObservation(Simulation.Observe(expected.PlayerId), tick);
             if (actual != expected)
             {
                 ObservationMismatches++;
@@ -231,6 +257,40 @@ public sealed class ReplayPlayer
                 }
             }
         }
+    }
+
+    private static CampaignDifficulty ParseCampaignDifficulty(string? token)
+    {
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            return CampaignDifficulty.Standard;
+        }
+
+        var normalized = token.Replace("_", string.Empty).Trim().ToLowerInvariant();
+        return normalized switch
+        {
+            "story" => CampaignDifficulty.Story,
+            "veteran" => CampaignDifficulty.Veteran,
+            "master" => CampaignDifficulty.Master,
+            _ => CampaignDifficulty.Standard
+        };
+    }
+
+    private static CampaignDoctrineModifierSet? BuildDoctrineSet(ReplayMetadata metadata)
+    {
+        if ((metadata.SelectedDoctrineIds is null || metadata.SelectedDoctrineIds.Count == 0) &&
+            (metadata.DoctrineModifiers is null || metadata.DoctrineModifiers.Count == 0))
+        {
+            return null;
+        }
+
+        var selected = metadata.SelectedDoctrineIds is null
+            ? new Dictionary<string, string>(StringComparer.Ordinal)
+            : new Dictionary<string, string>(metadata.SelectedDoctrineIds, StringComparer.Ordinal);
+        var modifiers = metadata.DoctrineModifiers is null
+            ? CampaignDoctrineModifiers.Build(null, selected).EffectiveModifiers
+            : new Dictionary<string, float>(metadata.DoctrineModifiers, StringComparer.Ordinal);
+        return new CampaignDoctrineModifierSet(selected, modifiers);
     }
 }
 

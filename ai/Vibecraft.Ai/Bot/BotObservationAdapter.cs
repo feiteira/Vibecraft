@@ -59,7 +59,11 @@ public static class BotObservationAdapter
                     unit.AbilityCooldowns,
                     unit.Reading,
                     unit.IsScriptedLocked,
-                    unit.BuildTargetBuildingId))
+                    unit.BuildTargetBuildingId,
+                    unit.Tag,
+                    unit.DisplayName,
+                    unit.StoryRole,
+                    unit.Invulnerable))
                 .ToArray(),
             belief,
             new BotEconomy(
@@ -104,7 +108,15 @@ public static class BotObservationAdapter
                     building.AddonId,
                     building.AddonComplete,
                     building.ResearchQueueUpgradeIds,
-                    building.ResearchQueueCount))
+                    building.ResearchQueueCount,
+                    building.ConstructionMode,
+                    building.IsPowerStalled,
+                    building.IsDraftStalled,
+                    building.DraftingEchoHp,
+                    building.DraftingEchoMaxHp,
+                    building.IsPowered,
+                    building.InitChannelTicksRemaining,
+                    building.ForagerConsumed))
                 .ToArray(),
             observation.Nodes
                 .Select(node => new BotResourceNode(
@@ -114,6 +126,15 @@ public static class BotObservationAdapter
                     node.Remaining,
                     node.HasOwnHearthtap))
                 .ToArray(),
-            team);
+            team,
+            observation.OwnProcessionFields,
+            observation.CanopyClearZones,
+            observation.AllowedUnits,
+            observation.AllowedBuildings,
+            observation.AllowedUpgrades,
+            observation.AllowedAddons,
+            observation.AiPaused,
+            observation.Difficulty,
+            observation.StoryObservation);
     }
 }

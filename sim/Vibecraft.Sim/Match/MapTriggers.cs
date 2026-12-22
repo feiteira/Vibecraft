@@ -1,3 +1,5 @@
+using Vibecraft.Sim.Terrain;
+
 namespace Vibecraft.Sim.Match;
 
 /// <summary>
@@ -87,12 +89,22 @@ public sealed class MapTriggerRuntime
 
             state.ExecutionCount++;
             state.LastExecutedTick = match.Tick;
-            state.CooldownUntilTick = match.Tick + Math.Max(0, trigger.CooldownTicks);
+            var cooldownTicks = Math.Max(0, trigger.CooldownTicks);
+            if (cooldownTicks > 0 && IsEnemyWaveTrigger(trigger))
+            {
+                var waveScale = Math.Clamp(match.GetTrialModifier("wave_interval_multiplier", 1f), 0.1f, 4f);
+                if (waveScale < 1f)
+                {
+                    cooldownTicks = (int)MathF.Floor(cooldownTicks * waveScale);
+                }
+            }
+
+            state.CooldownUntilTick = match.Tick + cooldownTicks;
 
             var executed = new List<string>();
             foreach (var task in trigger.TaskList)
             {
-                if (ExecuteTask(task, match))
+                if (ExecuteTask(task, match, trigger.Id))
                 {
                     executed.Add(task.Kind.ToString());
                 }
@@ -110,11 +122,14 @@ public sealed class MapTriggerRuntime
             return true;
         }
 
+        var waveScale = IsEnemyWaveTrigger(trigger)
+            ? Math.Clamp(match.GetTrialModifier("wave_interval_multiplier", 1f), 0.1f, 4f)
+            : 1f;
         if (trigger.ConditionLogic == TriggerConditionLogic.Any)
         {
             foreach (var condition in conditions)
             {
-                if (EvaluateCondition(condition, match))
+                if (EvaluateCondition(condition, match, waveScale))
                 {
                     return true;
                 }
@@ -125,7 +140,7 @@ public sealed class MapTriggerRuntime
 
         foreach (var condition in conditions)
         {
-            if (!EvaluateCondition(condition, match))
+            if (!EvaluateCondition(condition, match, waveScale))
             {
                 return false;
             }
@@ -134,24 +149,246 @@ public sealed class MapTriggerRuntime
         return true;
     }
 
-    private bool EvaluateCondition(TriggerConditionDefinition condition, MatchSimulation match)
+    private static bool IsEnemyWaveTrigger(MapTriggerDefinition trigger) =>
+        trigger.TaskList.Any(task =>
+            task.Kind == TriggerTaskKind.SpawnUnits &&
+            (string.IsNullOrWhiteSpace(task.Owner) ||
+             task.Owner.StartsWith("enemy", StringComparison.OrdinalIgnoreCase)));
+
+    private bool EvaluateCondition(
+        TriggerConditionDefinition condition,
+        MatchSimulation match,
+        float waveScale = 1f)
     {
         var result = condition.Kind switch
         {
             TriggerConditionKind.UnitInArea => EvaluateUnitInArea(condition, match),
             TriggerConditionKind.BuildingInArea => EvaluateBuildingInArea(condition, match),
-            TriggerConditionKind.ElapsedTicks => Compare(match.Tick, condition.Operator, condition.Ticks),
+            TriggerConditionKind.ElapsedTicks => Compare(
+                waveScale < 1f
+                    ? (int)MathF.Round(match.Tick / waveScale)
+                    : match.Tick,
+                condition.Operator,
+                condition.Ticks),
             TriggerConditionKind.UnitCount => EvaluateUnitCount(condition, match),
             TriggerConditionKind.BuildingCount => EvaluateBuildingCount(condition, match),
             TriggerConditionKind.PlayerResources => EvaluatePlayerResources(condition, match),
             TriggerConditionKind.WatchtowerControlled => EvaluateWatchtowerControlled(condition, match),
             TriggerConditionKind.DestructibleDestroyed => EvaluateDestructibleDestroyed(condition, match),
-            TriggerConditionKind.VariableCompare => EvaluateVariableCompare(condition),
+            TriggerConditionKind.VariableCompare => EvaluateVariableCompare(condition, match),
             TriggerConditionKind.TriggerFired => EvaluateTriggerFired(condition),
+            TriggerConditionKind.ObjectiveState => EvaluateObjectiveState(condition, match),
+            TriggerConditionKind.StorySequenceFinished => EvaluateStorySequenceFinished(condition, match),
+            TriggerConditionKind.UnitHealthPercentBelow => EvaluateUnitHealthPercentBelow(condition, match),
+            TriggerConditionKind.UnitDead => EvaluateUnitDead(condition, match),
+            TriggerConditionKind.StoryChoiceSelected => EvaluateStoryChoiceSelected(condition, match),
+            TriggerConditionKind.CampaignFlagCompare => EvaluateCampaignFlagCompare(condition, match),
+            TriggerConditionKind.DifficultyCompare => EvaluateDifficultyCompare(condition, match),
+            TriggerConditionKind.QuietZoneState => EvaluateQuietZoneState(condition, match),
             _ => false
         };
 
         return condition.Negate ? !result : result;
+    }
+
+    private bool EvaluateObjectiveState(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        if (string.IsNullOrWhiteSpace(condition.TargetId))
+        {
+            return false;
+        }
+
+        var state = match.ObjectiveTracker?.GetObjectiveState(condition.TargetId)
+                    ?? match.StoryDirector.GetObjectiveStatePublic(condition.TargetId);
+        if (string.IsNullOrWhiteSpace(condition.StateToken))
+        {
+            return state != StoryObjectiveState.Locked;
+        }
+
+        var expected = EnumParsing.ParseSnake<StoryObjectiveState>(condition.StateToken!);
+        return state == expected;
+    }
+
+    private bool EvaluateStorySequenceFinished(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        if (string.IsNullOrWhiteSpace(condition.TargetId))
+        {
+            return false;
+        }
+
+        var count = match.StoryDirector.GetSequenceFinishedCount(condition.TargetId!);
+        return count >= Math.Max(1, condition.Count);
+    }
+
+    private bool EvaluateUnitHealthPercentBelow(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        var owners = ResolveOwners(condition.Owner, match);
+        var threshold = condition.Amount > 0 ? condition.Amount : 50;
+        var matches = 0;
+        foreach (var unit in match.Units)
+        {
+            if (!MatchesUnit(unit, owners, null, condition.UnitTypeId, condition.Tag, condition.ExcludeEchoes, condition.OnlyIdle))
+            {
+                continue;
+            }
+
+            if (unit.MaxHp > 0 && unit.Hp * 100 < unit.MaxHp * threshold)
+            {
+                matches++;
+            }
+        }
+
+        return matches >= Math.Max(1, condition.Count);
+    }
+
+    private bool EvaluateUnitDead(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        var owners = ResolveOwners(condition.Owner, match);
+        var count = 0;
+        foreach (var dead in match.DeadUnits)
+        {
+            if (!owners.Contains(dead.OwnerId))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(condition.TargetId))
+            {
+                var matchesTarget = string.Equals(dead.Tag, condition.TargetId, StringComparison.Ordinal) ||
+                                    string.Equals(dead.AuthoredId, condition.TargetId, StringComparison.Ordinal) ||
+                                    string.Equals(dead.UnitId.ToString(System.Globalization.CultureInfo.InvariantCulture), condition.TargetId, StringComparison.Ordinal);
+                if (!matchesTarget)
+                {
+                    continue;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(condition.Tag) &&
+                !string.Equals(dead.Tag, condition.Tag, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(condition.UnitTypeId) &&
+                !string.Equals(dead.TypeId, condition.UnitTypeId, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            count++;
+        }
+
+        return Compare(count, condition.Operator, Math.Max(1, condition.Count));
+    }
+
+    private bool EvaluateStoryChoiceSelected(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        if (string.IsNullOrWhiteSpace(condition.VariableName))
+        {
+            return !string.IsNullOrWhiteSpace(match.StoryDirector.LastSelectedOptionId) &&
+                   (condition.TargetId is null ||
+                    string.Equals(match.StoryDirector.LastSelectedOptionId, condition.TargetId, StringComparison.Ordinal));
+        }
+
+        if (match.StoryDirector.GetVariable(condition.VariableName!) == condition.Value)
+        {
+            return true;
+        }
+
+        return string.Equals(match.StoryDirector.LastSelectedOptionId, condition.VariableName, StringComparison.Ordinal) &&
+               condition.Value != 0;
+    }
+
+    private bool EvaluateCampaignFlagCompare(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        var flag = condition.VariableName ?? condition.TargetId;
+        if (string.IsNullOrWhiteSpace(flag))
+        {
+            return false;
+        }
+
+        var value = 0;
+        if (!match.StoryDirector.GetLedgerFlag(flag!, out value) &&
+            !(match.ObjectiveTracker?.LedgerFlags.TryGetValue(flag!, out value) ?? false) &&
+            !match.StoryDirector.Variables.TryGetValue(flag!, out value))
+        {
+            value = 0;
+        }
+
+        return Compare(value, condition.Operator, condition.Value);
+    }
+
+    private static bool EvaluateDifficultyCompare(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        var current = (int)match.Difficulty;
+        if (!string.IsNullOrWhiteSpace(condition.StateToken) &&
+            TryParseDifficulty(condition.StateToken, out var target))
+        {
+            return Compare(current, condition.Operator, (int)target);
+        }
+
+        return Compare(current, condition.Operator, condition.Value);
+    }
+
+    private static bool TryParseDifficulty(string token, out CampaignDifficulty difficulty)
+    {
+        var normalized = token.Replace("_", string.Empty).Trim().ToLowerInvariant();
+        switch (normalized)
+        {
+            case "story":
+                difficulty = CampaignDifficulty.Story;
+                return true;
+            case "standard":
+                difficulty = CampaignDifficulty.Standard;
+                return true;
+            case "veteran":
+                difficulty = CampaignDifficulty.Veteran;
+                return true;
+            case "master":
+                difficulty = CampaignDifficulty.Master;
+                return true;
+            default:
+                difficulty = CampaignDifficulty.Standard;
+                return false;
+        }
+    }
+
+    private static bool EvaluateQuietZoneState(TriggerConditionDefinition condition, MatchSimulation match)
+    {
+        if (string.IsNullOrWhiteSpace(condition.TargetId))
+        {
+            return false;
+        }
+
+        var zone = match.DynamicWorld.GetQuietZone(condition.TargetId!);
+        if (zone is null)
+        {
+            return false;
+        }
+
+        var state = condition.StateToken?.Trim().ToLowerInvariant();
+        if (state is null or "active")
+        {
+            if (state == "active" && condition.Amount > 0)
+            {
+                return zone.Severity * 100 >= condition.Amount;
+            }
+
+            return zone.Enabled;
+        }
+
+        return state switch
+        {
+            "anchored" => zone.Anchored,
+            "expanded" => zone.IsExpanding ||
+                          zone.CurrentRadius > zone.Definition.Radius ||
+                          zone.Min.X < zone.Definition.Min.X ||
+                          zone.Min.Y < zone.Definition.Min.Y ||
+                          zone.Max.X > zone.Definition.Max.X ||
+                          zone.Max.Y > zone.Definition.Max.Y,
+            "enabled" => zone.Enabled,
+            _ => false
+        };
     }
 
     private bool EvaluateUnitInArea(TriggerConditionDefinition condition, MatchSimulation match)
@@ -297,14 +534,18 @@ public sealed class MapTriggerRuntime
         return destructible is null || !destructible.IsAlive;
     }
 
-    private bool EvaluateVariableCompare(TriggerConditionDefinition condition)
+    private bool EvaluateVariableCompare(TriggerConditionDefinition condition, MatchSimulation? match = null)
     {
         if (condition.VariableName is null)
         {
             return false;
         }
 
-        _variables.TryGetValue(condition.VariableName, out var value);
+        if (!_variables.TryGetValue(condition.VariableName, out var value) && match is not null)
+        {
+            value = match.StoryDirector.GetVariable(condition.VariableName);
+        }
+
         return Compare(value, condition.Operator, condition.Value);
     }
 
@@ -318,7 +559,7 @@ public sealed class MapTriggerRuntime
         return state.ExecutionCount >= Math.Max(1, condition.Count);
     }
 
-    private bool ExecuteTask(TriggerTaskDefinition task, MatchSimulation match)
+    private bool ExecuteTask(TriggerTaskDefinition task, MatchSimulation match, string triggerId)
     {
         switch (task.Kind)
         {
@@ -352,11 +593,409 @@ public sealed class MapTriggerRuntime
             case TriggerTaskKind.RevealArea:
                 return RevealArea(task, match);
             case TriggerTaskKind.SetVariable:
-                return SetVariable(task);
+                return SetVariable(task, match);
             case TriggerTaskKind.SetTriggerEnabled:
                 return SetTriggerEnabled(task);
             case TriggerTaskKind.EndMatch:
                 return EndMatch(task, match);
+            case TriggerTaskKind.PlayStorySequence:
+                if (string.IsNullOrWhiteSpace(task.TargetId))
+                {
+                    return false;
+                }
+
+                match.StoryDirector.StartSequence(task.TargetId!);
+                return true;
+            case TriggerTaskKind.ShowDialogue:
+                match.StoryDirector.EnqueueDialogue(
+                    task.Speaker ?? string.Empty,
+                    task.PortraitOrFlipbookId,
+                    task.Text ?? string.Empty,
+                    Math.Max(0, task.DurationTicks));
+                return true;
+            case TriggerTaskKind.ShowStoryChoice:
+            {
+                var options = task.Options ??
+                              (task.Ids is not null
+                                  ? task.Ids.Select(id => new StoryChoiceOption(id, id)).ToArray()
+                                  : Array.Empty<StoryChoiceOption>());
+                if (options.Count == 0)
+                {
+                    return false;
+                }
+
+                match.StoryDirector.ShowChoice(task.Text ?? string.Empty, options, task.TargetId ?? "trigger");
+                return true;
+            }
+            case TriggerTaskKind.PlayBark:
+            {
+                if (!string.IsNullOrWhiteSpace(task.TargetId) && match.StoryDirector.PlayBark(task.TargetId!))
+                {
+                    return true;
+                }
+
+                if (string.IsNullOrWhiteSpace(task.Speaker) && string.IsNullOrWhiteSpace(task.Text))
+                {
+                    return false;
+                }
+
+                return match.StoryDirector.ShowBark(
+                    task.Speaker ?? string.Empty,
+                    task.PortraitOrFlipbookId,
+                    task.Text ?? string.Empty,
+                    task.DurationTicks > 0 ? task.DurationTicks : 140);
+            }
+            case TriggerTaskKind.CameraShot:
+                if (string.IsNullOrWhiteSpace(task.TargetId))
+                {
+                    return false;
+                }
+
+                match.StoryDirector.SetCameraShot(task.TargetId!);
+                return true;
+            case TriggerTaskKind.EndCameraShot:
+                match.StoryDirector.EndCameraShot(task.TargetId);
+                return true;
+            case TriggerTaskKind.Letterbox:
+                match.StoryDirector.SetLetterbox(task.EnabledValue);
+                return true;
+            case TriggerTaskKind.FadeScreen:
+                match.StoryDirector.FadeScreen(task.EnabledValue, task.Text, task.DurationTicks);
+                return true;
+            case TriggerTaskKind.SetHudVisible:
+                match.StoryDirector.SetHudVisible(task.EnabledValue);
+                return true;
+            case TriggerTaskKind.PlayAudio:
+                match.StoryDirector.PlayAudio(task.Text, task.StateToken);
+                return true;
+            case TriggerTaskKind.SetMusicMood:
+            {
+                if (string.IsNullOrWhiteSpace(task.StateToken))
+                {
+                    return false;
+                }
+
+                try
+                {
+                    match.StoryDirector.SetMusicMood(EnumParsing.ParseSnake<StoryMusicMood>(task.StateToken!));
+                    return true;
+                }
+                catch (FormatException)
+                {
+                    return false;
+                }
+            }
+            case TriggerTaskKind.SetAtmosphere:
+                match.StoryDirector.SetAtmosphere(
+                    task.StateToken ?? task.Text,
+                    task.Intensity,
+                    task.DurationTicks);
+                return true;
+            case TriggerTaskKind.SpawnVfxCue:
+            {
+                var vfxKind = StoryVfxKind.Burst;
+                if (!string.IsNullOrWhiteSpace(task.StateToken))
+                {
+                    try
+                    {
+                        vfxKind = EnumParsing.ParseSnake<StoryVfxKind>(task.StateToken!);
+                    }
+                    catch (FormatException)
+                    {
+                        vfxKind = StoryVfxKind.Burst;
+                    }
+                }
+
+                var target = task.TargetId
+                             ?? task.TargetAreaId
+                             ?? (task.TargetPosition is Vec2 point
+                                 ? $"{point.X.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)},{point.Y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}"
+                                 : null);
+                match.StoryDirector.SpawnVfxCue(vfxKind, target);
+                return true;
+            }
+            case TriggerTaskKind.LockInput:
+                match.StoryDirector.SetInputLocked(true, "trigger");
+                return true;
+            case TriggerTaskKind.UnlockInput:
+                match.StoryDirector.SetInputLocked(false, "trigger");
+                return true;
+            case TriggerTaskKind.AddObjective:
+                return TryStoryObjective(task, match, StoryObjectiveState.Active);
+            case TriggerTaskKind.CompleteObjective:
+                return TryStoryObjective(task, match, StoryObjectiveState.Completed);
+            case TriggerTaskKind.FailObjective:
+                return TryStoryObjective(task, match, StoryObjectiveState.Failed);
+            case TriggerTaskKind.UpdateObjectiveCounter:
+            {
+                var objectiveId = task.TargetId ?? task.Text;
+                if (string.IsNullOrWhiteSpace(objectiveId))
+                {
+                    return false;
+                }
+
+                var value = task.Value != 0 ? task.Value : Math.Max(1, task.Count);
+                var op = task.VariableOp ?? "add";
+                if (match.ObjectiveTracker is not null)
+                {
+                    match.ObjectiveTracker.UpdateObjectiveCounter(objectiveId!, op, value);
+                }
+                else
+                {
+                    match.StoryDirector.SetVariable(objectiveId!, match.StoryDirector.GetVariable(objectiveId!) + value);
+                }
+
+                return true;
+            }
+            case TriggerTaskKind.ChoreographUnits:
+                return ChoreographUnits(task, match);
+            case TriggerTaskKind.SetAiPaused:
+                match.StoryDirector.SetAiPaused(task.Owner, task.EnabledValue);
+                return true;
+            case TriggerTaskKind.UnlockRoster:
+            {
+                var kind = string.IsNullOrWhiteSpace(task.StateToken) ? "units" : task.StateToken!;
+                var ids = task.Ids ??
+                          (string.IsNullOrWhiteSpace(task.TargetId)
+                              ? Array.Empty<string>()
+                              : new[] { task.TargetId! });
+                if (ids.Count == 0)
+                {
+                    return false;
+                }
+
+                var owner = task.Owner is "any" or "" ? task.Text : task.Owner;
+                match.StoryDirector.UnlockRoster(kind, ids, owner);
+                return true;
+            }
+            case TriggerTaskKind.SetCampaignFlag:
+            {
+                var flag = task.VariableName ?? task.TargetId ?? task.Text;
+                if (string.IsNullOrWhiteSpace(flag))
+                {
+                    return false;
+                }
+
+                match.StoryDirector.ModifyLedgerFlag(flag!, task.VariableOp, task.Value != 0 ? task.Value : Math.Max(1, task.Count));
+                return true;
+            }
+            case TriggerTaskKind.ModifyTerrain:
+            {
+                var areaId = task.TargetAreaId ?? task.TargetId;
+                if (string.IsNullOrWhiteSpace(areaId))
+                {
+                    return false;
+                }
+
+                TerrainKind terrain;
+                try
+                {
+                    terrain = MapV3Schema.ParseTerrainToken(task.StateToken ?? task.Text ?? "land");
+                }
+                catch (FormatException)
+                {
+                    return false;
+                }
+
+                var policy = string.Equals(task.KillMode, "kill", StringComparison.OrdinalIgnoreCase)
+                    ? StrandedUnitPolicy.Kill
+                    : StrandedUnitPolicy.Rescue;
+                try
+                {
+                    match.DynamicWorld.ApplyTerrainMutation(areaId!, terrain, policy, match.StoryTick, match);
+                    return true;
+                }
+                catch (KeyNotFoundException)
+                {
+                    return false;
+                }
+            }
+            case TriggerTaskKind.SetQuietZone:
+            {
+                if (string.IsNullOrWhiteSpace(task.TargetId))
+                {
+                    return false;
+                }
+
+                var action = task.StateToken ?? "enable";
+                return match.DynamicWorld.SetQuietZone(task.TargetId!, action, task.Intensity);
+            }
+            default:
+                return false;
+        }
+    }
+
+    private static bool TryStoryObjective(
+        TriggerTaskDefinition task,
+        MatchSimulation match,
+        StoryObjectiveState state)
+    {
+        var objectiveId = task.TargetId ?? task.Text;
+        if (string.IsNullOrWhiteSpace(objectiveId))
+        {
+            return false;
+        }
+
+        if (match.ObjectiveTracker is not null)
+        {
+            return state switch
+            {
+                StoryObjectiveState.Active => match.ObjectiveTracker.TryActivateObjective(objectiveId!, match.Tick),
+                StoryObjectiveState.Completed => match.ObjectiveTracker.CompleteObjective(objectiveId!),
+                StoryObjectiveState.Failed => match.ObjectiveTracker.FailObjective(objectiveId!),
+                _ => false
+            };
+        }
+
+        return state switch
+        {
+            StoryObjectiveState.Active => match.StoryDirector.ActivateObjective(objectiveId!, match.Tick),
+            StoryObjectiveState.Completed => match.StoryDirector.CompleteObjective(objectiveId!),
+            StoryObjectiveState.Failed => match.StoryDirector.FailObjective(objectiveId!),
+            _ => false
+        };
+    }
+
+    private bool ChoreographUnits(TriggerTaskDefinition task, MatchSimulation match)
+    {
+        var owners = ResolveOwners(task.Owner, match);
+        MapAreaDefinition? sourceArea = null;
+        if (!string.IsNullOrWhiteSpace(task.SourceAreaId))
+        {
+            sourceArea = GetArea(task.SourceAreaId!);
+            if (sourceArea is null)
+            {
+                return false;
+            }
+        }
+
+        var ids = SelectUnits(
+            match,
+            owners,
+            sourceArea,
+            task.UnitTypeId,
+            task.Tag,
+            task.ExcludeEchoes,
+            task.OnlyIdle);
+        if (ids.Count == 0)
+        {
+            return false;
+        }
+
+        var state = (task.StateToken ?? "face").Trim().ToLowerInvariant();
+        switch (state)
+        {
+            case "face":
+            case "unitface":
+            {
+                var targetPoint = ResolveTargetPoint(task.TargetAreaId, task.TargetPosition);
+                foreach (var unitId in ids)
+                {
+                    var unit = match.Units.FirstOrDefault(candidate => candidate.Id == unitId);
+                    var facing = task.FacingDeg;
+                    if (unit is not null && targetPoint is Vec2 point)
+                    {
+                        var delta = point - unit.Body.Position;
+                        if (MathF.Abs(delta.X) > 1e-6f || MathF.Abs(delta.Y) > 1e-6f)
+                        {
+                            facing = MathF.Atan2(delta.Y, delta.X) * (180f / MathF.PI);
+                            if (facing < 0f)
+                            {
+                                facing += 360f;
+                            }
+                        }
+                    }
+
+                    match.StoryDirector.SetActorFacing(unitId, facing);
+                    if (unit is not null)
+                    {
+                        unit.FacingDeg = facing;
+                    }
+                }
+
+                return true;
+            }
+            case "animate":
+            case "unitanimate":
+            {
+                var clipToken = task.Text ?? task.TargetId ?? "idle";
+                StoryAnimationClip clip;
+                try
+                {
+                    clip = EnumParsing.ParseSnake<StoryAnimationClip>(clipToken);
+                }
+                catch (FormatException)
+                {
+                    return false;
+                }
+
+                foreach (var unitId in ids)
+                {
+                    match.StoryDirector.SetActorClip(unitId, clip);
+                    var unit = match.Units.FirstOrDefault(candidate => candidate.Id == unitId);
+                    if (unit is not null)
+                    {
+                        unit.ForcedClip = clip;
+                    }
+                }
+
+                return true;
+            }
+            case "move_path":
+            case "movepath":
+            {
+                var targetPoint = ResolveTargetPoint(task.TargetAreaId, task.TargetPosition);
+                if (targetPoint is null)
+                {
+                    return false;
+                }
+
+                var path = new[] { targetPoint.Value };
+                foreach (var unitId in ids)
+                {
+                    match.StoryDirector.SetActorWaypoints(unitId, path, match);
+                }
+
+                return true;
+            }
+            case "set_invulnerable":
+            case "setinvulnerable":
+            case "invulnerable":
+                foreach (var unitId in ids)
+                {
+                    match.StoryDirector.SetActorInvulnerable(unitId, task.EnabledValue);
+                    var unit = match.Units.FirstOrDefault(candidate => candidate.Id == unitId);
+                    if (unit is not null)
+                    {
+                        unit.StoryInvulnerable = task.EnabledValue;
+                    }
+                }
+
+                return true;
+            case "transfer_ownership":
+            case "transferownership":
+            {
+                var ownerToken = !string.IsNullOrWhiteSpace(task.Text) ? task.Text : task.TargetId;
+                var targetOwner = match.ResolveOwnerToken(ownerToken);
+                if (targetOwner is null)
+                {
+                    targetOwner = string.Equals(task.Owner, "enemy", StringComparison.OrdinalIgnoreCase)
+                        ? match.ResolveOwnerToken("player")
+                        : match.ResolveOwnerToken("enemy");
+                }
+
+                if (targetOwner is not int playerId)
+                {
+                    return false;
+                }
+
+                foreach (var unitId in ids)
+                {
+                    match.StoryDirector.TransferActorOwner(unitId, playerId, match);
+                }
+
+                return true;
+            }
             default:
                 return false;
         }
@@ -424,6 +1063,12 @@ public sealed class MapTriggerRuntime
                 }
 
                 spawned = true;
+                match.ConfigureStoryUnitFromTrigger(
+                    unit,
+                    task.DisplayName,
+                    task.StoryRole,
+                    task.FacingDeg,
+                    task.RevivePolicy);
                 if (task.PostSpawnOrder is not null &&
                     TryParsePostSpawnOrder(task.PostSpawnOrder, out var orderKind))
                 {
@@ -570,7 +1215,7 @@ public sealed class MapTriggerRuntime
         return true;
     }
 
-    private bool SetVariable(TriggerTaskDefinition task)
+    private bool SetVariable(TriggerTaskDefinition task, MatchSimulation? match = null)
     {
         if (task.VariableName is null)
         {
@@ -585,6 +1230,7 @@ public sealed class MapTriggerRuntime
             _ => task.Value
         };
         _variables[task.VariableName] = value;
+        match?.StoryDirector.SetVariable(task.VariableName, value);
         return true;
     }
 

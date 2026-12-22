@@ -1,63 +1,131 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_unwritten_04",
-  "name": "Redactor's Desk",
+  "name": "The Redactor's Draft",
   "biome": "thin_margin",
-  "width": 34,
-  "height": 18,
+  "width": 43,
+  "height": 25,
   "terrain": [
-    "..................................",
-    "........s.......sdds..s...........",
-    "..............##.ssd..s...........",
-    "...........s..##..................",
-    "...........##....s.ss.............",
-    "............#..#...s..............",
-    "................s..ds.............",
-    "...............s.sdsd.............",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............s..##.d..............",
-    "................##................",
-    "................ss.sd.............",
-    "............sd...s....#...........",
-    ".......s......#...sd..............",
-    "..........s.s.......ss............",
-    ".................................."
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "s..............sssbsssssssbssssss....ssssss",
+    "dd.............dddbdddddddbdddd........dddd",
+    "ddd...........ddddbdddddddbdd...........ddd",
+    "ssss........ssssssbsssssssbs.............ss",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "..........................................."
   ],
   "elevation": [
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^....^^............",
-    "...........^^^..^...^^............",
-    "............^^..^^^^^^^r..........",
-    ".............^^^^.^..^^...........",
-    ".............^^.^^^.^^............",
-    ".............^^^.^^...............",
-    ".............rr...................",
-    "..................................",
-    "..................................",
-    "..............rr..r.r.............",
-    "..............^^..^.^.............",
-    "............^^^^..^^^^............",
-    "...........^^^^^..^..^^...........",
-    "..........r^..^^^.^^^^............",
-    "...........^^^.^^^..^^^...........",
-    "...........^.^^^^^^^..^...........",
-    "...........^^^^^^^^^^^^..........."
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "..........................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Forced Welcomes — the Redactor cites the Overchorus and drafts a clean cut."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 980,
+      "startingLumen": 320,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal",
+          "unwritten.surveyor",
+          "unwritten.redactor",
+          "unwritten.revisionist"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon",
+          "unwritten.cathedral",
+          "unwritten.observatory",
+          "unwritten.palimpsest_hall"
+        ],
+        "upgrades": [
+          "unwritten.vision_1",
+          "unwritten.attack_1",
+          "unwritten.armor_1",
+          "unwritten.insight_architecture",
+          "unwritten.deep_script"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.616,
+        6.8
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        33.384,
+        18.2
       ]
     }
   ],
@@ -65,160 +133,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.655,
+        2.345
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.534,
+        3.448
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.146,
+        4.719
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.46,
+        6.095
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.46,
+        7.505
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.146,
+        8.881
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.534,
+        10.152
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.655,
+        11.255
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.577,
+        1.6
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.577,
+        12.0
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.345,
+        22.655
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.466,
+        21.552
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.854,
+        20.281
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.54,
+        18.905
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.54,
+        17.495
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.854,
+        16.119
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.466,
+        14.848
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.345,
+        13.745
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.423,
+        23.4
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        31.423,
+        13.0
       ],
       "amount": 600
     }
@@ -226,15 +294,883 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.2,
+        6.8
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        34.8,
+        18.2
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "unwritten_04_watch_1",
+      "position": [
+        17.8,
+        15.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "unwritten_04_watch_2",
+      "position": [
+        30.4,
+        9.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "unwritten_04_rock_1",
+      "position": [
+        14.5,
+        11.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "unwritten_04_rock_2",
+      "position": [
+        27.4,
+        16.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "quill_04",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        10.0,
+        6.8
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_04",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        11.2,
+        7.8
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman_guest",
+      "displayName": "the Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "actual_a",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        9.0,
+        8.2
+      ],
+      "initialOrder": "idle",
+      "tag": "actual_people",
+      "displayName": "Actual Person",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "actual_b",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        8.4,
+        6.8
+      ],
+      "initialOrder": "idle",
+      "tag": "actual_people",
+      "displayName": "Actual Person",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "draft_table",
+      "name": "Draft Table",
+      "shape": "circle",
+      "center": [
+        21.4,
+        14.4
+      ],
+      "radius": 2.8,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "actual_people_shelter",
+      "name": "Actual-People Shelter",
+      "shape": "circle",
+      "center": [
+        17.8,
+        15.2
+      ],
+      "radius": 2.4,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "anchor_spire_edge",
+      "name": "Anchor-Spire Edge",
+      "shape": "circle",
+      "center": [
+        30.4,
+        9.6
+      ],
+      "radius": 2.5,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 920
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "draft_table",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "earth_spire_wave",
+      "name": "Earthan anchor-spire guards deploy",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "draft_table",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetPosition": [
+            25.6,
+            13.4
+          ],
+          "tag": "spire_guard",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "draft_table"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Quill",
+          "text": "If we unwrite their certainties, we become the Curator. Hold the table, save the people!"
+        }
+      ]
+    },
+    {
+      "id": "firecart_cut",
+      "name": "Firecarts shell the shelter edge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "targetPosition": [
+            26.0,
+            16.8
+          ],
+          "tag": "shelter_shells"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "burst",
+          "targetAreaId": "actual_people_shelter"
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_04_mirrors",
+      "name": "Hearthline Ledger payoff — unwritten.mirrors_stabilized",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.mirrors_stabilized",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.revisionist",
+          "count": 1,
+          "targetAreaId": "draft_table",
+          "tag": "ledger_mirrors_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.04",
+    "campaignGroup": "unwritten",
+    "act": "ACT II - THE PRUNING",
+    "order": 4,
+    "title": "The Redactor's Draft",
+    "subtitle": "Save actual people or let the knife cut both ways",
+    "briefing": "The Redactor argues they should unwrite the other races' certainties; Quill argues that would make them the Curator. Break the Earthan anchor-spire, secure the draft table, and save the actual people sheltering beside it.",
+    "storyRecap": "Treating actual people as drafts is how a possibility becomes an eraser.",
+    "levelKind": "branching_holdout",
+    "race": "unwritten",
+    "enemyRace": "earthans",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5500,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 980,
+      "lumen": 320
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.surveyor",
+        "unwritten.redactor",
+        "unwritten.revisionist"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "quill_path",
+        "name": "Quill's Margin",
+        "description": "The anchor-spire falls, the Draft Table holds, and the actual people survive.",
+        "requiresObjectives": [
+          "break_earthan_anchor_spire",
+          "secure_draft_table",
+          "save_actual_people"
+        ],
+        "nextMission": "unwritten.05a",
+        "grantLedgerFlags": {
+          "unwritten.actual_people_saved": 1
+        }
+      },
+      {
+        "id": "redactor_path",
+        "name": "The Redactor's Draft",
+        "description": "Certainties are unwritten; the knife cuts both ways.",
+        "requiresObjectives": [],
+        "nextMission": "unwritten.05b",
+        "grantLedgerFlags": {
+          "unwritten.actual_people_saved": 0
+        }
+      }
+    ],
+    "requiresMissions": [
+      "unwritten.03"
+    ],
+    "cast": [
+      {
+        "id": "the_redactor",
+        "displayName": "the Redactor",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_redactor"
+      },
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "skirmisher_line",
+        "displayName": "Skirmisher Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_skirmisher"
+      },
+      {
+        "id": "drafting_hall",
+        "displayName": "Drafting Hall",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "buildings_unwritten_drafting_hall"
+      },
+      {
+        "id": "eraser_column",
+        "displayName": "Eraser Column",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_eraser"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5500,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "save_actual_people"
+    },
+    "hingeEventId": "forced_welcomes"
+  },
+  "props": [
+    {
+      "id": "uw_04_relay_spire",
+      "propKind": "beacon",
+      "position": [
+        30.4,
+        9.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "chorus_relay_spire",
+      "label": "Chorus Relay Spire",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "uw_04_holdout",
+      "propKind": "shrine",
+      "position": [
+        21.4,
+        14.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "holdout_sanctuary",
+      "label": "Earthan Holdout Sanctuary",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "uw_04_draft_table",
+      "propKind": "memory_pillar",
+      "position": [
+        21.4,
+        14.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "draft_table_prop",
+      "label": "The Redactor's Draft Table",
+      "glowColor": "#8fe6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "redactor_quiet",
+      "name": "Redactor Margin Cut",
+      "shape": "circle",
+      "center": [
+        21.4,
+        14.6
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.24,
+      "expandPerTick": 0.0013,
+      "maxRadius": 4.8,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_earthan_anchor_spire",
+      "description": "Break the Earthan anchor-spire",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "secure_draft_table",
+      "description": "Secure the Draft Table for 120 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "draft_table",
+      "targetTicks": 120,
+      "targetCount": 1
+    },
+    {
+      "id": "save_actual_people",
+      "description": "Keep both Actual People alive beside the Draft Table",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "actual_people",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_04_spline",
+      "name": "The Redactor's Draft — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            9.25,
+            10.5,
+            7.55
+          ],
+          "lookAt": [
+            21.4,
+            0.45,
+            14.4
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            15.75,
+            9.6,
+            4.4
+          ],
+          "lookAt": [
+            21.9,
+            0.45,
+            14.9
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.55,
+            5.2,
+            7.75
+          ],
+          "lookAt": [
+            22.2,
+            0.5,
+            15.2
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_04_pov",
+      "name": "The Redactor's Draft — quill anchor point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "draft_table"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_04_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Redactor's Draft — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_04_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "draft_table"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "A surgeon does not apologize for the cut. The future needs room, and certainties are crowding it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_04_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "If we unwrite their certainties, we become the Curator. We do not get to treat actual people as drafts.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Then hold the Draft Table and keep those two people alive. Let us prove a page can stay open without burning.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Redactor's Draft — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Skirmisher Line",
+          "text": "Earthan guards on the table approach! They are treating our margin as an infection.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_skirmisher"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The Overchorus forced their Welcomes, and the Earthans built anchor-spires. Everyone else is already cutting. Why not us?",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Because we know what the cut costs. That is the only difference that matters.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The thin-place mirrors are stable. People will not flicker out while we hold this table.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.mirrors_stabilized",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "I unwrote Theta without warning them. I will not erase these two as if they were margin notes.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.theta_survivors_warned",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Redactor's Draft — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The table is ours, and the people are still breathing. The Redactor's draft can stay uncommitted.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Keeping every option open is not the same as saving anyone. Today we chose to save someone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Redactor's Draft — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Draft Table is open. I can see the Redactor's clean cut already half-drawn across it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_04_bark_observatory",
+      "eventKind": "first_building_built",
+      "speaker": "Drafting Hall",
+      "text": "Observatory raised. Insight now flows faster and our Advances carry less Debt.",
+      "portraitOrFlipbookId": "buildings_unwritten_observatory",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_04_bark_revisionist",
+      "eventKind": "first_unit_trained",
+      "speaker": "Eraser Column",
+      "text": "Revisionists drafted. Their range can rewrite an Earthan anchor-spire from safety.",
+      "portraitOrFlipbookId": "units_unwritten_revisionist",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_04_bark_quill",
+      "eventKind": "hero_low_hp",
+      "speaker": "Skirmisher Line",
+      "text": "Quill is hit! Keep the shelter clear so the actual people can breathe!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "quill_anchor"
     }
   ]
 }

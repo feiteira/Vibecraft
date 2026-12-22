@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild the 2-player co-op campaign (*The Two-Voice Register*) for the v2 map editor.
 
-This deterministically regenerates all ten bespoke co-op battlefields using the unified
-v2 map format (inline terrain/elevation, named areas, preplaced units/buildings, and
-conditions/tasks triggers) and revisits `data/campaign/coop_campaign.json` with distinct
+This deterministically regenerates all ten bespoke co-op battlefields using Map Format
+v3 (inline terrain/elevation, named areas, preplaced units/buildings, conditions/tasks
+triggers, camera shots, choreographed story sequences, flipbook barks, props and Quiet zones) and revisits `data/campaign/coop_campaign.json` with distinct
 level kinds, new objective types, and map-aware objectives/scripting. Each of the four
 main bases per map follows the shared base rules with the legal 8 Loam + 2 Hearthwell
 profile (pads 5.4, HQ offset toward the resource arc).
@@ -48,6 +48,484 @@ SCENARIO_IDS = {
     "coop.07b": "coop_07b_drowned_threshold",
     "coop.08": "coop_08_long_garden_heart",
 }
+
+
+COOP_RACE_LEAD = {
+    "earthans": {
+        "unitType": "earthans.augur",
+        "name": "Chancellor Wen Sora",
+        "visual": "chancellor_wen_sora",
+        "flipbook": "units_earthans_banner_guard",
+    },
+    "choir": {
+        "unitType": "choir.chorister",
+        "name": "Sable-of-Nine-Flights",
+        "visual": "sable_of_nine_flights",
+        "flipbook": "units_choir_wolfpack",
+    },
+    "rorgh": {
+        "unitType": "rorgh.shepherd",
+        "name": "the First Voice",
+        "visual": "the_first_voice",
+        "flipbook": "units_rorgh_willbearer",
+    },
+    "unwritten": {
+        "unitType": "unwritten.skirmisher",
+        "name": "Quill",
+        "visual": "quill",
+        "flipbook": "units_unwritten_skirmisher",
+    },
+}
+
+# Authored Map Format v3 story layer for each co-op chapter. The chapter IDs,
+# LevelKinds, outcomes, objective mechanics, bases and layouts stay untouched.
+COOP_V3_AUTHORING = {
+    "coop.01": {
+        "primary_area": "escort_beacon",
+        "escalation_tick": 60,
+        "intro": [
+            "The memory-barge is aground and the river is rising. We cross together or not at all.",
+            "My tide-pack holds the north bridge. Do not let the Overchorus choir fold our refugee column.",
+            "Both commanders on the crossing. No one crosses alone today.",
+        ],
+        "choice": {
+            "atTick": 24,
+            "prompt": "How will the twin commanders meet the river ambush?",
+            "options": [
+                {"id": "hold_circle", "label": "Hold the crossing together", "description": "Steady the refugee column while both commanders hold the bridges.", "setVariable": {"variableName": "coop01_stance", "value": 1}},
+                {"id": "press_forward", "label": "Press the vanguard forward", "description": "Push across the low bridge while the tide still allows it.", "setVariable": {"variableName": "coop01_stance", "value": 2}},
+            ],
+        },
+        "escalation": [
+            "Overchorus ambushers on both banks! They are singing the crossing into one forced note!",
+            "Hold the floodgate and the column. Company is what keeps the Quiet back.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "General Han Rui", "flipbook": "units_earthans_banner_guard", "text": "Refugee beacon is half-secured. Keep the floodgate covered!"},
+            {"eventKind": "ally_under_attack", "speaker": "Sable-of-Nine-Flights", "flipbook": "units_choir_wolfpack", "text": "The choir column is under fire near the south bridge!"},
+        ],
+        "props": [
+            {"id": "coop_01_refugee_beacon", "propKind": "beacon", "dx": 0.0, "dy": 0.0, "scale": 1.5, "tag": "coop_refugee_beacon", "label": "Refugee Beacon", "glow": "#f5c45b"},
+            {"id": "coop_01_floodgate_bulkhead", "propKind": "ark_bulkhead", "dx": 7.2, "dy": -1.0, "scale": 1.3, "tag": "coop_floodgate_wreck", "label": "Twin Floodgate Bulkhead", "glow": "#55d6ff"},
+        ],
+        "quiet": {"id": "coop_01_river_quiet", "name": "Drowned Crossing Quiet Drift", "dx": 6.8, "dy": 0.4, "radius": 2.6, "effect": "slow_and_mute", "severity": 0.22, "expand": 0.0011, "max_radius": 4.6},
+    },
+    "coop.02": {
+        "primary_area": "thin_place_west",
+        "escalation_tick": 360,
+        "intro": [
+            "Platform Theta still flickers. Half these names are holding on by a question.",
+            "Then we write the question down before the mirror forgets we asked it.",
+            "Cantor Ilun and I will anchor the western mirror. Keep the east gate from closing on us.",
+        ],
+        "escalation": [
+            "Protectorate walkers are waking on the mirror deck! They heard the thin place move.",
+            "Steady the western mirror and call every survivor back by name.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "Cantor Ilun", "flipbook": "units_rorgh_cantor", "text": "Western mirror is halfway anchored. Hold the flickering deck!"},
+            {"eventKind": "ally_under_attack", "speaker": "Quill", "flipbook": "units_unwritten_marginal", "text": "Protectorate crossbows are closing on the Flickering Deck!"},
+        ],
+        "props": [
+            {"id": "coop_02_thin_place_mirror", "propKind": "memory_monolith", "dx": 0.0, "dy": 0.0, "scale": 1.5, "tag": "coop_theta_mirror", "label": "Western Thin-Place Mirror", "glow": "#f5c45b"},
+            {"id": "coop_02_flickering_wreck", "propKind": "wreck", "dx": 10.2, "dy": 0.0, "scale": 1.4, "tag": "coop_theta_hull", "label": "Platform Theta Wreckage", "glow": "#55d6ff"},
+        ],
+        "quiet": {"id": "coop_02_mirror_quiet", "name": "Mirror Deck Quiet Pull", "dx": 10.0, "dy": 0.6, "radius": 2.5, "effect": "vision_blind", "severity": 0.2, "expand": 0.0009, "max_radius": 4.2},
+    },
+    "coop.03": {
+        "primary_area": "song_spire",
+        "escalation_tick": 420,
+        "intro": [
+            "The Understory has ordered a cull. The refugee basin is on the wrong side of its arithmetic.",
+            "Then we take the Singing Root Spire together and make the cull hear a question.",
+            "My shields will hold the causeway. Your roots must reach the spire first.",
+        ],
+        "escalation": [
+            "Cull brood on the north bridge! They are trying to cut the refugee basin off!",
+            "Hold the Singing Root. If both commanders stand there, the cull can still become a choice.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "the Understory", "flipbook": "units_choir_chorister", "text": "The Singing Root Spire is half-held. Can both commanders still hear it?"},
+            {"eventKind": "objective_halfway", "speaker": "General Han Rui", "flipbook": "units_earthans_banner_guard", "text": "Refugee basin is under pressure. Keep the cull off the causeway!"},
+        ],
+        "props": [
+            {"id": "coop_03_singing_root", "propKind": "shrine", "dx": 0.0, "dy": 0.0, "scale": 1.8, "tag": "coop_singing_root", "label": "The Singing Root", "glow": "#7fe0a5"},
+            {"id": "coop_03_cull_marker", "propKind": "quiet_scar", "dx": 12.2, "dy": 0.0, "scale": 1.4, "tag": "coop_cull_marker", "label": "Cull Command Marker", "glow": "#ff7568"},
+        ],
+        "quiet": {"id": "coop_03_root_quiet", "name": "Singing Root Quiet Hush", "dx": 0.4, "dy": 0.8, "radius": 2.6, "effect": "slow_and_mute", "severity": 0.22, "expand": 0.001, "max_radius": 4.4},
+    },
+    "coop.04a": {
+        "primary_area": "caldera_zone",
+        "escalation_tick": 360,
+        "intro": [
+            "The Hearttrees are alive and listening. They asked us to keep them standing through the rewrite.",
+            "Then we hold the caldera rim together. No Redactor revision reaches this nursery today.",
+            "The Draft Golems are already moving on the eastern shelf. Let them come.",
+        ],
+        "escalation": [
+            "Redactor raiders at the caldera rim! The Hearttrees are answering with their own light!",
+            "Keep both Hearttrees alive. Two commanders, two heartbeats, one nursery.",
+        ],
+        "barks": [
+            {"eventKind": "quiet_surge", "speaker": "the Understory", "flipbook": "units_choir_chorister", "text": "A Quiet pulse is pressing the Hearttree roots! Hold the caldera line!"},
+            {"eventKind": "boss_spotted", "speaker": "Quill", "flipbook": "units_unwritten_marginal", "text": "Draft Golems are marching from the eastern raid lane!"},
+        ],
+        "props": [
+            {"id": "coop_04a_hearttree_shrine", "propKind": "shrine", "dx": 0.0, "dy": 0.0, "scale": 1.6, "tag": "coop_caldera_hearttree", "label": "Caldera Hearttree Shrine", "glow": "#7fe0a5"},
+            {"id": "coop_04a_redactor_table", "propKind": "wreck", "dx": 13.5, "dy": 0.0, "scale": 1.4, "tag": "coop_redactor_table", "label": "Redactor Revision Table", "glow": "#ff7568"},
+        ],
+        "quiet": {"id": "coop_04a_root_quiet", "name": "Hearttree Quiet Veil", "dx": 0.5, "dy": 0.5, "radius": 2.7, "effect": "anchor_drain", "severity": 0.24, "expand": 0.0012, "max_radius": 4.6},
+    },
+    "coop.04b": {
+        "primary_area": "burned_seed_vault",
+        "escalation_tick": 420,
+        "intro": [
+            "The seed-vault is burned, but the soil under the ash still remembers how to grow.",
+            "Then escort my surveyor across the lava trench and make that memory real again.",
+            "Hold the Scorched Bastion until both commanders reach the vault. The Mammoths are waking.",
+        ],
+        "escalation": [
+            "Vanguard Mammoths are charging the canyon bridges! The bastion line is shaking!",
+            "Keep the trench bridges held. Quill's surveyor needs a road back to the vault.",
+        ],
+        "barks": [
+            {"eventKind": "boss_spotted", "speaker": "General Han Rui", "flipbook": "units_earthans_banner_guard", "text": "Vanguard Mammoths on the lava bridge! Bring them down before the bastion cracks!"},
+            {"eventKind": "objective_halfway", "speaker": "the Draughtsman", "flipbook": "units_unwritten_surveyor", "text": "The Seed-Vault is halfway anchored. Hold the canyon causeway open!"},
+        ],
+        "props": [
+            {"id": "coop_04b_seed_vault", "propKind": "ruined_ark", "dx": 0.0, "dy": 0.0, "scale": 1.6, "tag": "coop_burned_seed_vault", "label": "Burned Seed-Vault", "glow": "#f5c45b"},
+            {"id": "coop_04b_scorched_bastion", "propKind": "ark_bulkhead", "dx": -11.2, "dy": -3.5, "scale": 1.4, "tag": "coop_scorched_bastion_prop", "label": "Scorched Bastion", "glow": "#55d6ff"},
+        ],
+        "quiet": {"id": "coop_04b_ash_quiet", "name": "Ashen Canyon Quiet Haze", "dx": 0.4, "dy": 0.6, "radius": 2.8, "effect": "unhappening_dot", "severity": 0.22, "expand": 0.001, "max_radius": 4.8},
+    },
+    "coop.05": {
+        "primary_area": "resonance_amphitheater",
+        "escalation_tick": 420,
+        "intro": [
+            "The Overchorus has seized the Grand Reliquary. Its broadcast would make one mind of this whole world.",
+            "Then my Shepherd reaches the amphitheater and we break that forced Welcome together.",
+            "Shatter both Reliquaries. I will bring the Choir through the eastern causeway.",
+        ],
+        "escalation": [
+            "Overchorus Reliquaries are singing in step! Their choir is trying to fold the plaza into one note!",
+            "Hold the Resonance Amphitheater. A welcome that cannot be refused is not a welcome.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "Cantor Ilun", "flipbook": "units_rorgh_cantor", "text": "The Resonance Amphitheater is half-held. Keep the Overchorus off the dais!"},
+            {"eventKind": "boss_spotted", "speaker": "Mother Thistle", "flipbook": "units_choir_mammoth", "text": "Lattice Weavers are stitching the plaza shut! Break their chorus!"},
+        ],
+        "props": [
+            {"id": "coop_05_resonance_altar", "propKind": "shrine", "dx": 0.0, "dy": 0.0, "scale": 1.7, "tag": "coop_resonance_altar", "label": "Resonance Amphitheater", "glow": "#f5e29a"},
+            {"id": "coop_05_overchorus_lens", "propKind": "beacon", "dx": 7.0, "dy": 0.0, "scale": 1.5, "tag": "coop_overchorus_lens", "label": "Overchorus Reliquary Lens", "glow": "#ff7568"},
+        ],
+        "quiet": {"id": "coop_05_forced_quiet", "name": "Forced-Unity Quiet Veil", "dx": 0.4, "dy": 0.4, "radius": 2.8, "effect": "anchor_drain", "severity": 0.24, "expand": 0.0011, "max_radius": 4.8},
+    },
+    "coop.06": {
+        "primary_area": "memory_vault",
+        "escalation_tick": 420,
+        "intro": [
+            "The archive is walled in two wings. Memory in the north, the Margin Prisons in the south.",
+            "Then we split the team and hit both before the Curator seals them.",
+            "Break the Archive Command Nodes. I will keep the north gate from locking behind us.",
+        ],
+        "escalation": [
+            "Archive guards are waking in both wings! The Curator knows we are inside the page!",
+            "Keep the vault and the margin lock covered. What we carry out decides which threshold awaits.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "Archivist Ye", "flipbook": "units_earthans_augur", "text": "The Memory Vault is half-secured. Keep the north gate clear!"},
+            {"eventKind": "ally_under_attack", "speaker": "Quill", "flipbook": "units_unwritten_marginal", "text": "Margin Lock is under attack in the south wing!"},
+        ],
+        "props": [
+            {"id": "coop_06_memory_vault_prop", "propKind": "memory_monolith", "dx": 0.0, "dy": 0.0, "scale": 1.6, "tag": "coop_memory_vault_prop", "label": "Northern Memory Vault", "glow": "#f5c45b"},
+            {"id": "coop_06_archive_wall", "propKind": "ark_bulkhead", "dx": 0.0, "dy": 6.0, "scale": 1.5, "tag": "coop_archive_wall", "label": "Walled Archive Divider", "glow": "#55d6ff"},
+        ],
+        "quiet": {"id": "coop_06_archive_quiet", "name": "Archive Margin Quiet Hush", "dx": 0.5, "dy": 0.0, "radius": 2.6, "effect": "slow_and_mute", "severity": 0.22, "expand": 0.0009, "max_radius": 4.4},
+    },
+    "coop.07a": {
+        "primary_area": "sanctum_gate",
+        "escalation_tick": 480,
+        "intro": [
+            "The Threshold Citadels are raised and the Inner Sanctum gate is shut against every register.",
+            "Then we force it together and let the Weight of Names answer.",
+            "My standards will hold the western bastion. Bring the Choir roots up the terraces.",
+        ],
+        "escalation": [
+            "Threshold Arbiter Weavers are on the inner island! They are binding the gate shut!",
+            "Hold the Sanctum Gate with both commanders. The citadel must fall to a question, not a siege.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "Chancellor Wen Sora", "flipbook": "units_earthans_banner_guard", "text": "The Sanctum Gate is half-held. Keep both commanders on the inner causeway!"},
+            {"eventKind": "boss_spotted", "speaker": "Sable-of-Nine-Flights", "flipbook": "units_choir_wolfpack", "text": "Threshold Arbiters are awake on the inner island!"},
+        ],
+        "props": [
+            {"id": "coop_07a_sanctum_gate_prop", "propKind": "shrine", "dx": 0.0, "dy": 0.0, "scale": 1.8, "tag": "coop_sanctum_gate_prop", "label": "Inner Sanctum Gate", "glow": "#f5c45b"},
+            {"id": "coop_07a_threshold_bastion", "propKind": "ark_bulkhead", "dx": -8.5, "dy": 0.0, "scale": 1.4, "tag": "coop_threshold_bastion_prop", "label": "Threshold Bastion", "glow": "#7fe0a5"},
+        ],
+        "quiet": {"id": "coop_07a_gate_quiet", "name": "Gate of Names Quiet Hush", "dx": 0.5, "dy": 0.5, "radius": 2.8, "effect": "slow_and_mute", "severity": 0.23, "expand": 0.001, "max_radius": 4.6},
+    },
+    "coop.07b": {
+        "primary_area": "lagoon_shrine",
+        "escalation_tick": 480,
+        "intro": [
+            "The freed timelines are surging across the threshold lagoons like a storm tide.",
+            "Then keep the Procession steady while my surveyor reaches the Central Lagoon Shrine.",
+            "Guide the Draughtsman across the stepping islands. The anchor bastions are waking.",
+        ],
+        "escalation": [
+            "Tide guards on the causeways! The lagoon shrine is calling every unpruned timeline home!",
+            "Hold the lagoon center. Both commanders must stand before the tide decides for us.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "Cantor Ilun", "flipbook": "units_rorgh_cantor", "text": "The Lagoon Shrine is half-held. Keep the stepping islands clear!"},
+            {"eventKind": "ally_under_attack", "speaker": "the Draughtsman", "flipbook": "units_unwritten_draughtsman", "text": "Curator anchor guards are pressing the eastern island!"},
+        ],
+        "props": [
+            {"id": "coop_07b_lagoon_shrine_prop", "propKind": "shrine", "dx": 0.0, "dy": 0.0, "scale": 1.6, "tag": "coop_lagoon_shrine_prop", "label": "Central Lagoon Shrine", "glow": "#f5c45b"},
+            {"id": "coop_07b_anchor_bastion", "propKind": "beacon", "dx": 8.8, "dy": -3.4, "scale": 1.4, "tag": "coop_anchor_bastion_prop", "label": "Curator Anchor Bastion", "glow": "#ff7568"},
+        ],
+        "quiet": {"id": "coop_07b_tide_quiet", "name": "Tidal Lagoon Quiet Swell", "dx": 0.4, "dy": 0.6, "radius": 2.6, "effect": "slow_and_mute", "severity": 0.22, "expand": 0.0011, "max_radius": 4.4},
+    },
+    "coop.08": {
+        "primary_area": "fifth_register_spire",
+        "escalation_tick": 420,
+        "intro": [
+            "All four Registers are humming around the dying star. The Quiet presses against the outer glass.",
+            "Then we stand on the Fifth Register Spire together and ask a better question than the Curator could.",
+            "Two commanders, any peoples, one rewritten question. Let us not waste it.",
+        ],
+        "choice": {
+            "atTick": 330,
+            "prompt": "What question will the coalition bring to the Heart of the Long Garden?",
+            "options": [
+                {"id": "ask_the_garden", "label": "Ask the garden first", "description": "Listen to every register before rewriting the fifth.", "setVariable": {"variableName": "coop08_question", "value": 1}},
+                {"id": "open_the_register", "label": "Open the register now", "description": "Write the fifth register together while the spire still holds.", "setVariable": {"variableName": "coop08_question", "value": 2}},
+            ],
+        },
+        "escalation": [
+            "Harvest Arbiters on the old bastions! They are trying to close the four Registers again!",
+            "Hold the spire together. The Fifth Register belongs to everyone who chooses to ask.",
+        ],
+        "barks": [
+            {"eventKind": "objective_halfway", "speaker": "the Curator", "flipbook": "buildings_unwritten_observatory", "text": "The Fifth Register Spire is half-held. Both commanders must remain inside the circle."},
+            {"eventKind": "boss_spotted", "speaker": "Chancellor Wen Sora", "flipbook": "units_earthans_banner_guard", "text": "Harvest Arbiters are awake on the north and south bastions!"},
+        ],
+        "props": [
+            {"id": "coop_08_fifth_register_spire_prop", "propKind": "beacon", "dx": 0.0, "dy": 0.0, "scale": 2.0, "tag": "coop_fifth_register_spire_prop", "label": "Fifth Register Spire", "glow": "#f5e29a"},
+            {"id": "coop_08_old_summons_bastion", "propKind": "wreck", "dx": 8.0, "dy": -4.0, "scale": 1.5, "tag": "coop_old_summons_bastion_prop", "label": "Old-Summons Bastion", "glow": "#ff7568"},
+        ],
+        "quiet": {"id": "coop_08_hearth_quiet", "name": "Heart of the Long Garden Quiet Rim", "dx": 0.5, "dy": 0.5, "radius": 3.0, "effect": "anchor_drain", "severity": 0.24, "expand": 0.001, "max_radius": 5.0},
+    },
+}
+
+
+def _coop_v3_layers(mission_id: str, biome: str, canvas: Canvas, starts: list[tuple[int, float, float]],
+                    node_specs: list[tuple[float, float, float, bool]],
+                    areas: list[dict], preplaced_units: list[dict]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict]]:
+    """Build the authored v3 story/camera/choreography layer for one co-op chapter."""
+    authoring = COOP_V3_AUTHORING[mission_id]
+    slug = mission_id.replace(".", "_")
+    commander_tags = [f"{slug}_cmdr_a", f"{slug}_cmdr_b"]
+    commanders: list[dict] = []
+    for index in (0, 1):
+        race = MISSION_RACES[mission_id][index]
+        lead = COOP_RACE_LEAD[race]
+        cx, cy = node_specs[index][0], node_specs[index][1]
+        px = round(min(canvas.w - 1.5, max(1.5, cx + 2.4)), 3)
+        py = round(min(canvas.h - 1.5, max(1.5, cy)), 3)
+        canvas.clear_land(px, py, 1.2)
+        preplaced_units.append({
+            "id": f"{slug}_commander_{index + 1}",
+            "ownerSlot": index,
+            "unitType": lead["unitType"],
+            "position": [px, py],
+            "tag": commander_tags[index],
+            "displayName": lead["name"],
+            "storyRole": "hero",
+            "revivePolicy": "retreat_and_recover",
+            "facingDeg": 0,
+            "initialOrder": "idle",
+        })
+        commanders.append({
+            "tag": commander_tags[index],
+            "name": lead["name"],
+            "visual": lead["visual"],
+            "flipbook": lead["flipbook"],
+            "ownerSlot": index,
+        })
+
+    area_by_id = {entry["id"]: entry for entry in areas}
+    primary_id = authoring["primary_area"]
+    primary_area = area_by_id[primary_id]
+    if primary_area["shape"] == "circle":
+        ax, ay = primary_area["center"]
+    else:
+        ax = (primary_area["min"][0] + primary_area["max"][0]) * 0.5
+        ay = (primary_area["min"][1] + primary_area["max"][1]) * 0.5
+
+    w, h = canvas.w, canvas.h
+    spline_id = f"{slug}_spline"
+    pov_id = f"{slug}_pov"
+    spline = {
+        "id": spline_id,
+        "name": f"{mission_id} — establishing spline",
+        "mode": "spline",
+        "keyframes": [
+            {"t": 0.0, "position": [round(min(w - 1.0, max(1.0, ax - 9.5)), 2), 10.5, round(min(h - 1.0, max(1.0, ay - 7.5)), 2)], "lookAt": [round(ax, 2), 0.45, round(ay, 2)], "fov": 47.0, "roll": 0.0},
+            {"t": 0.5, "position": [round(min(w - 1.0, max(1.0, ax - 3.5)), 2), 7.4, round(min(h - 1.0, max(1.0, ay - 9.0)), 2)], "lookAt": [round(ax, 2), 0.45, round(ay, 2)], "fov": 45.0, "roll": 0.0},
+            {"t": 1.0, "position": [round(min(w - 1.0, max(1.0, ax + 5.0)), 2), 5.4, round(min(h - 1.0, max(1.0, ay - 4.5)), 2)], "lookAt": [round(ax + 0.6, 2), 0.5, round(ay + 0.6, 2)], "fov": 43.0, "roll": 0.0},
+        ],
+        "durationTicks": 164,
+        "blendTicks": 18,
+        "ease": "easeInOut",
+        "letterbox": True,
+        "suppressHud": True,
+    }
+    pov = {
+        "id": pov_id,
+        "name": f"{mission_id} — {commanders[0]['name']} point of view",
+        "mode": "unitPov" if len(mission_id) % 2 == 0 else "overShoulder",
+        "target": {"kind": "tag", "tag": commanders[0]["tag"]},
+        "lookAt": {"kind": "area", "areaId": primary_id},
+        "eyeHeightRatio": 0.84,
+        "forwardOffset": 0.35,
+        "fov": 56.0,
+        "durationTicks": 142,
+        "blendTicks": 12,
+        "ease": "easeInOut",
+        "follow": True,
+        "letterbox": True,
+        "suppressHud": True,
+        "fallbackShotId": spline_id,
+    }
+    camera_shots = [spline, pov]
+
+    def dialogue_step(speaker_index: int, text: str, at_tick: int, duration: int = 110) -> dict:
+        commander = commanders[speaker_index % 2]
+        return {
+            "atTick": at_tick,
+            "kind": "dialogue",
+            "speaker": commander["name"],
+            "text": text,
+            "durationTicks": duration,
+            "portraitOrFlipbookId": commander["visual"],
+        }
+
+    intro_steps: list[dict] = [
+        {"atTick": 0, "kind": "letterbox", "enabled": True},
+        {"atTick": 0, "kind": "musicMood", "mood": "tension"},
+        {"atTick": 0, "kind": "atmosphere", "biome": biome, "quietIntensity": 0.14, "durationTicks": 60},
+        {"atTick": 0, "kind": "cameraShot", "shotId": spline_id},
+        {"atTick": 8, "kind": "unitFace", "targetTag": commanders[0]["tag"], "lookAtAreaId": primary_id},
+        {"atTick": 12, "kind": "unitAnimate", "targetTag": commanders[0]["tag"], "clip": "cast", "durationTicks": 56},
+        {"atTick": 16, "kind": "unitFace", "targetTag": commanders[1]["tag"], "lookAtAreaId": primary_id},
+        {"atTick": 20, "kind": "unitAnimate", "targetTag": commanders[1]["tag"], "clip": "attack", "durationTicks": 48},
+    ]
+    intro_lines = authoring["intro"]
+    for index, text in enumerate(intro_lines):
+        intro_steps.append(dialogue_step(index, text, 20 + index * 110))
+    intro_steps.append({"atTick": 150, "kind": "cameraShot", "shotId": pov_id})
+    choice = authoring.get("choice")
+    if choice:
+        intro_steps.append({
+            "atTick": int(choice.get("atTick", 150 + len(intro_lines) * 110)),
+            "kind": "choice",
+            "text": choice["prompt"],
+            "options": choice["options"],
+        })
+    intro_end = 420 + len(intro_lines) * 110
+    intro_steps.append({"atTick": intro_end, "kind": "endCameraShot"})
+    intro_steps.append({"atTick": intro_end, "kind": "letterbox", "enabled": False})
+    intro_sequence = {
+        "id": "intro",
+        "name": f"{mission_id} — twin-commander opening",
+        "skippable": True,
+        "lockInput": False,
+        "holdSimulation": False,
+        "pauseAi": False,
+        "steps": sorted(intro_steps, key=lambda step: (step["atTick"], step["kind"])),
+    }
+
+    escalation_steps: list[dict] = [
+        {"atTick": 0, "kind": "musicMood", "mood": "battle"},
+        {"atTick": 4, "kind": "unitFace", "targetTag": commanders[1]["tag"], "lookAtAreaId": primary_id},
+        {"atTick": 8, "kind": "unitAnimate", "targetTag": commanders[1]["tag"], "clip": "cast", "durationTicks": 48},
+        {"atTick": 12, "kind": "unitFace", "targetTag": commanders[0]["tag"], "lookAtAreaId": primary_id},
+        {"atTick": 16, "kind": "unitAnimate", "targetTag": commanders[0]["tag"], "clip": "attack", "durationTicks": 48},
+    ]
+    for index, text in enumerate(authoring["escalation"]):
+        escalation_steps.append(dialogue_step(index + 1, text, index * 110))
+    escalation_sequence = {
+        "id": "escalation",
+        "name": f"{mission_id} — escalation",
+        "skippable": True,
+        "lockInput": False,
+        "holdSimulation": False,
+        "pauseAi": False,
+        "steps": sorted(escalation_steps, key=lambda step: (step["atTick"], step["kind"])),
+    }
+
+    barks: list[dict] = []
+    for index, bark in enumerate(authoring["barks"]):
+        barks.append({
+            "id": f"{slug}_bark_{index + 1}",
+            "eventKind": bark["eventKind"],
+            "speaker": bark["speaker"],
+            "text": bark["text"],
+            "portraitOrFlipbookId": bark["flipbook"],
+            "durationTicks": 140,
+            "cooldownTicks": 360,
+            "maxPlays": 1,
+        })
+
+    props: list[dict] = []
+    for prop_spec in authoring["props"]:
+        px = round(min(w - 0.5, max(0.5, ax + prop_spec["dx"])), 3)
+        py = round(min(h - 0.5, max(0.5, ay + prop_spec["dy"])), 3)
+        props.append({
+            "id": prop_spec["id"],
+            "propKind": prop_spec["propKind"],
+            "position": [px, py],
+            "yawDeg": 0.0,
+            "scale": prop_spec["scale"],
+            "blocking": False,
+            "tag": prop_spec["tag"],
+            "label": prop_spec["label"],
+            "glowColor": prop_spec["glow"],
+        })
+
+    quiet = authoring.get("quiet")
+    quiet_zones: list[dict] = []
+    if quiet:
+        qx = round(min(w - 1.0, max(1.0, ax + quiet["dx"])), 3)
+        qy = round(min(h - 1.0, max(1.0, ay + quiet["dy"])), 3)
+        quiet_zones.append({
+            "id": quiet["id"],
+            "name": quiet["name"],
+            "shape": "circle",
+            "center": [qx, qy],
+            "radius": quiet["radius"],
+            "enabledInitially": True,
+            "effect": quiet["effect"],
+            "severity": quiet["severity"],
+            "expandPerTick": quiet["expand"],
+            "maxRadius": quiet["max_radius"],
+            "anchorTag": commander_tags[0],
+        })
+
+    story_triggers = [
+        trigger(
+            "story_intro", "Co-op opening transmission",
+            [cond("elapsed_ticks", operator=">=", ticks=0)],
+            [task("play_story_sequence", targetId="intro")],
+        ),
+        trigger(
+            "story_escalation", "Co-op mid-mission escalation",
+            [cond("elapsed_ticks", operator=">=", ticks=int(authoring["escalation_tick"]))],
+            [task("play_story_sequence", targetId="escalation")],
+        ),
+    ]
+    return camera_shots, [intro_sequence, escalation_sequence], barks, props, quiet_zones, story_triggers
 
 
 class Canvas:
@@ -252,6 +730,13 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
     if len(starts) != len(node_specs):
         raise ValueError(f"{mission_id}: starts/node_specs mismatch")
 
+    v3_preplaced_units = list(preplaced_units or [])
+    v3_areas = list(areas or [])
+    camera_shots, story_sequences, story_barks, props, quiet_zones, story_triggers = _coop_v3_layers(
+        mission_id, biome, canvas, starts, node_specs, v3_areas, v3_preplaced_units)
+    preplaced_units = v3_preplaced_units
+    triggers = list(triggers or []) + story_triggers
+
     nodes: list[dict] = []
     start_entries: list[dict] = []
     base_sites: list[dict] = []
@@ -294,7 +779,7 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
             raise ValueError(f"{mission_id}: node {node} sits on non-land")
 
     scenario = {
-        "formatVersion": 2,
+        "formatVersion": 3,
         "id": SCENARIO_IDS[mission_id],
         "name": name,
         "biome": biome,
@@ -316,8 +801,13 @@ def build_scenario(mission_id: str, name: str, biome: str, canvas: Canvas, start
         "destructibles": destructibles or [],
         "preplacedUnits": preplaced_units or [],
         "preplacedBuildings": preplaced_buildings or [],
-        "areas": areas or [],
-        "triggers": triggers or [],
+        "areas": v3_areas,
+        "triggers": triggers,
+        "props": props,
+        "quietZones": quiet_zones,
+        "cameraShots": camera_shots,
+        "storySequences": story_sequences,
+        "storyBarks": story_barks,
     }
     validate_lightweight(scenario)
     return scenario
@@ -351,6 +841,14 @@ def validate_lightweight(scenario: dict) -> None:
         bx, by = building["position"]
         if terrain[int(by)][int(bx)] != "." or elevation[int(by)][int(bx)] not in (".", "0"):
             raise ValueError(f"{scenario['id']}: preplaced building {building['id']} not on flat land")
+    for prop in scenario.get("props", []):
+        px, py = prop["position"]
+        if not (0 <= px < w and 0 <= py < h):
+            raise ValueError(f"{scenario['id']}: prop {prop['id']} is off-map")
+    for zone in scenario.get("quietZones", []):
+        zx, zy = zone["center"]
+        if not (1 <= zx < w - 1 and 1 <= zy < h - 1) or zone["radius"] <= 0:
+            raise ValueError(f"{scenario['id']}: quiet zone {zone['id']} is invalid")
     area_ids = {area["id"] for area in scenario["areas"]}
     unit_ids = set()
     for unit in scenario["preplacedUnits"]:

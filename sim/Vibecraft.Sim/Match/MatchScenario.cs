@@ -18,7 +18,7 @@ public sealed record DestructibleDefinition(
 
 public sealed class MatchScenario
 {
-    public const int CurrentFormatVersion = 2;
+    public const int CurrentFormatVersion = 3;
 
     public MatchScenario(
         TerrainGrid grid,
@@ -36,7 +36,15 @@ public sealed class MatchScenario
         IEnumerable<PreplacedBuildingDefinition>? preplacedBuildings = null,
         IEnumerable<MapAreaDefinition>? areas = null,
         IEnumerable<MapTriggerDefinition>? triggers = null,
-        MapMetadata? metadata = null)
+        MapMetadata? metadata = null,
+        StoryMissionDefinition? story = null,
+        IEnumerable<MapPropDefinition>? props = null,
+        IEnumerable<QuietZoneDefinition>? quietZones = null,
+        IEnumerable<StoryObjectiveDefinition>? objectives = null,
+        IEnumerable<CameraShotDefinition>? cameraShots = null,
+        IEnumerable<StorySequenceDefinition>? storySequences = null,
+        IEnumerable<StoryBarkDefinition>? storyBarks = null,
+        IReadOnlyDictionary<string, JsonElement>? unknownProperties = null)
     {
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(starts);
@@ -55,12 +63,20 @@ public sealed class MatchScenario
         Metadata = metadata;
         var startArray = starts.ToArray();
         var nodeArray = nodes.ToArray();
-        if (startArray.Length == 0)
+        var playerSlotArray = playerSlots?.ToArray() ?? Array.Empty<ScenarioPlayerSlotDefinition>();
+        var preplacedUnitArray = preplacedUnits?.ToArray() ?? Array.Empty<PreplacedUnitDefinition>();
+        var objectiveArray = objectives?.ToArray() ?? Array.Empty<StoryObjectiveDefinition>();
+        var v3NoEconomyStoryMap = formatVersion >= 3 &&
+                                   playerSlotArray.Length > 0 &&
+                                   playerSlotArray.All(slot => !slot.SpawnDefaultHeadquarters) &&
+                                   preplacedUnitArray.Length > 0 &&
+                                   objectiveArray.Length > 0;
+        if (startArray.Length == 0 && !v3NoEconomyStoryMap)
         {
             throw new ArgumentException("A scenario needs at least one start location.", nameof(starts));
         }
 
-        if (nodeArray.Length == 0)
+        if (nodeArray.Length == 0 && !v3NoEconomyStoryMap)
         {
             throw new ArgumentException("A scenario needs at least one resource node.", nameof(nodes));
         }
@@ -146,11 +162,21 @@ public sealed class MatchScenario
         Watchtowers = Array.AsReadOnly(watchtowerArray);
         Destructibles = Array.AsReadOnly(destructibleArray);
         BaseSites = Array.AsReadOnly(baseSites?.ToArray() ?? Array.Empty<Vec2>());
-        PlayerSlots = Array.AsReadOnly(playerSlots?.ToArray() ?? Array.Empty<ScenarioPlayerSlotDefinition>());
-        PreplacedUnits = Array.AsReadOnly(preplacedUnits?.ToArray() ?? Array.Empty<PreplacedUnitDefinition>());
+        PlayerSlots = Array.AsReadOnly(playerSlotArray);
+        PreplacedUnits = Array.AsReadOnly(preplacedUnitArray);
         PreplacedBuildings = Array.AsReadOnly(preplacedBuildings?.ToArray() ?? Array.Empty<PreplacedBuildingDefinition>());
         Areas = Array.AsReadOnly(areaArray);
         Triggers = Array.AsReadOnly(triggerArray);
+        Story = story;
+        Props = Array.AsReadOnly(props?.ToArray() ?? Array.Empty<MapPropDefinition>());
+        QuietZones = Array.AsReadOnly(quietZones?.ToArray() ?? Array.Empty<QuietZoneDefinition>());
+        Objectives = Array.AsReadOnly(objectiveArray);
+        CameraShots = Array.AsReadOnly(cameraShots?.ToArray() ?? Array.Empty<CameraShotDefinition>());
+        StorySequences = Array.AsReadOnly(storySequences?.ToArray() ?? Array.Empty<StorySequenceDefinition>());
+        StoryBarks = Array.AsReadOnly(storyBarks?.ToArray() ?? Array.Empty<StoryBarkDefinition>());
+        UnknownProperties = MapV3Schema.Freeze(unknownProperties is null
+            ? null
+            : new Dictionary<string, JsonElement>(unknownProperties, StringComparer.Ordinal));
     }
 
     public string Id { get; }
@@ -165,7 +191,7 @@ public sealed class MatchScenario
 
     public MapMetadata? Metadata { get; }
 
-    public int MaxPlayers => Starts.Count;
+    public int MaxPlayers => Starts.Count > 0 ? Starts.Count : PlayerSlots.Count;
 
     public IReadOnlyList<StartLocation> Starts { get; }
 
@@ -187,6 +213,103 @@ public sealed class MatchScenario
 
     public IReadOnlyList<MapTriggerDefinition> Triggers { get; }
 
+    public StoryMissionDefinition? Story { get; }
+
+    public IReadOnlyList<MapPropDefinition> Props { get; }
+
+    public IReadOnlyList<QuietZoneDefinition> QuietZones { get; }
+
+    public IReadOnlyList<StoryObjectiveDefinition> Objectives { get; }
+
+    public IReadOnlyList<CameraShotDefinition> CameraShots { get; }
+
+    public IReadOnlyList<StorySequenceDefinition> StorySequences { get; }
+
+    public IReadOnlyList<StoryBarkDefinition> StoryBarks { get; }
+
+    public IReadOnlyDictionary<string, JsonElement> UnknownProperties { get; }
+
+    public IReadOnlyDictionary<string, JsonElement> UnknownRootProperties => UnknownProperties;
+
+    public bool HasV3Content =>
+        Story is not null ||
+        Props.Count > 0 ||
+        QuietZones.Count > 0 ||
+        Objectives.Count > 0 ||
+        CameraShots.Count > 0 ||
+        StorySequences.Count > 0 ||
+        StoryBarks.Count > 0 ||
+        PlayerSlots.Any(slot => slot.Roster is not null) ||
+        PreplacedUnits.Any(unit =>
+            unit.DisplayName is not null ||
+            unit.StoryRole is not null ||
+            unit.Invulnerable ||
+            unit.RevivePolicy is not null ||
+            unit.HpMultiplier != 1f ||
+            unit.DamageMultiplier != 1f ||
+            unit.FacingDeg != 0f ||
+            (unit.BossPhases is { Count: > 0 })) ||
+        Triggers.Any(trigger =>
+            trigger.ConditionList.Any(IsV3Condition) ||
+            trigger.TaskList.Any(IsV3Task));
+
+    public int EffectiveFormatVersion =>
+        FormatVersion >= 3 || HasV3Content ? Math.Max(FormatVersion, 3) : Math.Max(FormatVersion, 2);
+
+    /// <summary>
+    /// Representative focus point used by no-start story maps: the centroid of the
+    /// first player slot's pre-placed units, falling back to starts/nodes/map center.
+    /// </summary>
+    public Vec2 DefaultFocusPoint => FallbackFocusPoint;
+
+    public Vec2 FocusPoint => FallbackFocusPoint;
+
+    public Vec2 FallbackFocusPoint
+    {
+        get
+        {
+            if (Starts.Count > 0)
+            {
+                return Starts[0].Center;
+            }
+
+            var firstSlot = PlayerSlots.OrderBy(slot => slot.Slot).Select(slot => (int?)slot.Slot).FirstOrDefault()
+                            ?? PreplacedUnits.OrderBy(unit => unit.OwnerSlot).Select(unit => (int?)unit.OwnerSlot).FirstOrDefault();
+            if (firstSlot is int slot)
+            {
+                var units = PreplacedUnits
+                    .Where(unit => unit.OwnerSlot == slot)
+                    .OrderBy(unit => unit.Id, StringComparer.Ordinal)
+                    .ToArray();
+                if (units.Length > 0)
+                {
+                    var sumX = 0f;
+                    var sumY = 0f;
+                    foreach (var unit in units)
+                    {
+                        sumX += unit.Position.X;
+                        sumY += unit.Position.Y;
+                    }
+
+                    return new Vec2(sumX / units.Length, sumY / units.Length);
+                }
+            }
+
+            if (Nodes.Count > 0)
+            {
+                return Nodes[0].Position;
+            }
+
+            return new Vec2(Grid.Width * 0.5f, Grid.Height * 0.5f);
+        }
+    }
+
+    internal static bool IsV3Condition(TriggerConditionDefinition condition) =>
+        condition.Kind >= TriggerConditionKind.ObjectiveState;
+
+    internal static bool IsV3Task(TriggerTaskDefinition task) =>
+        task.Kind >= TriggerTaskKind.PlayStorySequence;
+
     public StartLocation GetStart(int slot) =>
         Starts.FirstOrDefault(start => start.Slot == slot) ??
         throw new KeyNotFoundException($"Scenario has no start slot {slot}.");
@@ -195,9 +318,20 @@ public sealed class MatchScenario
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(matchPath);
         ArgumentException.ThrowIfNullOrWhiteSpace(dataRoot);
+        var json = File.ReadAllText(matchPath);
+        return LoadFromJson(json, dataRoot, matchPath);
+    }
 
-        using var stream = File.OpenRead(matchPath);
-        using var document = JsonDocument.Parse(stream, new JsonDocumentOptions
+    /// <summary>
+    /// Parses an inline unified v1/v2/v3 map JSON document. Used by pack import,
+    /// editor helpers and tests that do not want to materialize a temporary file.
+    /// </summary>
+    public static MatchScenario LoadFromJson(string json, string dataRoot, string? sourceName = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(json);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataRoot);
+        var matchPath = string.IsNullOrWhiteSpace(sourceName) ? "inline_map.json" : sourceName!;
+        using var document = JsonDocument.Parse(json, new JsonDocumentOptions
         {
             CommentHandling = JsonCommentHandling.Skip,
             AllowTrailingCommas = true
@@ -215,9 +349,14 @@ public sealed class MatchScenario
             : 1;
         var hasInlineTerrain = root.TryGetProperty("terrain", out var terrainElement) &&
                                terrainElement.ValueKind == JsonValueKind.Array;
+        if (formatVersion >= 3)
+        {
+            return LoadV2(root, matchPath, formatVersion, preserveUnknown: true);
+        }
+
         if (formatVersion >= 2 || hasInlineTerrain)
         {
-            return LoadV2(root, matchPath);
+            return LoadV2(root, matchPath, 2, preserveUnknown: false);
         }
 
         return LoadV1(root, matchPath, dataRoot);
@@ -262,7 +401,7 @@ public sealed class MatchScenario
         var watchtowers = ParseWatchtowers(root);
         var destructibles = ParseDestructibles(root);
         var baseSites = ParseBaseSites(root);
-        var metadata = ParseMetadata(root);
+        var metadata = ParseMetadata(root, null);
         return new MatchScenario(
             grid,
             starts,
@@ -279,7 +418,15 @@ public sealed class MatchScenario
             metadata: metadata);
     }
 
-    private static MatchScenario LoadV2(JsonElement root, string matchPath)
+    private static readonly HashSet<string> KnownRootKeys = new(StringComparer.Ordinal)
+    {
+        "formatVersion", "id", "name", "biome", "width", "height", "terrain", "elevation",
+        "metadata", "starts", "nodes", "baseSites", "watchtowers", "destructibles", "players",
+        "preplacedUnits", "preplacedBuildings", "areas", "triggers", "story", "props",
+        "quietZones", "objectives", "cameraShots", "storySequences", "storyBarks"
+    };
+
+    private static MatchScenario LoadV2(JsonElement root, string matchPath, int formatVersion, bool preserveUnknown)
     {
         var id = root.TryGetProperty("id", out var idElement) && idElement.ValueKind == JsonValueKind.String
             ? idElement.GetString() ?? Path.GetFileNameWithoutExtension(matchPath)
@@ -309,18 +456,47 @@ public sealed class MatchScenario
             }
         }
 
+        var unknown = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
+        if (preserveUnknown)
+        {
+            MapV3Schema.CollectUnknown(root, KnownRootKeys, string.Empty, unknown);
+        }
+
         var starts = ParseStarts(root);
         var nodes = ParseNodes(root);
         var watchtowers = ParseWatchtowers(root);
         var destructibles = ParseDestructibles(root);
         var baseSites = ParseBaseSites(root);
-        var metadata = ParseMetadata(root);
-        var playerSlots = ParsePlayerSlots(root);
-        var preplacedUnits = ParsePreplacedUnits(root);
-        var preplacedBuildings = ParsePreplacedBuildings(root);
-        var areas = ParseAreas(root);
-        var triggers = ParseTriggers(root);
+        var metadata = ParseMetadata(root, unknown);
+        var playerSlots = ParsePlayerSlots(root, unknown);
+        var preplacedUnits = ParsePreplacedUnits(root, unknown);
+        var preplacedBuildings = ParsePreplacedBuildings(root, unknown);
+        var areas = ParseAreas(root, unknown);
+        var triggers = ParseTriggers(root, unknown);
+        var story = preserveUnknown && MapV3Schema.TryGetObject(root, "story", out var storyElement)
+            ? MapV3Schema.ParseStory(storyElement, unknown)
+            : null;
+        var props = preserveUnknown && MapV3Schema.TryGetArray(root, "props", out var propsElement)
+            ? MapV3Schema.ParseProps(propsElement, unknown)
+            : null;
+        var quietZones = preserveUnknown && MapV3Schema.TryGetArray(root, "quietZones", out var quietElement)
+            ? MapV3Schema.ParseQuietZones(quietElement, unknown)
+            : null;
+        var objectives = preserveUnknown && MapV3Schema.TryGetArray(root, "objectives", out var objectivesElement)
+            ? MapV3Schema.ParseObjectives(objectivesElement, unknown)
+            : null;
+        var cameraShots = preserveUnknown && MapV3Schema.TryGetArray(root, "cameraShots", out var cameraElement)
+            ? MapV3Schema.ParseCameraShots(cameraElement, unknown)
+            : null;
+        var storySequences = preserveUnknown && MapV3Schema.TryGetArray(root, "storySequences", out var sequencesElement)
+            ? MapV3Schema.ParseStorySequences(sequencesElement, unknown)
+            : null;
+        var storyBarks = preserveUnknown && MapV3Schema.TryGetArray(root, "storyBarks", out var barksElement)
+            ? MapV3Schema.ParseBarks(barksElement, unknown)
+            : null;
 
+        // v2 maps keep their declared version; v3 maps are loaded as v3.
+        var storedFormatVersion = preserveUnknown ? Math.Max(formatVersion, 3) : 2;
         return new MatchScenario(
             grid,
             starts,
@@ -329,7 +505,7 @@ public sealed class MatchScenario
             name,
             watchtowers,
             destructibles,
-            formatVersion: CurrentFormatVersion,
+            formatVersion: storedFormatVersion,
             biome: root.TryGetProperty("biome", out var biomeElement) && biomeElement.ValueKind == JsonValueKind.String
                 ? biomeElement.GetString()
                 : null,
@@ -339,17 +515,25 @@ public sealed class MatchScenario
             preplacedBuildings: preplacedBuildings,
             areas: areas,
             triggers: triggers,
-            metadata: metadata);
+            metadata: metadata,
+            story: story,
+            props: props,
+            quietZones: quietZones,
+            objectives: objectives,
+            cameraShots: cameraShots,
+            storySequences: storySequences,
+            storyBarks: storyBarks,
+            unknownProperties: preserveUnknown ? unknown : null);
     }
 
-    /// <summary>Serializes this scenario as a self-contained unified v2 map.</summary>
+    /// <summary>Serializes this scenario as a self-contained unified v2/v3 map.</summary>
     public string ToJson(bool indented = true)
     {
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = indented }))
         {
             writer.WriteStartObject();
-            writer.WriteNumber("formatVersion", CurrentFormatVersion);
+            writer.WriteNumber("formatVersion", EffectiveFormatVersion);
             writer.WriteString("id", Id);
             writer.WriteString("name", Name);
             if (Biome is not null)
@@ -382,7 +566,7 @@ public sealed class MatchScenario
             if (Metadata is not null)
             {
                 writer.WritePropertyName("metadata");
-                WriteMetadata(writer, Metadata);
+                WriteMetadata(writer, Metadata, UnknownProperties);
             }
 
             writer.WritePropertyName("starts");
@@ -488,6 +672,8 @@ public sealed class MatchScenario
                     }
 
                     writer.WriteBoolean("spawnDefaultHeadquarters", slot.SpawnDefaultHeadquarters);
+                    MapV3Schema.WriteRoster(writer, slot.Roster);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "players/" + slot.Slot);
                     writer.WriteEndObject();
                 }
 
@@ -511,6 +697,8 @@ public sealed class MatchScenario
                     }
 
                     writer.WriteString("initialOrder", unit.InitialOrder);
+                    MapV3Schema.WritePreplacedUnitExtensions(writer, unit);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "preplacedUnits/" + unit.Id);
                     writer.WriteEndObject();
                 }
 
@@ -534,6 +722,7 @@ public sealed class MatchScenario
                         writer.WriteString("tag", building.Tag);
                     }
 
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "preplacedBuildings/" + building.Id);
                     writer.WriteEndObject();
                 }
 
@@ -562,6 +751,7 @@ public sealed class MatchScenario
                     }
 
                     writer.WriteString("color", area.Color);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "areas/" + area.Id);
                     writer.WriteEndObject();
                 }
 
@@ -574,19 +764,65 @@ public sealed class MatchScenario
                 writer.WriteStartArray();
                 foreach (var trigger in Triggers)
                 {
-                    WriteTrigger(writer, trigger);
+                    WriteTrigger(writer, trigger, UnknownProperties);
                 }
 
                 writer.WriteEndArray();
             }
 
+            if (Story is not null)
+            {
+                writer.WritePropertyName("story");
+                MapV3Schema.WriteStory(writer, Story, UnknownProperties);
+            }
+
+            if (Props.Count > 0)
+            {
+                writer.WritePropertyName("props");
+                MapV3Schema.WriteProps(writer, Props, UnknownProperties);
+            }
+
+            if (QuietZones.Count > 0)
+            {
+                writer.WritePropertyName("quietZones");
+                MapV3Schema.WriteQuietZones(writer, QuietZones, UnknownProperties);
+            }
+
+            if (Objectives.Count > 0)
+            {
+                writer.WritePropertyName("objectives");
+                MapV3Schema.WriteObjectives(writer, Objectives, UnknownProperties);
+            }
+
+            if (CameraShots.Count > 0)
+            {
+                writer.WritePropertyName("cameraShots");
+                MapV3Schema.WriteCameraShots(writer, CameraShots, UnknownProperties);
+            }
+
+            if (StorySequences.Count > 0)
+            {
+                writer.WritePropertyName("storySequences");
+                MapV3Schema.WriteStorySequences(writer, StorySequences, UnknownProperties);
+            }
+
+            if (StoryBarks.Count > 0)
+            {
+                writer.WritePropertyName("storyBarks");
+                MapV3Schema.WriteBarks(writer, StoryBarks, UnknownProperties);
+            }
+
+            MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, string.Empty);
             writer.WriteEndObject();
         }
 
         return Encoding.UTF8.GetString(stream.ToArray());
     }
 
-    private static void WriteTrigger(Utf8JsonWriter writer, MapTriggerDefinition trigger)
+    private static void WriteTrigger(
+        Utf8JsonWriter writer,
+        MapTriggerDefinition trigger,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null)
     {
         writer.WriteStartObject();
         writer.WriteString("id", trigger.Id);
@@ -598,24 +834,34 @@ public sealed class MatchScenario
         writer.WriteString("conditionLogic", trigger.ConditionLogic == TriggerConditionLogic.Any ? "any" : "all");
         writer.WritePropertyName("conditions");
         writer.WriteStartArray();
+        var conditionIndex = 0;
         foreach (var condition in trigger.ConditionList)
         {
-            WriteCondition(writer, condition);
+            WriteCondition(writer, condition, unknown, trigger.Id, conditionIndex);
+            conditionIndex++;
         }
 
         writer.WriteEndArray();
         writer.WritePropertyName("tasks");
         writer.WriteStartArray();
+        var taskIndex = 0;
         foreach (var task in trigger.TaskList)
         {
-            WriteTask(writer, task);
+            WriteTask(writer, task, unknown, trigger.Id, taskIndex);
+            taskIndex++;
         }
 
         writer.WriteEndArray();
+        MapV3Schema.WriteUnknownProperties(writer, unknown, "triggers/" + trigger.Id);
         writer.WriteEndObject();
     }
 
-    private static void WriteCondition(Utf8JsonWriter writer, TriggerConditionDefinition condition)
+    private static void WriteCondition(
+        Utf8JsonWriter writer,
+        TriggerConditionDefinition condition,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null,
+        string triggerId = "",
+        int conditionIndex = 0)
     {
         writer.WriteStartObject();
         writer.WriteString("kind", ConditionKindToken(condition.Kind));
@@ -687,10 +933,24 @@ public sealed class MatchScenario
             writer.WriteBoolean("onlyIdle", true);
         }
 
+        MapV3Schema.WriteConditionExtension(writer, condition);
+        if (!string.IsNullOrEmpty(triggerId))
+        {
+            MapV3Schema.WriteUnknownProperties(
+                writer,
+                unknown,
+                $"triggers/{triggerId}/condition[{conditionIndex}]");
+        }
+
         writer.WriteEndObject();
     }
 
-    private static void WriteTask(Utf8JsonWriter writer, TriggerTaskDefinition task)
+    private static void WriteTask(
+        Utf8JsonWriter writer,
+        TriggerTaskDefinition task,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null,
+        string triggerId = "",
+        int taskIndex = 0)
     {
         writer.WriteStartObject();
         writer.WriteString("kind", TaskKindToken(task.Kind));
@@ -817,10 +1077,19 @@ public sealed class MatchScenario
             writer.WriteBoolean("onlyIdle", true);
         }
 
+        MapV3Schema.WriteTaskExtensions(writer, task);
+        if (!string.IsNullOrEmpty(triggerId))
+        {
+            MapV3Schema.WriteUnknownProperties(writer, unknown, $"triggers/{triggerId}/task[{taskIndex}]");
+        }
+
         writer.WriteEndObject();
     }
 
-    private static void WriteMetadata(Utf8JsonWriter writer, MapMetadata metadata)
+    private static void WriteMetadata(
+        Utf8JsonWriter writer,
+        MapMetadata metadata,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null)
     {
         writer.WriteStartObject();
         if (metadata.Layout is not null)
@@ -868,6 +1137,7 @@ public sealed class MatchScenario
             writer.WriteNumber("waterRoutes", waterRoutes);
         }
 
+        MapV3Schema.WriteUnknownProperties(writer, unknown, "metadata");
         writer.WriteEndObject();
     }
 
@@ -933,6 +1203,13 @@ public sealed class MatchScenario
     public void ValidateTerrestrialConnectivity(MovementTable table)
     {
         ArgumentNullException.ThrowIfNull(table);
+
+        if (Starts.Count == 0)
+        {
+            // v3 no-economy story maps may omit Starts entirely and rely on
+            // pre-placed units owned by configured PlayerSlots.
+            return;
+        }
 
         foreach (var start in Starts)
         {
@@ -1092,12 +1369,23 @@ public sealed class MatchScenario
         return sites;
     }
 
-    private static MapMetadata? ParseMetadata(JsonElement root)
+    private static readonly HashSet<string> MetadataKeys = new(StringComparer.Ordinal)
+    {
+        "layout", "symmetry", "author", "description", "basesPerPlayer", "loamPerPlayer",
+        "lumenPerPlayer", "pathingTiles", "waterRoutes"
+    };
+
+    private static MapMetadata? ParseMetadata(JsonElement root, IDictionary<string, JsonElement>? unknown)
     {
         if (!root.TryGetProperty("metadata", out var metadataElement) ||
             metadataElement.ValueKind != JsonValueKind.Object)
         {
             return null;
+        }
+
+        if (unknown is not null)
+        {
+            MapV3Schema.CollectUnknown(metadataElement, MetadataKeys, "metadata", unknown);
         }
 
         return new MapMetadata(
@@ -1112,7 +1400,15 @@ public sealed class MatchScenario
             ReadOptionalInt(metadataElement, "waterRoutes"));
     }
 
-    private static List<ScenarioPlayerSlotDefinition> ParsePlayerSlots(JsonElement root)
+    private static readonly HashSet<string> PlayerKeys = new(StringComparer.Ordinal)
+    {
+        "slot", "defaultRace", "team", "controller", "startingLoam", "startingLumen",
+        "spawnDefaultHeadquarters", "roster"
+    };
+
+    private static List<ScenarioPlayerSlotDefinition> ParsePlayerSlots(
+        JsonElement root,
+        IDictionary<string, JsonElement>? unknown)
     {
         var slots = new List<ScenarioPlayerSlotDefinition>();
         if (!root.TryGetProperty("players", out var playersElement) || playersElement.ValueKind != JsonValueKind.Array)
@@ -1122,6 +1418,13 @@ public sealed class MatchScenario
 
         foreach (var playerElement in playersElement.EnumerateArray())
         {
+            var slotNumber = ReadRequiredInt(playerElement, "slot");
+            var playerPath = "players/" + slotNumber;
+            if (unknown is not null)
+            {
+                MapV3Schema.CollectUnknown(playerElement, PlayerKeys, playerPath, unknown);
+            }
+
             var controller = ReadOptionalString(playerElement, "controller") switch
             {
                 "human" => ScenarioSlotController.Human,
@@ -1129,20 +1432,80 @@ public sealed class MatchScenario
                 "scripted" => ScenarioSlotController.Scripted,
                 _ => ScenarioSlotController.Default
             };
+            var roster = unknown is not null
+                ? MapV3Schema.ParseRoster(playerElement, playerPath, unknown)
+                : ParseRosterWithoutUnknown(playerElement);
             slots.Add(new ScenarioPlayerSlotDefinition(
-                ReadRequiredInt(playerElement, "slot"),
+                slotNumber,
                 ReadOptionalString(playerElement, "defaultRace"),
                 ReadOptionalInt(playerElement, "team"),
                 controller,
                 ReadOptionalInt(playerElement, "startingLoam"),
                 ReadOptionalInt(playerElement, "startingLumen"),
-                ReadOptionalBool(playerElement, "spawnDefaultHeadquarters", true)));
+                ReadOptionalBool(playerElement, "spawnDefaultHeadquarters", true),
+                roster));
         }
 
         return slots;
     }
 
-    private static List<PreplacedUnitDefinition> ParsePreplacedUnits(JsonElement root)
+    private static ScenarioRosterRestriction? ParseRosterWithoutUnknown(JsonElement playerElement)
+    {
+        if (!playerElement.TryGetProperty("roster", out var rosterElement) ||
+            rosterElement.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        return new ScenarioRosterRestriction(
+            MapV3Schema.ReadOptionalStringArray(rosterElement, "units"),
+            MapV3Schema.ReadOptionalStringArray(rosterElement, "buildings"),
+            MapV3Schema.ReadOptionalStringArray(rosterElement, "upgrades"),
+            MapV3Schema.ReadOptionalStringArray(rosterElement, "addons"));
+    }
+
+    private static readonly HashSet<string> PreplacedUnitKeys = new(StringComparer.Ordinal)
+    {
+        "id", "ownerSlot", "unitType", "position", "tag", "initialOrder", "displayName", "storyRole",
+        "invulnerable", "revivePolicy", "hpMultiplier", "damageMultiplier", "facingDeg", "bossPhases"
+    };
+
+    private static readonly HashSet<string> PreplacedBuildingKeys = new(StringComparer.Ordinal)
+    {
+        "id", "ownerSlot", "buildingType", "position", "isComplete", "tag"
+    };
+
+    private static readonly HashSet<string> AreaKeys = new(StringComparer.Ordinal)
+    {
+        "id", "name", "shape", "min", "max", "center", "radius", "color"
+    };
+
+    private static readonly HashSet<string> TriggerKeys = new(StringComparer.Ordinal)
+    {
+        "id", "name", "enabled", "repeatable", "cooldownTicks", "maxExecutions", "conditionLogic",
+        "conditions", "tasks"
+    };
+
+    private static readonly HashSet<string> ConditionKeys = new(StringComparer.Ordinal)
+    {
+        "kind", "owner", "areaId", "unitTypeId", "buildingTypeId", "tag", "operator", "count",
+        "ticks", "resourceKind", "amount", "targetId", "variableName", "value", "negate",
+        "excludeEchoes", "onlyIdle", "state"
+    };
+
+    private static readonly HashSet<string> TaskKeys = new(StringComparer.Ordinal)
+    {
+        "kind", "owner", "sourceAreaId", "targetAreaId", "targetPosition", "unitTypeId",
+        "buildingTypeId", "tag", "count", "lockTicks", "postSpawnOrder", "orderTargetAreaId",
+        "orderTargetPosition", "killMode", "loam", "lumen", "speaker", "text", "durationTicks",
+        "pingKind", "radius", "variableName", "op", "variableOp", "value", "targetTriggerId",
+        "enabledValue", "excludeEchoes", "onlyIdle", "targetId", "portraitOrFlipbookId", "state",
+        "intensity", "options", "ids", "displayName", "storyRole", "facingDeg", "revivePolicy"
+    };
+
+    private static List<PreplacedUnitDefinition> ParsePreplacedUnits(
+        JsonElement root,
+        IDictionary<string, JsonElement>? unknown)
     {
         var units = new List<PreplacedUnitDefinition>();
         if (!root.TryGetProperty("preplacedUnits", out var unitsElement) || unitsElement.ValueKind != JsonValueKind.Array)
@@ -1152,19 +1515,36 @@ public sealed class MatchScenario
 
         foreach (var unitElement in unitsElement.EnumerateArray())
         {
+            var unitId = ReadRequiredString(unitElement, "id");
+            if (unknown is not null)
+            {
+                MapV3Schema.CollectUnknown(unitElement, PreplacedUnitKeys, "preplacedUnits/" + unitId, unknown);
+            }
+
+            var extensions = MapV3Schema.ParsePreplacedUnitExtensions(unitElement);
             units.Add(new PreplacedUnitDefinition(
-                ReadRequiredString(unitElement, "id"),
+                unitId,
                 ReadRequiredInt(unitElement, "ownerSlot"),
                 ReadRequiredString(unitElement, "unitType"),
                 ReadPosition(unitElement, "position"),
                 ReadOptionalString(unitElement, "tag"),
-                ReadOptionalString(unitElement, "initialOrder") ?? "idle"));
+                ReadOptionalString(unitElement, "initialOrder") ?? "idle",
+                extensions.DisplayName,
+                extensions.StoryRole,
+                extensions.Invulnerable,
+                extensions.RevivePolicy,
+                extensions.HpMultiplier,
+                extensions.DamageMultiplier,
+                extensions.FacingDeg,
+                extensions.BossPhases));
         }
 
         return units;
     }
 
-    private static List<PreplacedBuildingDefinition> ParsePreplacedBuildings(JsonElement root)
+    private static List<PreplacedBuildingDefinition> ParsePreplacedBuildings(
+        JsonElement root,
+        IDictionary<string, JsonElement>? unknown)
     {
         var buildings = new List<PreplacedBuildingDefinition>();
         if (!root.TryGetProperty("preplacedBuildings", out var buildingsElement) ||
@@ -1175,8 +1555,18 @@ public sealed class MatchScenario
 
         foreach (var buildingElement in buildingsElement.EnumerateArray())
         {
+            var buildingId = ReadRequiredString(buildingElement, "id");
+            if (unknown is not null)
+            {
+                MapV3Schema.CollectUnknown(
+                    buildingElement,
+                    PreplacedBuildingKeys,
+                    "preplacedBuildings/" + buildingId,
+                    unknown);
+            }
+
             buildings.Add(new PreplacedBuildingDefinition(
-                ReadRequiredString(buildingElement, "id"),
+                buildingId,
                 ReadRequiredInt(buildingElement, "ownerSlot"),
                 ReadRequiredString(buildingElement, "buildingType"),
                 ReadPosition(buildingElement, "position"),
@@ -1187,7 +1577,9 @@ public sealed class MatchScenario
         return buildings;
     }
 
-    private static List<MapAreaDefinition> ParseAreas(JsonElement root)
+    private static List<MapAreaDefinition> ParseAreas(
+        JsonElement root,
+        IDictionary<string, JsonElement>? unknown)
     {
         var areas = new List<MapAreaDefinition>();
         if (!root.TryGetProperty("areas", out var areasElement) || areasElement.ValueKind != JsonValueKind.Array)
@@ -1197,6 +1589,12 @@ public sealed class MatchScenario
 
         foreach (var areaElement in areasElement.EnumerateArray())
         {
+            var areaId = ReadRequiredString(areaElement, "id");
+            if (unknown is not null)
+            {
+                MapV3Schema.CollectUnknown(areaElement, AreaKeys, "areas/" + areaId, unknown);
+            }
+
             var shapeToken = ReadOptionalString(areaElement, "shape") ?? "rect";
             var shape = shapeToken switch
             {
@@ -1209,8 +1607,8 @@ public sealed class MatchScenario
             var center = shape == MapAreaShape.Circle ? ReadPosition(areaElement, "center") : Vec2.Zero;
             var radius = shape == MapAreaShape.Circle ? (float)ReadRequiredDouble(areaElement, "radius") : 0f;
             areas.Add(new MapAreaDefinition(
-                ReadRequiredString(areaElement, "id"),
-                ReadOptionalString(areaElement, "name") ?? ReadRequiredString(areaElement, "id"),
+                areaId,
+                ReadOptionalString(areaElement, "name") ?? areaId,
                 shape,
                 min,
                 max,
@@ -1222,7 +1620,9 @@ public sealed class MatchScenario
         return areas;
     }
 
-    private static List<MapTriggerDefinition> ParseTriggers(JsonElement root)
+    private static List<MapTriggerDefinition> ParseTriggers(
+        JsonElement root,
+        IDictionary<string, JsonElement>? unknown)
     {
         var triggers = new List<MapTriggerDefinition>();
         if (!root.TryGetProperty("triggers", out var triggersElement) || triggersElement.ValueKind != JsonValueKind.Array)
@@ -1232,13 +1632,30 @@ public sealed class MatchScenario
 
         foreach (var triggerElement in triggersElement.EnumerateArray())
         {
+            var triggerId = ReadRequiredString(triggerElement, "id");
+            if (unknown is not null)
+            {
+                MapV3Schema.CollectUnknown(triggerElement, TriggerKeys, "triggers/" + triggerId, unknown);
+            }
+
             var conditions = new List<TriggerConditionDefinition>();
             if (triggerElement.TryGetProperty("conditions", out var conditionsElement) &&
                 conditionsElement.ValueKind == JsonValueKind.Array)
             {
+                var conditionIndex = 0;
                 foreach (var conditionElement in conditionsElement.EnumerateArray())
                 {
+                    if (unknown is not null)
+                    {
+                        MapV3Schema.CollectUnknown(
+                            conditionElement,
+                            ConditionKeys,
+                            $"triggers/{triggerId}/condition[{conditionIndex}]",
+                            unknown);
+                    }
+
                     conditions.Add(ParseCondition(conditionElement));
+                    conditionIndex++;
                 }
             }
 
@@ -1246,15 +1663,26 @@ public sealed class MatchScenario
             if (triggerElement.TryGetProperty("tasks", out var tasksElement) &&
                 tasksElement.ValueKind == JsonValueKind.Array)
             {
+                var taskIndex = 0;
                 foreach (var taskElement in tasksElement.EnumerateArray())
                 {
+                    if (unknown is not null)
+                    {
+                        MapV3Schema.CollectUnknown(
+                            taskElement,
+                            TaskKeys,
+                            $"triggers/{triggerId}/task[{taskIndex}]",
+                            unknown);
+                    }
+
                     tasks.Add(ParseTask(taskElement));
+                    taskIndex++;
                 }
             }
 
             triggers.Add(new MapTriggerDefinition(
-                ReadRequiredString(triggerElement, "id"),
-                ReadOptionalString(triggerElement, "name") ?? ReadRequiredString(triggerElement, "id"),
+                triggerId,
+                ReadOptionalString(triggerElement, "name") ?? triggerId,
                 ReadOptionalBool(triggerElement, "enabled", true),
                 ReadOptionalBool(triggerElement, "repeatable", false),
                 ReadOptionalInt(triggerElement, "cooldownTicks") ?? 0,
@@ -1288,11 +1716,32 @@ public sealed class MatchScenario
             ReadOptionalInt(element, "value") ?? 1,
             ReadOptionalBool(element, "negate", false),
             ReadOptionalBool(element, "excludeEchoes", true),
-            ReadOptionalBool(element, "onlyIdle", false));
+            ReadOptionalBool(element, "onlyIdle", false),
+            ReadOptionalString(element, "state"));
     }
 
     private static TriggerTaskDefinition ParseTask(JsonElement element)
     {
+        var options = new List<StoryChoiceOption>();
+        if (MapV3Schema.TryGetArray(element, "options", out var optionsElement))
+        {
+            foreach (var optionElement in optionsElement.EnumerateArray())
+            {
+                if (optionElement.ValueKind == JsonValueKind.Object)
+                {
+                    options.Add(MapV3Schema.ParseChoiceOption(optionElement));
+                }
+                else if (optionElement.ValueKind == JsonValueKind.String)
+                {
+                    var optionId = optionElement.GetString() ?? string.Empty;
+                    if (optionId.Length > 0)
+                    {
+                        options.Add(new StoryChoiceOption(optionId, optionId));
+                    }
+                }
+            }
+        }
+
         return new TriggerTaskDefinition(
             ParseTaskKind(ReadRequiredString(element, "kind")),
             ReadOptionalString(element, "owner") ?? "any",
@@ -1321,43 +1770,28 @@ public sealed class MatchScenario
             ReadOptionalString(element, "targetTriggerId"),
             ReadOptionalBool(element, "enabledValue", true),
             ReadOptionalBool(element, "excludeEchoes", true),
-            ReadOptionalBool(element, "onlyIdle", false));
+            ReadOptionalBool(element, "onlyIdle", false),
+            ReadOptionalString(element, "targetId"),
+            ReadOptionalString(element, "portraitOrFlipbookId"),
+            ReadOptionalString(element, "state"),
+            (float)(ReadOptionalDouble(element, "intensity") ?? 0.0),
+            options.Count > 0 ? options : null,
+            MapV3Schema.ReadOptionalStringArray(element, "ids"),
+            ReadOptionalString(element, "displayName"),
+            ReadOptionalString(element, "storyRole") is { } storyRole
+                ? EnumParsing.ParseSnake<StoryUnitRole>(storyRole)
+                : null,
+            (float)(ReadOptionalDouble(element, "facingDeg") ?? 0.0),
+            ReadOptionalString(element, "revivePolicy") is { } revivePolicy
+                ? EnumParsing.ParseSnake<StoryRevivePolicy>(revivePolicy)
+                : null);
     }
 
-    private static TriggerConditionKind ParseConditionKind(string token) => token switch
-    {
-        "unit_in_area" => TriggerConditionKind.UnitInArea,
-        "building_in_area" => TriggerConditionKind.BuildingInArea,
-        "elapsed_ticks" => TriggerConditionKind.ElapsedTicks,
-        "unit_count" => TriggerConditionKind.UnitCount,
-        "building_count" => TriggerConditionKind.BuildingCount,
-        "player_resources" => TriggerConditionKind.PlayerResources,
-        "watchtower_controlled" => TriggerConditionKind.WatchtowerControlled,
-        "destructible_destroyed" => TriggerConditionKind.DestructibleDestroyed,
-        "variable_compare" => TriggerConditionKind.VariableCompare,
-        "trigger_fired" => TriggerConditionKind.TriggerFired,
-        _ => throw new FormatException($"Unknown trigger condition kind '{token}'.")
-    };
+    private static TriggerConditionKind ParseConditionKind(string token) =>
+        MapV3Schema.ParseConditionKind(token);
 
-    private static TriggerTaskKind ParseTaskKind(string token) => token switch
-    {
-        "order_units_attack_move" => TriggerTaskKind.OrderUnitsAttackMove,
-        "order_units_move" => TriggerTaskKind.OrderUnitsMove,
-        "order_units_patrol" => TriggerTaskKind.OrderUnitsPatrol,
-        "order_units_hold" => TriggerTaskKind.OrderUnitsHold,
-        "order_units_stop" => TriggerTaskKind.OrderUnitsStop,
-        "spawn_units" => TriggerTaskKind.SpawnUnits,
-        "spawn_building" => TriggerTaskKind.SpawnBuilding,
-        "remove_units" => TriggerTaskKind.RemoveUnits,
-        "grant_resources" => TriggerTaskKind.GrantResources,
-        "show_message" => TriggerTaskKind.ShowMessage,
-        "ping_minimap" => TriggerTaskKind.PingMinimap,
-        "reveal_area" => TriggerTaskKind.RevealArea,
-        "set_variable" => TriggerTaskKind.SetVariable,
-        "set_trigger_enabled" => TriggerTaskKind.SetTriggerEnabled,
-        "end_match" => TriggerTaskKind.EndMatch,
-        _ => throw new FormatException($"Unknown trigger task kind '{token}'.")
-    };
+    private static TriggerTaskKind ParseTaskKind(string token) =>
+        MapV3Schema.ParseTaskKind(token);
 
     private static ComparisonOperator ParseOperator(string? token) => token switch
     {
@@ -1389,40 +1823,11 @@ public sealed class MatchScenario
         _ => "default"
     };
 
-    private static string ConditionKindToken(TriggerConditionKind kind) => kind switch
-    {
-        TriggerConditionKind.UnitInArea => "unit_in_area",
-        TriggerConditionKind.BuildingInArea => "building_in_area",
-        TriggerConditionKind.ElapsedTicks => "elapsed_ticks",
-        TriggerConditionKind.UnitCount => "unit_count",
-        TriggerConditionKind.BuildingCount => "building_count",
-        TriggerConditionKind.PlayerResources => "player_resources",
-        TriggerConditionKind.WatchtowerControlled => "watchtower_controlled",
-        TriggerConditionKind.DestructibleDestroyed => "destructible_destroyed",
-        TriggerConditionKind.VariableCompare => "variable_compare",
-        TriggerConditionKind.TriggerFired => "trigger_fired",
-        _ => "unit_in_area"
-    };
+    private static string ConditionKindToken(TriggerConditionKind kind) =>
+        MapV3Schema.ConditionKindToken(kind);
 
-    private static string TaskKindToken(TriggerTaskKind kind) => kind switch
-    {
-        TriggerTaskKind.OrderUnitsAttackMove => "order_units_attack_move",
-        TriggerTaskKind.OrderUnitsMove => "order_units_move",
-        TriggerTaskKind.OrderUnitsPatrol => "order_units_patrol",
-        TriggerTaskKind.OrderUnitsHold => "order_units_hold",
-        TriggerTaskKind.OrderUnitsStop => "order_units_stop",
-        TriggerTaskKind.SpawnUnits => "spawn_units",
-        TriggerTaskKind.SpawnBuilding => "spawn_building",
-        TriggerTaskKind.RemoveUnits => "remove_units",
-        TriggerTaskKind.GrantResources => "grant_resources",
-        TriggerTaskKind.ShowMessage => "show_message",
-        TriggerTaskKind.PingMinimap => "ping_minimap",
-        TriggerTaskKind.RevealArea => "reveal_area",
-        TriggerTaskKind.SetVariable => "set_variable",
-        TriggerTaskKind.SetTriggerEnabled => "set_trigger_enabled",
-        TriggerTaskKind.EndMatch => "end_match",
-        _ => "show_message"
-    };
+    private static string TaskKindToken(TriggerTaskKind kind) =>
+        MapV3Schema.TaskKindToken(kind);
 
     private static List<string> ReadStringArray(JsonElement element, string name)
     {

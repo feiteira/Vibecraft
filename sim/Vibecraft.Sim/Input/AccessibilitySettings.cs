@@ -10,6 +10,10 @@ public sealed record AccessibilitySettings
 {
     public const float MinUiScale = 0.75f;
     public const float MaxUiScale = 1.5f;
+    public const float MinSubtitleScale = 0.75f;
+    public const float MaxSubtitleScale = 1.5f;
+    public const float MinDialogueSpeed = 0.25f;
+    public const float MaxDialogueSpeed = 4.0f;
 
     public static readonly IReadOnlyList<float> UiScaleSteps = new[] { 0.75f, 0.85f, 1.0f, 1.1f, 1.25f, 1.5f };
 
@@ -19,12 +23,39 @@ public sealed record AccessibilitySettings
 
     public bool ShowCommandLog { get; init; }
 
+    public bool ReduceMotion { get; init; }
+
+    public float CameraShakeScale { get; init; } = 1.0f;
+
+    public float DialogueSpeed { get; init; } = 1.0f;
+
+    public float SubtitleScale { get; init; } = 1.0f;
+
+    public bool LetterboxEnabled { get; init; } = true;
+
+    public bool AllowPipInset { get; init; } = true;
+
     public static AccessibilitySettings Default => new();
 
-    public AccessibilitySettings Normalize() => this with { UiScale = ClampUiScale(UiScale) };
+    public AccessibilitySettings Normalize() => this with
+    {
+        UiScale = ClampUiScale(UiScale),
+        CameraShakeScale = ClampCameraShakeScale(CameraShakeScale),
+        DialogueSpeed = ClampDialogueSpeed(DialogueSpeed),
+        SubtitleScale = ClampSubtitleScale(SubtitleScale)
+    };
 
     public static float ClampUiScale(float value) =>
         float.IsFinite(value) ? Math.Clamp(value, MinUiScale, MaxUiScale) : 1.0f;
+
+    public static float ClampCameraShakeScale(float value) =>
+        float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 1.0f;
+
+    public static float ClampDialogueSpeed(float value) =>
+        float.IsFinite(value) ? Math.Clamp(value, MinDialogueSpeed, MaxDialogueSpeed) : 1.0f;
+
+    public static float ClampSubtitleScale(float value) =>
+        float.IsFinite(value) ? Math.Clamp(value, MinSubtitleScale, MaxSubtitleScale) : 1.0f;
 
     public static float NextUiScale(float current)
     {
@@ -45,10 +76,16 @@ public sealed record AccessibilitySettings
         var normalized = Normalize();
         var payload = new AccessibilityDocument
         {
-            SchemaVersion = 1,
+            SchemaVersion = 2,
             UiScale = normalized.UiScale,
             HighContrast = normalized.HighContrast,
-            ShowCommandLog = normalized.ShowCommandLog
+            ShowCommandLog = normalized.ShowCommandLog,
+            ReduceMotion = normalized.ReduceMotion,
+            CameraShakeScale = normalized.CameraShakeScale,
+            DialogueSpeed = normalized.DialogueSpeed,
+            SubtitleScale = normalized.SubtitleScale,
+            LetterboxEnabled = normalized.LetterboxEnabled,
+            AllowPipInset = normalized.AllowPipInset
         };
         return JsonSerializer.Serialize(payload, new JsonSerializerOptions
         {
@@ -98,6 +135,66 @@ public sealed record AccessibilitySettings
             settings = settings with { ShowCommandLog = commandLogElement.GetBoolean() };
         }
 
+        if (TryGetProperty(root, "reduceMotion", out var reduceMotionElement))
+        {
+            if (reduceMotionElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+            {
+                throw new FormatException("Accessibility 'reduceMotion' must be a boolean.");
+            }
+
+            settings = settings with { ReduceMotion = reduceMotionElement.GetBoolean() };
+        }
+
+        if (TryGetProperty(root, "cameraShakeScale", out var shakeElement))
+        {
+            if (shakeElement.ValueKind != JsonValueKind.Number)
+            {
+                throw new FormatException("Accessibility 'cameraShakeScale' must be a number.");
+            }
+
+            settings = settings with { CameraShakeScale = ClampCameraShakeScale(shakeElement.GetSingle()) };
+        }
+
+        if (TryGetProperty(root, "dialogueSpeed", out var dialogueSpeedElement))
+        {
+            if (dialogueSpeedElement.ValueKind != JsonValueKind.Number)
+            {
+                throw new FormatException("Accessibility 'dialogueSpeed' must be a number.");
+            }
+
+            settings = settings with { DialogueSpeed = ClampDialogueSpeed(dialogueSpeedElement.GetSingle()) };
+        }
+
+        if (TryGetProperty(root, "subtitleScale", out var subtitleScaleElement))
+        {
+            if (subtitleScaleElement.ValueKind != JsonValueKind.Number)
+            {
+                throw new FormatException("Accessibility 'subtitleScale' must be a number.");
+            }
+
+            settings = settings with { SubtitleScale = ClampSubtitleScale(subtitleScaleElement.GetSingle()) };
+        }
+
+        if (TryGetProperty(root, "letterboxEnabled", out var letterboxElement))
+        {
+            if (letterboxElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+            {
+                throw new FormatException("Accessibility 'letterboxEnabled' must be a boolean.");
+            }
+
+            settings = settings with { LetterboxEnabled = letterboxElement.GetBoolean() };
+        }
+
+        if (TryGetProperty(root, "allowPipInset", out var pipElement))
+        {
+            if (pipElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+            {
+                throw new FormatException("Accessibility 'allowPipInset' must be a boolean.");
+            }
+
+            settings = settings with { AllowPipInset = pipElement.GetBoolean() };
+        }
+
         return settings.Normalize();
     }
 
@@ -145,5 +242,11 @@ public sealed record AccessibilitySettings
         public float UiScale { get; set; }
         public bool HighContrast { get; set; }
         public bool ShowCommandLog { get; set; }
+        public bool ReduceMotion { get; set; }
+        public float CameraShakeScale { get; set; } = 1.0f;
+        public float DialogueSpeed { get; set; } = 1.0f;
+        public float SubtitleScale { get; set; } = 1.0f;
+        public bool LetterboxEnabled { get; set; } = true;
+        public bool AllowPipInset { get; set; } = true;
     }
 }

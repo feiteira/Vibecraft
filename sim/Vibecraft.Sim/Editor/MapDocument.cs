@@ -12,6 +12,7 @@ namespace Vibecraft.Sim.Editor;
 /// </summary>
 public sealed class MapDocument
 {
+    public int FormatVersion { get; set; } = MatchScenario.CurrentFormatVersion;
     public string Id { get; set; } = "untitled";
     public string Name { get; set; } = "Untitled";
     public string Biome { get; set; } = "hearthline_meadow";
@@ -34,6 +35,40 @@ public sealed class MapDocument
     public List<MapTriggerDefinition> Triggers { get; set; } = new();
     public List<ScenarioPlayerSlotDefinition> PlayerSlots { get; set; } = new();
     public MapMetadata? Metadata { get; set; }
+    public StoryMissionDefinition? Story { get; set; }
+    public List<MapPropDefinition> Props { get; set; } = new();
+    public List<QuietZoneDefinition> QuietZones { get; set; } = new();
+    public List<StoryObjectiveDefinition> Objectives { get; set; } = new();
+    public List<CameraShotDefinition> CameraShots { get; set; } = new();
+    public List<StorySequenceDefinition> StorySequences { get; set; } = new();
+    public List<StoryBarkDefinition> StoryBarks { get; set; } = new();
+    public Dictionary<string, JsonElement> UnknownProperties { get; set; } = new(StringComparer.Ordinal);
+    public IReadOnlyDictionary<string, JsonElement> UnknownRootProperties => UnknownProperties;
+
+    public bool HasV3Content =>
+        Story is not null ||
+        Props.Count > 0 ||
+        QuietZones.Count > 0 ||
+        Objectives.Count > 0 ||
+        CameraShots.Count > 0 ||
+        StorySequences.Count > 0 ||
+        StoryBarks.Count > 0 ||
+        PlayerSlots.Any(slot => slot.Roster is not null) ||
+        PreplacedUnits.Any(unit =>
+            unit.DisplayName is not null ||
+            unit.StoryRole is not null ||
+            unit.Invulnerable ||
+            unit.RevivePolicy is not null ||
+            unit.HpMultiplier != 1f ||
+            unit.DamageMultiplier != 1f ||
+            unit.FacingDeg != 0f ||
+            (unit.BossPhases is { Count: > 0 })) ||
+        Triggers.Any(trigger =>
+            trigger.ConditionList.Any(MatchScenario.IsV3Condition) ||
+            trigger.TaskList.Any(MatchScenario.IsV3Task));
+
+    public int EffectiveFormatVersion =>
+        FormatVersion >= 3 || HasV3Content ? Math.Max(FormatVersion, 3) : Math.Max(FormatVersion, 2);
 
     public static MapDocument CreateBlank(
         string id,
@@ -92,6 +127,7 @@ public sealed class MapDocument
 
         return new MapDocument
         {
+            FormatVersion = scenario.FormatVersion,
             Id = scenario.Id,
             Name = scenario.Name,
             Biome = scenario.Biome ?? "hearthline_meadow",
@@ -108,8 +144,7 @@ public sealed class MapDocument
                 new WatchtowerDefinition(tower.Id, tower.Position, tower.Vision, tower.CaptureRadius)).ToList(),
             Destructibles = scenario.Destructibles.Select(destructible =>
                 new DestructibleDefinition(destructible.Id, destructible.Position, destructible.Radius, destructible.MaxHp)).ToList(),
-            PreplacedUnits = scenario.PreplacedUnits.Select(unit =>
-                new PreplacedUnitDefinition(unit.Id, unit.OwnerSlot, unit.UnitTypeId, unit.Position, unit.Tag, unit.InitialOrder)).ToList(),
+            PreplacedUnits = scenario.PreplacedUnits.ToList(),
             PreplacedBuildings = scenario.PreplacedBuildings.Select(building =>
                 new PreplacedBuildingDefinition(
                     building.Id, building.OwnerSlot, building.BuildingTypeId, building.Position,
@@ -117,11 +152,16 @@ public sealed class MapDocument
             Areas = scenario.Areas.Select(area =>
                 new MapAreaDefinition(area.Id, area.Name, area.Shape, area.Min, area.Max, area.Center, area.Radius, area.Color)).ToList(),
             Triggers = scenario.Triggers.ToList(),
-            PlayerSlots = scenario.PlayerSlots.Select(slot =>
-                new ScenarioPlayerSlotDefinition(
-                    slot.Slot, slot.DefaultRace, slot.TeamId, slot.Controller,
-                    slot.StartingLoam, slot.StartingLumen, slot.SpawnDefaultHeadquarters)).ToList(),
-            Metadata = scenario.Metadata
+            PlayerSlots = scenario.PlayerSlots.ToList(),
+            Metadata = scenario.Metadata,
+            Story = scenario.Story,
+            Props = scenario.Props.ToList(),
+            QuietZones = scenario.QuietZones.ToList(),
+            Objectives = scenario.Objectives.ToList(),
+            CameraShots = scenario.CameraShots.ToList(),
+            StorySequences = scenario.StorySequences.ToList(),
+            StoryBarks = scenario.StoryBarks.ToList(),
+            UnknownProperties = MapV3Schema.CopyUnknown(scenario.UnknownProperties)
         };
     }
 
@@ -130,6 +170,13 @@ public sealed class MapDocument
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentException.ThrowIfNullOrWhiteSpace(dataRoot);
         return FromScenario(MatchScenario.LoadFromFile(path, dataRoot));
+    }
+
+    public static MapDocument FromJson(string json, string dataRoot, string? sourceName = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(json);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataRoot);
+        return FromScenario(MatchScenario.LoadFromJson(json, dataRoot, sourceName));
     }
 
     /// <summary>
@@ -143,10 +190,15 @@ public sealed class MapDocument
     public MatchScenario ToScenario(bool relaxEmptyStartNodeChecks = true)
     {
         var grid = BuildGrid();
-        var starts = Starts.Count > 0 || !relaxEmptyStartNodeChecks
+        var v3NoEconomyStoryMap = EffectiveFormatVersion >= 3 &&
+                                  PlayerSlots.Count > 0 &&
+                                  PlayerSlots.All(slot => !slot.SpawnDefaultHeadquarters) &&
+                                  PreplacedUnits.Count > 0 &&
+                                  Objectives.Count > 0;
+        var starts = Starts.Count > 0 || !relaxEmptyStartNodeChecks || v3NoEconomyStoryMap
             ? Starts.OrderBy(start => start.Slot).ToArray()
             : new[] { new StartLocation(0, new Vec2(Width * 0.5f, Height * 0.5f)) };
-        var nodes = Nodes.Count > 0 || !relaxEmptyStartNodeChecks
+        var nodes = Nodes.Count > 0 || !relaxEmptyStartNodeChecks || v3NoEconomyStoryMap
             ? Nodes.ToArray()
             : new[]
             {
@@ -193,7 +245,7 @@ public sealed class MapDocument
             Name,
             watchtowers,
             destructibles,
-            formatVersion: MatchScenario.CurrentFormatVersion,
+            formatVersion: EffectiveFormatVersion,
             biome: Biome,
             baseSites: BaseSites,
             playerSlots: PlayerSlots,
@@ -201,7 +253,15 @@ public sealed class MapDocument
             preplacedBuildings: PreplacedBuildings,
             areas: Areas,
             triggers: Triggers,
-            metadata: Metadata);
+            metadata: Metadata,
+            story: Story,
+            props: Props,
+            quietZones: QuietZones,
+            objectives: Objectives,
+            cameraShots: CameraShots,
+            storySequences: StorySequences,
+            storyBarks: StoryBarks,
+            unknownProperties: UnknownProperties);
     }
 
     public TerrainGrid BuildGrid()
@@ -228,7 +288,7 @@ public sealed class MapDocument
         using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = indented }))
         {
             writer.WriteStartObject();
-            writer.WriteNumber("formatVersion", MatchScenario.CurrentFormatVersion);
+            writer.WriteNumber("formatVersion", EffectiveFormatVersion);
             writer.WriteString("id", Id);
             writer.WriteString("name", Name);
             if (!string.IsNullOrWhiteSpace(Biome))
@@ -261,7 +321,7 @@ public sealed class MapDocument
             if (Metadata is not null)
             {
                 writer.WritePropertyName("metadata");
-                WriteMetadata(writer, Metadata);
+                WriteMetadata(writer, Metadata, UnknownProperties);
             }
 
             writer.WritePropertyName("starts");
@@ -367,6 +427,8 @@ public sealed class MapDocument
                     }
 
                     writer.WriteBoolean("spawnDefaultHeadquarters", slot.SpawnDefaultHeadquarters);
+                    MapV3Schema.WriteRoster(writer, slot.Roster);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "players/" + slot.Slot);
                     writer.WriteEndObject();
                 }
 
@@ -390,6 +452,8 @@ public sealed class MapDocument
                     }
 
                     writer.WriteString("initialOrder", unit.InitialOrder);
+                    MapV3Schema.WritePreplacedUnitExtensions(writer, unit);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "preplacedUnits/" + unit.Id);
                     writer.WriteEndObject();
                 }
 
@@ -413,6 +477,7 @@ public sealed class MapDocument
                         writer.WriteString("tag", building.Tag);
                     }
 
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "preplacedBuildings/" + building.Id);
                     writer.WriteEndObject();
                 }
 
@@ -441,6 +506,7 @@ public sealed class MapDocument
                     }
 
                     writer.WriteString("color", area.Color);
+                    MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, "areas/" + area.Id);
                     writer.WriteEndObject();
                 }
 
@@ -453,12 +519,55 @@ public sealed class MapDocument
                 writer.WriteStartArray();
                 foreach (var trigger in Triggers)
                 {
-                    WriteTrigger(writer, trigger);
+                    WriteTrigger(writer, trigger, UnknownProperties);
                 }
 
                 writer.WriteEndArray();
             }
 
+            if (Story is not null)
+            {
+                writer.WritePropertyName("story");
+                MapV3Schema.WriteStory(writer, Story, UnknownProperties);
+            }
+
+            if (Props.Count > 0)
+            {
+                writer.WritePropertyName("props");
+                MapV3Schema.WriteProps(writer, Props, UnknownProperties);
+            }
+
+            if (QuietZones.Count > 0)
+            {
+                writer.WritePropertyName("quietZones");
+                MapV3Schema.WriteQuietZones(writer, QuietZones, UnknownProperties);
+            }
+
+            if (Objectives.Count > 0)
+            {
+                writer.WritePropertyName("objectives");
+                MapV3Schema.WriteObjectives(writer, Objectives, UnknownProperties);
+            }
+
+            if (CameraShots.Count > 0)
+            {
+                writer.WritePropertyName("cameraShots");
+                MapV3Schema.WriteCameraShots(writer, CameraShots, UnknownProperties);
+            }
+
+            if (StorySequences.Count > 0)
+            {
+                writer.WritePropertyName("storySequences");
+                MapV3Schema.WriteStorySequences(writer, StorySequences, UnknownProperties);
+            }
+
+            if (StoryBarks.Count > 0)
+            {
+                writer.WritePropertyName("storyBarks");
+                MapV3Schema.WriteBarks(writer, StoryBarks, UnknownProperties);
+            }
+
+            MapV3Schema.WriteUnknownProperties(writer, UnknownProperties, string.Empty);
             writer.WriteEndObject();
         }
 
@@ -481,6 +590,7 @@ public sealed class MapDocument
     {
         var clone = new MapDocument
         {
+            FormatVersion = FormatVersion,
             Id = Id,
             Name = Name,
             Biome = Biome,
@@ -497,20 +607,125 @@ public sealed class MapDocument
                 new WatchtowerDefinition(tower.Id, tower.Position, tower.Vision, tower.CaptureRadius)).ToList(),
             Destructibles = Destructibles.Select(destructible =>
                 new DestructibleDefinition(destructible.Id, destructible.Position, destructible.Radius, destructible.MaxHp)).ToList(),
-            PreplacedUnits = PreplacedUnits.Select(unit =>
-                new PreplacedUnitDefinition(unit.Id, unit.OwnerSlot, unit.UnitTypeId, unit.Position, unit.Tag, unit.InitialOrder)).ToList(),
+            PreplacedUnits = PreplacedUnits.Select(ClonePreplacedUnit).ToList(),
             PreplacedBuildings = PreplacedBuildings.Select(building =>
                 new PreplacedBuildingDefinition(
                     building.Id, building.OwnerSlot, building.BuildingTypeId, building.Position,
                     building.IsComplete, building.Tag)).ToList(),
             Areas = Areas.Select(area =>
                 new MapAreaDefinition(area.Id, area.Name, area.Shape, area.Min, area.Max, area.Center, area.Radius, area.Color)).ToList(),
-            Triggers = Triggers.ToList(),
-            PlayerSlots = PlayerSlots.ToList(),
-            Metadata = Metadata
+            Triggers = Triggers.Select(CloneTrigger).ToList(),
+            PlayerSlots = PlayerSlots.Select(ClonePlayerSlot).ToList(),
+            Metadata = Metadata,
+            Story = CloneStory(Story),
+            Props = Props.Select(prop => prop with { }).ToList(),
+            QuietZones = QuietZones.Select(zone => zone with { }).ToList(),
+            Objectives = Objectives.Select(CloneObjective).ToList(),
+            CameraShots = CameraShots.Select(CloneCameraShot).ToList(),
+            StorySequences = StorySequences.Select(CloneSequence).ToList(),
+            StoryBarks = StoryBarks.Select(bark => bark with { }).ToList(),
+            UnknownProperties = MapV3Schema.CopyUnknown(UnknownProperties)
         };
         return clone;
     }
+
+    private static PreplacedUnitDefinition ClonePreplacedUnit(PreplacedUnitDefinition unit) =>
+        unit with
+        {
+            BossPhases = unit.BossPhases is null
+                ? null
+                : unit.BossPhases.Select(phase => new BossPhaseDefinition(phase.Name, phase.HealthPercentThreshold)).ToArray()
+        };
+
+    private static ScenarioPlayerSlotDefinition ClonePlayerSlot(ScenarioPlayerSlotDefinition slot) =>
+        slot with
+        {
+            Roster = slot.Roster is null
+                ? null
+                : new ScenarioRosterRestriction(
+                    slot.Roster.Units?.ToArray(),
+                    slot.Roster.Buildings?.ToArray(),
+                    slot.Roster.Upgrades?.ToArray(),
+                    slot.Roster.Addons?.ToArray())
+        };
+
+    private static StoryMissionDefinition? CloneStory(StoryMissionDefinition? story)
+    {
+        if (story is null)
+        {
+            return null;
+        }
+
+        return story with
+        {
+            AlliedAi = story.AlliedAi?.ToArray(),
+            RequiresMissions = story.RequiresMissions?.ToArray(),
+            DifficultyScaling = story.DifficultyScaling is null
+                ? null
+                : new CampaignDifficultyScaling(
+                    story.DifficultyScaling.Story is null ? null : story.DifficultyScaling.Story with { },
+                    story.DifficultyScaling.Standard is null ? null : story.DifficultyScaling.Standard with { },
+                    story.DifficultyScaling.Veteran is null ? null : story.DifficultyScaling.Veteran with { },
+                    story.DifficultyScaling.Master is null ? null : story.DifficultyScaling.Master with { }),
+            StartingResources = story.StartingResources is null ? null : story.StartingResources with { },
+            StartingForces = story.StartingForces is null
+                ? null
+                : new StoryStartingForces(
+                    story.StartingForces.Player?.ToArray(),
+                    story.StartingForces.Enemy?.ToArray(),
+                    story.StartingForces.Ally?.ToArray(),
+                    story.StartingForces.Enemy2?.ToArray()),
+            Outcomes = story.Outcomes?.Select(outcome => outcome with
+            {
+                RequiresObjectiveIds = outcome.RequiresObjectiveIds?.ToArray() ?? Array.Empty<string>(),
+                GrantLedgerFlags = outcome.GrantLedgerFlags is null
+                    ? null
+                    : new Dictionary<string, int>(outcome.GrantLedgerFlags, StringComparer.Ordinal)
+            }).ToArray(),
+            Cast = story.Cast?.Select(member => member with { }).ToArray(),
+            Mastery = story.Mastery is null ? null : story.Mastery with { }
+        };
+    }
+
+    private static StoryObjectiveDefinition CloneObjective(StoryObjectiveDefinition objective) =>
+        objective with { Requires = objective.Requires?.ToArray() };
+
+    private static CameraShotDefinition CloneCameraShot(CameraShotDefinition shot) =>
+        shot with
+        {
+            Keyframes = shot.Keyframes?.Select(frame => frame with { }).ToArray()
+        };
+
+    private static StorySequenceDefinition CloneSequence(StorySequenceDefinition sequence) =>
+        sequence with
+        {
+            Steps = sequence.Steps?.Select(step => step with
+            {
+                Path = step.Path?.ToArray(),
+                OptionsIds = step.OptionsIds?.ToArray(),
+                RosterIds = step.RosterIds?.ToArray(),
+                Options = step.Options?.Select(option => option with
+                {
+                    SetVariable = option.SetVariable is null ? null : option.SetVariable with { },
+                    SetCampaignFlag = option.SetCampaignFlag is null ? null : option.SetCampaignFlag with { }
+                }).ToArray()
+            }).ToArray()
+        };
+
+    private static MapTriggerDefinition CloneTrigger(MapTriggerDefinition trigger) =>
+        trigger with
+        {
+            Conditions = trigger.Conditions?.Select(condition => condition with { }).ToArray(),
+            Tasks = trigger.Tasks?.Select(task => task with
+            {
+                Options = task.Options?.Select(option => option with
+                {
+                    SetVariable = option.SetVariable is null ? null : option.SetVariable with { },
+                    SetCampaignFlag = option.SetCampaignFlag is null ? null : option.SetCampaignFlag with { }
+                }).ToArray(),
+                Ids = task.Ids?.ToArray()
+            }).ToArray()
+        };
 
     public string RenderAsciiTerrain()
     {
@@ -656,7 +871,10 @@ public sealed class MapDocument
         }
     }
 
-    private static void WriteTrigger(Utf8JsonWriter writer, MapTriggerDefinition trigger)
+    private static void WriteTrigger(
+        Utf8JsonWriter writer,
+        MapTriggerDefinition trigger,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null)
     {
         writer.WriteStartObject();
         writer.WriteString("id", trigger.Id);
@@ -668,24 +886,34 @@ public sealed class MapDocument
         writer.WriteString("conditionLogic", trigger.ConditionLogic == TriggerConditionLogic.Any ? "any" : "all");
         writer.WritePropertyName("conditions");
         writer.WriteStartArray();
+        var conditionIndex = 0;
         foreach (var condition in trigger.ConditionList)
         {
-            WriteCondition(writer, condition);
+            WriteCondition(writer, condition, unknown, trigger.Id, conditionIndex);
+            conditionIndex++;
         }
 
         writer.WriteEndArray();
         writer.WritePropertyName("tasks");
         writer.WriteStartArray();
+        var taskIndex = 0;
         foreach (var task in trigger.TaskList)
         {
-            WriteTask(writer, task);
+            WriteTask(writer, task, unknown, trigger.Id, taskIndex);
+            taskIndex++;
         }
 
         writer.WriteEndArray();
+        MapV3Schema.WriteUnknownProperties(writer, unknown, "triggers/" + trigger.Id);
         writer.WriteEndObject();
     }
 
-    private static void WriteCondition(Utf8JsonWriter writer, TriggerConditionDefinition condition)
+    private static void WriteCondition(
+        Utf8JsonWriter writer,
+        TriggerConditionDefinition condition,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null,
+        string triggerId = "",
+        int conditionIndex = 0)
     {
         writer.WriteStartObject();
         writer.WriteString("kind", ConditionKindToken(condition.Kind));
@@ -757,10 +985,24 @@ public sealed class MapDocument
             writer.WriteBoolean("onlyIdle", true);
         }
 
+        MapV3Schema.WriteConditionExtension(writer, condition);
+        if (!string.IsNullOrEmpty(triggerId))
+        {
+            MapV3Schema.WriteUnknownProperties(
+                writer,
+                unknown,
+                $"triggers/{triggerId}/condition[{conditionIndex}]");
+        }
+
         writer.WriteEndObject();
     }
 
-    private static void WriteTask(Utf8JsonWriter writer, TriggerTaskDefinition task)
+    private static void WriteTask(
+        Utf8JsonWriter writer,
+        TriggerTaskDefinition task,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null,
+        string triggerId = "",
+        int taskIndex = 0)
     {
         writer.WriteStartObject();
         writer.WriteString("kind", TaskKindToken(task.Kind));
@@ -887,10 +1129,19 @@ public sealed class MapDocument
             writer.WriteBoolean("onlyIdle", true);
         }
 
+        MapV3Schema.WriteTaskExtensions(writer, task);
+        if (!string.IsNullOrEmpty(triggerId))
+        {
+            MapV3Schema.WriteUnknownProperties(writer, unknown, $"triggers/{triggerId}/task[{taskIndex}]");
+        }
+
         writer.WriteEndObject();
     }
 
-    private static void WriteMetadata(Utf8JsonWriter writer, MapMetadata metadata)
+    private static void WriteMetadata(
+        Utf8JsonWriter writer,
+        MapMetadata metadata,
+        IReadOnlyDictionary<string, JsonElement>? unknown = null)
     {
         writer.WriteStartObject();
         if (metadata.Layout is not null)
@@ -938,6 +1189,7 @@ public sealed class MapDocument
             writer.WriteNumber("waterRoutes", waterRoutes);
         }
 
+        MapV3Schema.WriteUnknownProperties(writer, unknown, "metadata");
         writer.WriteEndObject();
     }
 
@@ -969,38 +1221,9 @@ public sealed class MapDocument
         _ => ">="
     };
 
-    private static string ConditionKindToken(TriggerConditionKind kind) => kind switch
-    {
-        TriggerConditionKind.UnitInArea => "unit_in_area",
-        TriggerConditionKind.BuildingInArea => "building_in_area",
-        TriggerConditionKind.ElapsedTicks => "elapsed_ticks",
-        TriggerConditionKind.UnitCount => "unit_count",
-        TriggerConditionKind.BuildingCount => "building_count",
-        TriggerConditionKind.PlayerResources => "player_resources",
-        TriggerConditionKind.WatchtowerControlled => "watchtower_controlled",
-        TriggerConditionKind.DestructibleDestroyed => "destructible_destroyed",
-        TriggerConditionKind.VariableCompare => "variable_compare",
-        TriggerConditionKind.TriggerFired => "trigger_fired",
-        _ => "unit_in_area"
-    };
+    private static string ConditionKindToken(TriggerConditionKind kind) =>
+        MapV3Schema.ConditionKindToken(kind);
 
-    private static string TaskKindToken(TriggerTaskKind kind) => kind switch
-    {
-        TriggerTaskKind.OrderUnitsAttackMove => "order_units_attack_move",
-        TriggerTaskKind.OrderUnitsMove => "order_units_move",
-        TriggerTaskKind.OrderUnitsPatrol => "order_units_patrol",
-        TriggerTaskKind.OrderUnitsHold => "order_units_hold",
-        TriggerTaskKind.OrderUnitsStop => "order_units_stop",
-        TriggerTaskKind.SpawnUnits => "spawn_units",
-        TriggerTaskKind.SpawnBuilding => "spawn_building",
-        TriggerTaskKind.RemoveUnits => "remove_units",
-        TriggerTaskKind.GrantResources => "grant_resources",
-        TriggerTaskKind.ShowMessage => "show_message",
-        TriggerTaskKind.PingMinimap => "ping_minimap",
-        TriggerTaskKind.RevealArea => "reveal_area",
-        TriggerTaskKind.SetVariable => "set_variable",
-        TriggerTaskKind.SetTriggerEnabled => "set_trigger_enabled",
-        TriggerTaskKind.EndMatch => "end_match",
-        _ => "show_message"
-    };
+    private static string TaskKindToken(TriggerTaskKind kind) =>
+        MapV3Schema.TaskKindToken(kind);
 }

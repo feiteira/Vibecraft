@@ -1,63 +1,144 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_earthans_05b",
-  "name": "Ashen Protectorate",
-  "biome": "origin_land",
-  "width": 34,
-  "height": 18,
+  "name": "Protectorate Line",
+  "biome": "ember_basin",
+  "width": 46,
+  "height": 28,
   "terrain": [
-    "..................................",
-    ".........##.........##............",
-    "..................................",
-    "..................................",
-    "....................#s............",
-    "....................#s............",
-    "..................................",
-    "....................#.............",
-    "....................#.............",
-    "..................................",
-    "....................#.............",
-    "....................#.............",
-    ".............#d.d.................",
-    ".............##...................",
-    "...........d........#.............",
-    "....................#.............",
-    ".............##...................",
-    ".................................."
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "...............bbbbb........sds...............",
+    "...............bbbbb........sds...............",
+    "................bbbb........sd................",
+    "................bbbb........sd................",
+    "................bbbb........sd................",
+    "................sds.........sd................",
+    "................sds.........sd................",
+    "................sds.........sd................",
+    "................sds........bbb................",
+    "................sds........bbb................",
+    "................sds........bbbb...............",
+    "................sds........bbbbb..............",
+    "................sds........bbbbb..............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds...............",
+    "................sds.........sds..............."
   ],
   "elevation": [
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^..^^.........^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r........^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r........^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^.......r^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^.^r.......^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^"
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Forced Welcomes — the Protectorate pushes through a feral Choir swamp road."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1000,
+      "startingLumen": 350,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur",
+          "earthans.dragon_cannon",
+          "earthans.jade_ox",
+          "earthans.censor"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock",
+          "earthans.censorate",
+          "earthans.signal_bastion"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery",
+          "earthans.attack_2",
+          "earthans.armor_2",
+          "earthans.censor_doctrine"
+        ],
+        "addons": [
+          "earthans.drill_yard"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.916,
+        14.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        36.363,
+        14.0
       ]
     }
   ],
@@ -65,176 +146,1049 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.955,
+        9.545
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.834,
+        10.648
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.446,
+        11.919
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.76,
+        13.295
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.76,
+        14.705
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.446,
+        16.081
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.834,
+        17.352
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.955,
+        18.455
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.877,
+        8.8
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.877,
+        19.2
       ],
       "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.977,
+        19.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.109,
+        18.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.38,
+        17.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.812,
+        16.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.422,
+        15.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.225,
+        14.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.225,
+        13.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.422,
+        12.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.812,
+        11.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.38,
+        10.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.109,
+        9.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.977,
+        8.777
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.177,
+        19.749
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.177,
+        8.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        36.637,
+        7.86
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.5,
+        14.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        37.5,
+        14.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_05b_watch_1",
+      "position": [
+        19.5,
+        16.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_05b_watch_2",
+      "position": [
+        30.5,
+        12.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_05b_rock_1",
+      "position": [
+        20.2,
+        21.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_05b_rock_2",
+      "position": [
+        31.8,
+        15.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "han_proto",
+      "ownerSlot": 0,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        10.0,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "han_rui",
+      "displayName": "General Han Rui",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_mammoth",
+      "ownerSlot": 1,
+      "unitType": "choir.mammoth",
+      "position": [
+        34.0,
+        11.0
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_mammoth",
+      "displayName": "Thicket Mammoth",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.1,
+      "damageMultiplier": 0.8,
+      "bossPhases": [
+        {
+          "name": "Thicket Charge",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Last Herd",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "protectorate_crossing_area",
+      "name": "Protectorate Crossing",
+      "shape": "circle",
+      "center": [
+        22.5,
+        14.0
+      ],
+      "radius": 2.8,
+      "color": "#ff9e5e"
+    },
+    {
+      "id": "feral_grove_area",
+      "name": "Feral Grove",
+      "shape": "circle",
+      "center": [
+        34.0,
+        11.0
+      ],
+      "radius": 3.0,
+      "color": "#86e08c"
+    },
+    {
+      "id": "mammoth_road",
+      "name": "Mammoth Road",
+      "shape": "circle",
+      "center": [
+        22.0,
+        19.5
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 950
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "protectorate_crossing_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "mammoth_charge",
+      "name": "The Mammoth line advances",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1100
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "protectorate_crossing_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetPosition": [
+            26.0,
+            16.4
+          ],
+          "tag": "mammoth_escort",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "protectorate_crossing_area"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "General Han Rui",
+          "text": "Mammoth tracks through the mire! Cannon crews, find that hide!"
+        }
+      ]
+    },
+    {
+      "id": "grove_stalkers",
+      "name": "Mantis shadows flank the road",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.spitter",
+          "count": 2,
+          "targetPosition": [
+            31.4,
+            19.2
+          ],
+          "tag": "grove_stalkers"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_05b_memory",
+      "name": "Hearthline Ledger payoff — earthans.memory_choice",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.memory_choice",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.jade_ox",
+          "count": 1,
+          "targetAreaId": "protectorate_crossing_area",
+          "tag": "ledger_memory_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.05b",
+    "campaignGroup": "earthans",
+    "act": "ACT II - THE PRUNING",
+    "order": 7,
+    "title": "Protectorate Line",
+    "subtitle": "Protectorate branch — safety first, some doors stay closed",
+    "briefing": "The Protectorate moves to clear a feral Choir grove and seal the road to the Sanctuary. Destroy every feral structure, hold the Protectorate crossing, and break the Mammoth line.",
+    "storyRecap": "A wall can keep out danger, and it can also keep out the living.",
+    "levelKind": "siege_capture",
+    "race": "earthans",
+    "enemyRace": "choir",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6000,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.33,
+        "enemyHpMultiplier": 0.79,
+        "enemyDamageMultiplier": 0.74,
+        "bonusTimerMultiplier": 1.26,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.91,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.94,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.83,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.84,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1000,
+      "lumen": 350
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.firecart",
+        "earthans.jade_ox",
+        "earthans.dragon_cannon"
+      ],
+      "enemy": [
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.quillback",
+        "choir.spitter"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "protectorate_complete",
+        "name": "Protectorate Sealed",
+        "description": "Every feral structure falls, the crossing holds, and the Mammoth line breaks.",
+        "requiresObjectives": [
+          "clear_feral_structures",
+          "seal_protectorate_crossing",
+          "break_mammoth_line"
+        ],
+        "nextMission": "earthans.05b2",
+        "grantLedgerFlags": {
+          "earthans.protectorate_sealed": 2
+        }
+      },
+      {
+        "id": "protectorate_paid_for",
+        "name": "The Road Is Sealed",
+        "description": "The road is safe; some doors stay closed.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.05b2",
+        "grantLedgerFlags": {
+          "earthans.protectorate_sealed": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.04"
+    ],
+    "cast": [
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "firecart_crew",
+        "displayName": "Firecart Crew",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_firecart"
+      },
+      {
+        "id": "dragon_cannon",
+        "displayName": "Dragon Cannon",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_dragon_cannon"
+      },
+      {
+        "id": "chancery_clerk",
+        "displayName": "Chancery Clerk",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_chancery"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6000,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "break_mammoth_line"
+    },
+    "hingeEventId": "forced_welcomes"
+  },
+  "props": [
+    {
+      "id": "proto_spire",
+      "propKind": "beacon",
+      "position": [
+        22.5,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "chorus_relay_spire",
+      "label": "Chorus Relay Spire",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "proto_sanctuary",
+      "propKind": "shrine",
+      "position": [
+        12.0,
+        20.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "holdout_sanctuary",
+      "label": "Earthan Holdout Sanctuary",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "proto_wall",
+      "propKind": "ark_bulkhead",
+      "position": [
+        19.0,
+        11.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "protectorate_wall",
+      "label": "Protectorate Palisade"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "root_rot_mire",
+      "name": "Root-Rot Mire",
+      "shape": "circle",
+      "center": [
+        23.0,
+        13.6
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.25,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.2,
+      "anchorTag": "han_rui"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "clear_feral_structures",
+      "description": "Clear every feral Choir structure in the Protectorate",
+      "kind": "destroy_all_enemy_buildings",
+      "primary": true
+    },
+    {
+      "id": "seal_protectorate_crossing",
+      "description": "Hold the Protectorate Crossing for 140 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "protectorate_crossing_area",
+      "targetTicks": 140,
+      "targetCount": 1
+    },
+    {
+      "id": "break_mammoth_line",
+      "description": "Break the Choir Mammoth line",
+      "kind": "boss",
+      "primary": false,
+      "unitType": "choir.mammoth",
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_05b_spline",
+      "name": "Protectorate Line — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            13.1,
+            12.5,
+            4.4
+          ],
+          "lookAt": [
+            22.5,
+            0.45,
+            14.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            19.6,
+            8.6,
+            4.0
+          ],
+          "lookAt": [
+            23.0,
+            0.45,
+            14.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            26.9,
+            5.2,
+            10.1
+          ],
+          "lookAt": [
+            23.3,
+            0.5,
+            14.8
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_05b_pov",
+      "name": "Protectorate Line — han rui point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "han_rui"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "protectorate_crossing_area"
+      },
+      "eyeHeightRatio": 0.815,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_05b_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "Protectorate Line — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ember_basin",
+          "quietIntensity": 0.22,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_05b_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "han_rui",
+          "lookAtAreaId": "protectorate_crossing_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "han_rui",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Seal the road. No feral brood crosses the Protectorate.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_05b_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "We clear the nests, then hold the crossing until the Sanctuary convoy passes.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Standards planted on the road. We are not opening this line for anyone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "Protectorate Line — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Firecart Crew",
+          "text": "Quillbacks in the mire! They are using the reeds as cover!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_firecart"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Mammoth tracks ahead. Keep the crossing and watch the east bank.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "We will call it safety. Let history decide whether it was also fear.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "We did not spare the grove at the crossing. There is no mercy to lose on this road.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.grove_spared",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "Protectorate Line — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The road is sealed. The Sanctuary convoy can reach the last gate.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Some doors stay closed. I will carry that cost into the Sanctuary.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "Protectorate Line — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The crossing is ours. Finish the nests and keep the road clear.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_05b_bark_jade_ox",
+      "eventKind": "first_unit_trained",
+      "speaker": "Banner Guard",
+      "text": "Jade Ox has the point. Heavy walkers will break this mire line.",
+      "portraitOrFlipbookId": "units_earthans_jade_ox",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05b_bark_mammoth",
+      "eventKind": "boss_spotted",
+      "speaker": "Dragon Cannon",
+      "text": "Mammoth sighted in the grove! Hit it before it reaches the crossing!",
+      "portraitOrFlipbookId": "units_earthans_dragon_cannon",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_05b_bark_censorate",
+      "eventKind": "first_building_built",
+      "speaker": "Chancery Clerk",
+      "text": "Censorate raised. Long sightlines now cover both Protectorate approaches.",
+      "portraitOrFlipbookId": "buildings_earthans_censorate",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

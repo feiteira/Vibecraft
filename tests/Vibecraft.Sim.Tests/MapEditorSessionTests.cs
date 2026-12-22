@@ -20,9 +20,9 @@ public class MapEditorSessionTests
     public void CatalogDiscovery_FindsAllBuiltInMaps()
     {
         var entries = MapCatalogDiscovery.Discover(TestData.DataRoot, customMapsDir: null);
-        Assert.Equal(49, entries.Count);
+        Assert.Equal(62, entries.Count);
         Assert.Equal(8, entries.Count(entry => entry.Category == MapCategory.Skirmish));
-        Assert.Equal(31, entries.Count(entry => entry.Category == MapCategory.Campaign));
+        Assert.Equal(44, entries.Count(entry => entry.Category == MapCategory.Campaign));
         Assert.Equal(10, entries.Count(entry => entry.Category == MapCategory.Coop));
         Assert.Equal(0, entries.Count(entry => entry.Category == MapCategory.Custom));
         Assert.All(entries, entry =>
@@ -34,9 +34,9 @@ public class MapEditorSessionTests
             Assert.False(string.IsNullOrWhiteSpace(entry.Biome));
         });
         Assert.Equal(8, MapCatalogDiscovery.FilterByCategory(entries, "skirmish").Count);
-        Assert.Equal(31, MapCatalogDiscovery.FilterByCategory(entries, "campaign").Count);
+        Assert.Equal(44, MapCatalogDiscovery.FilterByCategory(entries, "campaign").Count);
         Assert.Equal(10, MapCatalogDiscovery.FilterByCategory(entries, "coop").Count);
-        Assert.Equal(49, MapCatalogDiscovery.FilterByCategory(entries, "all").Count);
+        Assert.Equal(62, MapCatalogDiscovery.FilterByCategory(entries, "all").Count);
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class MapEditorSessionTests
                 Assert.False(session.IsDirty);
 
                 var scenario = session.Document.ToScenario();
-                Assert.Equal(2, scenario.FormatVersion);
+                Assert.Equal(entry.Category is MapCategory.Campaign or MapCategory.Coop ? 3 : 2, scenario.FormatVersion);
                 Assert.Equal(session.Document.Width, scenario.Grid.Width);
                 Assert.Equal(session.Document.Height, scenario.Grid.Height);
                 Assert.Equal(session.Document.Starts.Count, scenario.Starts.Count);

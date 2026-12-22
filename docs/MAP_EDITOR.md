@@ -1,6 +1,6 @@
 # Vibecraft In-Game Map Editor, Triggers & MCP Bridge
 
-The map editor is a full 3D authoring suite built directly into the Godot client and backed by the same engine-independent core used by the headless MCP server. Every map — skirmish, solo campaign, co-op campaign, and custom — opens cleanly, validates with `MapValidator`, can be played immediately, and saves to the unified self-contained v2 format (`.vcmap.json`).
+The map editor is a full 3D authoring suite built directly into the Godot client and backed by the same engine-independent core used by the headless MCP server. Every map — skirmish, solo campaign, co-op campaign, and custom — opens cleanly, validates with `MapValidator`, can be played immediately, and saves to the unified self-contained **Map Format v3** (`.vcmap.json`, backward-compatible with v1/v2).
 
 ## 1. Opening the Editor
 
@@ -203,8 +203,8 @@ Security & discovery:
 
 Supported bridge RPC methods:
 
-- `tools/call` with `{ "name": "<MCP tool>", "arguments": { ... } }` for all 33 Map Editor MCP tools.
-- `editor/control` with `{ "action": "focus_camera", "x": ..., "y": ..., "zoom": ... }`, `start_playtest`, or `stop_playtest`.
+- `tools/call` with `{ "name": "<MCP tool>", "arguments": { ... } }` for all **64** Map Editor MCP tools (terrain/object/trigger/player CRUD plus Story Studio Tier 1/2 tools, campaign manifest/intermission/doctrine/trial authoring, `.vccamp` pack export/import, live preview controls, and deterministic playtest).
+- `editor/control` with `{ "action": "focus_camera", "x": ..., "y": ..., "zoom": ... }`, `start_playtest`, `stop_playtest`, preview scrubbing/mode controls, and live shot capture (`capture_shot_preview`).
 
 ### MCP client configuration
 
@@ -248,6 +248,15 @@ To auto-connect to a running in-game editor bridge, either let the MCP server di
 ```
 
 When connected, every MCP tool call is forwarded to the live Godot editor and updates the 3D viewport; when disconnected or unavailable, the MCP server operates on its in-memory `MapEditorSession` headlessly with the exact same editing, validation, and deterministic `simulate_playtest` behavior.
+
+## 8. Story Studio, Director's Mode & Tier 2 Story Architect MCP (Map Format v3)
+
+Map Format v3 extends v2 losslessly with a full narrative layer (`story`, outcomes, 13 objective kinds, roster allowlists, camera shots, story sequences, barks, props, Quiet zones, dynamic terrain triggers, campaign manifest v2). Built-in v1/v2 maps still open and round-trip unchanged.
+
+- **Viewport-first Story Studio (`MapEditorView.StoryStudio*.cs`, `Main.MapEditor.StoryStudio.cs`):** a collapsible viewport workspace with **7 Story Rail pages**: Mission Sheet, Objectives (13-kind builder with primary/bonus/staged `requires`), Roster & Doctrines, Dialogue & Sequences (branching/conditional timeline + structured choice cards), Camera & Director, Story Triggers/Choreography, and Campaign/Pack (intermissions, trials, `.vccamp` export/import). Includes a **Visual Narrative Node Graph** drawer and full stroke/command undo-redo for all story edits.
+- **Director's Mode & 3D gizmos:** free-cam keyframe spline recording, unit `Head`/`Shoulder` PoV snap, live atmosphere/Quiet preview, frustum/spline-handle/facing-arrow/waypoint/Quiet-ring 3D direct-manipulation gizmos, and live validation focus points that jump the camera to offending entities.
+- **Story-aware Playtest & F3 Debugger:** play from tick 0 or selected sequence, simulated Ledger flags/doctrines/trials, live telemetry overlay (objective progress, story clock, active shot, dialogue queue, hero/boss states, entity counts), speed scrubbing, deterministic convergence, and regression-replay export. `Playtest` now runs the real `ObjectiveTracker`/`StoryDirector` instead of a bare skirmish.
+- **AI-native MCP "Story Architect" (64 tools):** Tier 1 full CRUD parity for story/objective/roster/doctrine/spline/PoV/choreography/bark/prop/Quiet zone/manifest/pack operations; **Tier 2 diagnostics** `capture_shot_preview` (live bridge shot frame capture), `simulate_branch_matrix` (difficulty × Ledger × choice-plan matrix with outcome reachability/mastery/invalid-command checks), `analyze_mission_pacing` (engagement windows, downtime gaps, dialogue cadence/pile-up, mastery, telemetry), `audit_campaign_continuity` (graph, roster reveal, Hinge events, Ledger orphan flags, assets, coordinates), and `generate_storyboard_report` (mission/campaign contact sheets).
 
 ## 8. Verification
 

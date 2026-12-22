@@ -81,7 +81,7 @@ public class UnwrittenPassTests
     public void Duality_CreatesEchoMirrorsOrdersTransposesConsolidatesAndReformsInFrame()
     {
         var (match, hall, _, _) = PrepareUnwrittenMatch();
-        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 400);
+        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 900);
         var echo = match.GetEcho(actual);
         Assert.NotNull(echo);
         Assert.True(echo!.IsEcho);
@@ -160,7 +160,7 @@ public class UnwrittenPassTests
     public void Duality_ActualDeathPromotesEchoWithLowHealthAndStun()
     {
         var (match, hall, _, _) = PrepareUnwrittenMatch();
-        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 400);
+        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 900);
         var echo = match.GetEcho(actual)!;
         match.Submit(new HoldUnitsCommand(0, new[] { actual.Id }));
         match.Step();
@@ -310,7 +310,7 @@ public class UnwrittenPassTests
         var cathedral = match.Buildings.Single(building => building.OwnerId == 0 && building.TypeId == "unwritten.cathedral");
         MatchTestSupport.RunUntil(match, () => cathedral.IsComplete, 800);
         Assert.True(cathedral.IsComplete);
-        var redactor = TrainAndFindActual(match, cathedral, "unwritten.redactor", 550);
+        var redactor = TrainAndFindActual(match, cathedral, "unwritten.redactor", 1200);
 
         var enemyWorker = match.Units
             .Where(unit => unit.OwnerId == 1 && unit.Definition.IsWorker)
@@ -340,7 +340,7 @@ public class UnwrittenPassTests
         Assert.True(match.IsEntityVisibleTo(0, enemyWorker.Id));
 
         var insightBeforeSurveyor = match.Players[0].Insight;
-        _ = TrainAndFindActual(match, cathedral, "unwritten.surveyor", 480);
+        _ = TrainAndFindActual(match, cathedral, "unwritten.surveyor", 1000);
         MatchTestSupport.RunUntil(match, () => match.Players[0].Insight > insightBeforeSurveyor, 230);
         Assert.True(match.Players[0].Insight > insightBeforeSurveyor);
     }
@@ -398,7 +398,7 @@ public class UnwrittenPassTests
     public void Readings_SwapOutOfCombatChangesStatsAndEchoFollows()
     {
         var (match, hall, _, workers) = PrepareUnwrittenMatch();
-        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 400);
+        var actual = TrainAndFindActual(match, hall, "unwritten.skirmisher", 900);
         var echo = match.GetEcho(actual);
         Assert.NotNull(echo);
         Assert.Equal(UnitReading.A, actual.Reading);

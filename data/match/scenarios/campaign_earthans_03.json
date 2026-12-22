@@ -1,63 +1,130 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_earthans_03",
-  "name": "Vault of Years",
-  "biome": "origin_land",
-  "width": 34,
-  "height": 18,
+  "name": "The Memory Vault",
+  "biome": "highland_canal",
+  "width": 44,
+  "height": 26,
   "terrain": [
-    "..................................",
-    ".......s.s.sdss.s.................",
-    ".................s..s#s...........",
-    "..................s...s...........",
-    "............s..ss##...............",
-    ".............ss.###...............",
-    "...................d..............",
-    ".............s....................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............s.......#............",
-    "................s.................",
-    ".................s#..d............",
-    "........ds........ds..............",
-    ".......s....d..#....#.............",
-    ".................................."
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "...............ssssssssssssss...............",
+    "...............dddddddddddddd...............",
+    "................dddddddddddd................",
+    "................dd.........d................",
+    "................bb.........b................",
+    "................bb.........b................",
+    "................dd.........d................",
+    "................dd.........d................",
+    "...............dddddddddddddd...............",
+    "...............dddddddddddddd...............",
+    "..............ssssssssssssssss..............",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "2222222.2.2..........^^22222222222",
-    "22222222222r^r.........22222222222",
-    "22222222222r^r......r^.22222222222",
-    "22222222222r........r^r22222222222",
-    "222222222222^.......r^222222222222",
-    "2222222222222^......22222222222222",
-    "2222222222222.^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "222222222222^.rrrr....222222222222",
-    "22222222222r^r.......^r22222222222",
-    "22222222222r^r........r22222222222",
-    "22222222..2^^........^^22222222222",
-    "2222222.222^.........^^22222222222",
-    "22222222222^^........^^22222222222"
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "A vaulted island archive inside a ruined Garden moat."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 850,
+      "startingLumen": 300,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart",
+          "earthans.augur"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall",
+          "earthans.sky_dock"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine",
+          "earthans.armor_1",
+          "earthans.vision_1",
+          "earthans.edict_mastery"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "unwritten",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.337,
+        13.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        34.384,
+        13.0
       ]
     }
   ],
@@ -65,160 +132,200 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        11.723,
+        7.777
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        12.591,
+        8.482
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.32,
+        9.329
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        13.888,
+        10.292
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.278,
+        11.34
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.475,
+        12.441
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        14.475,
+        13.559
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        14.278,
+        14.66
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.888,
+        15.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.32,
+        16.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.591,
+        17.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        11.723,
+        18.223
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        10.523,
+        7.251
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        10.523,
+        18.749
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        9.063,
+        19.14
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.345,
+        17.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.466,
+        16.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.854,
+        15.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.54,
+        13.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.54,
+        12.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.854,
+        10.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.466,
+        9.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.345,
+        8.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        32.423,
+        18.2
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        32.423,
+        7.8
       ],
       "amount": 600
     }
@@ -226,15 +333,897 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.2,
+        13.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        35.8,
+        13.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_03_watch_1",
+      "position": [
+        15.5,
+        12.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_03_watch_2",
+      "position": [
+        30.6,
+        10.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_03_rock_1",
+      "position": [
+        18.8,
+        15.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_03_rock_2",
+      "position": [
+        29.0,
+        14.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ye_vault",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        9.7,
+        13.6
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_surveyor",
+      "ownerSlot": 1,
+      "unitType": "unwritten.surveyor",
+      "position": [
+        26.5,
+        15.5
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_surveyor",
+      "displayName": "The Surveyor",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.35,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Margin Sight",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Erasing Draft",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    },
+    {
+      "id": "vault_margin_guard",
+      "ownerSlot": 1,
+      "unitType": "unwritten.marginal",
+      "position": [
+        26.0,
+        14.6
+      ],
+      "initialOrder": "hold",
+      "tag": "surveyor_escort",
+      "displayName": "Margin Censor",
+      "storyRole": "quiet_anomaly",
+      "facingDeg": 180
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "memory_vault",
+      "name": "Memory Vault",
+      "shape": "circle",
+      "center": [
+        22.1,
+        12.7
+      ],
+      "radius": 2.9,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "oathmark_garden",
+      "name": "Oathmark Garden",
+      "shape": "circle",
+      "center": [
+        26.5,
+        11.5
+      ],
+      "radius": 2.2,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "surveyor_ridge",
+      "name": "Surveyor Overlook",
+      "shape": "circle",
+      "center": [
+        26.5,
+        15.5
+      ],
+      "radius": 2.4,
+      "color": "#ff8f6b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2400
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "memory_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "surveyor_erase_wave",
+      "name": "Surveyor drafts an erasure line",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 980
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetPosition": [
+            28.6,
+            12.4
+          ],
+          "tag": "erasure_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "memory_vault"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Quill",
+          "text": "We are not erasing your dead. We are only trying to keep them from being used."
+        }
+      ]
+    },
+    {
+      "id": "vault_quiet_surge",
+      "name": "The vault wakes with borrowed memory",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "set_quiet_zone",
+          "targetId": "vault_whisper",
+          "state": "expand",
+          "intensity": 0.12
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "rift_pulse",
+          "targetAreaId": "memory_vault"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_03_civilians",
+      "name": "Hearthline Ledger payoff — earthans.civilians_evacuated",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.civilians_evacuated",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 1,
+          "targetAreaId": "memory_vault",
+          "tag": "ledger_civilians_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.03",
+    "campaignGroup": "earthans",
+    "act": "ACT I - THE SUMMONS",
+    "order": 3,
+    "title": "The Memory Vault",
+    "subtitle": "A Garden archive that remembers Earth's dead",
+    "briefing": "Archivist Ye finds a Garden archive that remembers Earth's dead, and the Unwritten move to edit it. Seize the Memory Vault, drive off the Surveyor, and keep Ye's Oathmarks intact.",
+    "storyRecap": "Memory is not only what happened; it is what someone chooses to carry.",
+    "levelKind": "control_boss",
+    "race": "earthans",
+    "enemyRace": "unwritten",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5000,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 850,
+      "lumen": 300
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.augur"
+      ],
+      "enemy": [
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.marginal"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "memory_preserved",
+        "name": "Memory Preserved",
+        "description": "The Vault is seized, the Surveyor driven off, and the Oathmarks read aloud.",
+        "requiresObjectives": [
+          "seize_vault",
+          "drive_off_surveyor",
+          "read_oathmarks"
+        ],
+        "nextMission": "earthans.04",
+        "grantLedgerFlags": {
+          "earthans.memory_choice": 2
+        }
+      },
+      {
+        "id": "memory_kept_closed",
+        "name": "Memory Kept Closed",
+        "description": "The archive survives under lock and key; not every name is read.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.04",
+        "grantLedgerFlags": {
+          "earthans.memory_choice": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.02"
+    ],
+    "cast": [
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "augur_circle",
+        "displayName": "Augur Circle",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_augur"
+      },
+      {
+        "id": "repeater_crossbow",
+        "displayName": "Repeater Crossbow",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_repeater_crossbow"
+      },
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5000,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "read_oathmarks"
+    },
+    "hingeEventId": "unwriting_of_platform_theta"
+  },
+  "props": [
+    {
+      "id": "theta_hull_02",
+      "propKind": "wreck",
+      "position": [
+        12.6,
+        15.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "platform_theta_hull",
+      "label": "Platform Theta Hull",
+      "glowColor": "#9d7cff"
+    },
+    {
+      "id": "theta_pylon_02",
+      "propKind": "beacon",
+      "position": [
+        18.0,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "distress_pylon",
+      "label": "Distress Pylon",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "theta_stamp_02",
+      "propKind": "memory_pillar",
+      "position": [
+        23.2,
+        15.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "timestamp_t_plus_04_12",
+      "label": "T+04:12",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "vault_ring",
+      "propKind": "memory_monolith",
+      "position": [
+        22.1,
+        12.7
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "vault_ring_prop",
+      "label": "Garden Memory Vault",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "oathmark_shrine",
+      "propKind": "shrine",
+      "position": [
+        25.8,
+        10.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "oathmark_shrine",
+      "label": "Oathmark Shrine"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "vault_whisper",
+      "name": "Vault Whisper",
+      "shape": "circle",
+      "center": [
+        22.4,
+        13.0
+      ],
+      "radius": 3.3,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.3,
+      "expandPerTick": 0.001,
+      "maxRadius": 5.2,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "seize_vault",
+      "description": "Seize the Memory Vault island for 150 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "memory_vault",
+      "targetTicks": 150,
+      "targetCount": 1
+    },
+    {
+      "id": "drive_off_surveyor",
+      "description": "Drive off the Unwritten Surveyor overwriting the archive",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "unwritten.surveyor",
+      "targetCount": 1
+    },
+    {
+      "id": "read_oathmarks",
+      "description": "Bring Archivist Ye to the Oathmark Garden to read every name",
+      "kind": "reach_area",
+      "primary": false,
+      "targetTag": "archivist_ye",
+      "targetCount": 1,
+      "areaId": "oathmark_garden"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_03_spline",
+      "name": "The Memory Vault — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.05,
+            13.5,
+            4.75
+          ],
+          "lookAt": [
+            22.1,
+            0.45,
+            12.7
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            17.55,
+            8.6,
+            2.7
+          ],
+          "lookAt": [
+            22.6,
+            0.45,
+            13.2
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.15,
+            6.2,
+            7.15
+          ],
+          "lookAt": [
+            22.9,
+            0.5,
+            13.5
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_03_pov",
+      "name": "The Memory Vault — archivist ye point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "memory_vault"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_03_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Memory Vault — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "highland_canal",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_03_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "memory_vault"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Garden remembers our dead. Every name is here, and the Unwritten want to edit the pages.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_03_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Then hold the vault. Memory is the one thing we owe the living.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Surveyor signatures on the outer bridge. Keep them off the island.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Memory Vault — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Augur Circle",
+          "text": "The Surveyor is reading our line of succession. It knows our names.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_augur"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "Let it read. Every name it cuts, I will write into the Oathmarks.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Vault ring is contested! Push through the bridge and break their sightline.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The Ark civilians you saved are already copying these names into the fleet archive.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.civilians_evacuated",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "So many names were lost on the beachhead. I will not lose these too.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.civilians_evacuated",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Memory Vault — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The vault is ours. Now decide what memory is for: a wall, or a promise.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "We can keep the names without turning them into a cage. I want to try.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Memory Vault — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The vault heart is open. I can hear Earth singing through the stone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_03_bark_skydock",
+      "eventKind": "first_building_built",
+      "speaker": "Augur Circle",
+      "text": "Sky Dock online. Augurs can sweep the vault approaches from above.",
+      "portraitOrFlipbookId": "buildings_earthans_sky_dock",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_03_bark_vault",
+      "eventKind": "objective_halfway",
+      "speaker": "Repeater Crossbow",
+      "text": "Vault ring is half-held. Keep the Surveyor off the archive plinth!",
+      "portraitOrFlipbookId": "units_earthans_repeater_crossbow",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_03_bark_boss",
+      "eventKind": "boss_spotted",
+      "speaker": "Archivist Ye",
+      "text": "The Surveyor is in the open! Its lens cuts what it looks at—break it!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

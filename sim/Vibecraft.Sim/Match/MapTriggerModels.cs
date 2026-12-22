@@ -54,7 +54,8 @@ public sealed record ScenarioPlayerSlotDefinition(
     ScenarioSlotController Controller = ScenarioSlotController.Default,
     int? StartingLoam = null,
     int? StartingLumen = null,
-    bool SpawnDefaultHeadquarters = true);
+    bool SpawnDefaultHeadquarters = true,
+    ScenarioRosterRestriction? Roster = null);
 
 /// <summary>A unit placed directly on the map at load time.</summary>
 public sealed record PreplacedUnitDefinition(
@@ -63,7 +64,15 @@ public sealed record PreplacedUnitDefinition(
     string UnitTypeId,
     Vec2 Position,
     string? Tag = null,
-    string InitialOrder = "idle");
+    string InitialOrder = "idle",
+    string? DisplayName = null,
+    StoryUnitRole? StoryRole = null,
+    bool Invulnerable = false,
+    StoryRevivePolicy? RevivePolicy = null,
+    float HpMultiplier = 1f,
+    float DamageMultiplier = 1f,
+    float FacingDeg = 0f,
+    IReadOnlyList<BossPhaseDefinition>? BossPhases = null);
 
 /// <summary>A building placed directly on the map at load time.</summary>
 public sealed record PreplacedBuildingDefinition(
@@ -97,7 +106,7 @@ public enum ComparisonOperator
     Less
 }
 
-/// <summary>The ten deterministic condition kinds supported by the trigger engine.</summary>
+/// <summary>The eighteen deterministic condition kinds supported by the trigger engine.</summary>
 public enum TriggerConditionKind
 {
     UnitInArea,
@@ -109,7 +118,15 @@ public enum TriggerConditionKind
     WatchtowerControlled,
     DestructibleDestroyed,
     VariableCompare,
-    TriggerFired
+    TriggerFired,
+    ObjectiveState,
+    StorySequenceFinished,
+    UnitHealthPercentBelow,
+    UnitDead,
+    StoryChoiceSelected,
+    CampaignFlagCompare,
+    DifficultyCompare,
+    QuietZoneState
 }
 
 /// <summary>
@@ -133,9 +150,10 @@ public sealed record TriggerConditionDefinition(
     int Value = 1,
     bool Negate = false,
     bool ExcludeEchoes = true,
-    bool OnlyIdle = false);
+    bool OnlyIdle = false,
+    string? StateToken = null);
 
-/// <summary>The fifteen deterministic task kinds supported by the trigger engine.</summary>
+/// <summary>The forty deterministic task kinds supported by the trigger engine.</summary>
 public enum TriggerTaskKind
 {
     OrderUnitsAttackMove,
@@ -152,7 +170,32 @@ public enum TriggerTaskKind
     RevealArea,
     SetVariable,
     SetTriggerEnabled,
-    EndMatch
+    EndMatch,
+    PlayStorySequence,
+    ShowDialogue,
+    ShowStoryChoice,
+    PlayBark,
+    CameraShot,
+    EndCameraShot,
+    Letterbox,
+    FadeScreen,
+    SetHudVisible,
+    PlayAudio,
+    SetMusicMood,
+    SetAtmosphere,
+    SpawnVfxCue,
+    LockInput,
+    UnlockInput,
+    AddObjective,
+    CompleteObjective,
+    FailObjective,
+    UpdateObjectiveCounter,
+    ChoreographUnits,
+    SetAiPaused,
+    UnlockRoster,
+    SetCampaignFlag,
+    ModifyTerrain,
+    SetQuietZone
 }
 
 /// <summary>
@@ -186,7 +229,17 @@ public sealed record TriggerTaskDefinition(
     string? TargetTriggerId = null,
     bool EnabledValue = true,
     bool ExcludeEchoes = true,
-    bool OnlyIdle = false);
+    bool OnlyIdle = false,
+    string? TargetId = null,
+    string? PortraitOrFlipbookId = null,
+    string? StateToken = null,
+    float Intensity = 0f,
+    IReadOnlyList<StoryChoiceOption>? Options = null,
+    IReadOnlyList<string>? Ids = null,
+    string? DisplayName = null,
+    StoryUnitRole? StoryRole = null,
+    float FacingDeg = 0f,
+    StoryRevivePolicy? RevivePolicy = null);
 
 public enum TriggerConditionLogic
 {

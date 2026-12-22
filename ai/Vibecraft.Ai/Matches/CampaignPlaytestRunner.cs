@@ -1,5 +1,6 @@
 using Vibecraft.Ai.Belief;
 using Vibecraft.Ai.Bot;
+using Vibecraft.Sim;
 using Vibecraft.Sim.Commands;
 using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Movement;
@@ -177,7 +178,11 @@ public static class CampaignPlaytestRunner
         MovementSettings settings,
         int maxTicks,
         bool pursueBonus = false,
-        Action<string>? trace = null)
+        Action<string>? trace = null,
+        CampaignDifficulty difficulty = CampaignDifficulty.Standard,
+        IReadOnlyDictionary<string, int>? ledgerFlags = null,
+        CuratorsTrialSet? trials = null,
+        CampaignDoctrineModifierSet? doctrines = null)
     {
         ArgumentNullException.ThrowIfNull(library);
         ArgumentNullException.ThrowIfNull(mission);
@@ -191,11 +196,26 @@ public static class CampaignPlaytestRunner
         var catalog = library.Catalog;
         var scenario = library.GetScenario(mission.ScenarioId);
         var setups = mission.CreatePlayerSetups(scenario);
-        var match = new MatchSimulation(catalog, scenario, setups, table, settings);
-        var state = new CampaignMissionState(mission, match, humanPlayerId: 0);
+        var match = new MatchSimulation(
+            catalog,
+            scenario,
+            setups,
+            table,
+            settings,
+            campaignDifficulty: difficulty,
+            doctrines: doctrines,
+            initialLedgerFlags: ledgerFlags,
+            launchMode: "campaign",
+            activeTrials: trials);
+        var alliedPlayerIds = match.Players
+            .Where(player => player.TeamId == match.Players.OrderBy(candidate => candidate.Id).First().TeamId)
+            .Select(player => player.Id)
+            .OrderBy(id => id)
+            .ToArray();
+        var state = new CampaignMissionState(mission, match, humanPlayerId: 0, alliedPlayerIds: alliedPlayerIds);
         var startsByPlayer = setups.ToDictionary(
             setup => setup.PlayerId,
-            setup => scenario.GetStart(setup.StartSlot).Center);
+            setup => ResolveStartPoint(scenario, setup.StartSlot));
 
         var enemyDifficulty = mission.AiDifficulty switch
         {
@@ -204,10 +224,6 @@ public static class CampaignPlaytestRunner
             _ => BotDifficulty.Normal
         };
         var playerStart = startsByPlayer[0];
-        var enemyStarts = setups
-            .Where(setup => setup.PlayerId != 0)
-            .OrderBy(setup => setup.PlayerId)
-            .ToDictionary(setup => setup.PlayerId, setup => startsByPlayer[setup.PlayerId]);
         var coordinators = new Dictionary<int, TeamCoordinator>();
         foreach (var teamId in match.Players.Select(player => player.TeamId).Distinct().OrderBy(id => id))
         {
@@ -226,15 +242,36 @@ public static class CampaignPlaytestRunner
             coordinators[teamId] = new TeamCoordinator(teamStarts, hostileStarts, teamStartsByPlayer);
         }
 
-        var playerBot = new CampaignBot(
-            catalog,
-            scenario,
-            mission,
-            BotDifficulty.Normal,
-            pursueBonus);
+        var useStoryObjectives = match.ObjectiveTracker is not null &&
+                                 (scenario.Objectives.Count > 0 || scenario.Story is not null);
+        var humanTeamId = match.Players.OrderBy(player => player.Id).First().TeamId;
+        var playerBotDifficulty = BotDifficulty.Normal;
+        var campaignBots = new Dictionary<int, CampaignBot>
+        {
+            [0] = new CampaignBot(
+                catalog,
+                scenario,
+                mission,
+                playerBotDifficulty,
+                pursueBonus,
+                playerId: 0)
+        };
         var enemyBots = new Dictionary<int, EconomyBot>();
         foreach (var setup in setups.Where(setup => setup.PlayerId != 0))
         {
+            var matchPlayer = match.Players.First(player => player.Id == setup.PlayerId);
+            if (matchPlayer.TeamId == humanTeamId)
+            {
+                campaignBots[setup.PlayerId] = new CampaignBot(
+                    catalog,
+                    scenario,
+                    mission,
+                    playerBotDifficulty,
+                    pursueBonus,
+                    playerId: setup.PlayerId);
+                continue;
+            }
+
             enemyBots[setup.PlayerId] = new EconomyBot(
                 catalog,
                 scenario.Grid,
@@ -252,6 +289,11 @@ public static class CampaignPlaytestRunner
         var rejectedTypes = new Dictionary<string, int>(StringComparer.Ordinal);
         while (!state.IsDecided && match.Outcome == MatchOutcome.Ongoing && match.Tick < maxTicks)
         {
+            if (match.StoryDirector.ActiveChoice is { Options.Count: > 0 } activeChoice)
+            {
+                match.Submit(new ChooseStoryOptionCommand(0, activeChoice.Options[0].Id));
+            }
+
             foreach (var player in match.Players.OrderBy(player => player.Id))
             {
                 var observation = match.Observe(player.Id);
@@ -261,9 +303,18 @@ public static class CampaignPlaytestRunner
                     observation,
                     belief,
                     coordinators[player.TeamId]);
-                IReadOnlyList<PlayerCommand> commands = player.Id == 0
-                    ? playerBot.Decide(context, state)
-                    : enemyBots[player.Id].Decide(context);
+                IReadOnlyList<PlayerCommand> commands;
+                if (campaignBots.TryGetValue(player.Id, out var campaignBot))
+                {
+                    commands = useStoryObjectives
+                        ? campaignBot.Decide(context, observation.StoryObservation)
+                        : campaignBot.Decide(context, state);
+                }
+                else
+                {
+                    commands = enemyBots[player.Id].Decide(context);
+                }
+
                 foreach (var command in commands)
                 {
                     match.Submit(command);
@@ -281,14 +332,21 @@ public static class CampaignPlaytestRunner
                     .GroupBy(building => building.TypeId.Split('.')[1])
                     .OrderBy(group => group.Key, StringComparer.Ordinal)
                     .Select(group => $"{group.Key}x{group.Count()}");
+                var incompleteBuildings = string.Join(",", match.Buildings
+                    .Where(building => building.IsAlive && building.OwnerId == 0 && !building.IsComplete)
+                    .Select(building => $"{building.TypeId}@{building.Position}:{building.BuildProgressTicks}/{building.BuildTicksRequired}:a{building.ActiveAssistWorkers}:i{building.InitChannelTicksRemaining}:p{building.IsPowerStalled}"));
+                var builderInfo = string.Join(",", match.Observe(0).OwnUnits
+                    .Where(unit => unit.BuildTargetBuildingId is not null)
+                    .Select(unit => $"{unit.UnitTypeId}#{unit.UnitId}@{unit.Position}->{unit.BuildTargetBuildingId}"));
                 trace(
                     $"campaign-trace id={mission.Id} tick={match.Tick} " +
                     $"player[units={match.Units.Count(unit => unit.IsAlive && unit.OwnerId == 0)},workers={playerWorkerCount}," +
-                    $"buildings={match.Buildings.Count(building => building.IsAlive && building.OwnerId == 0)}] " +
+                    $"buildings={match.Buildings.Count(building => building.IsAlive && building.OwnerId == 0)},wip={incompleteBuildings},builders={builderInfo}] " +
                     $"econ[loam={pPlayer.Loam},lumen={pPlayer.Lumen},supply={match.GetSupplyUsed(0)}/{match.GetSupplyCap(0)}] " +
                     $"pBld=[{string.Join(",", playerBuildingsList)}] " +
                     $"enemy[units={match.Units.Count(unit => unit.IsAlive && unit.OwnerId != 0)}," +
                     $"buildings={match.Buildings.Count(building => building.IsAlive && building.OwnerId != 0)}] " +
+                    $"enemyBld=[{string.Join(",", match.Buildings.Where(building => building.IsAlive && building.OwnerId != 0).Select(building => $"{building.TypeId}@{building.Position}"))}] " +
                     $"objectives=[{string.Join(",", state.Objectives.Select(objective => $"{objective.Definition.Id}:{(objective.Completed ? 1 : 0)}:{objective.Progress}/{objective.Goal}"))}]");
             }
 
@@ -364,4 +422,49 @@ public static class CampaignPlaytestRunner
                 ? null
                 : rejectedTypes.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
     }
+
+    private static Vec2 ResolveStartPoint(MatchScenario scenario, int slot)
+    {
+        var start = scenario.Starts.FirstOrDefault(candidate => candidate.Slot == slot);
+        if (start is not null)
+        {
+            return start.Center;
+        }
+
+        var ownedUnits = scenario.PreplacedUnits
+            .Where(unit => unit.OwnerSlot == slot)
+            .OrderBy(unit => unit.Id, StringComparer.Ordinal)
+            .ToArray();
+        if (ownedUnits.Length > 0)
+        {
+            return new Vec2(
+                ownedUnits.Average(unit => unit.Position.X),
+                ownedUnits.Average(unit => unit.Position.Y));
+        }
+
+        var ownedBuildings = scenario.PreplacedBuildings
+            .Where(building => building.OwnerSlot == slot)
+            .OrderBy(building => building.Id, StringComparer.Ordinal)
+            .ToArray();
+        if (ownedBuildings.Length > 0)
+        {
+            return new Vec2(
+                ownedBuildings.Average(building => building.Position.X),
+                ownedBuildings.Average(building => building.Position.Y));
+        }
+
+        if (scenario.Starts.Count > 0)
+        {
+            return scenario.Starts.OrderBy(candidate => candidate.Slot).First().Center;
+        }
+
+        var anyUnit = scenario.PreplacedUnits.OrderBy(unit => unit.Id, StringComparer.Ordinal).FirstOrDefault();
+        if (anyUnit is not null)
+        {
+            return anyUnit.Position;
+        }
+
+        return new Vec2(scenario.Grid.Width * 0.5f, scenario.Grid.Height * 0.5f);
+    }
+
 }

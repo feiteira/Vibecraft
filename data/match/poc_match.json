@@ -554,7 +554,7 @@
       "attackDamage": 9,
       "attackRange": 4.2,
       "attackCooldownTicks": 14,
-      "trainTicks": 260,
+      "trainTicks": 585,
       "armor": 0,
       "shields": 0,
       "tags": [
@@ -581,7 +581,7 @@
       "attackDamage": 16,
       "attackRange": 1.0,
       "attackCooldownTicks": 20,
-      "trainTicks": 380,
+      "trainTicks": 855,
       "armor": 1,
       "shields": 0,
       "tags": [
@@ -611,7 +611,7 @@
       "attackDamage": 10,
       "attackRange": 3.0,
       "attackCooldownTicks": 14,
-      "trainTicks": 320,
+      "trainTicks": 720,
       "armor": 0,
       "shields": 0,
       "tags": [
@@ -638,7 +638,7 @@
       "attackDamage": 32,
       "attackRange": 7.2,
       "attackCooldownTicks": 42,
-      "trainTicks": 600,
+      "trainTicks": 1350,
       "armor": 1,
       "shields": 0,
       "tags": [
@@ -665,7 +665,7 @@
       "attackDamage": 7,
       "attackRange": 3.5,
       "attackCooldownTicks": 18,
-      "trainTicks": 470,
+      "trainTicks": 1058,
       "armor": 1,
       "shields": 0,
       "tags": [
@@ -1126,7 +1126,7 @@
       "attackDamage": 6,
       "attackRange": 3.5,
       "attackCooldownTicks": 16,
-      "trainTicks": 320,
+      "trainTicks": 720,
       "armor": 0,
       "shields": 0,
       "tags": [
@@ -1153,7 +1153,7 @@
       "attackDamage": 10,
       "attackRange": 4.0,
       "attackCooldownTicks": 18,
-      "trainTicks": 400,
+      "trainTicks": 900,
       "armor": 0,
       "shields": 0,
       "tags": [
@@ -1182,7 +1182,7 @@
       "attackDamage": 28,
       "attackRange": 1.2,
       "attackCooldownTicks": 24,
-      "trainTicks": 620,
+      "trainTicks": 1395,
       "armor": 2,
       "shields": 0,
       "tags": [
@@ -1211,7 +1211,7 @@
       "attackDamage": 16,
       "attackRange": 5.0,
       "attackCooldownTicks": 16,
-      "trainTicks": 440,
+      "trainTicks": 990,
       "armor": 1,
       "shields": 0,
       "tags": [
@@ -1299,7 +1299,7 @@
       "attackDamage": 32,
       "attackRange": 6.5,
       "attackCooldownTicks": 32,
-      "trainTicks": 860,
+      "trainTicks": 1935,
       "armor": 2,
       "shields": 0,
       "tags": [
@@ -1332,7 +1332,7 @@
       "loam": 400,
       "lumen": 0,
       "maxHp": 2000,
-      "buildTicks": 900,
+      "buildTicks": 751,
       "vision": 10,
       "radius": 1.35,
       "supplyProvided": 15,
@@ -1351,7 +1351,14 @@
       "auraAttackBonus": 0,
       "auraVisionBonus": 0.0,
       "auraName": "Standards Aura",
-      "canDecamp": false
+      "canDecamp": false,
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "earthans.drill_hall",
@@ -1361,7 +1368,7 @@
       "loam": 150,
       "lumen": 0,
       "maxHp": 1000,
-      "buildTicks": 480,
+      "buildTicks": 400,
       "vision": 8,
       "radius": 1.0,
       "supplyProvided": 0,
@@ -1390,7 +1397,14 @@
       "auraAttackBonus": 0,
       "auraVisionBonus": 0.0,
       "auraName": "",
-      "canDecamp": true
+      "canDecamp": true,
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "earthans.supply_depot",
@@ -1400,7 +1414,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 450,
-      "buildTicks": 240,
+      "buildTicks": 200,
       "vision": 7,
       "radius": 0.6,
       "supplyProvided": 8,
@@ -1414,7 +1428,14 @@
       "auraAttackBonus": 0,
       "auraVisionBonus": 0.0,
       "auraName": "",
-      "canDecamp": false
+      "canDecamp": false,
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "earthans.lantern_kiln",
@@ -1424,7 +1445,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 500,
-      "buildTicks": 240,
+      "buildTicks": 200,
       "vision": 6,
       "radius": 0.6,
       "supplyProvided": 0,
@@ -1438,7 +1459,14 @@
       "auraAttackBonus": 0,
       "auraVisionBonus": 0.0,
       "auraName": "",
-      "canDecamp": false
+      "canDecamp": false,
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.hearthroot",
@@ -1448,7 +1476,7 @@
       "loam": 400,
       "lumen": 0,
       "maxHp": 2000,
-      "buildTicks": 900,
+      "buildTicks": 831,
       "vision": 10,
       "radius": 1.35,
       "supplyProvided": 15,
@@ -1467,7 +1495,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "canopyRadius": 6.0
+      "canopyRadius": 6.0,
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.brood_grove",
@@ -1477,7 +1512,7 @@
       "loam": 150,
       "lumen": 0,
       "maxHp": 1000,
-      "buildTicks": 480,
+      "buildTicks": 443,
       "vision": 8,
       "radius": 1.0,
       "supplyProvided": 0,
@@ -1508,7 +1543,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "canopyRadius": 4.0
+      "canopyRadius": 4.0,
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.seedpod",
@@ -1518,7 +1560,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 450,
-      "buildTicks": 240,
+      "buildTicks": 222,
       "vision": 7,
       "radius": 0.6,
       "supplyProvided": 8,
@@ -1533,7 +1575,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "canopyRadius": 3.0
+      "canopyRadius": 3.0,
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.sunwell_bloom",
@@ -1543,7 +1592,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 500,
-      "buildTicks": 240,
+      "buildTicks": 222,
       "vision": 6,
       "radius": 0.6,
       "supplyProvided": 0,
@@ -1558,7 +1607,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "canopyRadius": 4.0
+      "canopyRadius": 4.0,
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.reliquary",
@@ -1568,7 +1624,7 @@
       "loam": 400,
       "lumen": 0,
       "maxHp": 2000,
-      "buildTicks": 900,
+      "buildTicks": 730,
       "vision": 10,
       "radius": 1.35,
       "supplyProvided": 15,
@@ -1587,7 +1643,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "processionRadius": 8.0
+      "processionRadius": 8.0,
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.chorus_hall",
@@ -1597,7 +1660,7 @@
       "loam": 150,
       "lumen": 0,
       "maxHp": 1000,
-      "buildTicks": 480,
+      "buildTicks": 389,
       "vision": 8,
       "radius": 1.0,
       "supplyProvided": 0,
@@ -1625,7 +1688,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "processionRadius": 6.0
+      "processionRadius": 6.0,
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": true,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.relay",
@@ -1635,7 +1705,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 450,
-      "buildTicks": 240,
+      "buildTicks": 195,
       "vision": 7,
       "radius": 0.6,
       "supplyProvided": 8,
@@ -1650,7 +1720,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "processionRadius": 7.0
+      "processionRadius": 7.0,
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.chorus_lens",
@@ -1660,7 +1737,7 @@
       "loam": 100,
       "lumen": 0,
       "maxHp": 500,
-      "buildTicks": 240,
+      "buildTicks": 195,
       "vision": 6,
       "radius": 0.6,
       "supplyProvided": 0,
@@ -1675,7 +1752,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "processionRadius": 4.0
+      "processionRadius": 4.0,
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "unwritten.scriptorium",
@@ -1704,7 +1788,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "frameRadius": 6.0
+      "frameRadius": 6.0,
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "unwritten.drafting_hall",
@@ -1742,7 +1833,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "frameRadius": 4.0
+      "frameRadius": 4.0,
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "unwritten.folio_cache",
@@ -1767,7 +1865,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "frameRadius": 6.0
+      "frameRadius": 6.0,
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "unwritten.margin_siphon",
@@ -1792,7 +1897,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "frameRadius": 4.0
+      "frameRadius": 4.0,
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "earthans.sky_dock",
@@ -1802,7 +1914,7 @@
       "loam": 150,
       "lumen": 50,
       "maxHp": 950,
-      "buildTicks": 520,
+      "buildTicks": 434,
       "vision": 8,
       "radius": 1.05,
       "supplyProvided": 0,
@@ -1822,7 +1934,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": true,
-      "requires": "earthans.drill_hall"
+      "requires": "earthans.drill_hall",
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "earthans.standards_hall",
@@ -1832,7 +1951,7 @@
       "loam": 120,
       "lumen": 0,
       "maxHp": 650,
-      "buildTicks": 360,
+      "buildTicks": 300,
       "vision": 7,
       "radius": 0.9,
       "supplyProvided": 0,
@@ -1850,7 +1969,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "Drill Standards",
       "canDecamp": false,
-      "requires": "earthans.drill_hall"
+      "requires": "earthans.drill_hall",
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.hearttree",
@@ -1860,7 +1986,7 @@
       "loam": 150,
       "lumen": 0,
       "maxHp": 750,
-      "buildTicks": 420,
+      "buildTicks": 388,
       "vision": 8,
       "radius": 1.0,
       "supplyProvided": 0,
@@ -1882,7 +2008,14 @@
       "auraName": "",
       "canDecamp": false,
       "canopyRadius": 7.0,
-      "requires": "choir.brood_grove"
+      "requires": "choir.brood_grove",
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.cloud_roost",
@@ -1892,7 +2025,7 @@
       "loam": 150,
       "lumen": 50,
       "maxHp": 950,
-      "buildTicks": 480,
+      "buildTicks": 443,
       "vision": 8,
       "radius": 1.05,
       "supplyProvided": 0,
@@ -1912,7 +2045,14 @@
       "auraName": "",
       "canDecamp": false,
       "canopyRadius": 4.0,
-      "requires": "choir.hearttree"
+      "requires": "choir.hearttree",
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.elder_glade",
@@ -1922,7 +2062,7 @@
       "loam": 200,
       "lumen": 100,
       "maxHp": 1100,
-      "buildTicks": 600,
+      "buildTicks": 554,
       "vision": 8,
       "radius": 1.15,
       "supplyProvided": 0,
@@ -1940,7 +2080,14 @@
       "auraName": "",
       "canDecamp": false,
       "canopyRadius": 5.0,
-      "requires": "choir.cloud_roost"
+      "requires": "choir.cloud_roost",
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.sanctum",
@@ -1950,7 +2097,7 @@
       "loam": 150,
       "lumen": 50,
       "maxHp": 750,
-      "buildTicks": 440,
+      "buildTicks": 357,
       "vision": 8,
       "radius": 1.0,
       "supplyProvided": 0,
@@ -1970,7 +2117,14 @@
       "auraName": "",
       "canDecamp": false,
       "processionRadius": 7.0,
-      "requires": "rorgh.chorus_hall"
+      "requires": "rorgh.chorus_hall",
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": true,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.procession_gate",
@@ -1980,7 +2134,7 @@
       "loam": 200,
       "lumen": 100,
       "maxHp": 1000,
-      "buildTicks": 560,
+      "buildTicks": 454,
       "vision": 8,
       "radius": 1.1,
       "supplyProvided": 0,
@@ -2001,7 +2155,14 @@
       "auraName": "",
       "canDecamp": false,
       "processionRadius": 8.0,
-      "requires": "rorgh.chorus_hall"
+      "requires": "rorgh.chorus_hall",
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": true,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "unwritten.observatory",
@@ -2031,7 +2192,14 @@
       "auraName": "",
       "canDecamp": false,
       "frameRadius": 5.0,
-      "requires": "unwritten.drafting_hall"
+      "requires": "unwritten.drafting_hall",
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "unwritten.cathedral",
@@ -2062,7 +2230,14 @@
       "auraName": "",
       "canDecamp": false,
       "frameRadius": 5.0,
-      "requires": "unwritten.drafting_hall"
+      "requires": "unwritten.drafting_hall",
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "earthans.censorate",
@@ -2072,7 +2247,7 @@
       "loam": 200,
       "lumen": 100,
       "maxHp": 950,
-      "buildTicks": 540,
+      "buildTicks": 450,
       "vision": 8,
       "radius": 1.05,
       "supplyProvided": 0,
@@ -2090,7 +2265,14 @@
       "auraAttackBonus": 0,
       "auraVisionBonus": 0.0,
       "auraName": "",
-      "canDecamp": true
+      "canDecamp": true,
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.radiance_spire",
@@ -2100,7 +2282,7 @@
       "loam": 200,
       "lumen": 100,
       "maxHp": 1000,
-      "buildTicks": 560,
+      "buildTicks": 454,
       "vision": 8,
       "radius": 1.1,
       "supplyProvided": 0,
@@ -2119,7 +2301,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "processionRadius": 9.0
+      "processionRadius": 9.0,
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": true,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "unwritten.palimpsest_hall",
@@ -2148,7 +2337,14 @@
       "auraVisionBonus": 0.0,
       "auraName": "",
       "canDecamp": false,
-      "frameRadius": 7.0
+      "frameRadius": 7.0,
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     },
     {
       "id": "earthans.signal_bastion",
@@ -2158,7 +2354,7 @@
       "loam": 100,
       "lumen": 50,
       "maxHp": 620,
-      "buildTicks": 400,
+      "buildTicks": 334,
       "vision": 10,
       "radius": 0.95,
       "supplyProvided": 0,
@@ -2173,7 +2369,14 @@
       "auraVisionBonus": 1.5,
       "auraName": "Signal Net",
       "canDecamp": false,
-      "requires": "earthans.standards_hall"
+      "requires": "earthans.standards_hall",
+      "constructionMode": "worker_channel",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": true,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "choir.spore_spire",
@@ -2183,7 +2386,7 @@
       "loam": 100,
       "lumen": 50,
       "maxHp": 560,
-      "buildTicks": 380,
+      "buildTicks": 351,
       "vision": 9,
       "radius": 0.9,
       "supplyProvided": 0,
@@ -2199,7 +2402,14 @@
       "auraName": "",
       "canDecamp": false,
       "canopyRadius": 5.0,
-      "requires": "choir.hearttree"
+      "requires": "choir.hearttree",
+      "constructionMode": "worker_mutate",
+      "requiresCanopy": true,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 0,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "rorgh.nexus_beacon",
@@ -2209,7 +2419,7 @@
       "loam": 100,
       "lumen": 50,
       "maxHp": 600,
-      "buildTicks": 400,
+      "buildTicks": 324,
       "vision": 9,
       "radius": 0.95,
       "supplyProvided": 0,
@@ -2225,7 +2435,14 @@
       "auraName": "",
       "canDecamp": false,
       "processionRadius": 8.0,
-      "requires": "rorgh.sanctum"
+      "requires": "rorgh.sanctum",
+      "constructionMode": "autonomous_warp",
+      "requiresCanopy": false,
+      "requiresProcessionPower": true,
+      "initChannelTicks": 15,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 0,
+      "draftingEchoMaxHp": 0
     },
     {
       "id": "unwritten.margin_spire",
@@ -2251,7 +2468,14 @@
       "auraName": "",
       "canDecamp": false,
       "frameRadius": 6.0,
-      "requires": "unwritten.observatory"
+      "requires": "unwritten.observatory",
+      "constructionMode": "echo_draft",
+      "requiresCanopy": false,
+      "requiresProcessionPower": false,
+      "initChannelTicks": 18,
+      "allowMultiWorkerAssist": false,
+      "frameSpeedBonusPercent": 20,
+      "draftingEchoMaxHp": 25
     }
   ],
   "upgrades": [

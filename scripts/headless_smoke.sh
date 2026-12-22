@@ -73,7 +73,11 @@ run_godot_case settings_selftest "Vibecraft settings selftest: ok" --verify-sett
 run_godot_case settings_screen "Vibecraft settings: profile=" --settings
 run_godot_case accessibility_screen "Vibecraft settings: profile=" --settings --ui-scale=125 --high-contrast --no-command-log
 run_godot_case campaign "Vibecraft demo:" --campaign=earthans.01 --advance=100
-run_godot_case campaign_selftest "Vibecraft campaign selftest: ok" --quickstart --verify-campaign --advance=20
+run_godot_case campaign_selftest "Vibecraft campaign selftest: ok missions=44 groups=5 per-race=True finale=True branches=True outcomes=True layout=True difficulty_mastery_roster=True ui-groups=True" --quickstart --verify-campaign --advance=20
+run_godot_case cinematic_selftest "Vibecraft cinematic selftest: ok" --quickstart --verify-cinematic --advance=20
+run_godot_case story_selftest "Vibecraft story selftest: ok" --quickstart --verify-story --advance=20
+run_godot_case witness_selftest "Vibecraft witness selftest: ok" --quickstart --verify-witness --advance=20
+run_godot_case living_hearthline_selftest "Vibecraft living hearthline selftest: ok" --quickstart --verify-living-hearthline --advance=20
 run_godot_case performance_selftest "Vibecraft performance selftest: ok" --quickstart --verify-performance --advance=5
 run_godot_case team_1v3 "Vibecraft demo:" --1v3 --autoplay --advance=100
 run_godot_case ai_vs_ai "Vibecraft demo:" --ai-vs-ai --advance=100

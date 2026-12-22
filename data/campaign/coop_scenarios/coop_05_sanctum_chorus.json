@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_05_sanctum_chorus",
   "name": "The Chorus That Refused",
   "biome": "chorus_sanctum",
@@ -540,6 +540,36 @@
       ],
       "tag": "amphitheater_weaver",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_05_commander_1",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        9.9,
+        9.5
+      ],
+      "tag": "coop_05_cmdr_a",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_05_commander_2",
+      "ownerSlot": 1,
+      "unitType": "choir.chorister",
+      "position": [
+        9.9,
+        22.5
+      ],
+      "tag": "coop_05_cmdr_b",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [
@@ -770,6 +800,357 @@
           "lumen": 40
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 420
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_05_resonance_altar",
+      "propKind": "shrine",
+      "position": [
+        24.0,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.7,
+      "blocking": false,
+      "tag": "coop_resonance_altar",
+      "label": "Resonance Amphitheater",
+      "glowColor": "#f5e29a"
+    },
+    {
+      "id": "coop_05_overchorus_lens",
+      "propKind": "beacon",
+      "position": [
+        31.0,
+        16.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "coop_overchorus_lens",
+      "label": "Overchorus Reliquary Lens",
+      "glowColor": "#ff7568"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_05_forced_quiet",
+      "name": "Forced-Unity Quiet Veil",
+      "shape": "circle",
+      "center": [
+        24.4,
+        16.4
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "anchor_drain",
+      "severity": 0.24,
+      "expandPerTick": 0.0011,
+      "maxRadius": 4.8,
+      "anchorTag": "coop_05_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_05_spline",
+      "name": "coop.05 \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.5,
+            10.5,
+            8.5
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            16.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.5,
+            7.4,
+            7.0
+          ],
+          "lookAt": [
+            24.0,
+            0.45,
+            16.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.0,
+            5.4,
+            11.5
+          ],
+          "lookAt": [
+            24.6,
+            0.5,
+            16.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_05_pov",
+      "name": "coop.05 \u2014 the First Voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_05_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "resonance_amphitheater"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_05_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.05 \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_05_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_05_cmdr_a",
+          "lookAtAreaId": "resonance_amphitheater"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_05_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_05_cmdr_b",
+          "lookAtAreaId": "resonance_amphitheater"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Overchorus has seized the Grand Reliquary. Its broadcast would make one mind of this whole world.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_05_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Then my Shepherd reaches the amphitheater and we break that forced Welcome together.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_05_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Shatter both Reliquaries. I will bring the Choir through the eastern causeway.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.05 \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Overchorus Reliquaries are singing in step! Their choir is trying to fold the plaza into one note!",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_05_cmdr_b",
+          "lookAtAreaId": "resonance_amphitheater"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_05_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_05_cmdr_a",
+          "lookAtAreaId": "resonance_amphitheater"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_05_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Hold the Resonance Amphitheater. A welcome that cannot be refused is not a welcome.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_05_bark_1",
+      "eventKind": "objective_halfway",
+      "speaker": "Cantor Ilun",
+      "text": "The Resonance Amphitheater is half-held. Keep the Overchorus off the dais!",
+      "portraitOrFlipbookId": "units_rorgh_cantor",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_05_bark_2",
+      "eventKind": "boss_spotted",
+      "speaker": "Mother Thistle",
+      "text": "Lattice Weavers are stitching the plaza shut! Break their chorus!",
+      "portraitOrFlipbookId": "units_choir_mammoth",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

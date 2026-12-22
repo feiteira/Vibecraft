@@ -79,8 +79,8 @@ public class CampaignPlaytestTests
             settings,
             maxTicks: 16_000);
 
-        Assert.Equal(31, summary.Missions);
-        Assert.Equal(31, summary.Victories);
+        Assert.Equal(44, summary.Missions);
+        Assert.Equal(44, summary.Victories);
         Assert.Equal(0, summary.Defeats);
         Assert.Equal(0, summary.MatchEnded);
         Assert.Equal(0, summary.Timeouts);
@@ -89,7 +89,7 @@ public class CampaignPlaytestTests
         Assert.InRange(summary.MinimumTicks, 1, 16_000);
         Assert.InRange(summary.MaximumTicks, 1, 16_000);
         Assert.Equal(16, summary.AggregateHash.Length);
-        Assert.Equal(31, summary.Results.Select(result => result.MissionId).Distinct().Count());
+        Assert.Equal(44, summary.Results.Select(result => result.MissionId).Distinct().Count());
         Assert.All(summary.Results, result =>
         {
             Assert.Equal("victory", result.Outcome);
@@ -100,10 +100,33 @@ public class CampaignPlaytestTests
             Assert.Null(result.RejectedCommandTypes);
         });
         var grouped = summary.Results.GroupBy(result => result.RaceId).ToDictionary(group => group.Key, group => group.Count());
-        Assert.Equal(8, grouped["earthans"]);
-        Assert.Equal(8, grouped["choir"]);
-        Assert.Equal(7, grouped["rorgh"]);
-        Assert.Equal(8, grouped["unwritten"]);
+        // 10 race-arc missions plus one Finale perspective each (finale.00 Rorgh, 01 Earthans, 02 Choir, 03 Unwritten).
+        Assert.Equal(11, grouped["earthans"]);
+        Assert.Equal(11, grouped["choir"]);
+        Assert.Equal(11, grouped["rorgh"]);
+        Assert.Equal(11, grouped["unwritten"]);
+    }
+
+    [Fact]
+    public void CampaignPlaytestRunner_BranchDeepeningMissionsWinWithEmptyLedger()
+    {
+        var (library, campaign, table, settings) = Load();
+        var ids = new[]
+        {
+            "earthans.05a2", "earthans.05b2", "choir.05a2", "choir.05b2",
+            "rorgh.05a2", "rorgh.05b2", "unwritten.05a2", "unwritten.05b2"
+        };
+        foreach (var id in ids)
+        {
+            var mission = campaign.GetMission(id);
+            var result = CampaignPlaytestRunner.RunMission(library, mission, table, settings, 16_000);
+            Assert.True(result.Victory, $"{id}: outcome={result.Outcome} ticks={result.Ticks} objectives={string.Join(",", result.Objectives.Select(o => $"{o.Id}:{o.Completed}:{o.Status}"))}");
+            Assert.Equal("victory", result.Outcome);
+            Assert.Equal(0, result.InvalidCommands);
+            Assert.InRange(result.Ticks, 1, 16_000);
+            Assert.NotNull(result.ResolvedOutcomeId);
+            Assert.Contains(result.Objectives, objective => objective.Primary && objective.Completed);
+        }
     }
 
     [Fact]

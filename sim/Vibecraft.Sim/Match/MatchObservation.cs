@@ -52,7 +52,11 @@ public sealed record ObservedUnit(
     bool IsObserved = false,
     IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
     bool IsScriptedLocked = false,
-    int? BuildTargetBuildingId = null);
+    int? BuildTargetBuildingId = null,
+    string? Tag = null,
+    string? DisplayName = null,
+    StoryUnitRole? StoryRole = null,
+    bool Invulnerable = false);
 
 public sealed record ObservedBuilding(
     int BuildingId,
@@ -73,7 +77,15 @@ public sealed record ObservedBuilding(
     IReadOnlyList<int>? ResearchQueueRemainingTicks = null,
     string? AddonId = null,
     bool AddonComplete = false,
-    Vec2? RallyPoint = null);
+    Vec2? RallyPoint = null,
+    ConstructionMode ConstructionMode = ConstructionMode.WorkerChannel,
+    bool IsPowerStalled = false,
+    bool IsDraftStalled = false,
+    int DraftingEchoHp = 0,
+    int DraftingEchoMaxHp = 0,
+    bool IsPowered = true,
+    int InitChannelTicksRemaining = 0,
+    bool ForagerConsumed = false);
 
 public sealed record ObservedNode(
     int NodeId,
@@ -92,6 +104,18 @@ public sealed record VisibleEntity(
     int Shield = 0,
     int MaxShield = 0);
 
+public sealed record ObservedProcessionField(
+    int OwnerId,
+    Vec2 Position,
+    float Radius,
+    int RemainingTicks);
+
+public sealed record ObservedCanopyClearZone(
+    int SourcePlayerId,
+    Vec2 Position,
+    float Radius,
+    int RemainingTicks);
+
 public sealed record MatchObservation(
     int PlayerId,
     int Tick,
@@ -99,4 +123,26 @@ public sealed record MatchObservation(
     IReadOnlyList<ObservedUnit> OwnUnits,
     IReadOnlyList<ObservedBuilding> OwnBuildings,
     IReadOnlyList<ObservedNode> Nodes,
-    IReadOnlyList<VisibleEntity> VisibleEnemies);
+    IReadOnlyList<VisibleEntity> VisibleEnemies,
+    IReadOnlyList<ObservedProcessionField>? OwnProcessionFields = null,
+    IReadOnlyList<ObservedCanopyClearZone>? CanopyClearZones = null,
+    StoryObservation? StoryObservation = null,
+    IReadOnlyList<string>? AllowedUnits = null,
+    IReadOnlyList<string>? AllowedBuildings = null,
+    IReadOnlyList<string>? AllowedUpgrades = null,
+    IReadOnlyList<string>? AllowedAddons = null,
+    bool AiPaused = false,
+    CampaignDifficulty Difficulty = CampaignDifficulty.Standard)
+{
+    public StoryObservation? Story => StoryObservation;
+
+    public int StoryTick => StoryObservation?.StoryTick ?? 0;
+
+    public IReadOnlyList<string>? RosterUnits => AllowedUnits;
+
+    public IReadOnlyList<string>? RosterBuildings => AllowedBuildings;
+
+    public IReadOnlyList<string>? RosterUpgrades => AllowedUpgrades;
+
+    public IReadOnlyList<string>? RosterAddons => AllowedAddons;
+}

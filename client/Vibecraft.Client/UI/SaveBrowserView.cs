@@ -117,7 +117,7 @@ public partial class SaveBrowserView : Control
         {
             listBox.AddChild(HearthlineUi.Label(_palette, _fonts, "No saved games yet.", 16, _palette.GoldBright));
             var empty = HearthlineUi.Label(_palette, _fonts,
-                "In a battle press F5 or click Save to create a quicksave. Leaving a battle also writes an auto-save here.",
+                "In a battle open Menu (Esc) → Save Game, or press F5 to create a quicksave. Leaving a battle also writes an auto-save here.",
                 12, _palette.Muted, wrap: true);
             listBox.AddChild(empty);
         }

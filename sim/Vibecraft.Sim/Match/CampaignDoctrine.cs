@@ -321,6 +321,25 @@ public static class CampaignDoctrineModifiers
                !string.Equals(layout?.Trim(), LayoutMultiplayer, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// Number of bonus objectives earned (ideal outcomes/mastery) needed to unlock
+    /// a Register Doctrine tier. Tier N requires N earned bonus objectives.
+    /// </summary>
+    public static bool IsDoctrineTierUnlocked(CampaignProgress? progress, CampaignCatalog? catalog, string raceId, int tier)
+    {
+        if (tier <= 0)
+        {
+            return true;
+        }
+
+        if (progress is null || catalog is null)
+        {
+            return false;
+        }
+
+        return progress.BonusObjectiveCount(catalog, raceId) >= tier;
+    }
+
     public static bool CanInject(CampaignDoctrineModifierSet? set, string? launchMode, string? layout) =>
         (set is null || set.IsEmpty) || IsAllowedForLaunch(launchMode, layout);
 
@@ -461,8 +480,8 @@ public static class CampaignDoctrineModifiers
                         "Shepherds and heralds move with purpose.",
                         Mods(("hero_durability_multiplier", 1.2f), ("production_speed_multiplier", 1.08f))),
                     new CampaignDoctrineOption("rorgh.communion.reliquary_bounty", "Reliquary Bounty",
-                        "The Reliquary yields deeper reserves.",
-                        Mods(("resource_gain_multiplier", 1.12f), ("hero_durability_multiplier", 1.1f)))
+                        "The Reliquary yields deeper reserves and raises its works faster.",
+                        Mods(("resource_gain_multiplier", 1.12f), ("build_speed_multiplier", 1.06f)))
                 }),
             new CampaignDoctrineDefinition(
                 "unwritten.margin.draft", "unwritten", 1,

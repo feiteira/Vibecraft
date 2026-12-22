@@ -12,7 +12,7 @@ namespace Vibecraft.Client;
 /// </summary>
 internal static class WorldDressing
 {
-    public static void Build(
+    public static int Build(
         Node3D root,
         TerrainField field,
         TerrainGrid grid,
@@ -21,7 +21,8 @@ internal static class WorldDressing
         ImageTexture fogTexture,
         byte[]? maskPixels,
         int maskWidth,
-        int maskHeight)
+        int maskHeight,
+        List<ShaderMaterial>? outMaterials = null)
     {
         var rng = new Random(unchecked((int)(TerrainField.StableSeed(scenario.Id + "-dressing") * 1000003f)));
         var anchors = BuildAnchors(scenario);
@@ -132,6 +133,7 @@ internal static class WorldDressing
             material.SetShaderParameter("tint", new Vector3(tint.R, tint.G, tint.B));
             material.SetShaderParameter("roughness", roughness);
             material.SetShaderParameter("emission_strength", emission);
+            outMaterials?.Add(material);
             return material;
         }
 
@@ -778,6 +780,187 @@ internal static class WorldDressing
         {
             AddBatch("Dressing_Shards", BuildShardMesh(look), shardTransforms, Material(Colors.White, 0.55f, 0.36f));
         }
+
+        // ------------------------------------------------ Narrative v3 props
+        var narrativeRoot = new Node3D { Name = "NarrativeProps" };
+        root.AddChild(narrativeRoot);
+        var builtProps = 0;
+        foreach (var prop in scenario.Props)
+        {
+            var node = BuildNarrativePropPreview(field, prop, look, outMaterials);
+            if (node is null)
+            {
+                continue;
+            }
+
+            narrativeRoot.AddChild(node);
+            builtProps++;
+        }
+
+        return builtProps;
+    }
+
+    /// <summary>Builds a procedural visual for a v3 narrative landmark prop (monolith/shrine/beacon/wreck/rift etc.).</summary>
+    public static Node3D? BuildNarrativePropPreview(
+        TerrainField field,
+        MapPropDefinition prop,
+        BiomeLook look,
+        List<ShaderMaterial>? outMaterials = null)
+    {
+        if (field is null || prop is null)
+        {
+            return null;
+        }
+
+        var kind = (prop.PropKind ?? string.Empty).Trim().ToLowerInvariant();
+        var glow = ParseGlowColor(prop.GlowColor, look);
+        var y = field.VisualHeightAt(prop.Position.X, prop.Position.Y);
+        var node = new Node3D
+        {
+            Name = $"Prop_{prop.Id}",
+            Position = new Vector3(prop.Position.X, y, prop.Position.Y),
+            RotationDegrees = new Vector3(0f, prop.YawDeg, 0f),
+            Scale = Vector3.One * MathF.Max(0.1f, prop.Scale)
+        };
+
+        var mesh = kind switch
+        {
+            var k when k.Contains("monolith") || k.Contains("memory") || k.Contains("tablet") => BuildMonumentMesh(look),
+            var k when k.Contains("pillar") || k.Contains("column") || k.Contains("lens") => BuildPillarMesh(look),
+            var k when k.Contains("shard") || k.Contains("rift") || k.Contains("quiet") || k.Contains("scar") => BuildShardMesh(look),
+            var k when k.Contains("tree") || k.Contains("grove") => BuildBroadleafTreeMesh(look),
+            var k when k.Contains("wreck") || k.Contains("bulkhead") || k.Contains("ark") => BuildWreckPropMesh(look, glow),
+            var k when k.Contains("shrine") || k.Contains("beacon") || k.Contains("altar") => BuildShrineBeaconPropMesh(look, glow),
+            _ => BuildLandmarkPropMesh(look, glow)
+        };
+
+        var material = new ShaderMaterial { Shader = new Shader { Code = WorldShaders.Prop }, RenderPriority = 2 };
+        var fog = look.FogColor ?? new Color(0.018f, 0.028f, 0.044f);
+        var glowEmission = kind.Contains("beacon") || kind.Contains("shrine") || kind.Contains("rift") || kind.Contains("quiet") ? 0.55f : 0.16f;
+        material.SetShaderParameter("fog_color", new Vector3(fog.R, fog.G, fog.B));
+        material.SetShaderParameter("tint", new Vector3(glow.R, glow.G, glow.B));
+        material.SetShaderParameter("roughness", 0.78f);
+        material.SetShaderParameter("emission_strength", glowEmission);
+        outMaterials?.Add(material);
+
+        node.AddChild(new MeshInstance3D
+        {
+            Name = "LandmarkMesh",
+            Mesh = mesh,
+            MaterialOverride = material,
+            CastShadow = GeometryInstance3D.ShadowCastingSetting.On
+        });
+
+        if (prop.Blocking)
+        {
+            node.AddChild(new MeshInstance3D
+            {
+                Name = "BlockingMarker",
+                Mesh = new CylinderMesh
+                {
+                    TopRadius = 0.72f,
+                    BottomRadius = 0.78f,
+                    Height = 0.04f,
+                    RadialSegments = 20,
+                    Rings = 1
+                },
+                Position = new Vector3(0f, 0.025f, 0f),
+                MaterialOverride = new StandardMaterial3D
+                {
+                    AlbedoColor = new Color(glow.R, glow.G, glow.B, 0.20f),
+                    Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded
+                },
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            });
+        }
+
+        if (!string.IsNullOrWhiteSpace(prop.Label))
+        {
+            node.AddChild(new Label3D
+            {
+                Name = "PropLabel",
+                Text = prop.Label!,
+                Position = new Vector3(0f, 2.35f, 0f),
+                Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
+                PixelSize = 0.006f,
+                FontSize = 28,
+                Modulate = new Color(glow.R, glow.G, glow.B, 0.85f),
+                OutlineSize = 6,
+                NoDepthTest = true
+            });
+        }
+
+        return node;
+    }
+
+    private static Color ParseGlowColor(string? value, BiomeLook look)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            var text = value.Trim();
+            if (!text.StartsWith('#'))
+            {
+                text = "#" + text;
+            }
+
+            try
+            {
+                return Color.FromHtml(text);
+            }
+            catch
+            {
+                // Fall through to biome accent.
+            }
+        }
+
+        return look.AccentColor ?? look.Ramp;
+    }
+
+    private static ArrayMesh BuildWreckPropMesh(BiomeLook look, Color glow)
+    {
+        var builder = new MeshBuilder();
+        var hull = Tint(new Color("4d4b48"), look, 0.18f);
+        var dark = hull.Darkened(0.24f);
+        var rust = Tint(new Color("8a5a3a"), look, 0.12f);
+        builder.Box(new Vector3(0f, 0.18f, 0f), new Vector3(1.5f, 0.30f, 0.85f), dark);
+        builder.Box(new Vector3(0.25f, 0.42f, 0.05f), new Vector3(-0.20f, 0.62f, 0.10f), hull);
+        builder.Box(new Vector3(0.18f, 0.30f, 0.05f), new Vector3(0.40f, 0.48f, -0.18f), rust);
+        builder.Frustum(new Vector3(0.55f, 0.10f, 0.32f), 0.18f, 0.12f, 0.42f, 6, hull, 0.4f);
+        builder.Frustum(new Vector3(-0.44f, 0.14f, -0.32f), 0.14f, 0.08f, 0.34f, 5, dark, 1.1f);
+        builder.Blob(new Vector3(0.10f, 0.58f, 0.14f), new Vector3(0.12f, 0.10f, 0.12f), 3, 6, glow.Lightened(0.15f), 0.2f, 0.06f);
+        return builder.Build();
+    }
+
+    private static ArrayMesh BuildShrineBeaconPropMesh(BiomeLook look, Color glow)
+    {
+        var builder = new MeshBuilder();
+        var stone = Tint(new Color("8f8774"), look, 0.20f);
+        var gold = Tint(new Color("d9b56a"), look, 0.10f);
+        builder.Box(new Vector3(0f, 0.12f, 0f), new Vector3(0.72f, 0.24f, 0.72f), stone.Darkened(0.14f));
+        builder.Frustum(new Vector3(0f, 0.24f, 0f), 0.26f, 0.20f, 0.40f, 6, stone);
+        builder.Frustum(new Vector3(0f, 0.64f, 0f), 0.20f, 0.12f, 0.78f, 6, stone.Lightened(0.06f));
+        builder.Box(new Vector3(0f, 1.04f, 0f), new Vector3(0.58f, 0.08f, 0.58f), gold);
+        builder.Blob(new Vector3(0f, 1.34f, 0f), new Vector3(0.22f, 0.22f, 0.22f), 4, 8, glow, 0.5f, 0.05f);
+        for (var i = 0; i < 4; i++)
+        {
+            var angle = i * MathF.Tau / 4f + MathF.PI * 0.25f;
+            var dir = new Vector3(MathF.Cos(angle), 0f, MathF.Sin(angle));
+            builder.Branch(dir * 0.50f + new Vector3(0f, 1.06f, 0f), dir * 0.30f + new Vector3(0f, 0.78f, 0f), 0.03f, 0.015f, 4, gold);
+        }
+
+        return builder.Build();
+    }
+
+    private static ArrayMesh BuildLandmarkPropMesh(BiomeLook look, Color glow)
+    {
+        var builder = new MeshBuilder();
+        var stone = Tint(new Color("7f7a6c"), look, 0.18f);
+        builder.Box(new Vector3(0f, 0.10f, 0f), new Vector3(0.62f, 0.20f, 0.62f), stone.Darkened(0.16f));
+        builder.Frustum(new Vector3(0f, 0.20f, 0f), 0.25f, 0.17f, 0.70f, 6, stone);
+        builder.Frustum(new Vector3(0f, 0.90f, 0f), 0.16f, 0.04f, 0.72f, 4, glow, 0.65f);
+        builder.Blob(new Vector3(0f, 1.42f, 0f), new Vector3(0.18f, 0.14f, 0.18f), 3, 7, glow.Lightened(0.10f), 0.7f, 0.05f);
+        return builder.Build();
     }
 
     private static List<(Vec2 Position, float Radius)> BuildAnchors(MatchScenario scenario)

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_02_glass_theta",
   "name": "Platform Theta",
   "biome": "thin_margin",
@@ -554,6 +554,36 @@
       ],
       "tag": "mirror_guard",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_02_commander_1",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.9,
+        7.5
+      ],
+      "tag": "coop_02_cmdr_a",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_02_commander_2",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        10.9,
+        20.5
+      ],
+      "tag": "coop_02_cmdr_b",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [],
@@ -744,6 +774,357 @@
           "loam": 100
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 360
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_02_thin_place_mirror",
+      "propKind": "memory_monolith",
+      "position": [
+        17.0,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "coop_theta_mirror",
+      "label": "Western Thin-Place Mirror",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "coop_02_flickering_wreck",
+      "propKind": "wreck",
+      "position": [
+        27.2,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "coop_theta_hull",
+      "label": "Platform Theta Wreckage",
+      "glowColor": "#55d6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_02_mirror_quiet",
+      "name": "Mirror Deck Quiet Pull",
+      "shape": "circle",
+      "center": [
+        27.0,
+        14.6
+      ],
+      "radius": 2.5,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.2,
+      "expandPerTick": 0.0009,
+      "maxRadius": 4.2,
+      "anchorTag": "coop_02_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_02_spline",
+      "name": "coop.02 \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            7.5,
+            10.5,
+            6.5
+          ],
+          "lookAt": [
+            17.0,
+            0.45,
+            14.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            13.5,
+            7.4,
+            5.0
+          ],
+          "lookAt": [
+            17.0,
+            0.45,
+            14.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            22.0,
+            5.4,
+            9.5
+          ],
+          "lookAt": [
+            17.6,
+            0.5,
+            14.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_02_pov",
+      "name": "coop.02 \u2014 the First Voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_02_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "thin_place_west"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_02_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.02 \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_02_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_02_cmdr_a",
+          "lookAtAreaId": "thin_place_west"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_02_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_02_cmdr_b",
+          "lookAtAreaId": "thin_place_west"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Platform Theta still flickers. Half these names are holding on by a question.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_02_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Then we write the question down before the mirror forgets we asked it.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_02_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Cantor Ilun and I will anchor the western mirror. Keep the east gate from closing on us.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.02 \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Protectorate walkers are waking on the mirror deck! They heard the thin place move.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_02_cmdr_b",
+          "lookAtAreaId": "thin_place_west"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_02_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_02_cmdr_a",
+          "lookAtAreaId": "thin_place_west"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_02_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Steady the western mirror and call every survivor back by name.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_02_bark_1",
+      "eventKind": "objective_halfway",
+      "speaker": "Cantor Ilun",
+      "text": "Western mirror is halfway anchored. Hold the flickering deck!",
+      "portraitOrFlipbookId": "units_rorgh_cantor",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_02_bark_2",
+      "eventKind": "ally_under_attack",
+      "speaker": "Quill",
+      "text": "Protectorate crossbows are closing on the Flickering Deck!",
+      "portraitOrFlipbookId": "units_unwritten_marginal",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

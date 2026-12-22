@@ -1,63 +1,152 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_unwritten_06",
-  "name": "Open Sea Verge",
+  "name": "The Open Sea",
   "biome": "thin_margin",
-  "width": 34,
-  "height": 18,
+  "width": 52,
+  "height": 30,
   "terrain": [
-    "..................................",
-    "........s.#.d.#dd...s.s...........",
-    ".............s.##ss...............",
-    "............s..###s.d.............",
-    "...........#sss##.................",
-    "...............##d................",
-    ".............d..d#................",
-    ".............s..s..d..............",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................s...............",
-    "............#...s..s..............",
-    "....................s#s...........",
-    "............s...d.d#..............",
-    "........dd.s...d....s.s...........",
-    "................sd.s#.d...........",
-    ".................................."
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "..................sssssssssssssssss.................",
+    "..................sddddddddddddddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sddd.........ddds.................",
+    "..................bbbb.........bbbb.................",
+    "..................bbbb.........bbbb.................",
+    "..................sddd.........ddds.................",
+    "..................sddd.........ddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sddddddddddddddds.................",
+    "..................sssssssssssssssss.................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "...................................................."
   ],
   "elevation": [
-    "22222222222^^........^^22222222222",
-    "22222222.2.^.........^.22222222222",
-    "22222222222r^........^r22222222222",
-    "22222222222r.........^r22222222222",
-    "22222222222.........r^r22222222222",
-    "222222222222^r......r^222222222222",
-    "2222222222222.....r..2222222222222",
-    "2222222222222.^^.^r.22222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222^^^^^r..2222222222222",
-    "2222222222222r^^^^r..2222222222222",
-    "2222222222222^^^^^..r2222222222222",
-    "222222222222.rrr.r..r^222222222222",
-    "22222222222r^..........22222222222",
-    "22222222222r........^^r22222222222",
-    "22222222..2.^........^.22222222222",
-    "22222222222^^........^.22222222222",
-    "22222222222^^........^^22222222222"
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "...................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Open Sea Verge — the final Unwritten patchwork around the old Summons anchors."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1180,
+      "startingLumen": 440,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal",
+          "unwritten.surveyor",
+          "unwritten.redactor",
+          "unwritten.revisionist",
+          "unwritten.skyfold",
+          "unwritten.palewing",
+          "unwritten.draft_golem",
+          "unwritten.treatise"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon",
+          "unwritten.cathedral",
+          "unwritten.observatory",
+          "unwritten.palimpsest_hall",
+          "unwritten.margin_spire"
+        ],
+        "upgrades": [
+          "unwritten.vision_1",
+          "unwritten.attack_1",
+          "unwritten.armor_1",
+          "unwritten.insight_architecture",
+          "unwritten.deep_script",
+          "unwritten.frame_anchors",
+          "unwritten.editorial_cycle",
+          "unwritten.attack_2",
+          "unwritten.armor_2"
+        ],
+        "addons": [
+          "unwritten.revision_desk"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        10.637,
+        15.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        41.363,
+        15.0
       ]
     }
   ],
@@ -65,176 +154,1281 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        13.023,
+        9.777
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.891,
+        10.482
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.62,
+        11.329
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        15.188,
+        12.292
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        15.578,
+        13.34
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        15.775,
+        14.441
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        15.775,
+        15.559
       ],
-      "amount": 750
+      "amount": 300
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        15.578,
+        16.66
       ],
-      "amount": 750
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.188,
+        17.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.62,
+        18.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.891,
+        19.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.023,
+        20.223
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
+        11.823,
+        9.251
       ],
-      "amount": 1250
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        9.815,
-        3.476
+        11.823,
+        20.749
       ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
+      "amount": 400
     },
     {
       "kind": "lumen",
       "position": [
-        33.192,
-        9.324
+        10.363,
+        21.14
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.977,
+        20.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.109,
+        19.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.38,
+        18.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.812,
+        17.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.422,
+        16.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.225,
+        15.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.225,
+        14.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.422,
+        13.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.812,
+        12.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        37.38,
+        11.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.109,
+        10.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        38.977,
+        9.777
+      ],
+      "amount": 300
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        40.177,
+        20.749
       ],
-      "amount": 600
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        40.177,
+        9.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        41.637,
+        8.86
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        9.5,
+        15.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        42.5,
+        15.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "unwritten_06_watch_1",
+      "position": [
+        22.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "unwritten_06_watch_2",
+      "position": [
+        35.5,
+        17.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "unwritten_06_rock_1",
+      "position": [
+        21.5,
+        21.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "unwritten_06_rock_2",
+      "position": [
+        31.5,
+        9.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "quill_06",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.0,
+        15.4
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_anchor",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "draughtsman_06",
+      "ownerSlot": 0,
+      "unitType": "unwritten.draughtsman",
+      "position": [
+        12.2,
+        14.0
+      ],
+      "initialOrder": "idle",
+      "tag": "draughtsman_guest",
+      "displayName": "the Draughtsman",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_seraph",
+      "ownerSlot": 1,
+      "unitType": "rorgh.seraph",
+      "position": [
+        35.5,
+        19.5
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_seraph",
+      "displayName": "The Curator's Seraph",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.35,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Anchor Chorus",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Final Certainty",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "open_sea_verge",
+      "name": "Open Sea Verge",
+      "shape": "circle",
+      "center": [
+        26.1,
+        15.0
+      ],
+      "radius": 3.1,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "patchwork_shore",
+      "name": "Patchwork Shore",
+      "shape": "circle",
+      "center": [
+        27.5,
+        17.5
+      ],
+      "radius": 2.4,
+      "color": "#f5e06b"
+    },
+    {
+      "id": "anchor_engine",
+      "name": "Old Summons Anchor",
+      "shape": "circle",
+      "center": [
+        35.5,
+        19.5
+      ],
+      "radius": 2.5,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1300
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 4000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "open_sea_verge",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "anchor_guard_wave",
+      "name": "Old Summons anchors release their guard",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1350
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            32.4,
+            17.6
+          ],
+          "tag": "anchor_guards",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "open_sea_verge"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Quill",
+          "text": "No one's tomorrow is decided. Hold the verge until the anchors crack!"
+        }
+      ]
+    },
+    {
+      "id": "curator_seraph_chorus",
+      "name": "The Seraph calls the old certainty chord",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2650
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            33.0,
+            20.0
+          ],
+          "tag": "certainty_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.censer",
+          "count": 1,
+          "targetPosition": [
+            31.0,
+            16.4
+          ],
+          "tag": "certainty_censer"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "open_sea_verge"
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_06_letters",
+      "name": "Hearthline Ledger payoff — unwritten.letters_delivered",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.letters_delivered",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.skyfold",
+          "count": 1,
+          "targetAreaId": "open_sea_verge",
+          "tag": "ledger_letters_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_06_clean_page",
+      "name": "Hearthline Ledger payoff — unwritten.clean_page_turned",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.clean_page_turned",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.draft_golem",
+          "count": 1,
+          "targetAreaId": "open_sea_verge",
+          "tag": "ledger_clean_page_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_06_village",
+      "name": "Hearthline Ledger payoff — unwritten.village_anchored",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.village_anchored",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 100
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_06_mirrors",
+      "name": "Hearthline Ledger payoff — unwritten.mirrors_stabilized",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.mirrors_stabilized",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        },
+        {
+          "kind": "reveal_area",
+          "owner": "player",
+          "targetAreaId": "open_sea_verge",
+          "radius": 9,
+          "durationTicks": 0
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.06",
+    "campaignGroup": "unwritten",
+    "act": "ACT III - THE LAST DRAFT",
+    "order": 9,
+    "title": "The Open Sea",
+    "subtitle": "Solo ending — The Open Sea / The Open Sea's Cost",
+    "briefing": "The Curator's choice is unwritten and the Hearthline becomes a patchwork of coexisting timelines. Break the anchors of the old Summons, defeat the Curator's Seraph, and keep the Open Sea unclosed for 200 ticks to choose what inherits.",
+    "storyRecap": "No one's tomorrow was decided. Not everyone woke up in the same today.",
+    "levelKind": "fortress_boss",
+    "race": "unwritten",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 7100,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.34,
+        "enemyHpMultiplier": 0.78,
+        "enemyDamageMultiplier": 0.73,
+        "bonusTimerMultiplier": 1.27,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.9,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.93,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.82,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.83,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1180,
+      "lumen": 440
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.surveyor",
+        "unwritten.redactor",
+        "unwritten.revisionist",
+        "unwritten.draft_golem",
+        "unwritten.palewing",
+        "unwritten.treatise"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "open_sea",
+        "name": "The Open Sea",
+        "description": "No one's tomorrow was decided. Not everyone woke up in the same today.",
+        "requiresObjectives": [
+          "break_curator_anchors",
+          "defeat_seraph_guardian",
+          "keep_open_sea_unclosed"
+        ],
+        "grantLedgerFlags": {
+          "unwritten.open_sea_promise": 2
+        }
+      },
+      {
+        "id": "open_sea_cost",
+        "name": "The Open Sea's Cost",
+        "description": "The patchwork survives, and some people flicker in and out of the same day.",
+        "requiresObjectives": [],
+        "grantLedgerFlags": {
+          "unwritten.open_sea_promise": 1
+        }
+      }
+    ],
+    "requiresMissions": [],
+    "cast": [
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_curator",
+        "displayName": "the Curator",
+        "role": "character",
+        "factionAccent": "curator",
+        "portraitId": "the_curator"
+      },
+      {
+        "id": "surveyor_line",
+        "displayName": "Surveyor Line",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_surveyor"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      },
+      {
+        "id": "scriptorium_echo",
+        "displayName": "Scriptorium Echo",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "buildings_unwritten_scriptorium"
+      },
+      {
+        "id": "eraser_column",
+        "displayName": "Eraser Column",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_eraser"
+      }
+    ],
+    "mastery": {
+      "parTicks": 7100,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "keep_open_sea_unclosed"
+    }
+  },
+  "props": [
+    {
+      "id": "open_sea_heart",
+      "propKind": "memory_monolith",
+      "position": [
+        26.1,
+        15.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 2.0,
+      "blocking": false,
+      "tag": "open_sea_heart_prop",
+      "label": "Open Sea Heart",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "open_sea_shore",
+      "propKind": "shrine",
+      "position": [
+        27.0,
+        18.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "patchwork_shore_prop",
+      "label": "Patchwork Shore",
+      "glowColor": "#f5e06b"
+    },
+    {
+      "id": "open_sea_anchor_engine",
+      "propKind": "wreck",
+      "position": [
+        34.4,
+        18.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "anchor_engine_prop",
+      "label": "Old Summons Anchor",
+      "glowColor": "#ff9e5e"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "open_sea_quiet_06",
+      "name": "Open Sea Quiet Swell",
+      "shape": "circle",
+      "center": [
+        34.0,
+        18.2
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.25,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.2,
+      "anchorTag": "quill_anchor"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_curator_anchors",
+      "description": "Break the anchors of the old Summons",
+      "kind": "destroy_enemy_headquarters",
+      "primary": true
+    },
+    {
+      "id": "defeat_seraph_guardian",
+      "description": "Defeat the Curator's Seraph guardian",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "rorgh.seraph",
+      "targetCount": 1
+    },
+    {
+      "id": "keep_open_sea_unclosed",
+      "description": "Keep the Open Sea unclosed for 200 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "open_sea_verge",
+      "targetTicks": 200,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_06_spline",
+      "name": "The Open Sea — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            15.6,
+            13.5,
+            6.5
+          ],
+          "lookAt": [
+            26.1,
+            0.45,
+            15.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            22.1,
+            9.6,
+            5.0
+          ],
+          "lookAt": [
+            26.6,
+            0.45,
+            15.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            31.6,
+            6.2,
+            10.0
+          ],
+          "lookAt": [
+            26.9,
+            0.5,
+            15.8
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_06_pov",
+      "name": "The Open Sea — quill anchor point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "quill_anchor"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "open_sea_verge"
+      },
+      "eyeHeightRatio": 0.83,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_06_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Open Sea — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_06_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "quill_anchor",
+          "lookAtAreaId": "open_sea_verge"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "quill_anchor",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "No one's tomorrow is decided. That is the sentence we have been trying to write.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_06_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Then let us keep it open, and make sure actual people wake up in it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Curator",
+          "text": "One may pass. The rest will be remembered. I am sorry that remembering is not enough.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_curator"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Open Sea — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Surveyor Line",
+          "text": "The old Summons anchors are drawing certainty from the patchwork! Break them!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_surveyor"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Curator's Seraph is singing the old chord. Hold the verge and keep the sea from freezing!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Every timeline we saved is flickering in and out. That is the price of holding them all.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Margin village you anchored was the first tomorrow we chose. It is still morning there.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.village_anchored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We warned Platform Theta before the unwriting. That mercy echoes in every timeline here.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.theta_survivors_warned",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The thin-place mirrors held. Now they carry the Open Sea instead of tearing it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.mirrors_stabilized",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The delegation crossed for actual lives. Let this sea hold room for them.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.quill_argument_held",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 840,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The Redactor's cut was clean. Remember that every clean cut here cost a world.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.redactor_knife_wielded",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 960,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The letters reached tomorrow and people stayed real in it. The Open Sea is wider for them.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.letters_delivered",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 1080,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The Clean Page was turned, not torn from the world. Even the Redactor left a margin.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.clean_page_turned",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Open Sea — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The Curator's choice is unwritten. The Hearthline is a patchwork of coexisting tomorrows.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "No one's tomorrow was decided. Not everyone woke up in the same today.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Open Sea — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Open Sea Verge is open. I can see a hundred versions of this shore at once.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_06_bark_treatise",
+      "eventKind": "first_unit_trained",
+      "speaker": "Draughtsman Crew",
+      "text": "Treatise has launched. Its long guns can break the anchor chorus from range.",
+      "portraitOrFlipbookId": "units_unwritten_treatise",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_06_bark_revision",
+      "eventKind": "first_building_built",
+      "speaker": "Scriptorium Echo",
+      "text": "Revision Desk built. Echoes reform faster and our Drafts finish sooner.",
+      "portraitOrFlipbookId": "buildings_unwritten_observatory",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_06_bark_seraph",
+      "eventKind": "boss_spotted",
+      "speaker": "Eraser Column",
+      "text": "The Curator's Seraph is singing! Break its chord before the anchors harden!",
+      "portraitOrFlipbookId": "units_unwritten_skirmisher",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

@@ -1,0 +1,1237 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_unwritten_05b2",
+  "name": "The Clean Page",
+  "biome": "glass_flats",
+  "width": 47,
+  "height": 29,
+  "terrain": [
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##.................",
+    "....................##......##................."
+  ],
+  "elevation": [
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "..............^................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    ".................................^.............",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "...............................................",
+    "..............................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Redactor branch — a split sabotage strike on the Curator anchor-engine."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1080,
+      "startingLumen": 380,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "unwritten.draughtsman",
+          "unwritten.skirmisher",
+          "unwritten.eraser",
+          "unwritten.marginal",
+          "unwritten.surveyor",
+          "unwritten.redactor",
+          "unwritten.revisionist",
+          "unwritten.draft_golem"
+        ],
+        "buildings": [
+          "unwritten.scriptorium",
+          "unwritten.drafting_hall",
+          "unwritten.folio_cache",
+          "unwritten.margin_siphon",
+          "unwritten.cathedral",
+          "unwritten.observatory",
+          "unwritten.palimpsest_hall",
+          "unwritten.margin_spire"
+        ],
+        "upgrades": [
+          "unwritten.vision_1",
+          "unwritten.attack_1",
+          "unwritten.armor_1",
+          "unwritten.insight_architecture",
+          "unwritten.deep_script",
+          "unwritten.editorial_cycle"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.216,
+        14.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        37.063,
+        14.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        10.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        11.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        12.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        13.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.06,
+        15.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.746,
+        16.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.134,
+        17.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.255,
+        18.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        9.3
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        12.177,
+        19.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.677,
+        19.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.809,
+        19.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.08,
+        18.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.512,
+        17.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.122,
+        16.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.925,
+        15.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.925,
+        13.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.122,
+        12.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.512,
+        11.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.08,
+        10.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        33.809,
+        9.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.677,
+        9.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.877,
+        20.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        35.877,
+        8.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        37.337,
+        8.36
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.8,
+        14.5
+      ]
+    },
+    {
+      "center": [
+        38.2,
+        14.5
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "unwritten_05b2_watch_1",
+      "position": [
+        17.4,
+        14.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "unwritten_05b2_watch_2",
+      "position": [
+        25.4,
+        17.2
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "unwritten_05b2_rock_1",
+      "position": [
+        15.0,
+        17.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "unwritten_05b2_rock_2",
+      "position": [
+        30.4,
+        10.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "redactor_strike_unit",
+      "ownerSlot": 0,
+      "unitType": "unwritten.redactor",
+      "position": [
+        10.4,
+        14.8
+      ],
+      "initialOrder": "idle",
+      "tag": "redactor_strike",
+      "displayName": "the Redactor",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "quill_split_guest",
+      "ownerSlot": 0,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.6,
+        13.4
+      ],
+      "initialOrder": "idle",
+      "tag": "quill_split_guest",
+      "displayName": "Quill",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "curator_anchor_engine",
+      "ownerSlot": 1,
+      "buildingType": "earthans.signal_bastion",
+      "position": [
+        23.5,
+        14.2
+      ],
+      "isComplete": true,
+      "tag": "curator_anchor_engine"
+    }
+  ],
+  "areas": [
+    {
+      "id": "clean_page_frame",
+      "name": "Clean Page Frame",
+      "shape": "circle",
+      "center": [
+        25.4,
+        17.2
+      ],
+      "radius": 2.8,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "anchor_engine_vault",
+      "name": "Curator Anchor-Engine",
+      "shape": "circle",
+      "center": [
+        23.5,
+        14.2
+      ],
+      "radius": 2.5,
+      "color": "#ff8f6b"
+    },
+    {
+      "id": "margin_archive",
+      "name": "Margin Archive",
+      "shape": "circle",
+      "center": [
+        17.4,
+        14.4
+      ],
+      "radius": 2.3,
+      "color": "#f5e06b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1080
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3200
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "clean_page_frame",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "anchor_engine_guard_wave",
+      "name": "Earthan engine guards contest the anchor vault",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 860
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "anchor_engine_vault",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetAreaId": "anchor_engine_vault",
+          "tag": "engine_guards",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "clean_page_frame"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "the Redactor",
+          "text": "The engine is a certainty crowded into one room. Make room."
+        }
+      ]
+    },
+    {
+      "id": "clean_page_firecart_wave",
+      "name": "Earthan firecarts roll toward the Clean Page",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1760
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.firecart",
+          "count": 2,
+          "targetAreaId": "clean_page_frame",
+          "tag": "page_firecarts"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "clean_page_frame"
+        }
+      ]
+    },
+    {
+      "id": "ledger_unwritten_05b2_knife",
+      "name": "Hearthline Ledger payoff — unwritten.redactor_knife_wielded",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.redactor_knife_wielded",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "unwritten.draft_golem",
+          "count": 1,
+          "targetAreaId": "clean_page_frame",
+          "tag": "ledger_knife_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "unwritten.05b2",
+    "campaignGroup": "unwritten",
+    "act": "ACT II - THE PRUNING",
+    "order": 8,
+    "title": "The Clean Page",
+    "subtitle": "Redactor branch — split strike on a Curator anchor-engine",
+    "briefing": "The Redactor's campaign reaches a Curator anchor-engine. Split the team to unwrite its certainties before the page turns blank. Destroy the Curator anchor-engine, hold the Clean Page frame for 140 ticks, and secure the Margin Archive before the page closes.",
+    "storyRecap": "A clean page is not empty; it is the shape of everything the knife chose to forget.",
+    "levelKind": "split_heist",
+    "race": "unwritten",
+    "enemyRace": "earthans",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6300,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.36,
+        "enemyHpMultiplier": 0.76,
+        "enemyDamageMultiplier": 0.71,
+        "bonusTimerMultiplier": 1.29,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.88,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.91,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.8,
+        "enemyHpMultiplier": 1.1,
+        "enemyDamageMultiplier": 1.1,
+        "bonusTimerMultiplier": 0.81,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1080,
+      "lumen": 380
+    },
+    "startingForces": {
+      "player": [
+        "unwritten.draughtsman",
+        "unwritten.draughtsman",
+        "unwritten.skirmisher",
+        "unwritten.skirmisher",
+        "unwritten.eraser",
+        "unwritten.marginal",
+        "unwritten.surveyor",
+        "unwritten.redactor",
+        "unwritten.revisionist",
+        "unwritten.draft_golem",
+        "unwritten.skyfold",
+        "unwritten.palewing"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart",
+        "earthans.jade_ox"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "clean_page_complete",
+        "name": "The Clean Page Turned",
+        "description": "The Curator anchor-engine is unwritten, the Clean Page frame holds, and the Margin Archive is secured.",
+        "requiresObjectives": [
+          "destroy_anchor_engine",
+          "hold_clean_page",
+          "hold_margin_archive"
+        ],
+        "nextMission": "unwritten.06",
+        "grantLedgerFlags": {
+          "unwritten.clean_page_turned": 2
+        }
+      },
+      {
+        "id": "clean_page_torn",
+        "name": "The Page Holds",
+        "description": "The Curator engine is unwritten and the Clean Page holds, though the margin took the cut.",
+        "requiresObjectives": [],
+        "nextMission": "unwritten.06",
+        "grantLedgerFlags": {
+          "unwritten.clean_page_turned": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "unwritten.05b"
+    ],
+    "cast": [
+      {
+        "id": "the_redactor",
+        "displayName": "the Redactor",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_redactor"
+      },
+      {
+        "id": "quill",
+        "displayName": "Quill",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "quill"
+      },
+      {
+        "id": "the_draughtsman",
+        "displayName": "the Draughtsman",
+        "role": "character",
+        "factionAccent": "unwritten",
+        "portraitId": "the_draughtsman"
+      },
+      {
+        "id": "eraser_column",
+        "displayName": "Eraser Column",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_eraser"
+      },
+      {
+        "id": "draughtsman_crew",
+        "displayName": "Draughtsman Crew",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_draughtsman"
+      },
+      {
+        "id": "marginal_scout",
+        "displayName": "Marginal Scout",
+        "role": "field",
+        "factionAccent": "unwritten",
+        "flipbookId": "units_unwritten_marginal"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6300,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hold_margin_archive"
+    }
+  },
+  "props": [
+    {
+      "id": "clean_page_sheet",
+      "propKind": "memory_monolith",
+      "position": [
+        25.4,
+        17.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "clean_page_sheet",
+      "label": "The Clean Page",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "curator_anchor_engine_prop",
+      "propKind": "wreck",
+      "position": [
+        23.5,
+        14.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "curator_anchor_engine_prop",
+      "label": "Curator Anchor-Engine",
+      "glowColor": "#ff8f6b"
+    },
+    {
+      "id": "margin_archive_prop",
+      "propKind": "shrine",
+      "position": [
+        17.4,
+        14.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "margin_archive_prop",
+      "label": "Margin Archive",
+      "glowColor": "#f5e06b"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "clean_page_quiet",
+      "name": "Clean Page Quiet Cut",
+      "shape": "circle",
+      "center": [
+        25.6,
+        17.4
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "unhappening_dot",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 4.8,
+      "anchorTag": "redactor_strike"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "destroy_anchor_engine",
+      "description": "Unwrite the Curator anchor-engine certainty core",
+      "kind": "destroy_tagged_buildings",
+      "primary": true,
+      "targetTag": "curator_anchor_engine",
+      "targetCount": 1
+    },
+    {
+      "id": "hold_clean_page",
+      "description": "Hold the Clean Page frame for 140 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "clean_page_frame",
+      "targetTicks": 140,
+      "targetCount": 1
+    },
+    {
+      "id": "hold_margin_archive",
+      "description": "Secure the Margin Archive for 105 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "margin_archive",
+      "targetTicks": 105,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "unwritten_05b2_spline",
+      "name": "The Clean Page — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            16.0,
+            11.5,
+            7.6
+          ],
+          "lookAt": [
+            25.4,
+            0.45,
+            17.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            22.5,
+            8.6,
+            7.2
+          ],
+          "lookAt": [
+            25.9,
+            0.45,
+            17.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.8,
+            6.2,
+            13.3
+          ],
+          "lookAt": [
+            26.2,
+            0.5,
+            18.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "unwritten_05b2_pov",
+      "name": "The Clean Page — redactor strike point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "redactor_strike"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "clean_page_frame"
+      },
+      "eyeHeightRatio": 0.86,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "unwritten_05b2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Clean Page — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "glass_flats",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "unwritten_05b2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "redactor_strike",
+          "lookAtAreaId": "clean_page_frame"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "redactor_strike",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The Curator keeps an anchor-engine here. Every certainty in it is a crowd around one page. We will make room.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "unwritten_05b2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Room cut out of actual people is not a draft. If we unwrite this, we do it knowing the cost.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "Split the strike. Break the engine, hold the page, and keep a margin behind us.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Clean Page — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Eraser Column",
+          "text": "Engine guards on the anchor vault! They are trying to redraw the certainty core!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_unwritten_eraser"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "A clean page is not emptiness; it is what remains when the knife is honest.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "The Clean Page is pulling at the margin. Hold the frame before the whole section turns blank.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The knife cut clean at the anchor-spire. This engine is the next crowded paragraph.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.redactor_knife_wielded",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The knife cut cleanly at the anchor-spire. This engine is the next crowded paragraph.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.redactor_knife_wielded",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the Draughtsman",
+          "text": "The thin-place mirrors held before. Let this margin hold without cutting the page blank.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_draughtsman",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.mirrors_stabilized",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We warned Platform Theta before the fall. Let us be careful with what this engine kept.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "unwritten.theta_survivors_warned",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Clean Page — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The anchor-engine is unwritten. The Clean Page holds, and the margin is still ours.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "We cut a certainty out of the world. Let us remember the people who were standing on it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "quill"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Clean Page — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the Redactor",
+          "text": "The Clean Page frame is open. I can see every certainty the Curator wrote here.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_redactor"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "unwritten_05b2_bark_golem",
+      "eventKind": "first_unit_trained",
+      "speaker": "Draughtsman Crew",
+      "text": "Draft Golem stamped out. It can break the Curator engine's guard line alone.",
+      "portraitOrFlipbookId": "units_unwritten_draft_golem",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_05b2_bark_page",
+      "eventKind": "objective_halfway",
+      "speaker": "Eraser Column",
+      "text": "The Clean Page frame is half-held. Keep the engine guards off the margin!",
+      "portraitOrFlipbookId": "units_unwritten_eraser",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "unwritten_05b2_bark_redactor",
+      "eventKind": "hero_low_hp",
+      "speaker": "Marginal Scout",
+      "text": "The Redactor is hurt! Hold the anchor vault before the certainties rewrite him!",
+      "portraitOrFlipbookId": "units_unwritten_redactor",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "redactor_strike"
+    }
+  ]
+}

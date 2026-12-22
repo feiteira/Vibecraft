@@ -154,6 +154,9 @@ public partial class CodexView : Control
             case CodexTab.Manual:
                 BuildManualTab(state);
                 break;
+            case CodexTab.Campaign:
+                BuildCampaignTab(state);
+                break;
             default:
                 BuildBrowseTab(state);
                 break;
@@ -163,6 +166,7 @@ public partial class CodexView : Control
         {
             CodexTab.TechTrees => "Select a building card · click linked entries in the inspector · Guided Path walks each race in order",
             CodexTab.Manual => "◀ / ▶ or PageUp / PageDown flip pages · Esc returns to the menu",
+            CodexTab.Campaign => "Campaign Chronicle · Hinge Event perspectives · Ledger choices · custom campaign lore",
             _ => "Choose an entry on the left · click linked names to cross-reference · Esc returns to the menu"
         };
         var footer = HearthlineUi.Label(_palette, _fonts, hint, 10, _palette.Muted, mono: true);
@@ -736,6 +740,11 @@ public partial class CodexView : Control
             facts.AddChild(HearthlineUi.Label(_palette, _fonts, detail.TimingLine, 10, _palette.Muted, mono: true, wrap: true));
         }
 
+        if (!string.IsNullOrWhiteSpace(detail.UnlockBadge))
+        {
+            facts.AddChild(HearthlineUi.Label(_palette, _fonts, detail.UnlockBadge!, 10, _palette.Jade, mono: true, wrap: true));
+        }
+
         if (detail.Chips.Count > 0)
         {
             AddChips(facts, detail.Chips.Take(5).ToArray());
@@ -770,6 +779,24 @@ public partial class CodexView : Control
             }
         }
 
+        if (detail.LedgerNotes is { Count: > 0 })
+        {
+            body.AddChild(HearthlineUi.Label(_palette, _fonts, "HEARTHLINE LEDGER", 9, _palette.Gold, mono: true));
+            foreach (var note in detail.LedgerNotes)
+            {
+                AddWrapLabel(body, note, 11, _palette.Teal);
+            }
+        }
+
+        if (detail.CustomLore is { Count: > 0 })
+        {
+            body.AddChild(HearthlineUi.Label(_palette, _fonts, "CUSTOM CAMPAIGN LORE", 9, _palette.Gold, mono: true));
+            foreach (var entry in detail.CustomLore)
+            {
+                AddWrapLabel(body, $"{entry.Title}: {entry.Body}", 11, _palette.Text);
+            }
+        }
+
         foreach (var group in detail.LinkGroups)
         {
             if (group.Items.Count == 0)
@@ -785,6 +812,168 @@ public partial class CodexView : Control
         {
             body.AddChild(HearthlineUi.Label(_palette, _fonts, "RACE LORE", 9, _palette.Gold, mono: true));
             AddWrapLabel(body, detail.RaceLore, 11, _palette.Muted);
+        }
+    }
+
+    private void BuildCampaignTab(CodexViewState state)
+    {
+        if (_root is null)
+        {
+            return;
+        }
+
+        var chronicle = state.Chronicle ?? new CodexCampaignChronicleState(
+            "Campaign Chronicle",
+            "No campaign chronicle data available.",
+            Array.Empty<CodexChronicleEvent>(),
+            Array.Empty<CodexLedgerChoice>(),
+            Array.Empty<CodexCustomLoreEntry>(),
+            Array.Empty<string>(),
+            false,
+            null);
+        var panel = HearthlineUi.Panel(_palette,
+            new Color(_palette.PanelSolid, _palette.HighContrast ? 0.99f : 0.93f),
+            new Color(_palette.Gold, 0.32f),
+            1,
+            8);
+        panel.Position = new Vector2(40, ContentY);
+        panel.Size = new Vector2(1200, ContentHeight);
+        _root.AddChild(panel);
+
+        var scroll = new ScrollContainer
+        {
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        panel.AddChild(scroll);
+        var body = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        body.AddThemeConstantOverride("separation", 8);
+        scroll.AddChild(body);
+
+        var heading = new HBoxContainer();
+        heading.AddThemeConstantOverride("separation", 10);
+        body.AddChild(heading);
+        heading.AddChild(HearthlineUi.Label(_palette, _fonts, "CAMPAIGN CHRONICLE", 10, _palette.Gold, mono: true));
+        heading.AddChild(HearthlineUi.Label(_palette, _fonts, chronicle.Title, 20, _palette.GoldBright, display: true));
+        if (chronicle.CustomCampaignActive)
+        {
+            heading.AddChild(HearthlineUi.Label(_palette, _fonts,
+                $"CUSTOM CAMPAIGN ACTIVE: {chronicle.CustomCampaignTitle}", 10, _palette.Teal, mono: true));
+        }
+
+        AddWrapLabel(body, chronicle.Summary, 11, _palette.Muted);
+
+        body.AddChild(HearthlineUi.Label(_palette, _fonts, "FOUR SIDES OF THE SAME MINUTE", 10, _palette.Gold, mono: true));
+        if (chronicle.Events.Count == 0)
+        {
+            AddWrapLabel(body, "No Hinge Events recorded in this campaign.", 11, _palette.Muted);
+        }
+
+        foreach (var hinge in chronicle.Events)
+        {
+            var card = HearthlineUi.Panel(_palette, new Color(0.06f, 0.09f, 0.13f, 0.92f),
+                new Color(_palette.Teal, 0.35f), 1, 6);
+            body.AddChild(card);
+            var cardBox = new VBoxContainer();
+            cardBox.AddThemeConstantOverride("separation", 4);
+            card.AddChild(cardBox);
+            cardBox.AddChild(HearthlineUi.Label(_palette, _fonts, hinge.Name, 14, _palette.GoldBright, display: true));
+            if (!string.IsNullOrWhiteSpace(hinge.Description))
+            {
+                AddWrapLabel(cardBox, hinge.Description, 10, _palette.Muted);
+            }
+
+            if (hinge.SharedAnchors.Count > 0)
+            {
+                AddWrapLabel(cardBox, $"Shared anchors: {string.Join(" · ", hinge.SharedAnchors)}", 9, _palette.Teal, mono: true);
+            }
+
+            var columns = new HBoxContainer();
+            columns.AddThemeConstantOverride("separation", 6);
+            cardBox.AddChild(columns);
+            foreach (var race in new[] { "earthans", "choir", "rorgh", "unwritten" })
+            {
+                var column = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(260, 0) };
+                column.AddThemeConstantOverride("separation", 3);
+                columns.AddChild(column);
+                column.AddChild(HearthlineUi.Label(_palette, _fonts, race.ToUpperInvariant(), 9,
+                    RaceAccent(race), mono: true));
+                var perspectives = hinge.Perspectives.Where(item =>
+                    string.Equals(item.RaceId, race, StringComparison.Ordinal)).ToArray();
+                if (perspectives.Length == 0)
+                {
+                    column.AddChild(HearthlineUi.Label(_palette, _fonts, "—", 9, _palette.Muted));
+                }
+
+                foreach (var perspective in perspectives)
+                {
+                    var stateText = perspective.Completed
+                        ? $"COMPLETED · {perspective.MissionName}"
+                        : perspective.Unlocked ? $"AVAILABLE · {perspective.MissionName}" : $"LOCKED · {perspective.MissionName}";
+                    column.AddChild(HearthlineUi.Label(_palette, _fonts, stateText, 10,
+                        perspective.Completed ? _palette.Jade : perspective.Unlocked ? _palette.Gold : _palette.Muted, wrap: true));
+                    if (!string.IsNullOrWhiteSpace(perspective.Label))
+                    {
+                        column.AddChild(HearthlineUi.Label(_palette, _fonts, perspective.Label, 9, _palette.Text, wrap: true));
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(perspective.LedgerNote))
+                    {
+                        column.AddChild(HearthlineUi.Label(_palette, _fonts, perspective.LedgerNote, 8, _palette.Muted, mono: true, wrap: true));
+                    }
+
+                    column.AddChild(HearthlineUi.Label(_palette, _fonts,
+                        perspective.Completed ? $"Perspective Echo armed: {perspective.EchoFlag}" : perspective.EchoFlag,
+                        8, new Color(_palette.Teal, perspective.Completed ? 0.95f : 0.55f), mono: true, wrap: true));
+                }
+            }
+        }
+
+        body.AddChild(HearthlineUi.Label(_palette, _fonts, "HEARTHLINE LEDGER CHOICES", 10, _palette.Gold, mono: true));
+        if (chronicle.LedgerChoices.Count == 0)
+        {
+            AddWrapLabel(body, "No Hearthline Ledger choices recorded yet.", 11, _palette.Muted);
+        }
+        else
+        {
+            foreach (var choice in chronicle.LedgerChoices)
+            {
+                AddWrapLabel(body, $"• {choice.Flag} = {choice.Value}  ·  {choice.Source}", 10, _palette.Text);
+            }
+        }
+
+        if (chronicle.CompletedTrials.Count > 0)
+        {
+            body.AddChild(HearthlineUi.Label(_palette, _fonts, "CURATOR'S TRIALS CLEARED", 10, _palette.Gold, mono: true));
+            AddWrapLabel(body, string.Join(" · ", chronicle.CompletedTrials), 10, _palette.Plum);
+        }
+
+        body.AddChild(HearthlineUi.Label(_palette, _fonts, "CUSTOM CAMPAIGN LORE", 10, _palette.Gold, mono: true));
+        if (chronicle.CustomEntries.Count == 0)
+        {
+            AddWrapLabel(body, "No custom campaign codex entries active.", 11, _palette.Muted);
+        }
+        else
+        {
+            foreach (var entry in chronicle.CustomEntries)
+            {
+                var row = new HBoxContainer();
+                row.AddThemeConstantOverride("separation", 8);
+                body.AddChild(row);
+                var portrait = _portraitLookup(entry.PortraitId ?? entry.Id) ??
+                               (entry.RaceId is null ? null : _portraitLookup(entry.RaceId));
+                AddFramedTextureFixed(row, 48, 48, portrait,
+                    new Color(RaceAccent(entry.RaceId ?? "unwritten"), 0.6f),
+                    string.IsNullOrWhiteSpace(entry.Title) ? "?" : entry.Title[..1].ToUpperInvariant(),
+                    RaceAccent(entry.RaceId ?? "unwritten"), cover: true);
+                var textBox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+                textBox.AddThemeConstantOverride("separation", 2);
+                row.AddChild(textBox);
+                textBox.AddChild(HearthlineUi.Label(_palette, _fonts,
+                    $"{entry.Title}  ·  {entry.Kind.ToUpperInvariant()}", 11, _palette.GoldBright, mono: true));
+                AddWrapLabel(textBox, entry.Body, 10, _palette.Text);
+            }
         }
     }
 

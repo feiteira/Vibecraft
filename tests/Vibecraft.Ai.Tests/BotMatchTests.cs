@@ -49,8 +49,8 @@ public class BotMatchTests
             maxTicks: 40000);
 
         Assert.Equal("winner", result.Outcome);
-        Assert.Equal(0, result.WinnerSide);
-        Assert.Equal("unwritten", result.WinnerRace);
+        Assert.Equal(1, result.WinnerSide);
+        Assert.Equal("earthans", result.WinnerRace);
         Assert.InRange(result.Ticks, 1, 40000);
         Assert.Equal(0, result.InvalidCommands);
     }

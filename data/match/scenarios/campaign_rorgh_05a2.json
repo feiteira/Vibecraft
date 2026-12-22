@@ -1,0 +1,1234 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_rorgh_05a2",
+  "name": "The Second Voice",
+  "biome": "chorus_sanctum",
+  "width": 43,
+  "height": 25,
+  "terrain": [
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##.......................",
+    "..................##.......................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "..........................##...............",
+    "..........................##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##...............",
+    "..................##......##..............."
+  ],
+  "elevation": [
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "............^..............................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "..............................^............",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "..........................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Toleration branch — an escorted holdout family crosses a canyon refuge under Overchorus pressure."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1050,
+      "startingLumen": 360,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.shepherd",
+          "rorgh.herald",
+          "rorgh.seraph"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate",
+          "rorgh.nexus_beacon"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine",
+          "rorgh.lattice_communion",
+          "rorgh.processional_industry"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        9.916,
+        12.5
+      ]
+    },
+    {
+      "slot": 1,
+      "center": [
+        34.363,
+        12.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        12.955,
+        8.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.834,
+        9.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.446,
+        10.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.76,
+        11.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.76,
+        13.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.446,
+        14.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.834,
+        15.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        12.955,
+        16.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        11.877,
+        7.3
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        11.877,
+        17.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.977,
+        17.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.109,
+        17.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.38,
+        16.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.812,
+        15.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.422,
+        14.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.225,
+        13.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.225,
+        11.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.422,
+        10.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.812,
+        9.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.38,
+        8.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.109,
+        7.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.977,
+        7.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.177,
+        18.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.177,
+        6.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.637,
+        6.36
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        8.5,
+        12.5
+      ]
+    },
+    {
+      "center": [
+        35.5,
+        12.5
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_05a2_watch_1",
+      "position": [
+        17.0,
+        14.6
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_05a2_watch_2",
+      "position": [
+        30.4,
+        10.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_05a2_rock_1",
+      "position": [
+        15.2,
+        17.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_05a2_rock_2",
+      "position": [
+        27.8,
+        8.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ilun_second_voice",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        10.2,
+        12.8
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "first_voice_guest",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.4,
+        13.8
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice_guest",
+      "displayName": "the First Voice",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "holdout_a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        10.2,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "holdout_refusers",
+      "displayName": "Holdout Pilgrim",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "holdout_b",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        11.0,
+        10.6
+      ],
+      "initialOrder": "idle",
+      "tag": "holdout_refusers",
+      "displayName": "Holdout Pilgrim",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "second_voice_refuge",
+      "name": "Second Voice Refuge",
+      "shape": "circle",
+      "center": [
+        21.6,
+        12.4
+      ],
+      "radius": 2.8,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "holdout_camp",
+      "name": "Holdout Camp",
+      "shape": "circle",
+      "center": [
+        16.8,
+        14.8
+      ],
+      "radius": 2.4,
+      "color": "#86e08c"
+    },
+    {
+      "id": "overchorus_watch",
+      "name": "Overchorus Watch",
+      "shape": "circle",
+      "center": [
+        30.4,
+        10.2
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1000
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "second_voice_refuge",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_pressure_wave",
+      "name": "Overchorus hardliners press the holdout road",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetAreaId": "overchorus_watch",
+          "tag": "overchorus_pressure",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "second_voice_refuge"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They still refuse us. Good. Our task is to bring them home, not to fold them in."
+        }
+      ]
+    },
+    {
+      "id": "overchorus_chant_wave",
+      "name": "A hardliner chorus descends on the refuge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1760
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetAreaId": "overchorus_watch",
+          "tag": "hardliner_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.cantor",
+          "count": 1,
+          "targetAreaId": "holdout_camp",
+          "tag": "hardliner_cantor"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_05a2_open_hand",
+      "name": "Hearthline Ledger payoff — rorgh.open_hand_kept",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.open_hand_kept",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.seraph",
+          "count": 1,
+          "targetAreaId": "second_voice_refuge",
+          "tag": "ledger_open_hand_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.05a2",
+    "campaignGroup": "rorgh",
+    "act": "ACT II - THE PRUNING",
+    "order": 6,
+    "title": "The Second Voice",
+    "subtitle": "Toleration branch — Cantor Ilun escorts a holdout who still refuses communion",
+    "briefing": "The first refusal pact is tested when Cantor Ilun must escort a holdout who still refuses communion to safety without integrating them. Bring Cantor Ilun and the holdout family to the Second Voice refuge, keep the refuge open for 2300 ticks, and let the holdouts keep their no.",
+    "storyRecap": "The second voice in a chorus is the one that is allowed to say no.",
+    "levelKind": "escort_convoy",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5700,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1050,
+      "lumen": 360
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.herald",
+        "rorgh.seraph"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "second_voice_kept",
+        "name": "The Second Voice",
+        "description": "Cantor Ilun and the holdout family reach the refuge, both holdouts survive, and the refuge stays open.",
+        "requiresObjectives": [
+          "escort_ilun",
+          "keep_second_voice",
+          "protect_holdout_refusers"
+        ],
+        "nextMission": "rorgh.06",
+        "grantLedgerFlags": {
+          "rorgh.second_voice_honored": 2
+        }
+      },
+      {
+        "id": "second_voice_held",
+        "name": "The Holdout Reaches Safety",
+        "description": "The holdout family reaches the refuge, though the road cost them something.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.06",
+        "grantLedgerFlags": {
+          "rorgh.second_voice_honored": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.05a"
+    ],
+    "cast": [
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5700,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "protect_holdout_refusers"
+    }
+  },
+  "props": [
+    {
+      "id": "second_voice_bell",
+      "propKind": "beacon",
+      "position": [
+        21.6,
+        12.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "second_voice_bell",
+      "label": "Bell of the Second Voice",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "holdout_camp_tent",
+      "propKind": "shrine",
+      "position": [
+        16.8,
+        14.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "holdout_camp_prop",
+      "label": "Holdout Camp",
+      "glowColor": "#86e08c"
+    },
+    {
+      "id": "overchorus_listening_post",
+      "propKind": "wreck",
+      "position": [
+        30.4,
+        10.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "overchorus_post",
+      "label": "Overchorus Listening Post",
+      "glowColor": "#ff9e5e"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "second_voice_quiet",
+      "name": "Second Voice Quiet Veil",
+      "shape": "circle",
+      "center": [
+        21.8,
+        12.6
+      ],
+      "radius": 2.7,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.24,
+      "expandPerTick": 0.0013,
+      "maxRadius": 4.8,
+      "anchorTag": "cantor_ilun"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "escort_ilun",
+      "description": "Escort Cantor Ilun and the holdout family to the Second Voice refuge",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "rorgh.cantor",
+      "targetTag": "cantor_ilun",
+      "targetCount": 1,
+      "areaId": "second_voice_refuge",
+      "failOnLoss": false
+    },
+    {
+      "id": "keep_second_voice",
+      "description": "Keep the Second Voice refuge open for 2300 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2300
+    },
+    {
+      "id": "protect_holdout_refusers",
+      "description": "Protect both holdout pilgrims who still refuse communion",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "holdout_refusers",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_05a2_spline",
+      "name": "The Second Voice — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            12.2,
+            10.5,
+            2.8
+          ],
+          "lookAt": [
+            21.6,
+            0.45,
+            12.4
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            18.7,
+            9.6,
+            2.4
+          ],
+          "lookAt": [
+            22.1,
+            0.45,
+            12.9
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            26.0,
+            5.2,
+            8.5
+          ],
+          "lookAt": [
+            22.4,
+            0.5,
+            13.2
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_05a2_pov",
+      "name": "The Second Voice — cantor ilun point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "cantor_ilun"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "second_voice_refuge"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_05a2_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Second Voice — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05a2_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "cantor_ilun",
+          "lookAtAreaId": "second_voice_refuge"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "cantor_ilun",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "A holdout family still refuses communion. We will escort them to the Second Voice refuge without asking them to change.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_05a2_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Overchorus calls that betrayal. I call it the first lesson of consent: a no is still a voice.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Pilgrim Choir",
+          "text": "They are afraid of our songs. Walk beside them without singing over their names.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_pilgrim"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Second Voice — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Overchorus hardliners on the canyon ridge! They are coming to welcome the holdouts by force!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Stand between them and the holdout family. No one here becomes us today.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The refuge door stays open from both sides. That is what makes it a door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The open hand held clean at the refuge. Now we escort a holdout without closing it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.open_hand_kept",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The open hand held at the refuge. Now we escort a holdout without closing it.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.open_hand_kept",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "You let refusal stand at the synod. That freedom is what we carry on this road.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The first broadcast fell. Let no new chorus speak over a holdout's no.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.overchorus_broadcast_broken",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Second Voice — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The holdouts reached the refuge with their refusal intact. The Second Voice is not a copy of mine.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Overchorus sang all the way here and still could not make them one note.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Second Voice — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Second Voice refuge is in sight. I can hear the holdouts refusing and breathing.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_05a2_bark_seraph",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Seraphs aloft. Their lances can clear the ridge before the hardliners reach the holdouts.",
+      "portraitOrFlipbookId": "units_rorgh_seraph",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05a2_bark_holdout",
+      "eventKind": "objective_halfway",
+      "speaker": "Pilgrim Choir",
+      "text": "The holdout road is half-crossed. Keep the family between our shields and the ridge!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_05a2_bark_ilun",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "Cantor Ilun is wounded! Close the line around the holdout family!",
+      "portraitOrFlipbookId": "units_rorgh_cantor",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "cantor_ilun"
+    }
+  ]
+}

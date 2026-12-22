@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_07b_drowned_threshold",
   "name": "The Unpruned Tide",
   "biome": "heartgrove",
@@ -547,6 +547,36 @@
       ],
       "tag": "tide_guard",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_07b_commander_1",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        10.9,
+        7.5
+      ],
+      "tag": "coop_07b_cmdr_a",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_07b_commander_2",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        10.9,
+        22.5
+      ],
+      "tag": "coop_07b_cmdr_b",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [
@@ -776,6 +806,357 @@
           "lumen": 50
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 480
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_07b_lagoon_shrine_prop",
+      "propKind": "shrine",
+      "position": [
+        23.0,
+        15.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "coop_lagoon_shrine_prop",
+      "label": "Central Lagoon Shrine",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "coop_07b_anchor_bastion",
+      "propKind": "beacon",
+      "position": [
+        31.8,
+        11.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "coop_anchor_bastion_prop",
+      "label": "Curator Anchor Bastion",
+      "glowColor": "#ff7568"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_07b_tide_quiet",
+      "name": "Tidal Lagoon Quiet Swell",
+      "shape": "circle",
+      "center": [
+        23.4,
+        15.6
+      ],
+      "radius": 2.6,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.22,
+      "expandPerTick": 0.0011,
+      "maxRadius": 4.4,
+      "anchorTag": "coop_07b_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_07b_spline",
+      "name": "coop.07b \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            13.5,
+            10.5,
+            7.5
+          ],
+          "lookAt": [
+            23.0,
+            0.45,
+            15.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            19.5,
+            7.4,
+            6.0
+          ],
+          "lookAt": [
+            23.0,
+            0.45,
+            15.0
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.0,
+            5.4,
+            10.5
+          ],
+          "lookAt": [
+            23.6,
+            0.5,
+            15.6
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_07b_pov",
+      "name": "coop.07b \u2014 the First Voice point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_07b_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "lagoon_shrine"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_07b_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.07b \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "heartgrove",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_07b_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_07b_cmdr_a",
+          "lookAtAreaId": "lagoon_shrine"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07b_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_07b_cmdr_b",
+          "lookAtAreaId": "lagoon_shrine"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The freed timelines are surging across the threshold lagoons like a storm tide.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07b_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Then keep the Procession steady while my surveyor reaches the Central Lagoon Shrine.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_07b_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Guide the Draughtsman across the stepping islands. The anchor bastions are waking.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.07b \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Tide guards on the causeways! The lagoon shrine is calling every unpruned timeline home!",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_07b_cmdr_b",
+          "lookAtAreaId": "lagoon_shrine"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07b_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_07b_cmdr_a",
+          "lookAtAreaId": "lagoon_shrine"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_07b_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Hold the lagoon center. Both commanders must stand before the tide decides for us.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_07b_bark_1",
+      "eventKind": "objective_halfway",
+      "speaker": "Cantor Ilun",
+      "text": "The Lagoon Shrine is half-held. Keep the stepping islands clear!",
+      "portraitOrFlipbookId": "units_rorgh_cantor",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_07b_bark_2",
+      "eventKind": "ally_under_attack",
+      "speaker": "the Draughtsman",
+      "text": "Curator anchor guards are pressing the eastern island!",
+      "portraitOrFlipbookId": "units_unwritten_draughtsman",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

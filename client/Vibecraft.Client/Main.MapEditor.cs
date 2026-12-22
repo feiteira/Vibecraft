@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -207,6 +208,7 @@ public partial class Main
         _mapEditorView.OnNewMapConfirmed = CreateNewEditorMap;
         _mapEditorView.OnSaveAsConfirmed = SaveEditorMapAs;
         _mapEditorView.OnStatusMessage = ShowEditorStatus;
+        ConfigureStoryStudioIntegration();
         _mapEditorViewConfigured = true;
     }
 
@@ -453,12 +455,14 @@ public partial class Main
                        (kind & ~MapEditorChangeKind.TriggersSoft) == 0;
         var rebuildTerrain = (kind & (MapEditorChangeKind.Terrain | MapEditorChangeKind.Metadata |
                                       MapEditorChangeKind.Resize | MapEditorChangeKind.History |
-                                      MapEditorChangeKind.Open)) != 0;
+                                      MapEditorChangeKind.Open | MapEditorChangeKind.Props |
+                                      MapEditorChangeKind.QuietZones)) != 0;
         var syncObjects = rebuildTerrain ||
                           (kind & (MapEditorChangeKind.Objects | MapEditorChangeKind.Entities |
                                    MapEditorChangeKind.Areas | MapEditorChangeKind.Resize |
                                    MapEditorChangeKind.History | MapEditorChangeKind.Open |
-                                   MapEditorChangeKind.Players)) != 0;
+                                   MapEditorChangeKind.Players | MapEditorChangeKind.Story |
+                                   MapEditorChangeKind.Roster)) != 0;
         if (rebuildTerrain)
         {
             _world?.RebuildTerrainForEditor(doc, includeDressing: true);
@@ -474,7 +478,8 @@ public partial class Main
                              (kind & (MapEditorChangeKind.Terrain | MapEditorChangeKind.Objects |
                                       MapEditorChangeKind.Entities | MapEditorChangeKind.Areas |
                                       MapEditorChangeKind.Metadata | MapEditorChangeKind.Resize |
-                                      MapEditorChangeKind.History | MapEditorChangeKind.Open)) != 0;
+                                      MapEditorChangeKind.History | MapEditorChangeKind.Open |
+                                      MapEditorChangeKind.Props | MapEditorChangeKind.QuietZones)) != 0;
         RefreshEditorUi(rebuildLeft: !onlySoft || kind == MapEditorChangeKind.None, rebuildMinimap: rebuildMinimap);
         if ((kind & MapEditorChangeKind.Metadata) != 0 && _mapEditorView is not null)
         {
@@ -759,6 +764,8 @@ public partial class Main
         }
 
         if (_mapEditorView is not null &&
+            !_editorDirectorMode &&
+            !_editorPreviewActive &&
             !_mapEditorView.IsTextInputFocused &&
             !_mapEditorView.IsModalOpen &&
             !Input.IsKeyPressed(Key.Ctrl) &&
@@ -815,6 +822,9 @@ public partial class Main
 
         ClampEditorCamera();
         _world.UpdateEditorView(_editorCellSize, _editorCameraCenter, delta);
+        ProcessEditorDirectorCamera(delta);
+        ProcessEditorStoryPreview(delta);
+        ProcessEditorAtmospherePreview(delta);
         UpdateEditorMinimapBounds();
         _worldOverlayCanvas?.QueueRedraw();
     }
@@ -926,6 +936,20 @@ public partial class Main
                 {
                     _mapEditorView.CloseModal();
                 }
+                else if (_editorPreviewActive)
+                {
+                    StopEditorCameraPreview();
+                    ShowEditorStatus("Preview stopped — editor camera restored.");
+                }
+                else if (_editorDirectorMode)
+                {
+                    SetEditorDirectorMode(false);
+                }
+                else if (_mapEditorView.WorldTool != StoryWorldTool.None)
+                {
+                    _mapEditorView.SetWorldTool(StoryWorldTool.None);
+                    ShowEditorStatus("Story world placement cancelled.");
+                }
                 else if (_editorAreaPickCallback is not null)
                 {
                     _editorAreaPickCallback = null;
@@ -947,6 +971,18 @@ public partial class Main
 
             if (_mapEditorView.IsTextInputFocused || _mapEditorView.IsModalOpen)
             {
+                return;
+            }
+
+            if (_mapEditorView.HandleStoryStudioKey(key))
+            {
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
+            if (_editorDirectorMode || _editorPreviewActive)
+            {
+                GetViewport().SetInputAsHandled();
                 return;
             }
 
@@ -1011,6 +1047,25 @@ public partial class Main
 
         if (@event is InputEventMouseMotion motion)
         {
+            if (_editorDirectorMode)
+            {
+                if (_editorDirectorDragging)
+                {
+                    _editorDirectorYawDeg -= motion.Relative.X * 0.18f;
+                    _editorDirectorPitchDeg = Math.Clamp(_editorDirectorPitchDeg - motion.Relative.Y * 0.18f, -85f, 80f);
+                    _editorDirectorYawDeg = Mathf.PosMod(_editorDirectorYawDeg, 360f);
+                    ApplyEditorDirectorCamera();
+                }
+
+                _worldOverlayCanvas?.QueueRedraw();
+                return;
+            }
+
+            if (_editorPreviewActive)
+            {
+                return;
+            }
+
             if (!TryEditorScreenToWorld(motion.Position, out var world))
             {
                 return;
@@ -1079,6 +1134,28 @@ public partial class Main
 
         if (@event is InputEventMouseButton mouse)
         {
+            if (_editorDirectorMode)
+            {
+                if (mouse.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown && mouse.Pressed)
+                {
+                    _editorDirectorFov = CameraDirector.ClampFov(_editorDirectorFov + (mouse.ButtonIndex == MouseButton.WheelUp ? 2.5f : -2.5f));
+                    ApplyEditorDirectorCamera();
+                }
+                else if (mouse.ButtonIndex == MouseButton.Right)
+                {
+                    _editorDirectorDragging = mouse.Pressed;
+                }
+
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
+            if (_editorPreviewActive)
+            {
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
             if (mouse.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown && mouse.Pressed &&
                 IsEditorMapPoint(mouse.Position))
             {
@@ -1123,6 +1200,14 @@ public partial class Main
         if (_mapEditorView is not null && _mapEditorView.IsModalOpen)
         {
             return false;
+        }
+
+        if (_mapEditorView is not null && _mapEditorView.StoryStudioMode)
+        {
+            var left = _mapEditorView.ActiveLeftWidth;
+            var right = 1280f - _mapEditorView.ActiveRightWidth;
+            var bottom = 720f - _mapEditorView.ActiveBottomHeight;
+            return screen.X >= left && screen.X <= right && screen.Y >= 50f && screen.Y <= bottom;
         }
 
         return screen.X >= 268f && screen.X <= 1060f && screen.Y >= 50f && screen.Y <= 716f;
@@ -1176,6 +1261,52 @@ public partial class Main
     {
         if (_editorSession is null || _mapEditorView is null)
         {
+            return;
+        }
+
+        if (_mapEditorView.StoryStudioMode && _mapEditorView.WorldTool != StoryWorldTool.None)
+        {
+            var point = ClampToDocument(world);
+            if (_mapEditorView.WorldTool == StoryWorldTool.PlaceProp)
+            {
+                var id = NextUniqueDocumentId("prop", _editorSession.Document.Props.Select(prop => prop.Id));
+                _editorSession.UpsertNarrativeProp(new MapPropDefinition(
+                    id,
+                    "memory_monolith",
+                    point,
+                    0f,
+                    1f,
+                    false,
+                    null,
+                    id,
+                    "#f5c45b"));
+                _mapEditorView.SetWorldTool(StoryWorldTool.None);
+                _mapEditorView.SelectStoryItem(StorySelectionKind.Prop, id);
+                HandleEditorDocumentMutation(MapEditorChangeKind.Props | MapEditorChangeKind.Story);
+                ShowEditorStatus($"Placed narrative prop '{id}' at ({point.X:0.0}, {point.Y:0.0}).");
+            }
+            else if (_mapEditorView.WorldTool == StoryWorldTool.PlaceQuietZone)
+            {
+                var id = NextUniqueDocumentId("quiet", _editorSession.Document.QuietZones.Select(zone => zone.Id));
+                _editorSession.UpsertQuietZone(new QuietZoneDefinition(
+                    id,
+                    "Quiet Zone",
+                    MapAreaShape.Circle,
+                    point,
+                    Vec2.Zero,
+                    Vec2.Zero,
+                    4f,
+                    true,
+                    QuietZoneEffect.SlowAndMute,
+                    0.5f,
+                    0f,
+                    6f));
+                _mapEditorView.SetWorldTool(StoryWorldTool.None);
+                _mapEditorView.SelectStoryItem(StorySelectionKind.QuietZone, id);
+                HandleEditorDocumentMutation(MapEditorChangeKind.QuietZones | MapEditorChangeKind.Story);
+                ShowEditorStatus($"Placed Quiet zone '{id}' at ({point.X:0.0}, {point.Y:0.0}).");
+            }
+
             return;
         }
 
@@ -2011,6 +2142,7 @@ public partial class Main
     private static MapEditorChangeKind EditorChangeForMcpTool(string toolName) => toolName switch
     {
         "new_map" or "open_map" => MapEditorChangeKind.Open,
+        "save_map" => MapEditorChangeKind.None,
         "undo" or "redo" => MapEditorChangeKind.History,
         "paint_terrain" or "paint_elevation" => MapEditorChangeKind.Terrain,
         "set_biome_and_metadata" => MapEditorChangeKind.Metadata | MapEditorChangeKind.Terrain | MapEditorChangeKind.Objects,
@@ -2018,11 +2150,28 @@ public partial class Main
         "upsert_start" or "remove_start" or "upsert_resource_node" or "remove_resource_node" or
             "upsert_watchtower" or "remove_watchtower" or "upsert_destructible" or "remove_destructible" =>
             MapEditorChangeKind.Objects,
-        "place_unit" or "remove_unit" or "place_building" or "remove_building" =>
-            MapEditorChangeKind.Entities | MapEditorChangeKind.Objects,
-        "configure_players" => MapEditorChangeKind.Players | MapEditorChangeKind.Objects,
+        "place_unit" or "remove_unit" => MapEditorChangeKind.Entities | MapEditorChangeKind.Objects | MapEditorChangeKind.Roster | MapEditorChangeKind.Story,
+        "place_building" or "remove_building" => MapEditorChangeKind.Entities | MapEditorChangeKind.Objects,
+        "configure_players" => MapEditorChangeKind.Players | MapEditorChangeKind.Objects | MapEditorChangeKind.Roster,
         "upsert_area" or "remove_area" => MapEditorChangeKind.Areas | MapEditorChangeKind.Objects,
         "upsert_trigger" or "remove_trigger" => MapEditorChangeKind.Triggers,
+        "set_mission_story" => MapEditorChangeKind.Story,
+        "set_player_roster" => MapEditorChangeKind.Roster | MapEditorChangeKind.Players | MapEditorChangeKind.Story,
+        "upsert_objective" or "remove_objective" => MapEditorChangeKind.Objectives | MapEditorChangeKind.Story,
+        "upsert_camera_shot" or "remove_camera_shot" => MapEditorChangeKind.CameraShots | MapEditorChangeKind.Story,
+        "upsert_story_sequence" or "remove_story_sequence" => MapEditorChangeKind.Sequences | MapEditorChangeKind.Story,
+        "upsert_story_bark" or "remove_story_bark" => MapEditorChangeKind.Barks | MapEditorChangeKind.Story,
+        "upsert_narrative_prop" or "remove_narrative_prop" => MapEditorChangeKind.Props | MapEditorChangeKind.Story,
+        "upsert_quiet_zone" or "remove_quiet_zone" => MapEditorChangeKind.QuietZones | MapEditorChangeKind.Story,
+        "upsert_campaign_manifest" or "upsert_intermission" or "upsert_doctrine" or "export_campaign_pack" =>
+            MapEditorChangeKind.Manifest | MapEditorChangeKind.Story,
+        "import_campaign_pack" => MapEditorChangeKind.Open | MapEditorChangeKind.Manifest | MapEditorChangeKind.Story,
+        "get_story" or "get_player_roster" or "list_objectives" or "list_camera_shots" or
+            "list_story_sequences" or "list_story_barks" or "list_maps" or "get_map_summary" or
+            "get_terrain_region" or "list_catalog" or "validate_map" or "simulate_playtest" or
+            "bridge_control" or "validate_campaign" or "capture_shot_preview" or "simulate_branch_matrix" or
+            "analyze_mission_pacing" or "audit_campaign_continuity" or "generate_storyboard_report" =>
+            MapEditorChangeKind.None,
         _ => MapEditorChangeKind.None
     };
 
@@ -2033,30 +2182,35 @@ public partial class Main
             ["ok"] = true,
             ["action"] = action
         };
+        double? GetDouble(string name) =>
+            parameters.TryGetProperty(name, out var element) && element.ValueKind == JsonValueKind.Number
+                ? element.GetDouble()
+                : null;
+        string? GetString(string name) =>
+            parameters.TryGetProperty(name, out var element) && element.ValueKind == JsonValueKind.String
+                ? element.GetString()
+                : null;
+        int? GetInt(string name) =>
+            parameters.TryGetProperty(name, out var element) && element.ValueKind == JsonValueKind.Number &&
+            element.TryGetInt32(out var value)
+                ? value
+                : null;
+
         switch (action)
         {
             case "focus_camera":
             {
-                double? x = parameters.TryGetProperty("x", out var xElement) && xElement.ValueKind == JsonValueKind.Number
-                    ? xElement.GetDouble()
-                    : null;
-                double? y = parameters.TryGetProperty("y", out var yElement) && yElement.ValueKind == JsonValueKind.Number
-                    ? yElement.GetDouble()
-                    : null;
-                double? zoom = parameters.TryGetProperty("zoom", out var zoomElement) && zoomElement.ValueKind == JsonValueKind.Number
-                    ? zoomElement.GetDouble()
-                    : null;
-                if (x is double px)
+                if (GetDouble("x") is double px)
                 {
                     _editorCameraCenter = new Vec2((float)px, _editorCameraCenter.Y);
                 }
 
-                if (y is double py)
+                if (GetDouble("y") is double py)
                 {
                     _editorCameraCenter = new Vec2(_editorCameraCenter.X, (float)py);
                 }
 
-                if (zoom is double zoomValue && zoomValue > 0)
+                if (GetDouble("zoom") is double zoomValue && zoomValue > 0)
                 {
                     _editorCellSize = Math.Clamp((float)zoomValue, 8f, 64f);
                 }
@@ -2084,10 +2238,210 @@ public partial class Main
                 result["screen"] = _screen.ToString();
                 result["playtest"] = _isEditorPlaytest;
                 break;
+            case "preview_camera_shot":
+            case "scrub_sequence_tick":
+            case "preview_unit_pov":
+            {
+                var shotId = GetString("shotId");
+                var sampleT = (float)Math.Clamp(GetDouble("sampleT") ?? 0.0, 0.0, 1.0);
+                if (action == "preview_unit_pov")
+                {
+                    var unitId = GetString("unitId") ?? GetInt("unitId")?.ToString(CultureInfo.InvariantCulture);
+                    var doc = _editorSession?.Document;
+                    var unit = doc?.PreplacedUnits.FirstOrDefault(candidate =>
+                        string.Equals(candidate.Id, unitId, StringComparison.Ordinal) ||
+                        string.Equals(candidate.Tag, unitId, StringComparison.Ordinal) ||
+                        string.Equals(candidate.UnitTypeId, unitId, StringComparison.Ordinal)) ??
+                               doc?.PreplacedUnits.FirstOrDefault();
+                    if (unit is null)
+                    {
+                        result["ok"] = false;
+                        result["error"] = "No pre-placed unit available for preview_unit_pov.";
+                        break;
+                    }
+
+                    var povShot = doc!.CameraShots.FirstOrDefault(candidate => candidate.Mode == CameraShotMode.UnitPov) ??
+                                  new CameraShotDefinition(
+                                      "__bridge_unit_pov",
+                                      "Unit PoV",
+                                      CameraShotMode.UnitPov,
+                                      Target: new StoryCameraTarget(StoryCameraTargetKind.Unit, UnitId: unit.Id),
+                                      EyeHeightRatio: 0.82f,
+                                      ForwardOffset: 0.06f,
+                                      Fov: 70f,
+                                      DurationTicks: 160,
+                                      Follow: true);
+                    if (povShot.Target is null)
+                    {
+                        povShot = povShot with { Target = new StoryCameraTarget(StoryCameraTargetKind.Unit, UnitId: unit.Id) };
+                    }
+
+                    var outcome = PreviewEditorCameraShotDefinition(povShot, sampleT, persistent: true);
+                    result["ok"] = outcome.Ok;
+                    result["shotId"] = outcome.ShotId;
+                    result["unitId"] = unit.Id;
+                    result["sampleT"] = outcome.SampleT;
+                    result["mode"] = outcome.Mode;
+                    result["terrainClearance"] = outcome.TerrainClearance;
+                    result["selfExcluded"] = outcome.SelfExcluded;
+                    result["targetVisible"] = outcome.TargetVisible;
+                    if (outcome.Error is not null)
+                    {
+                        result["error"] = outcome.Error;
+                    }
+
+                    break;
+                }
+
+                if (action == "scrub_sequence_tick")
+                {
+                    var sequenceId = GetString("sequenceId") ??
+                                     (_editorSession?.Document.StorySequences.FirstOrDefault()?.Id);
+                    if (string.IsNullOrWhiteSpace(sequenceId))
+                    {
+                        result["ok"] = false;
+                        result["error"] = _match is not null && _isEditorPlaytest
+                            ? "Active playtest has no authored sequences."
+                            : "No story sequence available.";
+                        break;
+                    }
+
+                    var tick = Math.Max(0, GetInt("tick") ?? 0);
+                    _mapEditorView?.SetStoryPlayheadTick(tick);
+                    if (_screen == ScreenMode.MapEditor)
+                    {
+                        ApplyEditorSequencePreview(sequenceId!, tick, live: false);
+                    }
+
+                    result["sequenceId"] = sequenceId;
+                    result["tick"] = tick;
+                    result["playtest"] = _isEditorPlaytest;
+                    break;
+                }
+
+                if (string.IsNullOrWhiteSpace(shotId))
+                {
+                    result["ok"] = false;
+                    result["error"] = "preview_camera_shot requires 'shotId'.";
+                    break;
+                }
+
+                var shotOutcome = PreviewEditorCameraShot(shotId!, sampleT, persistent: sampleT <= 0.0001f);
+                result["ok"] = shotOutcome.Ok;
+                result["shotId"] = shotOutcome.ShotId;
+                result["sampleT"] = shotOutcome.SampleT;
+                result["mode"] = shotOutcome.Mode;
+                result["terrainClearance"] = shotOutcome.TerrainClearance;
+                result["selfExcluded"] = shotOutcome.SelfExcluded;
+                result["targetVisible"] = shotOutcome.TargetVisible;
+                if (shotOutcome.Error is not null)
+                {
+                    result["error"] = shotOutcome.Error;
+                }
+
+                break;
+            }
+            case "play_selected_sequence":
+            {
+                string? sequenceId = GetString("sequenceId");
+                if (string.IsNullOrWhiteSpace(sequenceId) && _mapEditorView is not null)
+                {
+                    sequenceId = _mapEditorView.SelectedStoryItem.Kind is StorySelectionKind.Sequence or StorySelectionKind.SequenceStep
+                        ? _mapEditorView.SelectedStoryItem.Key
+                        : null;
+                }
+
+                sequenceId ??= _editorSession?.Document.StorySequences.FirstOrDefault()?.Id;
+                if (string.IsNullOrWhiteSpace(sequenceId))
+                {
+                    result["ok"] = false;
+                    result["error"] = "No story sequence available.";
+                    break;
+                }
+
+                if (_isEditorPlaytest && _match is not null)
+                {
+                    PlaytestJumpToSequence(sequenceId);
+                }
+                else if (_screen == ScreenMode.MapEditor)
+                {
+                    ApplyEditorSequencePreview(sequenceId!, 0, live: true);
+                }
+
+                result["sequenceId"] = sequenceId;
+                result["playtest"] = _isEditorPlaytest;
+                break;
+            }
+            case "stop_preview":
+                StopEditorCameraPreview();
+                result["stopped"] = true;
+                break;
+            case "preview_atmosphere":
+            {
+                var biome = GetString("biome") ?? GetString("atmosphere") ?? _editorSession?.Document.Biome ?? "hearthline_meadow";
+                var quiet = (float)Math.Clamp(GetDouble("quietIntensity") ?? 0.5, 0.0, 1.0);
+                PreviewEditorAtmosphere(biome, quiet);
+                result["biome"] = biome;
+                result["quietIntensity"] = quiet;
+                break;
+            }
+            case "capture_shot_preview":
+            {
+                var shotId = GetString("shotId");
+                if (string.IsNullOrWhiteSpace(shotId))
+                {
+                    result["ok"] = false;
+                    result["error"] = "capture_shot_preview requires 'shotId'.";
+                    break;
+                }
+
+                var sampleT = (float)Math.Clamp(GetDouble("sampleT") ?? 0.5, 0.0, 1.0);
+                var outputPath = GetString("outputPath");
+                var outcome = PreviewEditorCameraShot(shotId!, sampleT, persistent: false, capture: true, outputPath: outputPath);
+                result["ok"] = outcome.Ok;
+                result["path"] = outcome.Path;
+                result["pngPath"] = outcome.Path;
+                result["outputPath"] = outcome.Path;
+                result["shotId"] = outcome.ShotId;
+                result["sampleT"] = outcome.SampleT;
+                result["mode"] = outcome.Mode;
+                result["terrainClearance"] = outcome.TerrainClearance;
+                result["selfExcluded"] = outcome.SelfExcluded;
+                result["targetVisible"] = outcome.TargetVisible;
+                result["diagnostics"] = new JsonObject
+                {
+                    ["shotId"] = outcome.ShotId,
+                    ["sampleT"] = outcome.SampleT,
+                    ["mode"] = outcome.Mode,
+                    ["terrainClearance"] = outcome.TerrainClearance,
+                    ["selfExcluded"] = outcome.SelfExcluded,
+                    ["targetVisible"] = outcome.TargetVisible
+                };
+                result["clipping"] = new JsonObject
+                {
+                    ["terrainClearance"] = outcome.TerrainClearance,
+                    ["clipped"] = outcome.TerrainClearance < 0f
+                };
+                result["visibility"] = new JsonObject
+                {
+                    ["targetVisible"] = outcome.TargetVisible,
+                    ["selfExcluded"] = outcome.SelfExcluded
+                };
+                if (outcome.Error is not null)
+                {
+                    result["error"] = outcome.Error;
+                }
+
+                break;
+            }
         }
 
         return result;
     }
+
+    // ---------------------------------------------------------------------
+    // Editor Playtest workflow
+    // ---------------------------------------------------------------------
 
     // ---------------------------------------------------------------------
     // Editor Playtest workflow
@@ -2122,13 +2476,21 @@ public partial class Main
         return "earthans";
     }
 
-    private void StartEditorPlaytest()
+    private void StartEditorPlaytest() => StartEditorPlaytest((EditorPlaytestOptions?)null);
+
+    private void StartEditorPlaytest(EditorPlaytestOptions? options)
     {
         if (_editorSession is null || _library is null || _table is null || _settings is null)
         {
             return;
         }
 
+        if (_editorDirectorMode)
+        {
+            SetEditorDirectorMode(false);
+        }
+
+        StopEditorCameraPreview();
         _editorValidation = _editorSession.Validate(_library.Catalog, _table);
         if (_editorValidation.ErrorCount > 0)
         {
@@ -2149,55 +2511,120 @@ public partial class Main
             return;
         }
 
-        var starts = scenario.Starts.OrderBy(start => start.Slot).ToArray();
-        if (starts.Length == 0)
-        {
-            ShowEditorStatus("Playtest requires at least one start slot.");
-            return;
-        }
-
         var slotDefinitions = document.PlayerSlots
             .GroupBy(slot => slot.Slot)
             .ToDictionary(group => group.Key, group => group.First());
-        var humanSlot = starts.Any(start => start.Slot == 0)
-            ? 0
-            : starts.FirstOrDefault(start =>
-                slotDefinitions.TryGetValue(start.Slot, out var definition) &&
-                definition.Controller == ScenarioSlotController.Human)?.Slot ?? starts[0].Slot;
-        _editorPlaytestControllers.Clear();
-        var participants = new List<SkirmishParticipant>();
-        foreach (var start in starts)
+        var slotIds = scenario.Starts.OrderBy(start => start.Slot).Select(start => start.Slot).ToList();
+        if (slotIds.Count == 0)
         {
-            slotDefinitions.TryGetValue(start.Slot, out var definition);
-            var race = ResolveEditorSlotRace(document, start.Slot, definition);
-            var controller = definition?.Controller ?? ScenarioSlotController.Default;
-            _editorPlaytestControllers[start.Slot] = controller;
-            participants.Add(new SkirmishParticipant(
-                start.Slot,
-                race,
-                start.Slot,
-                definition?.TeamId ?? start.Slot,
-                IsHuman: start.Slot == humanSlot,
-                StartingUnits: null,
-                StartingLoam: definition?.StartingLoam,
-                StartingLumen: definition?.StartingLumen));
+            var discovered = new HashSet<int>();
+            foreach (var slot in document.PlayerSlots)
+            {
+                discovered.Add(slot.Slot);
+            }
+
+            foreach (var unit in document.PreplacedUnits)
+            {
+                discovered.Add(unit.OwnerSlot);
+            }
+
+            foreach (var building in document.PreplacedBuildings)
+            {
+                discovered.Add(building.OwnerSlot);
+            }
+
+            if (discovered.Count == 0)
+            {
+                discovered.Add(0);
+            }
+
+            slotIds.AddRange(discovered.OrderBy(slot => slot));
         }
 
+        if (slotIds.Count == 0)
+        {
+            ShowEditorStatus("Playtest requires at least one player slot.");
+            return;
+        }
+
+        var humanSlot = slotIds.Contains(0)
+            ? 0
+            : slotIds.FirstOrDefault(slot =>
+                slotDefinitions.TryGetValue(slot, out var definition) &&
+                definition.Controller == ScenarioSlotController.Human,
+                slotIds[0]);
+        _editorPlaytestControllers.Clear();
+        var participants = new List<SkirmishParticipant>();
+        var storyResources = document.Story?.StartingResources;
+        foreach (var slot in slotIds)
+        {
+            slotDefinitions.TryGetValue(slot, out var definition);
+            var race = ResolveEditorSlotRace(document, slot, definition);
+            var controller = definition?.Controller ?? ScenarioSlotController.Default;
+            _editorPlaytestControllers[slot] = controller;
+            var startingLoam = definition?.StartingLoam;
+            var startingLumen = definition?.StartingLumen;
+            if (storyResources is not null)
+            {
+                if (startingLoam is null && (definition is null || slot == 0))
+                {
+                    startingLoam = storyResources.Loam;
+                }
+
+                if (startingLumen is null && (definition is null || slot == 0))
+                {
+                    startingLumen = storyResources.Lumen;
+                }
+            }
+
+            participants.Add(new SkirmishParticipant(
+                slot,
+                race,
+                slot,
+                definition?.TeamId ?? slot,
+                IsHuman: slot == humanSlot,
+                StartingUnits: null,
+                StartingLoam: startingLoam,
+                StartingLumen: startingLumen));
+        }
+
+        _editorPlaytestDifficulty = options?.Difficulty ?? CampaignDifficulty.Standard;
+        _editorPlaytestLedger = options?.LedgerFlags;
+        _editorPlaytestDoctrines = options?.Doctrines;
+        _editorPlaytestStartSequenceId = options?.StartSequenceId;
+        _editorPlaytestStoryMode = document.HasV3Content || document.Story is not null;
+        _editorPlaytestStoryCommands.Clear();
+        _editorPlaytestRecorder = null;
+        _editorPlaytestSpeed = 1f;
+        _editorPlaytestDebuggerVisible = false;
+        _paused = false;
         _editorPlaytestReturnCellSize = _editorCellSize;
         _editorPlaytestReturnCameraCenter = _editorCameraCenter;
         try
         {
             _isEditorPlaytest = true;
             StartSkirmish(new MatchSetupConfig(scenario, participants), editorPlaytest: true);
-            if (_screen != ScreenMode.Battle)
+            if (_screen != ScreenMode.Battle || _match is null)
             {
                 _isEditorPlaytest = false;
                 ShowEditorStatus("Playtest could not start.");
                 return;
             }
 
-            _statusMessage = "Editor Playtest — Esc returns to the Map Editor with your undo history intact.";
+            if (!string.IsNullOrWhiteSpace(_editorPlaytestStartSequenceId))
+            {
+                LogEditorPlaytestStoryCommand("start_sequence", _editorPlaytestStartSequenceId);
+                _match.StoryDirector.StartSequence(_editorPlaytestStartSequenceId!);
+                _lastObservation = _match.Observe(_localPlayerId);
+                _world?.UpdateView(_match, _lastObservation, _cellSize, _cameraCenter, 0);
+            }
+
+            TryAttachEditorPlaytestRecorder(participants, document, options);
+            _statusMessage = _editorPlaytestStoryMode
+                ? "Story Playtest — F3 Live Story Debugger, Esc returns to Map Editor with session & undo history intact."
+                : "Editor Playtest — Esc returns to the Map Editor with your undo history intact.";
             _statusTimer = 5.0;
+            UpdateEditorPlaytestDebuggerOverlay();
         }
         catch (Exception exception)
         {
@@ -2205,6 +2632,54 @@ public partial class Main
             _screen = ScreenMode.MapEditor;
             ShowEditorStatus($"Playtest failed: {exception.Message}");
             RefreshEditorUi();
+        }
+    }
+
+    private void TryAttachEditorPlaytestRecorder(
+        IReadOnlyList<SkirmishParticipant> participants,
+        MapDocument document,
+        EditorPlaytestOptions? options)
+    {
+        if (_match is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var setups = participants
+                .Select(participant => new PlayerSetup(
+                    participant.PlayerId,
+                    participant.RaceId,
+                    participant.StartSlot,
+                    participant.TeamId,
+                    participant.StartingUnits,
+                    participant.StartingLoam,
+                    participant.StartingLumen))
+                .ToArray();
+            var difficulty = options?.Difficulty ?? CampaignDifficulty.Standard;
+            var metadata = new ReplayMetadata
+            {
+                Title = $"{document.Name} (Story Studio Playtest)",
+                Mode = "editor-story",
+                ScenarioId = document.Id,
+                ScenarioName = document.Name,
+                TickRate = _match.Catalog.TickRate,
+                Sandbox = participants.Count == 1,
+                Difficulty = difficulty.ToString().ToLowerInvariant(),
+                CampaignDifficulty = difficulty.ToString().ToLowerInvariant(),
+                InitialLedgerFlags = options?.LedgerFlags?.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal)
+            };
+            var recorder = new ReplayRecorder(
+                metadata,
+                setups,
+                new ReplayRecorderOptions(CheckpointIntervalTicks: 50, ObservationIntervalTicks: 20));
+            recorder.AttachTo(_match);
+            _editorPlaytestRecorder = recorder;
+        }
+        catch
+        {
+            _editorPlaytestRecorder = null;
         }
     }
 
@@ -2217,6 +2692,20 @@ public partial class Main
 
         _isEditorPlaytest = false;
         _editorPlaytestControllers.Clear();
+        _editorPlaytestStoryMode = false;
+        _editorPlaytestSpeed = 1f;
+        _editorPlaytestDebuggerVisible = false;
+        _editorPlaytestDoctrines = null;
+        _editorPlaytestLedger = null;
+        _editorPlaytestStartSequenceId = null;
+        _editorPlaytestRecorder = null;
+        _editorPlaytestStoryCommands.Clear();
+        _editorPlaytestDebuggerView?.SetDebuggerVisible(false);
+        if (_editorPlaytestDebuggerView is not null)
+        {
+            _editorPlaytestDebuggerView.Visible = false;
+        }
+
         _match = null;
         _content = null;
         _lastObservation = null;
@@ -2251,10 +2740,16 @@ public partial class Main
         _lastTriggerMessageCount = 0;
         _lastTriggerPingCount = 0;
         _paused = false;
+        _editorPreviewActive = false;
+        _editorPreviewStatic = false;
+        _editorPreviewShotId = null;
+        _editorAtmospherePreview = null;
         _screen = ScreenMode.MapEditor;
         _editorCellSize = _editorPlaytestReturnCellSize;
         _editorCameraCenter = _editorPlaytestReturnCameraCenter;
         ClampEditorCamera();
+        _world?.SetAccessibilitySettings(_accessibilitySettings);
+        _world?.CameraDirector.Reset(_world);
         _world?.SetWorldVisible(true);
         if (_library is not null)
         {
@@ -2265,7 +2760,7 @@ public partial class Main
         _audio?.PlayMusic("menu");
         UpdateScreenViews();
         RefreshEditorUi();
-        ShowEditorStatus("Returned to Map Editor — session and undo history intact.");
+        ShowEditorStatus("Returned to Map Editor — session, camera and undo history intact.");
         GetWindow().Title = $"Vibecraft - Map Editor - {_editorSession.Document.Name}";
         UpdateEditorMinimapBounds();
         _worldOverlayCanvas?.QueueRedraw();
@@ -2569,6 +3064,13 @@ public partial class Main
                 }
             }
         }
+
+        if (_mapEditorView.ShowTriggers)
+        {
+            DrawStoryTriggerFlowLinks(doc, font);
+        }
+
+        DrawStoryStudioGizmos(doc, font);
 
         if (_editorValidation is not null)
         {
@@ -2921,12 +3423,177 @@ public partial class Main
                            _editorSession.Validate(catalog, table).ErrorCount == 0;
             checks.Add($"reload={reloadOk}");
 
+            // -----------------------------------------------------------------
+            // Phase 3B — Viewport-first Story Studio, Director's Mode & gizmos
+            // -----------------------------------------------------------------
+            _mapEditorView?.SetStoryStudioMode(true);
+            var viewportFraction = _mapEditorView?.StoryViewportFraction ?? 0.0;
+            var storyModeOk = _mapEditorView is not null && _mapEditorView.StoryStudioMode && viewportFraction >= 0.6;
+            _mapEditorView?.SetDirectorMode(true);
+            var directorOn = _editorDirectorMode &&
+                             _mapEditorView?.DirectorMode == true &&
+                             _world?.IsPerspectiveCameraCurrent == true;
+            _mapEditorView?.SetDirectorMode(false);
+            var directorOff = !_editorDirectorMode &&
+                              _mapEditorView?.DirectorMode != true &&
+                              _world?.IsPerspectiveCameraCurrent != true;
+            var storyTabBefore = _mapEditorView?.StoryBottomCollapsed ?? true;
+            if (_mapEditorView is not null)
+            {
+                _mapEditorView.HandleStoryStudioKey(new InputEventKey { Keycode = Key.Tab, Pressed = true });
+            }
+
+            var storyTabOpened = _mapEditorView is not null && _mapEditorView.StoryBottomCollapsed != storyTabBefore;
+            if (_mapEditorView is not null)
+            {
+                _mapEditorView.HandleStoryStudioKey(new InputEventKey { Keycode = Key.Tab, Pressed = true });
+            }
+
+            var storyTabClosed = _mapEditorView is not null && _mapEditorView.StoryBottomCollapsed == storyTabBefore;
+            var directorOk = directorOn && directorOff;
+            checks.Add($"story_mode={storyModeOk}:viewport={viewportFraction:0.00},director={directorOk}:on={directorOn},off={directorOff},drawer={storyTabOpened && storyTabClosed}");
+
+            var storyAuthorOk = AuthorStoryStudioSelftest(
+                _editorSession,
+                catalog,
+                out var storyRosterOk,
+                out var storySplinePovOk,
+                out var storyChoreoOk,
+                out var storyBarkOk,
+                out var storyPropOk,
+                out var storyQuietOk);
+            checks.Add($"story_author={storyAuthorOk}:objectives={_editorSession.Document.Objectives.Count},roster={storyRosterOk},spline_pov={storySplinePovOk},choreo={storyChoreoOk},bark={storyBarkOk},prop={storyPropOk},quiet={storyQuietOk}");
+
+            var storyDepthBeforeUndo = _editorSession.UndoDepth;
+            _editorSession.UpsertStoryBark(new StoryBarkDefinition(
+                "bark_undo_test",
+                StoryBarkEventKind.IdleNudge,
+                "Test",
+                "Undo me"));
+            var storyEditAdded = _editorSession.Document.StoryBarks.Any(bark => bark.Id == "bark_undo_test");
+            var storyEditUndone = _editorSession.Undo() &&
+                                  !_editorSession.Document.StoryBarks.Any(bark => bark.Id == "bark_undo_test");
+            var storyEditRedone = _editorSession.Redo() &&
+                                  _editorSession.Document.StoryBarks.Any(bark => bark.Id == "bark_undo_test");
+            var storyEditRestored = _editorSession.Undo() &&
+                                    !_editorSession.Document.StoryBarks.Any(bark => bark.Id == "bark_undo_test") &&
+                                    _editorSession.UndoDepth == storyDepthBeforeUndo;
+            var storyUndoOk = storyEditAdded && storyEditUndone && storyEditRedone && storyEditRestored;
+            checks.Add($"story_undo={storyUndoOk}");
+
+            var storyValidation = _editorSession.Validate(catalog, table);
+            var storyValidateOk = storyValidation.ErrorCount == 0;
+            checks.Add($"story_validate={storyValidateOk}:{storyValidation.ErrorCount}E/{storyValidation.WarningCount}W");
+
+            var storyTempPath = Path.Combine(
+                Path.GetTempPath(),
+                $"vibecraft-editor-story-selftest-{Guid.NewGuid():N}.vcmap.json");
+            _editorSession.Save(storyTempPath);
+            _editorSession.LoadFromFile(storyTempPath, _dataRoot);
+            var reloadedStoryDoc = _editorSession.Document;
+            var storyReloadOk = reloadedStoryDoc.Story is not null &&
+                                reloadedStoryDoc.Story.MissionId == "selftest_mission" &&
+                                reloadedStoryDoc.Story.HingeEventId == "hinge_selftest" &&
+                                reloadedStoryDoc.Story.ParTicks == 1800 &&
+                                reloadedStoryDoc.Story.OutcomeList.Any(outcome =>
+                                    outcome.Id == "victory" && outcome.GrantLedgerFlags?.ContainsKey("selftest_flag") == true) &&
+                                reloadedStoryDoc.Story.CastList.Count == 2 &&
+                                reloadedStoryDoc.Objectives.Count == 13 &&
+                                reloadedStoryDoc.Objectives.Select(objective => objective.Kind).Distinct().Count() == 13 &&
+                                reloadedStoryDoc.CameraShots.Any(shot =>
+                                    shot.Id == "shot_spline" && shot.Mode == CameraShotMode.Spline && shot.Keyframes?.Count == 2) &&
+                                reloadedStoryDoc.CameraShots.Any(shot =>
+                                    shot.Id == "shot_pov" && shot.Mode == CameraShotMode.UnitPov && shot.Target?.UnitId == "scout") &&
+                                reloadedStoryDoc.StorySequences.Any(sequence =>
+                                    sequence.Id == "seq_intro" &&
+                                    sequence.StepList.Any(step => step.Kind == StorySequenceStepKind.Choice && step.Options?.Count == 2) &&
+                                    sequence.StepList.Any(step => step.Kind == StorySequenceStepKind.UnitMovePath && step.Path?.Count == 2) &&
+                                    sequence.StepList.Any(step => step.Kind == StorySequenceStepKind.SetVariable && step.VariableName == "selftest_counter")) &&
+                                reloadedStoryDoc.StoryBarks.Count == 1 &&
+                                reloadedStoryDoc.Props.Count == 1 &&
+                                reloadedStoryDoc.QuietZones.Count == 1 &&
+                                _editorSession.GetPlayerRoster(0) is { Units.Count: > 0 } &&
+                                _editorSession.Validate(catalog, table).ErrorCount == 0;
+            checks.Add($"story_reload={storyReloadOk}:story={reloadedStoryDoc.Story is not null},objectives={reloadedStoryDoc.Objectives.Count},shots={reloadedStoryDoc.CameraShots.Count},sequences={reloadedStoryDoc.StorySequences.Count},barks={reloadedStoryDoc.StoryBarks.Count},props={reloadedStoryDoc.Props.Count},quiet={reloadedStoryDoc.QuietZones.Count},roster={_editorSession.GetPlayerRoster(0) is not null}");
+
+            var storyUiOk = false;
+            try
+            {
+                if (_mapEditorView is not null)
+                {
+                    foreach (var page in Enum.GetValues<EditorStoryPage>())
+                    {
+                        _mapEditorView.SetStoryStudioPage(page);
+                    }
+
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.Objective, "obj_hq");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.Sequence, "seq_intro");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.SequenceStep, "seq_intro", 0);
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.CameraShot, "shot_spline");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.CameraKeyframe, "shot_spline", 0);
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.Prop, "prop_selftest");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.QuietZone, "quiet_selftest");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.Bark, "bark_selftest");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.PreplacedUnit, "scout");
+                    _mapEditorView.SelectStoryItem(StorySelectionKind.None);
+                    _mapEditorView.SetStoryStudioPage(EditorStoryPage.Mission);
+                    _mapEditorView.SetStoryBottomTab(StoryBottomTab.NodeGraph);
+                    _mapEditorView.SetStoryBottomTab(StoryBottomTab.Timeline);
+                }
+
+                storyUiOk = _mapEditorView is not null && _mapEditorView.StoryStudioMode;
+            }
+            catch
+            {
+                storyUiOk = false;
+            }
+
+            checks.Add($"story_ui={storyUiOk}");
+
+            var triggerUiOk = false;
+            try
+            {
+                _mapEditorView?.SetStoryStudioMode(false);
+                _mapEditorView?.SetActiveToolTab(EditorToolTab.Triggers);
+                triggerUiOk = _mapEditorView is not null &&
+                              _mapEditorView.ActiveLeftTab == EditorToolTab.Triggers &&
+                              !_mapEditorView.StoryStudioMode;
+            }
+            catch
+            {
+                triggerUiOk = false;
+            }
+
+            checks.Add($"trigger_ui={triggerUiOk}");
+
             _editorSession.PaintTerrainCells(new[] { new GridPos(1, 1) }, TerrainKind.Cliff, applySymmetry: false);
             var undoDepthBeforePlaytest = _editorSession.UndoDepth;
+            var returnCellSize = _editorCellSize;
+            var returnCameraCenter = _editorCameraCenter;
             ActivateEditorScreen(rebuildTerrain: true, refreshUi: true, recenterCamera: true);
+            returnCellSize = _editorCellSize;
+            returnCameraCenter = _editorCameraCenter;
 
-            StartEditorPlaytest();
+            StartEditorPlaytest(new EditorPlaytestOptions(
+                CampaignDifficulty.Veteran,
+                "seq_intro",
+                new Dictionary<string, int> { ["selftest_flag"] = 1 }));
             var playtestStarted = _screen == ScreenMode.Battle && _match is not null;
+            var storyDirectorPresent = _match?.StoryDirector is not null;
+            var objectiveTrackerPresent = _match?.ObjectiveTracker is not null;
+            var dynamicWorldPresent = _match?.DynamicWorld is not null;
+            var storyRosterApplied = _match?.GetRosterRestriction(_localPlayerId) is not null;
+            var storySequenceStarted = _match?.StoryDirector.ActiveSequenceIds.Contains("seq_intro") == true;
+            var storyLedgerApplied = _match?.LedgerFlags.ContainsKey("selftest_flag") == true;
+            var storyDifficultyOk = _match?.Difficulty == CampaignDifficulty.Veteran;
+            var storyPlaytestOk = playtestStarted &&
+                                  storyDirectorPresent &&
+                                  objectiveTrackerPresent &&
+                                  dynamicWorldPresent &&
+                                  storyRosterApplied &&
+                                  storySequenceStarted &&
+                                  storyLedgerApplied &&
+                                  storyDifficultyOk;
             if (playtestStarted)
             {
                 for (var i = 0; i < 80 && _screen == ScreenMode.Battle; i++)
@@ -2945,14 +3612,22 @@ public partial class Main
             var noBotForScripted = !_aiPlayerIds.Contains(1);
             var playtestOk = playtestStarted && triggerFired && ambushMoved && noBotForScripted;
             checks.Add($"playtest={playtestOk}:started={playtestStarted},trigger={triggerFired},order={ambushMoved},scripted={noBotForScripted}");
+            checks.Add($"story_playtest={storyPlaytestOk}:director={storyDirectorPresent},objectives={objectiveTrackerPresent},world={dynamicWorldPresent},roster={storyRosterApplied},sequence={storySequenceStarted},ledger={storyLedgerApplied},difficulty={storyDifficultyOk}");
 
             var sessionReference = _editorSession;
             ReturnToEditorFromPlaytest();
+            var storyReturnOk = _screen == ScreenMode.MapEditor &&
+                                !_editorPreviewActive &&
+                                !_editorDirectorMode &&
+                                _world?.IsPerspectiveCameraActive != true &&
+                                MathF.Abs(_editorCellSize - returnCellSize) < 0.001f &&
+                                Vec2.Distance(_editorCameraCenter, returnCameraCenter) < 0.001f;
             var returnOk = _screen == ScreenMode.MapEditor &&
                            ReferenceEquals(_editorSession, sessionReference) &&
                            _editorSession.UndoDepth == undoDepthBeforePlaytest &&
                            _match is null;
             checks.Add($"return={returnOk}");
+            checks.Add($"story_return={storyReturnOk}");
 
             // Live MCP bridge loopback JSON-RPC test (ephemeral port + token rejection).
             var bridgeBeforeCell = _editorSession.Document.Cells[2 * 40 + 2];
@@ -2964,6 +3639,10 @@ public partial class Main
             string? wrongTokenResponse = null;
             string? validToolResponse = null;
             string? controlResponse = null;
+            string? previewResponse = null;
+            string? stopPreviewResponse = null;
+            string? captureResponse = null;
+            var capturePngPath = Path.Combine(Path.GetTempPath(), $"vibecraft-capture-selftest-{Guid.NewGuid():N}.png");
             Exception? clientException = null;
             var port = bridge.Port;
             var token = bridge.Token;
@@ -3051,6 +3730,44 @@ public partial class Main
                             ["y"] = 8.0
                         }
                     });
+                    previewResponse = Send(new JsonObject
+                    {
+                        ["jsonrpc"] = "2.0",
+                        ["id"] = 4,
+                        ["method"] = "editor/control",
+                        ["params"] = new JsonObject
+                        {
+                            ["action"] = "preview_camera_shot",
+                            ["token"] = token,
+                            ["shotId"] = "shot_spline",
+                            ["sampleT"] = 0.0
+                        }
+                    });
+                    stopPreviewResponse = Send(new JsonObject
+                    {
+                        ["jsonrpc"] = "2.0",
+                        ["id"] = 5,
+                        ["method"] = "editor/control",
+                        ["params"] = new JsonObject
+                        {
+                            ["action"] = "stop_preview",
+                            ["token"] = token
+                        }
+                    });
+                    captureResponse = Send(new JsonObject
+                    {
+                        ["jsonrpc"] = "2.0",
+                        ["id"] = 6,
+                        ["method"] = "editor/control",
+                        ["params"] = new JsonObject
+                        {
+                            ["action"] = "capture_shot_preview",
+                            ["token"] = token,
+                            ["shotId"] = "shot_spline",
+                            ["sampleT"] = 0.35,
+                            ["outputPath"] = capturePngPath
+                        }
+                    });
                 }
                 catch (Exception exception)
                 {
@@ -3109,11 +3826,59 @@ public partial class Main
             var bridgeOk = discoveryOk && wrongTokenRejected && validToolOk && controlOk && bridgeMutated;
             checks.Add($"bridge={bridgeOk}:discovery={discoveryOk},token={wrongTokenRejected},tool={validToolOk},control={controlOk},mutated={bridgeMutated},clean={bridgeCleaned}");
 
+            var storyPreviewOk = previewResponse is not null &&
+                                 previewResponse.Contains("\"ok\":true", StringComparison.Ordinal) &&
+                                 stopPreviewResponse is not null &&
+                                 stopPreviewResponse.Contains("\"ok\":true", StringComparison.Ordinal);
+            var storyCaptureOk = false;
+            var storyCapturePngOk = File.Exists(capturePngPath) && new FileInfo(capturePngPath).Length > 16;
+            var storyCaptureDiagOk = false;
+            if (captureResponse is not null)
+            {
+                try
+                {
+                    using var captureDocument = JsonDocument.Parse(captureResponse);
+                    if (captureDocument.RootElement.TryGetProperty("result", out var captureResult) &&
+                        captureResult.TryGetProperty("ok", out var captureOkElement) &&
+                        captureOkElement.GetBoolean() &&
+                        captureResult.TryGetProperty("shotId", out var captureShot) &&
+                        captureShot.GetString() == "shot_spline" &&
+                        captureResult.TryGetProperty("mode", out var captureMode) &&
+                        captureMode.GetString() == "Spline" &&
+                        captureResult.TryGetProperty("terrainClearance", out _) &&
+                        captureResult.TryGetProperty("selfExcluded", out _) &&
+                        captureResult.TryGetProperty("targetVisible", out _) &&
+                        captureResult.TryGetProperty("path", out _))
+                    {
+                        storyCaptureOk = true;
+                        storyCaptureDiagOk = true;
+                    }
+                }
+                catch
+                {
+                    storyCaptureOk = false;
+                    storyCaptureDiagOk = false;
+                }
+            }
+
+            var storyBridgeOk = storyPreviewOk && storyCaptureOk && storyCaptureDiagOk && storyCapturePngOk;
+            checks.Add($"story_bridge={storyBridgeOk}:preview={storyPreviewOk},capture={storyCaptureOk},png={storyCapturePngOk},diagnostics={storyCaptureDiagOk}");
+
             try
             {
                 if (File.Exists(tempPath))
                 {
                     File.Delete(tempPath);
+                }
+
+                if (File.Exists(storyTempPath))
+                {
+                    File.Delete(storyTempPath);
+                }
+
+                if (File.Exists(capturePngPath))
+                {
+                    File.Delete(capturePngPath);
                 }
             }
             catch
@@ -3121,8 +3886,13 @@ public partial class Main
                 // Best-effort temp file cleanup.
             }
 
+            var storyStudioOk = storyModeOk && directorOk && storyAuthorOk && storyUndoOk &&
+                                storyValidateOk && storyReloadOk && storyUiOk && triggerUiOk &&
+                                storyPlaytestOk && storyReturnOk && storyBridgeOk;
+            checks.Add($"story_studio={storyStudioOk}");
+
             var allOk = skirmishOk && campaignOk && terrainOk && undoOk && validateOk &&
-                        reloadOk && playtestOk && returnOk && bridgeOk;
+                        reloadOk && playtestOk && returnOk && bridgeOk && storyStudioOk;
             GD.Print($"Vibecraft editor selftest: {(allOk ? "ok" : "FAILED")} {string.Join(' ', checks)}");
         }
         catch (Exception exception)

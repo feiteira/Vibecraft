@@ -45,14 +45,16 @@ public class ChoirPassTests
             3200);
         Assert.True(brood.IsComplete, $"Brood Grove did not complete; loam={match.Players[0].Loam}");
 
-        match.Submit(new BuildCommand(0, new[] { workers[0].Id }, "choir.sunwell_bloom", lumenNode.Position));
+        // WorkerMutate consumes the Forager on arrival; use a fresh Forager for the tap.
+        match.Submit(new BuildCommand(0, new[] { workers[1].Id }, "choir.sunwell_bloom", lumenNode.Position));
         match.Step();
         Assert.Equal(0, match.RejectedCommands);
         var kiln = match.Buildings.Single(building => building.TypeId == "choir.sunwell_bloom");
         MatchTestSupport.RunUntil(match, () => kiln.IsComplete, 1400);
         Assert.True(kiln.IsComplete, $"Sunwell Bloom did not complete; loam={match.Players[0].Loam}");
 
-        match.Submit(new GatherCommand(0, new[] { workers[0].Id, workers[1].Id }, lumenNode.Id));
+        var remainingWorkers = workers.Skip(2).ToArray();
+        match.Submit(new GatherCommand(0, new[] { remainingWorkers[0].Id, remainingWorkers[1].Id }, lumenNode.Id));
         match.Step();
         Assert.Equal(0, match.RejectedCommands);
         MatchTestSupport.RunUntil(
@@ -61,7 +63,7 @@ public class ChoirPassTests
             7000);
         Assert.True(match.Players[0].Loam >= 1400, $"Loam={match.Players[0].Loam}");
         Assert.True(match.Players[0].Lumen >= 600, $"Lumen={match.Players[0].Lumen}");
-        return (match, brood, kiln, workers);
+        return (match, brood, kiln, remainingWorkers);
     }
 
     private static MatchBuilding BuildHearttree(MatchSimulation match, MatchUnit worker)
@@ -178,7 +180,7 @@ public class ChoirPassTests
         Assert.Equal(hearttree.Definition.Armor + 1, match.GetBuildingArmorTotal(hearttree));
 
         // Bloom heals a damaged Choir unit inside its canopy.
-        var target = workers[4];
+        var target = workers[3];
         var enemyWorker = match.Units
             .Where(unit => unit.OwnerId == 1 && unit.Definition.IsWorker)
             .OrderBy(unit => unit.Id)
@@ -343,7 +345,11 @@ public class ChoirPassTests
     {
         var (match, brood, _, workers) = PrepareChoirMatch();
         var hearttree = BuildHearttree(match, workers[0]);
-        match.Submit(new BuildCommand(0, new[] { workers[0].Id }, "choir.cloud_roost", new Vec2(7f, 6f)));
+        var roostWorker = match.Units
+            .Where(unit => unit.OwnerId == 0 && unit.Definition.IsWorker && unit.IsAlive)
+            .OrderBy(unit => unit.Id)
+            .First();
+        match.Submit(new BuildCommand(0, new[] { roostWorker.Id }, "choir.cloud_roost", new Vec2(7f, 6f)));
         match.Step();
         Assert.Equal(0, match.RejectedCommands);
         var roost = match.Buildings.Single(building => building.TypeId == "choir.cloud_roost");
@@ -481,14 +487,22 @@ public class ChoirPassTests
     {
         var (match, _, _, workers) = PrepareChoirMatch();
         BuildHearttree(match, workers[0]);
-        match.Submit(new BuildCommand(0, new[] { workers[0].Id }, "choir.cloud_roost", new Vec2(7f, 6f)));
+        var roostWorker = match.Units
+            .Where(unit => unit.OwnerId == 0 && unit.Definition.IsWorker && unit.IsAlive)
+            .OrderBy(unit => unit.Id)
+            .First();
+        match.Submit(new BuildCommand(0, new[] { roostWorker.Id }, "choir.cloud_roost", new Vec2(7f, 6f)));
         match.Step();
         Assert.Equal(0, match.RejectedCommands);
         var roost = match.Buildings.Single(building => building.TypeId == "choir.cloud_roost");
         MatchTestSupport.RunUntil(match, () => roost.IsComplete, 800);
         Assert.True(roost.IsComplete, "Cloud Roost did not complete.");
 
-        match.Submit(new BuildCommand(0, new[] { workers[1].Id }, "choir.elder_glade", new Vec2(9.4f, 4f)));
+        var gladeWorker = match.Units
+            .Where(unit => unit.OwnerId == 0 && unit.Definition.IsWorker && unit.IsAlive)
+            .OrderBy(unit => unit.Id)
+            .First();
+        match.Submit(new BuildCommand(0, new[] { gladeWorker.Id }, "choir.elder_glade", new Vec2(9.4f, 4f)));
         match.Step();
         Assert.Equal(0, match.RejectedCommands);
         var glade = match.Buildings.Single(building => building.TypeId == "choir.elder_glade");

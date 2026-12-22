@@ -37,7 +37,11 @@ public sealed partial class MatchSimulation
                         ? null
                         : new Dictionary<string, int>(unit.AbilityCooldowns, StringComparer.Ordinal),
                     unit.ScriptedOrderLockUntilTick > Tick && unit.Order != UnitOrderKind.Idle,
-                    unit.BuildTargetBuildingId));
+                    unit.BuildTargetBuildingId,
+                    unit.Tag,
+                    unit.DisplayName,
+                    unit.StoryRole,
+                    IsUnitInvulnerable(unit)));
             }
         }
 
@@ -65,7 +69,15 @@ public sealed partial class MatchSimulation
                     building.ResearchQueue.Select(entry => entry.RemainingTicks).ToArray(),
                     building.AddonId,
                     building.AddonComplete,
-                    building.RallyPoint));
+                    building.RallyPoint,
+                    building.ConstructionMode,
+                    building.IsPowerStalled,
+                    building.IsDraftStalled,
+                    building.DraftingEchoHp,
+                    building.DraftingEchoMaxHp,
+                    IsBuildingPowered(building),
+                    building.InitChannelTicksRemaining,
+                    building.ForagerConsumed));
             }
         }
 
@@ -87,6 +99,22 @@ public sealed partial class MatchSimulation
         }
 
         var visibleEnemies = GetVisibleEnemies(playerId);
+        var ownProcessionFields = _processionFields
+            .Where(field => field.OwnerId == playerId && field.RemainingTicks > 0)
+            .Select(field => new ObservedProcessionField(
+                field.OwnerId,
+                field.Position,
+                field.Radius,
+                field.RemainingTicks))
+            .ToArray();
+        var canopyClearZones = _canopyClearZones
+            .Where(zone => zone.RemainingTicks > 0)
+            .Select(zone => new ObservedCanopyClearZone(
+                zone.SourcePlayerId,
+                zone.Position,
+                zone.Radius,
+                zone.RemainingTicks))
+            .ToArray();
         return new MatchObservation(
             playerId,
             Tick,
@@ -123,7 +151,16 @@ public sealed partial class MatchSimulation
             ownUnits,
             ownBuildings,
             nodes,
-            visibleEnemies);
+            visibleEnemies,
+            ownProcessionFields,
+            canopyClearZones,
+            StoryObservation,
+            GetAllowedUnits(playerId),
+            GetAllowedBuildings(playerId),
+            GetAllowedUpgrades(playerId),
+            GetAllowedAddons(playerId),
+            IsAiPausedForPlayer(playerId),
+            _campaignDifficulty);
     }
 
     /// <summary>
@@ -177,7 +214,9 @@ public sealed partial class MatchSimulation
             Array.Empty<ObservedUnit>(),
             Array.Empty<ObservedBuilding>(),
             nodes,
-            visible);
+            visible,
+            StoryObservation: StoryObservation,
+            Difficulty: _campaignDifficulty);
     }
 
     public IReadOnlyList<VisibleEntity> GetVisibleEnemies(int playerId)
@@ -359,6 +398,14 @@ public sealed partial class MatchSimulation
             hasher.AddBool(building.AddonComplete);
             hasher.AddInt(building.AddonProgressTicks);
             hasher.AddInt(building.AddonWorkAccumulator);
+            hasher.AddInt((int)building.ConstructionMode);
+            hasher.AddInt(building.InitChannelTicksRemaining);
+            hasher.AddInt(building.ActiveAssistWorkers);
+            hasher.AddInt(building.AssistWorkAccumulator);
+            hasher.AddBool(building.ForagerConsumed);
+            hasher.AddBool(building.IsPowerStalled);
+            hasher.AddInt(building.DraftingEchoHp);
+            hasher.AddInt(building.AssignedWorkerId ?? -1);
             hasher.AddInt(building.Queue.Count);
             foreach (var entry in building.Queue)
             {
@@ -509,6 +556,7 @@ public sealed partial class MatchSimulation
                 hasher.AddInt(status.RemainingTicks);
             }
             hasher.AddBool(unit.IsAlive);
+            hasher.AddBool(unit.ConsumedSilently);
             hasher.AddInt((int)unit.Order);
             hasher.AddInt(unit.GatherTargetNodeId ?? -1);
             hasher.AddInt((int)unit.GatherPhase);
@@ -631,6 +679,30 @@ public sealed partial class MatchSimulation
             {
                 hasher.AddInt(building.Id);
                 hasher.AddString(building.Tag ?? string.Empty);
+            }
+        }
+
+        if (HasActiveStoryOrWorldState)
+        {
+            hasher.AddString(_storyDirector.DeterminismHash());
+            hasher.AddString(_objectiveTracker?.DeterminismHash() ?? string.Empty);
+            hasher.AddString(_dynamicWorld.DeterminismHash());
+            hasher.AddString(_doctrineModifiers?.DeterministicHash() ?? string.Empty);
+            if (_activeTrials is not null && !_activeTrials.IsEmpty)
+            {
+                hasher.AddString("trials");
+                hasher.AddString(_activeTrials.DeterministicHash());
+            }
+
+            hasher.AddInt((int)_campaignDifficulty);
+            hasher.AddInt(_deadUnitHistory.Count);
+            foreach (var dead in _deadUnitHistory)
+            {
+                hasher.AddInt(dead.UnitId);
+                hasher.AddInt(dead.OwnerId);
+                hasher.AddString(dead.TypeId);
+                hasher.AddString(dead.Tag ?? string.Empty);
+                hasher.AddString(dead.AuthoredId ?? string.Empty);
             }
         }
 

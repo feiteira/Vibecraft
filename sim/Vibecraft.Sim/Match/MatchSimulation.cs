@@ -67,7 +67,12 @@ public sealed partial class MatchSimulation : ICommandSink
         IEnumerable<PlayerSetup> players,
         MovementTable movementTable,
         MovementSettings? movementSettings = null,
-        bool sandbox = false)
+        bool sandbox = false,
+        CampaignDifficulty campaignDifficulty = CampaignDifficulty.Standard,
+        CampaignDoctrineModifierSet? doctrines = null,
+        IReadOnlyDictionary<string, int>? initialLedgerFlags = null,
+        string? launchMode = null,
+        CuratorsTrialSet? activeTrials = null)
     {
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _scenario = scenario ?? throw new ArgumentNullException(nameof(scenario));
@@ -78,6 +83,9 @@ public sealed partial class MatchSimulation : ICommandSink
         _movementSettings.Validate();
         _crowdMover = new CrowdMover(_movementSettings);
 
+        _activeTrials = activeTrials is null || activeTrials.IsEmpty ? null : activeTrials;
+        CuratorsTrialRuntime.EnsureIsolated(_activeTrials, launchMode, _scenario.Metadata?.Layout);
+
         ArgumentNullException.ThrowIfNull(players);
         var setupArray = players.OrderBy(setup => setup.PlayerId).ToArray();
         if (setupArray.Length == 0)
@@ -85,12 +93,38 @@ public sealed partial class MatchSimulation : ICommandSink
             throw new ArgumentException("A match requires at least one player.", nameof(players));
         }
 
+        var effectiveSetupArray = setupArray;
+        if (_activeTrials is not null &&
+            _activeTrials.IsInvertedRegister &&
+            effectiveSetupArray.Length > 0)
+        {
+            var humanSetup = effectiveSetupArray[0];
+            var alternateRace = CuratorsTrialRuntime.ResolveInvertedRace(
+                humanSetup.RaceId,
+                _activeTrials.InvertedRaceId);
+            if (!string.Equals(alternateRace, humanSetup.RaceId, StringComparison.Ordinal))
+            {
+                effectiveSetupArray = effectiveSetupArray
+                    .Select(setup => setup.PlayerId == humanSetup.PlayerId
+                        ? CuratorsTrialRuntime.ApplyInvertedSetup(setup, alternateRace)
+                        : setup)
+                    .ToArray();
+            }
+        }
+
+        var trialResourceMultiplier = _activeTrials is null
+            ? 1f
+            : MathF.Max(0f, _activeTrials.GetModifier("starting_resources_multiplier", 1f));
+        var humanTeamId = effectiveSetupArray[0].TeamId < 0
+            ? effectiveSetupArray[0].PlayerId
+            : effectiveSetupArray[0].TeamId;
+
         var seenPlayers = new HashSet<int>();
         var seenStarts = new HashSet<int>();
-        _players = new List<MatchPlayer>(setupArray.Length);
+        _players = new List<MatchPlayer>(effectiveSetupArray.Length);
         _playerById = new Dictionary<int, MatchPlayer>();
 
-        foreach (var setup in setupArray)
+        foreach (var setup in effectiveSetupArray)
         {
             if (setup.PlayerId < 0)
             {
@@ -112,12 +146,26 @@ public sealed partial class MatchSimulation : ICommandSink
                 throw new ArgumentException($"Start slot {setup.StartSlot} is used more than once.", nameof(players));
             }
 
-            _scenario.GetStart(setup.StartSlot);
+            var hasStart = _scenario.Starts.Any(start => start.Slot == setup.StartSlot);
+            var configuredSlot = _scenario.PlayerSlots.Any(slot => slot.Slot == setup.StartSlot);
+            if (!hasStart && !(scenario.FormatVersion >= 3 && configuredSlot))
+            {
+                _scenario.GetStart(setup.StartSlot);
+            }
+
             var teamId = setup.TeamId < 0 ? setup.PlayerId : setup.TeamId;
+            var startingLoam = setup.StartingLoam ?? _catalog.StartingLoam;
+            var startingLumen = setup.StartingLumen ?? _catalog.StartingLumen;
+            if (MathF.Abs(trialResourceMultiplier - 1f) > 1e-5f && teamId == humanTeamId)
+            {
+                startingLoam = Math.Max(0, (int)MathF.Floor(startingLoam * trialResourceMultiplier));
+                startingLumen = Math.Max(0, (int)MathF.Floor(startingLumen * trialResourceMultiplier));
+            }
+
             var player = new MatchPlayer(setup.PlayerId, setup.RaceId, setup.StartSlot, teamId)
             {
-                Loam = setup.StartingLoam ?? _catalog.StartingLoam,
-                Lumen = setup.StartingLumen ?? _catalog.StartingLumen,
+                Loam = startingLoam,
+                Lumen = startingLumen,
                 SeedCharges = setup.RaceId == "choir" ? 1 : 0
             };
             _players.Add(player);
@@ -140,6 +188,7 @@ public sealed partial class MatchSimulation : ICommandSink
         _hasChoirPlayer = _players.Any(player => player.RaceId == "choir");
         _hasUnwrittenPlayer = _players.Any(player => player.RaceId == "unwritten");
         _allowUnitOnlySurvival = scenario.PreplacedUnits.Count > 0 || scenario.PreplacedBuildings.Count > 0;
+        InitializeStoryRuntime(campaignDifficulty, doctrines, initialLedgerFlags, launchMode, _activeTrials);
         if (scenario.Triggers.Count > 0 || scenario.Areas.Count > 0)
         {
             _triggerRuntime = new MapTriggerRuntime(scenario);
@@ -154,7 +203,7 @@ public sealed partial class MatchSimulation : ICommandSink
 
         foreach (var player in _players)
         {
-            var setup = setupArray.First(candidate => candidate.PlayerId == player.Id);
+            var setup = effectiveSetupArray.First(candidate => candidate.PlayerId == player.Id);
             var slotDefinition = _scenario.PlayerSlots.FirstOrDefault(slot => slot.Slot == player.StartSlot);
             var spawnHeadquarters = setup.SpawnDefaultHeadquarters &&
                                     (slotDefinition?.SpawnDefaultHeadquarters ?? true);
@@ -318,7 +367,7 @@ public sealed partial class MatchSimulation : ICommandSink
     public void Submit(PlayerCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
-        _replayRecorder?.RecordCommand(Tick, command);
+        _replayRecorder?.RecordCommand(StoryTick, command);
         _commands.Enqueue(command);
     }
 
@@ -357,34 +406,72 @@ public sealed partial class MatchSimulation : ICommandSink
             return;
         }
 
+        _storyDirector.Step(this);
         ApplyCommands();
-        UpdatePlayerCooldowns();
-        UpdateScans();
-        UpdateProcessionFields();
-        UpdateChoirSystems();
-        UpdateStatusEffects();
-        UpdateUnwrittenDebt();
-        UpdateDuality();
-        UpdateOrders();
-        UpdateProjectiles();
-        RegenerateUnitResources();
-        UpdateBuildings();
-        UpdateRelocatingBuildings();
-        CleanupDeadEntities();
-        SimulateMovement();
-        UpdateWatchtowers();
-        UpdateVisibility();
-        UpdateUnwrittenObservation();
-        CheckOutcome();
-        Tick++;
-        _triggerRuntime?.Step(this);
-        foreach (var hook in _postTickHooks)
+        ApplyStoryOverrides();
+        if (!_storyDirector.IsSimulationHeld)
         {
-            hook();
+            UpdatePlayerCooldowns();
+            UpdateScans();
+            UpdateProcessionFields();
+            UpdateChoirSystems();
+            UpdateStatusEffects();
+            UpdateUnwrittenDebt();
+            UpdateDuality();
+            UpdateOrders();
+            UpdateProjectiles();
+            RegenerateUnitResources();
+            UpdateBuildings();
+            UpdateRelocatingBuildings();
+            CleanupDeadEntities();
+            SimulateMovement();
+            UpdateWatchtowers();
+            UpdateVisibility();
+            UpdateUnwrittenObservation();
+            CheckOutcome();
+            Tick++;
+            _triggerRuntime?.Step(this);
+            _dynamicWorld.Step(StoryTick, this);
+            if (_objectiveTracker is not null)
+            {
+                _objectiveTracker.Update(this);
+                ResolveStoryMatchOutcome();
+            }
+
+            foreach (var hook in _postTickHooks)
+            {
+                hook();
+            }
+
+            ApplyStoryOverrides();
+            CaptureRevisionHistory();
         }
 
-        CaptureRevisionHistory();
         _replayRecorder?.OnTickCompleted(this);
+    }
+
+    private void ResolveStoryMatchOutcome()
+    {
+        if (Outcome != MatchOutcome.Ongoing)
+        {
+            return;
+        }
+
+        if (_storyDirector.IsDefeat || (_objectiveTracker?.IsDefeat ?? false))
+        {
+            Outcome = MatchOutcome.Draw;
+            WinnerId = null;
+            WinnerTeamId = null;
+            return;
+        }
+
+        if (_objectiveTracker?.IsVictory == true && HasV3StoryFeatures)
+        {
+            var human = _playerById.TryGetValue(_humanPlayerId, out var humanPlayer) ? humanPlayer : null;
+            Outcome = MatchOutcome.Winner;
+            WinnerId = _humanPlayerId;
+            WinnerTeamId = human?.TeamId;
+        }
     }
 
     public bool ArePlayersHostile(int playerA, int playerB)
@@ -455,8 +542,23 @@ public sealed partial class MatchSimulation : ICommandSink
     public int GetCensusSurveyCooldownReductionTicks(int playerId) =>
         SumUpgradeEffect(playerId, upgrade => upgrade.CensusSurveyCooldownReductionTicks);
 
-    public int GetProductionSpeedBonusPercent(int playerId) =>
-        SumUpgradeEffect(playerId, upgrade => upgrade.ProductionSpeedBonusPercent);
+    public int GetProductionSpeedBonusPercent(int playerId)
+    {
+        var bonus = SumUpgradeEffect(playerId, upgrade => upgrade.ProductionSpeedBonusPercent);
+        if (_doctrineModifiers is not null && IsDoctrineBeneficiary(playerId))
+        {
+            var multiplier = GetDoctrineModifier("production_speed_multiplier", 1f);
+            bonus += Math.Max(0, (int)MathF.Round((multiplier - 1f) * 100f));
+        }
+
+        if (_activeTrials is not null && IsDoctrineBeneficiary(playerId))
+        {
+            var trialMultiplier = GetTrialModifier("production_speed_multiplier", 1f);
+            bonus += Math.Max(0, (int)MathF.Round((trialMultiplier - 1f) * 100f));
+        }
+
+        return bonus;
+    }
 
     public int GetPackTacticsCapBonus(int playerId) =>
         SumUpgradeEffect(playerId, upgrade => upgrade.PackTacticsCapBonus);
@@ -603,7 +705,8 @@ public sealed partial class MatchSimulation : ICommandSink
         unit.StatusEffects.Any(status => status.Definition.BreaksLattice);
 
     public bool IsUnitSilenced(MatchUnit unit) =>
-        unit.StatusEffects.Any(status => status.Definition.SilencesAbilities);
+        unit.StatusEffects.Any(status => status.Definition.SilencesAbilities) ||
+        (_dynamicWorld is not null && _dynamicWorld.IsPositionSilenced(unit.Body.Position));
 
     public int GetLatticeLinkCount(MatchUnit unit)
     {
@@ -1257,9 +1360,18 @@ public sealed partial class MatchSimulation : ICommandSink
             definition.Speed,
             definition.MovementClass);
         var unit = new MatchUnit(id, ownerId, definition, body);
-        if (_playerById.TryGetValue(ownerId, out var ownerPlayer) &&
-            ownerPlayer.RaceId == "rorgh" &&
-            ownerPlayer.PerspectiveUnwritten &&
+        if (_playerById.TryGetValue(ownerId, out var scaledOwner) &&
+            IsHostileToHuman(ownerId) &&
+            MathF.Abs(EnemyHpMultiplier - 1f) > 1e-5f &&
+            _scenario.Story is not null)
+        {
+            unit.MaxHp = Math.Max(1, (int)MathF.Round(unit.MaxHp * EnemyHpMultiplier));
+            unit.Hp = unit.MaxHp;
+        }
+
+        if (scaledOwner is not null &&
+            scaledOwner.RaceId == "rorgh" &&
+            scaledOwner.PerspectiveUnwritten &&
             !definition.IsWorker &&
             definition.RaceId == "rorgh")
         {
@@ -1269,17 +1381,17 @@ public sealed partial class MatchSimulation : ICommandSink
         _units.Add(unit);
         _unitById.Add(id, unit);
         AddUnitToTeamList(unit);
-        if (countAsTrained && ownerPlayer is not null)
+        if (countAsTrained && scaledOwner is not null)
         {
-            ownerPlayer.UnitsTrained++;
+            scaledOwner.UnitsTrained++;
             if (definition.IsWorker)
             {
-                ownerPlayer.WorkersTrained++;
+                scaledOwner.WorkersTrained++;
             }
         }
 
-        if (ownerPlayer is not null &&
-            ownerPlayer.RaceId == "unwritten" &&
+        if (scaledOwner is not null &&
+            scaledOwner.RaceId == "unwritten" &&
             !definition.IsWorker)
         {
             CreateEcho(unit);
@@ -1327,7 +1439,7 @@ public sealed partial class MatchSimulation : ICommandSink
             var owner = PlayerForSlot(building.OwnerSlot);
             if (owner is null ||
                 !_catalog.Buildings.TryGetValue(building.BuildingTypeId, out var definition) ||
-                definition.RaceId != owner.RaceId)
+                (definition.RaceId != owner.RaceId && _activeTrials is not { IsInvertedRegister: true }))
             {
                 continue;
             }
@@ -1348,13 +1460,14 @@ public sealed partial class MatchSimulation : ICommandSink
             var owner = PlayerForSlot(unit.OwnerSlot);
             if (owner is null ||
                 !_catalog.Units.TryGetValue(unit.UnitTypeId, out var definition) ||
-                definition.RaceId != owner.RaceId)
+                (definition.RaceId != owner.RaceId && _activeTrials is not { IsInvertedRegister: true }))
             {
                 continue;
             }
 
             var spawned = SpawnUnit(owner.Id, definition, unit.Position, countAsTrained: false);
             spawned.Tag = unit.Tag;
+            ConfigureStoryUnitFromPreplaced(spawned, unit);
             if (string.Equals(unit.InitialOrder, "hold", StringComparison.OrdinalIgnoreCase))
             {
                 spawned.Body.Stop();
@@ -1987,9 +2100,9 @@ public sealed partial class MatchSimulation : ICommandSink
         }
     }
 
-    private static void ApplyRawStatusDamage(MatchUnit unit, int amount)
+    private void ApplyRawStatusDamage(MatchUnit unit, int amount)
     {
-        if (amount <= 0 || !unit.IsAlive)
+        if (amount <= 0 || !unit.IsAlive || IsUnitInvulnerable(unit))
         {
             return;
         }
@@ -2064,6 +2177,16 @@ public sealed partial class MatchSimulation : ICommandSink
         if (_buildings.Count > 0)
         {
             vision += SumBuildingAura(unit, building => building.AuraVisionBonus);
+        }
+
+        if (_doctrineModifiers is not null && IsDoctrineBeneficiary(unit.OwnerId))
+        {
+            vision *= GetDoctrineModifier("vision_multiplier", 1f);
+        }
+
+        if (_dynamicWorld is not null && _dynamicWorld.QuietZones.Count > 0)
+        {
+            vision *= _dynamicWorld.GetVisionMultiplier(unit.Body.Position);
         }
 
         return Math.Max(1.0, vision);
@@ -2148,6 +2271,16 @@ public sealed partial class MatchSimulation : ICommandSink
         }
 
         multiplier *= GetEdictSpeedMultiplier(unit.OwnerId);
+        if (_doctrineModifiers is not null && IsDoctrineBeneficiary(unit.OwnerId))
+        {
+            multiplier *= GetDoctrineModifier("pack_speed_multiplier", 1f);
+        }
+
+        if (_dynamicWorld is not null && _dynamicWorld.QuietZones.Count > 0)
+        {
+            multiplier *= _dynamicWorld.GetMovementSpeedMultiplier(unit.Body.Position);
+        }
+
         if (_playerById.TryGetValue(unit.OwnerId, out var owner) &&
             owner.RaceId == "choir" &&
             owner.SuccessionBiomeId == "mire" &&
@@ -2960,7 +3093,13 @@ public sealed partial class MatchSimulation : ICommandSink
                 continue;
             }
 
-            var remaining = building.RelocationSpeed * GetEdictSpeedMultiplier(building.OwnerId) * dt;
+            var relocationMultiplier = GetEdictSpeedMultiplier(building.OwnerId);
+            if (_doctrineModifiers is not null && IsDoctrineBeneficiary(building.OwnerId))
+            {
+                relocationMultiplier *= GetDoctrineModifier("building_relocation_speed_multiplier", 1f);
+            }
+
+            var remaining = building.RelocationSpeed * relocationMultiplier * dt;
             while (remaining > 0f && building.RelocationIndex < building.RelocationWaypoints.Count)
             {
                 var waypoint = building.RelocationWaypoints[building.RelocationIndex];
@@ -3105,6 +3244,14 @@ public sealed partial class MatchSimulation : ICommandSink
                     winningPlayer = player.Id;
                 }
             }
+        }
+
+        // Story-objective maps resolve victory/defeat through the shared
+        // ObjectiveTracker/StoryDirector so survive/escort/bonus goals are not
+        // short-circuited by eliminating the last enemy unit.
+        if (_objectiveTracker is not null && HasV3StoryFeatures)
+        {
+            return;
         }
 
         if (hasActive && !multipleTeams)

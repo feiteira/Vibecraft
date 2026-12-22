@@ -44,7 +44,7 @@ public static class SaveGameService
             Difficulty = prefix.Metadata.Difficulty,
             CampaignMissionId = prefix.Metadata.CampaignMissionId,
             Sandbox = prefix.Metadata.Sandbox || simulation.IsSandbox,
-            Tick = simulation.Tick,
+            Tick = simulation.StoryTick,
             TickRate = simulation.Catalog.TickRate,
             DeterminismHash = prefix.Metadata.FinalHash,
             AcceptedCommands = simulation.AcceptedCommands,
@@ -52,13 +52,18 @@ public static class SaveGameService
             SavedAtUtc = string.IsNullOrWhiteSpace(savedAtUtc)
                 ? DateTime.UtcNow.ToString("O")
                 : savedAtUtc,
-            HumanPlayerId = humanPlayerId
+            HumanPlayerId = humanPlayerId,
+            InitialLedgerFlags = prefix.Metadata.InitialLedgerFlags,
+            SelectedDoctrineIds = prefix.Metadata.SelectedDoctrineIds,
+            DoctrineModifiers = prefix.Metadata.DoctrineModifiers,
+            CampaignDifficulty = prefix.Metadata.CampaignDifficulty
         };
         var document = new SaveGameDocument
         {
             Metadata = metadata,
             Participants = participantArray,
-            Replay = prefix
+            Replay = prefix,
+            StoryState = simulation.StoryDirector.CaptureSaveState()
         };
         document.Validate();
         return document;
@@ -85,7 +90,15 @@ public static class SaveGameService
         ReplayPlayer player;
         try
         {
-            player = new ReplayPlayer(document.Replay, library, table, settings, campaignCatalog);
+            var storyState = document.StoryState;
+            player = new ReplayPlayer(
+                document.Replay,
+                library,
+                table,
+                settings,
+                campaignCatalog,
+                storyState is null ? null : simulation => simulation.StoryDirector.ApplySaveState(storyState),
+                storyState is null ? -1 : document.Metadata.Tick);
         }
         catch (FormatException)
         {

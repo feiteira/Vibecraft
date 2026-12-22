@@ -1,63 +1,131 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_choir_03",
-  "name": "Culling Grove",
-  "biome": "heartgrove",
-  "width": 34,
-  "height": 18,
+  "name": "The Culling Song",
+  "biome": "drowned_terrace",
+  "width": 44,
+  "height": 25,
   "terrain": [
-    "..................................",
-    "..................................",
-    ".............ssdss................",
-    ".............sddds................",
-    ".............ddddd................",
-    ".............sddds................",
-    ".............ssdss................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    ".............##ds##...............",
-    ".............##dd##...............",
-    ".............ddddd................",
-    ".............sddds................",
-    ".............ssdss................",
-    ".................................."
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sd.............",
+    "..............sds............s..............",
+    "...............ds...........................",
+    "................bb..........................",
+    "................s...........................",
+    "................s...........................",
+    "................s...........................",
+    "................s...........................",
+    "................s...........................",
+    "................s...........................",
+    "...............ds...........................",
+    "..............sds...........bb..............",
+    "..............sds............sd.............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............",
+    "..............sds............sds............"
   ],
   "elevation": [
-    "...........^^^^^^^^^^^^...........",
-    "...........^^^^^^^^^^^^...........",
-    "...........^^.....^^^^^r..........",
-    "...........^^.....^^^^^r..........",
-    "...........^^.....^^^^^...........",
-    "............^.....^^^^............",
-    "..................^^^.............",
-    "..................rrr.............",
-    "..................................",
-    "..................................",
-    ".............rrrrrrrr.............",
-    ".............^^^^^^^^.............",
-    "............^......^^^............",
-    "...........^^......^^^^...........",
-    "..........r^^.....^^^^^...........",
-    "...........^^.....^^^^^...........",
-    "...........^^.....^^^^^...........",
-    "...........^^^^^^^^^^^^..........."
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: The Understory Cull — a rebel chorus holds the grove heart."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 900,
+      "startingLumen": 280,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "choir.forager",
+          "choir.wolfpack",
+          "choir.spitter",
+          "choir.quillback",
+          "choir.skyherd",
+          "choir.scythe_mantis",
+          "choir.rootweaver"
+        ],
+        "buildings": [
+          "choir.hearthroot",
+          "choir.brood_grove",
+          "choir.seedpod",
+          "choir.sunwell_bloom",
+          "choir.hearttree",
+          "choir.cloud_roost"
+        ],
+        "upgrades": [
+          "choir.attack_1",
+          "choir.vision_1",
+          "choir.armor_1",
+          "choir.pack_instincts"
+        ],
+        "addons": [
+          "choir.molt_chamber"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "choir",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.616,
+        12.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        34.663,
+        12.5
       ]
     }
   ],
@@ -65,176 +133,1086 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.655,
+        8.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.534,
+        9.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.146,
+        10.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.46,
+        11.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.46,
+        13.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.146,
+        14.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.534,
+        15.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.655,
+        16.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.577,
+        7.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.577,
+        17.7
       ],
       "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.277,
+        17.723
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.409,
+        17.018
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.68,
+        16.171
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.112,
+        15.208
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.722,
+        14.16
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.525,
+        13.059
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.525,
+        11.941
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.722,
+        10.84
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.112,
+        9.792
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        30.68,
+        8.829
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        31.409,
+        7.982
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        32.277,
+        7.277
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.477,
+        18.249
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        33.477,
+        6.751
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        34.937,
+        6.36
+      ],
+      "amount": 400
     }
   ],
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.2,
+        12.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        35.8,
+        12.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "choir_03_watch_1",
+      "position": [
+        18.4,
+        8.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "choir_03_watch_2",
+      "position": [
+        28.8,
+        15.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "choir_03_rock_1",
+      "position": [
+        20.2,
+        18.4
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "choir_03_rock_2",
+      "position": [
+        31.0,
+        12.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "thistle_03",
+      "ownerSlot": 0,
+      "unitType": "choir.mammoth",
+      "position": [
+        10.2,
+        12.8
+      ],
+      "initialOrder": "idle",
+      "tag": "mother_thistle",
+      "displayName": "Mother Thistle",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "sable_03",
+      "ownerSlot": 0,
+      "unitType": "choir.chorister",
+      "position": [
+        11.4,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "sable_escort",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_rebel",
+      "ownerSlot": 1,
+      "unitType": "choir.scythe_mantis",
+      "position": [
+        23.8,
+        16.8
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_rebel",
+      "displayName": "Rebel Chorus Mantis",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.25,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Refusal Song",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "Last Mandible",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "cull_heart",
+      "name": "Grove Heart",
+      "shape": "circle",
+      "center": [
+        22.2,
+        12.6
+      ],
+      "radius": 2.8,
+      "color": "#86e08c"
+    },
+    {
+      "id": "rebel_pack_glade",
+      "name": "Rebel Pack Glade",
+      "shape": "circle",
+      "center": [
+        23.8,
+        16.8
+      ],
+      "radius": 2.4,
+      "color": "#ff9e5e"
+    },
+    {
+      "id": "listening_ring",
+      "name": "Listening Ring",
+      "shape": "circle",
+      "center": [
+        18.4,
+        8.4
+      ],
+      "radius": 2.3,
+      "color": "#f5e06b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2600
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "cull_heart",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "rebel_pack_surge",
+      "name": "Rebel packs answer the cull",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 940
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "cull_heart",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetPosition": [
+            26.0,
+            15.2
+          ],
+          "tag": "rebel_surge",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "cull_heart"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Mother Thistle",
+          "text": "They are not traitors. They are asking us to count every life, not only the many."
+        }
+      ]
+    },
+    {
+      "id": "cull_quillbacks",
+      "name": "Cull arithmetic sends its shields",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "choir.quillback",
+          "count": 2,
+          "targetPosition": [
+            27.0,
+            17.2
+          ],
+          "tag": "cull_quillbacks"
+        }
+      ]
+    },
+    {
+      "id": "ledger_choir_03_bloomheart",
+      "name": "Hearthline Ledger payoff — choir.bloomheart_held",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.bloomheart_held",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "choir.wolfpack",
+          "count": 1,
+          "targetAreaId": "cull_heart",
+          "tag": "ledger_bloomheart_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 50
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "choir.03",
+    "campaignGroup": "choir",
+    "act": "ACT II - THE PRUNING",
+    "order": 3,
+    "title": "The Culling Song",
+    "subtitle": "A rebel pack refuses the Understory's arithmetic",
+    "briefing": "The Understory orders a cull to save the whole system, and a rebel pack refuses. Heal the grove and hold its heart, break the rebel Scythe Mantis chorus, and hear the packs at the listening ring if you can.",
+    "storyRecap": "Care that overrides consent becomes arithmetic.",
+    "levelKind": "control_boss",
+    "race": "choir",
+    "enemyRace": "choir",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 900,
+      "lumen": 280
+    },
+    "startingForces": {
+      "player": [
+        "choir.forager",
+        "choir.forager",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.spitter",
+        "choir.spitter",
+        "choir.rootweaver"
+      ],
+      "enemy": [
+        "choir.wolfpack",
+        "choir.wolfpack",
+        "choir.quillback",
+        "choir.quillback"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "rebel_pack_spared",
+        "name": "The Packs Are Heard",
+        "description": "The grove heart holds, the rebel chorus breaks, and the Listening Ring is held.",
+        "requiresObjectives": [
+          "hold_grove_heart",
+          "break_rebel_chorus",
+          "hear_rebel_packs"
+        ],
+        "nextMission": "choir.04",
+        "grantLedgerFlags": {
+          "choir.rebel_pack_spared": 1
+        }
+      },
+      {
+        "id": "cull_completed",
+        "name": "The Cull Holds",
+        "description": "The grove survives, but the arithmetic chose for the packs.",
+        "requiresObjectives": [],
+        "nextMission": "choir.04",
+        "grantLedgerFlags": {
+          "choir.rebel_pack_spared": 0
+        }
+      }
+    ],
+    "requiresMissions": [
+      "choir.02"
+    ],
+    "cast": [
+      {
+        "id": "mother_thistle",
+        "displayName": "Mother Thistle",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "mother_thistle"
+      },
+      {
+        "id": "the_understory",
+        "displayName": "the Understory",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "the_understory"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "wolfpack_scout",
+        "displayName": "Wolfpack Scout",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_wolfpack"
+      },
+      {
+        "id": "spitter_clutch",
+        "displayName": "Spitter Clutch",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_spitter"
+      },
+      {
+        "id": "forager_choir",
+        "displayName": "Forager Choir",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "units_choir_forager"
+      },
+      {
+        "id": "brood_grove",
+        "displayName": "Brood Grove",
+        "role": "field",
+        "factionAccent": "choir",
+        "flipbookId": "buildings_choir_brood_grove"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "hear_rebel_packs"
+    },
+    "hingeEventId": "understory_cull"
+  },
+  "props": [
+    {
+      "id": "cull_hearttree_03",
+      "propKind": "shrine",
+      "position": [
+        22.2,
+        12.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "hearttree_clearing",
+      "label": "Hearttree Clearing",
+      "glowColor": "#86e08c"
+    },
+    {
+      "id": "cull_rebel_marker",
+      "propKind": "beacon",
+      "position": [
+        23.8,
+        16.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "rebel_chorus_marker",
+      "label": "Rebel Chorus Marker",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "cull_listening_stone",
+      "propKind": "memory_pillar",
+      "position": [
+        18.4,
+        8.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "listening_stone",
+      "label": "Listening Stone",
+      "glowColor": "#f5e06b"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "cull_miasma",
+      "name": "Cull Miasma",
+      "shape": "circle",
+      "center": [
+        22.6,
+        12.8
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "unhappening_dot",
+      "severity": 0.22,
+      "expandPerTick": 0.0014,
+      "maxRadius": 5.0,
+      "anchorTag": "mother_thistle"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_grove_heart",
+      "description": "Heal the grove and hold its heart for 160 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "cull_heart",
+      "targetTicks": 160,
+      "targetCount": 1
+    },
+    {
+      "id": "break_rebel_chorus",
+      "description": "Break the rebel Scythe Mantis chorus",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "choir.scythe_mantis",
+      "targetCount": 1
+    },
+    {
+      "id": "hear_rebel_packs",
+      "description": "Hold the Listening Ring for 110 ticks to hear the packs",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "listening_ring",
+      "targetTicks": 110,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "choir_03_spline",
+      "name": "The Culling Song — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.6,
+            13.5,
+            5.2
+          ],
+          "lookAt": [
+            22.2,
+            0.45,
+            12.6
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            17.1,
+            9.6,
+            2.6
+          ],
+          "lookAt": [
+            22.7,
+            0.45,
+            13.1
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.8,
+            6.2,
+            6.5
+          ],
+          "lookAt": [
+            23.0,
+            0.5,
+            13.4
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "choir_03_pov",
+      "name": "The Culling Song — mother thistle point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "mother_thistle"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "cull_heart"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "choir_03_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Culling Song — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "drowned_terrace",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "choir_03_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "mother_thistle",
+          "lookAtAreaId": "cull_heart"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "mother_thistle",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Understory says the many outweigh the few. I say ask the few first.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "choir_03_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The system is bleeding, Thistle. If I do not prune now, the whole canopy dies.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "Then let us hold the heart and listen before anyone is cut.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Culling Song — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Wolfpack Scout",
+          "text": "The rebel chorus is singing at the glade! They will not let the cull through.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_choir_wolfpack"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "They are our kin. Do not kill them if there is a way to break the song instead.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "Please. I am trying to save everyone. Why does everyone keep asking me to stop?",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "You made a pact of consent in the nursery and kept it at the pruning order. I remember.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.consent_pact",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "The Bloomheart you held taught me that one root can anchor a whole canopy.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "choir.bloomheart_held",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Culling Song — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The heart is healed. Let the packs remember that we asked before we cut.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the Understory",
+          "text": "I will try to ask first. Even when the arithmetic is screaming.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_understory"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Culling Song — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Mother Thistle",
+          "text": "The Hearttree clearing is open. I can hear the rebel chorus from here.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "mother_thistle"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "choir_03_bark_boss",
+      "eventKind": "boss_spotted",
+      "speaker": "Spitter Clutch",
+      "text": "The rebel Mantis is at the glade! Its chorus is driving our packs back!",
+      "portraitOrFlipbookId": "units_choir_scythe_mantis",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_03_bark_rootweaver",
+      "eventKind": "first_unit_trained",
+      "speaker": "Forager Choir",
+      "text": "Rootweavers ready. They can bind the grove heart while we hold it.",
+      "portraitOrFlipbookId": "units_choir_rootweaver",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "choir_03_bark_heart",
+      "eventKind": "objective_halfway",
+      "speaker": "Brood Grove",
+      "text": "Grove heart is half-healed. Keep the rebel chorus away from the roots!",
+      "portraitOrFlipbookId": "buildings_choir_brood_grove",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

@@ -219,7 +219,7 @@ internal static class Program
                 $"winnerTeam={(result.WinnerTeamId?.ToString(CultureInfo.InvariantCulture) ?? "none")} " +
                 $"winnerPlayer={(result.WinnerPlayerId?.ToString(CultureInfo.InvariantCulture) ?? "none")} " +
                 $"accepted={result.AcceptedCommands} " +
-                $"lastRejected={(result.LastRejectedCommandType ?? "none")}@{result.LastRejectedCommandTick?.ToString(CultureInfo.InvariantCulture) ?? "none"} " +
+                $"lastRejected={(result.LastRejectedCommandType ?? "none")}@{result.LastRejectedCommandTick?.ToString(CultureInfo.InvariantCulture) ?? "none"}{(result.LastRejectedCommandDetail is null ? string.Empty : ":" + result.LastRejectedCommandDetail)} " +
                 $"rejectedTypes={(result.RejectedCommandTypes is null || result.RejectedCommandTypes.Count == 0 ? "none" : string.Join(",", result.RejectedCommandTypes.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Key}:{pair.Value}"))) } " +
                 $"hash={result.Hash}");
             if (result.Outcome == "timeout")
@@ -446,7 +446,7 @@ internal static class Program
                 $"bonus={result.Objectives.Count(objective => !objective.Primary && objective.Completed)}/{result.Objectives.Count(objective => !objective.Primary)} " +
                 $"player[units={result.PlayerUnits},workers={result.PlayerWorkers},buildings={result.PlayerBuildings}] " +
                 $"enemy[units={result.EnemyUnits},buildings={result.EnemyBuildings}] " +
-                $"lastRejected={(result.LastRejectedCommandType ?? "none")}@{result.LastRejectedCommandTick?.ToString(CultureInfo.InvariantCulture) ?? "none"} " +
+                $"lastRejected={(result.LastRejectedCommandType ?? "none")}@{result.LastRejectedCommandTick?.ToString(CultureInfo.InvariantCulture) ?? "none"}{(result.LastRejectedCommandDetail is null ? string.Empty : ":" + result.LastRejectedCommandDetail)} " +
                 $"rejectedTypes={rejectedTypes} objectives=[{objectives}] hash={result.Hash}");
             if (!result.Victory)
             {

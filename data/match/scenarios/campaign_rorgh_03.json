@@ -1,63 +1,128 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_rorgh_03",
-  "name": "Overchorus Terrace",
+  "name": "The Overchorus",
   "biome": "chorus_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 42,
+  "height": 25,
   "terrain": [
-    "..................................",
-    "..................................",
-    "..................................",
-    "............sddddds...............",
-    "............sddddds...............",
-    "............sddd##s...............",
-    "................##................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "..................................",
-    "............sddddds...............",
-    "............sddddds...............",
-    "............sddddds...............",
-    "..................................",
-    ".................................."
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".........................................."
   ],
   "elevation": [
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^rrrrrrrr^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^.......^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    "..........................................",
+    "..........................................",
+    "................^^^^^^^^^^^...............",
+    "................^^^^^^^^^^^...............",
+    "...............r^^^^^^^^^^^...............",
+    "................^^^^^^^^^^^...............",
+    "................^^^^^^^^^^^...............",
+    ".....................r....................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".................^^^^^^^^^^^..............",
+    ".................^^^^^^^^^^^..............",
+    "................r^^^^^^^^^^^..............",
+    ".................^^^^^^^^^^^..............",
+    ".................^^^^^^^^^^^..............",
+    ".................^^^^^^^^^^^..............",
+    "......................r...................",
+    ".........................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Forced Welcomes — the Overchorus broadcast spire and consent terrace."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 950,
+      "startingLumen": 320,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.visitor",
+          "rorgh.cantor",
+          "rorgh.censer"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate"
+        ],
+        "upgrades": [
+          "rorgh.vision_1",
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.welcome_doctrine"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.616,
+        12.5
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        32.384,
+        12.5
       ]
     }
   ],
@@ -65,160 +130,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.655,
+        8.045
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.534,
+        9.148
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        14.146,
+        10.419
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.46,
+        11.795
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.46,
+        13.205
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        14.146,
+        14.581
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.534,
+        15.852
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.655,
+        16.955
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.577,
+        7.3
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.577,
+        17.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.345,
+        16.955
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.466,
+        15.852
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.854,
+        14.581
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.54,
+        13.205
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.54,
+        11.795
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        27.854,
+        10.419
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        28.466,
+        9.148
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        29.345,
+        8.045
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        30.423,
+        17.7
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        30.423,
+        7.3
       ],
       "amount": 600
     }
@@ -226,15 +291,894 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        8.2,
+        12.5
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        33.8,
+        12.5
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_03_watch_1",
+      "position": [
+        17.6,
+        8.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_03_watch_2",
+      "position": [
+        26.0,
+        16.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_03_rock_1",
+      "position": [
+        14.2,
+        15.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_03_rock_2",
+      "position": [
+        30.6,
+        10.0
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ilun_03",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        10.0,
+        12.8
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "first_voice_03",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.0,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "guest",
+      "facingDeg": 0,
+      "hpMultiplier": 0.8,
+      "damageMultiplier": 0.7
+    },
+    {
+      "id": "boss_overchorus",
+      "ownerSlot": 1,
+      "unitType": "rorgh.cantor",
+      "position": [
+        22.4,
+        12.6
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_overchorus",
+      "displayName": "The Overchorus Envoy",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.2,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Forced Chorus",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "One Voice",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [
+    {
+      "id": "overchorus_broadcast_building",
+      "ownerSlot": 1,
+      "buildingType": "rorgh.radiance_spire",
+      "position": [
+        22.4,
+        12.6
+      ],
+      "isComplete": true,
+      "tag": "overchorus_broadcast"
+    }
+  ],
+  "areas": [
+    {
+      "id": "overchorus_spire",
+      "name": "Overchorus Broadcast Spire",
+      "shape": "circle",
+      "center": [
+        22.4,
+        12.6
+      ],
+      "radius": 2.8,
+      "color": "#ff8f6b"
+    },
+    {
+      "id": "broadcast_terrace",
+      "name": "Broadcast Terrace",
+      "shape": "circle",
+      "center": [
+        26.0,
+        16.4
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "consent_terrace",
+      "name": "Consent Terrace",
+      "shape": "circle",
+      "center": [
+        17.6,
+        8.4
+      ],
+      "radius": 2.3,
+      "color": "#55d6ff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2500
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "overchorus_spire",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_guard_wave",
+      "name": "Overchorus guards defend the spire",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 860
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "consent_terrace",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            24.6,
+            14.8
+          ],
+          "tag": "overchorus_guards",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "consent_terrace"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They call it welcome. A forced door is not a welcome, and I will not sing it."
+        }
+      ]
+    },
+    {
+      "id": "overchorus_beam",
+      "name": "The broadcast spire projects a forced chord",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            28.0,
+            11.4
+          ],
+          "tag": "spire_chanters"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "overchorus_spire"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_03_survivors",
+      "name": "Hearthline Ledger payoff — rorgh.survivors_escorted",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.survivors_escorted",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "player",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "targetAreaId": "overchorus_spire",
+          "tag": "ledger_survivors_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.03",
+    "campaignGroup": "rorgh",
+    "act": "ACT II - THE PRUNING",
+    "order": 3,
+    "title": "The Overchorus",
+    "subtitle": "Hardliners force Welcomes on holdouts",
+    "briefing": "Hardliners in the Communion begin forcing Welcomes on Earthan holdouts. Break the Overchorus broadcast spire, hold the consent terrace, and break the Overchorus Cantor who leads the forcing.",
+    "storyRecap": "The First Voice must confront what unity costs when it stops asking.",
+    "levelKind": "control_boss",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 5400,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.35,
+        "enemyHpMultiplier": 0.77,
+        "enemyDamageMultiplier": 0.72,
+        "bonusTimerMultiplier": 1.28,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.89,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.92,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.81,
+        "enemyHpMultiplier": 1.09,
+        "enemyDamageMultiplier": 1.09,
+        "bonusTimerMultiplier": 0.82,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 950,
+      "lumen": 320
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.visitor",
+        "rorgh.cantor",
+        "rorgh.censer"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "broadcast_broken",
+        "name": "The Broadcast Broken",
+        "description": "The Overchorus spire falls, the Consent Terrace holds, and the Envoy is broken.",
+        "requiresObjectives": [
+          "break_broadcast_spire",
+          "hold_consent_terrace",
+          "break_overchorus_cantor"
+        ],
+        "nextMission": "rorgh.04",
+        "grantLedgerFlags": {
+          "rorgh.overchorus_broadcast_broken": 2
+        }
+      },
+      {
+        "id": "broadcast_silenced",
+        "name": "The Spire Silenced",
+        "description": "The forced Welcome broadcast is broken, though the terrace did not hold every hour.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.04",
+        "grantLedgerFlags": {
+          "rorgh.overchorus_broadcast_broken": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.02"
+    ],
+    "cast": [
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "reliquary_bell",
+        "displayName": "Reliquary Bell",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_reliquary"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      },
+      {
+        "id": "relay_warden",
+        "displayName": "Relay Warden",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_relay"
+      }
+    ],
+    "mastery": {
+      "parTicks": 5400,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "break_overchorus_cantor"
+    },
+    "hingeEventId": "forced_welcomes"
+  },
+  "props": [
+    {
+      "id": "rorgh_relay_spire",
+      "propKind": "beacon",
+      "position": [
+        22.4,
+        12.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.7,
+      "blocking": false,
+      "tag": "chorus_relay_spire",
+      "label": "Chorus Relay Spire",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "rorgh_holdout",
+      "propKind": "shrine",
+      "position": [
+        17.6,
+        8.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "holdout_sanctuary",
+      "label": "Earthan Holdout Sanctuary",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "overchorus_broadcast_wreck",
+      "propKind": "wreck",
+      "position": [
+        30.4,
+        15.8
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "overchorus_broadcast_wreck",
+      "label": "Overchorus Relay Wreck",
+      "glowColor": "#ff7043"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "overchorus_quiet",
+      "name": "Overchorus Forced-Unity Field",
+      "shape": "circle",
+      "center": [
+        22.6,
+        12.8
+      ],
+      "radius": 3.0,
+      "enabledInitially": true,
+      "effect": "anchor_drain",
+      "severity": 0.3,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.2,
+      "anchorTag": "cantor_ilun"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break_broadcast_spire",
+      "description": "Break the Overchorus broadcast spire",
+      "kind": "destroy_tagged_buildings",
+      "primary": true,
+      "targetTag": "overchorus_broadcast",
+      "targetCount": 1
+    },
+    {
+      "id": "hold_consent_terrace",
+      "description": "Hold the Consent Terrace for 120 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "consent_terrace",
+      "targetTicks": 120,
+      "targetCount": 1
+    },
+    {
+      "id": "break_overchorus_cantor",
+      "description": "Break the Overchorus Envoy leading the forced Welcomes",
+      "kind": "boss",
+      "primary": false,
+      "unitType": "rorgh.cantor",
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_03_spline",
+      "name": "The Overchorus — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            10.25,
+            13.5,
+            5.75
+          ],
+          "lookAt": [
+            22.4,
+            0.45,
+            12.6
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            16.75,
+            7.6,
+            2.6
+          ],
+          "lookAt": [
+            22.9,
+            0.45,
+            13.1
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            29.55,
+            6.2,
+            5.95
+          ],
+          "lookAt": [
+            23.2,
+            0.5,
+            13.4
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_03_pov",
+      "name": "The Overchorus — cantor ilun point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "cantor_ilun"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "overchorus_spire"
+      },
+      "eyeHeightRatio": 0.845,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_03_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Overchorus — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.27,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_03_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "cantor_ilun",
+          "lookAtAreaId": "overchorus_spire"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "cantor_ilun",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They call our mercy an invasion. I remember being called a traitor.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_03_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Overchorus speaks too loudly, and its spire is pulling holdouts into the Chorus by force.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Break the broadcast, but do not become the thing we oppose.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Overchorus — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Overchorus guards on the terrace! They are singing the forced Welcome into our ranks.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "I wanted no one left outside. I did not want to build a door that cannot be opened from inside.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "Then we break the spire, and we keep the Consent Terrace open to anyone who says no.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Theta's crew reached the inner sanctum. They taught us that a refuge must have an inside and a door.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.survivors_escorted",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Some of Theta's crew were lost before the inner sanctum. I will not force survivors to trust us.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.survivors_escorted",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Overchorus — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The broadcast is silent. The holdouts can still refuse, and the Communion is still whole.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "We did not erase them. We only took away the amplifier.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Overchorus — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Overchorus spire is singing over the terrace. I can hear the forced chord from here.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_03_bark_cantor",
+      "eventKind": "first_unit_trained",
+      "speaker": "Reliquary Bell",
+      "text": "Cantors ready to sing the consent liturgy. Their harmonies can hold a line.",
+      "portraitOrFlipbookId": "units_rorgh_cantor",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_03_bark_censer",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Censers hover ready. Their censure beams can cut an Overchorus guard line.",
+      "portraitOrFlipbookId": "units_rorgh_censer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_03_bark_gate",
+      "eventKind": "first_building_built",
+      "speaker": "Relay Warden",
+      "text": "Procession Gate warped in. The lattice can now carry our forward chorus.",
+      "portraitOrFlipbookId": "buildings_rorgh_procession_gate",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
     }
   ]
 }

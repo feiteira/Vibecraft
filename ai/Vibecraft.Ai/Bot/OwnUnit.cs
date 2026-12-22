@@ -1,4 +1,5 @@
 using Vibecraft.Sim;
+using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Terrain;
 
 namespace Vibecraft.Ai.Bot;
@@ -22,4 +23,8 @@ public sealed record OwnUnit(
     IReadOnlyDictionary<string, int>? AbilityCooldowns = null,
     string Reading = "A",
     bool IsScriptedLocked = false,
-    int? BuildTargetBuildingId = null);
+    int? BuildTargetBuildingId = null,
+    string? Tag = null,
+    string? DisplayName = null,
+    StoryUnitRole? StoryRole = null,
+    bool Invulnerable = false);

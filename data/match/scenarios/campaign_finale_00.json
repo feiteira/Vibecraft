@@ -1,0 +1,1600 @@
+{
+  "formatVersion": 3,
+  "id": "campaign_finale_00",
+  "name": "The First Refusal",
+  "biome": "ninefold_sanctum",
+  "width": 50,
+  "height": 28,
+  "terrain": [
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................sssssssssssssssss................",
+    ".................sddddddddddddddd.................",
+    ".................sddddddddddddddd.................",
+    ".................sddd.........ddd.................",
+    ".................bbbb.........bbb.................",
+    ".................bbbb.........bbb.................",
+    ".................sddd.........ddd.................",
+    ".................sddd.........ddd.................",
+    ".................sddddddddddddddd.................",
+    ".................sddddddddddddddds................",
+    ".................sssssssssssssssss................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ],
+  "elevation": [
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Finale 00 — the Threshold of Refusal before the Long Garden opens."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 1150,
+      "startingLumen": 440,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter",
+          "rorgh.weaver",
+          "rorgh.visitor",
+          "rorgh.shepherd",
+          "rorgh.cantor",
+          "rorgh.censer",
+          "rorgh.herald",
+          "rorgh.seraph",
+          "rorgh.hymn"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens",
+          "rorgh.sanctum",
+          "rorgh.procession_gate",
+          "rorgh.radiance_spire",
+          "rorgh.nexus_beacon"
+        ],
+        "upgrades": [
+          "rorgh.attack_1",
+          "rorgh.armor_1",
+          "rorgh.vision_1",
+          "rorgh.attack_2",
+          "rorgh.armor_2",
+          "rorgh.lattice_communion",
+          "rorgh.welcome_doctrine",
+          "rorgh.processional_industry",
+          "rorgh.radiance_doctrine"
+        ],
+        "addons": [
+          "rorgh.chorus_amplifier"
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 2,
+      "defaultRace": "choir",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 3,
+      "defaultRace": "unwritten",
+      "team": 0,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": false
+    },
+    {
+      "slot": 4,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
+  ],
+  "starts": [
+    {
+      "slot": 0,
+      "center": [
+        10.637,
+        14.0
+      ]
+    },
+    {
+      "slot": 4,
+      "center": [
+        39.363,
+        14.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "loam",
+      "position": [
+        13.023,
+        8.777
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.891,
+        9.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.62,
+        10.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.188,
+        11.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.578,
+        12.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.775,
+        13.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.775,
+        14.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.578,
+        15.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        15.188,
+        16.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        14.62,
+        17.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.891,
+        18.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        13.023,
+        19.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        11.823,
+        8.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        11.823,
+        19.749
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        10.363,
+        20.14
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.977,
+        19.223
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.109,
+        18.518
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.38,
+        17.671
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.812,
+        16.708
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.422,
+        15.66
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.225,
+        14.559
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.225,
+        13.441
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.422,
+        12.34
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        34.812,
+        11.292
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        35.38,
+        10.329
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.109,
+        9.482
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "loam",
+      "position": [
+        36.977,
+        8.777
+      ],
+      "amount": 300
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.177,
+        19.749
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        38.177,
+        8.251
+      ],
+      "amount": 400
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        39.637,
+        7.86
+      ],
+      "amount": 400
+    }
+  ],
+  "baseSites": [
+    {
+      "center": [
+        9.5,
+        14.0
+      ]
+    },
+    {
+      "center": [
+        40.5,
+        14.0
+      ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "finale_00_watch_1",
+      "position": [
+        21.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "finale_00_watch_2",
+      "position": [
+        33.5,
+        17.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "finale_00_rock_1",
+      "position": [
+        16.5,
+        18.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "finale_00_rock_2",
+      "position": [
+        33.5,
+        10.5
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_f0",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        11.0,
+        14.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_f0",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        12.2,
+        13.0
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_ye",
+      "ownerSlot": 1,
+      "unitType": "earthans.augur",
+      "position": [
+        12.0,
+        15.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_a",
+      "ownerSlot": 1,
+      "unitType": "earthans.banner_guard",
+      "position": [
+        13.0,
+        14.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Banner Guard",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_earthans_b",
+      "ownerSlot": 1,
+      "unitType": "earthans.repeater_crossbow",
+      "position": [
+        13.0,
+        13.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_earthans",
+      "displayName": "Coalition Crossbow",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_sable",
+      "ownerSlot": 2,
+      "unitType": "choir.chorister",
+      "position": [
+        11.6,
+        12.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir_sable",
+      "displayName": "Sable-of-Nine-Flights",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_a",
+      "ownerSlot": 2,
+      "unitType": "choir.wolfpack",
+      "position": [
+        12.8,
+        12.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Wolfpack",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_choir_b",
+      "ownerSlot": 2,
+      "unitType": "choir.spitter",
+      "position": [
+        13.2,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_choir",
+      "displayName": "Coalition Spitter",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_quill",
+      "ownerSlot": 3,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        11.2,
+        15.8
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten_quill",
+      "displayName": "Quill",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_a",
+      "ownerSlot": 3,
+      "unitType": "unwritten.eraser",
+      "position": [
+        12.4,
+        16.2
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Eraser",
+      "facingDeg": 0
+    },
+    {
+      "id": "ally_unwritten_b",
+      "ownerSlot": 3,
+      "unitType": "unwritten.marginal",
+      "position": [
+        13.4,
+        15.7
+      ],
+      "initialOrder": "idle",
+      "tag": "ally_unwritten",
+      "displayName": "Coalition Marginal",
+      "facingDeg": 0
+    },
+    {
+      "id": "boss_overchorus_f0",
+      "ownerSlot": 4,
+      "unitType": "rorgh.weaver",
+      "position": [
+        34.0,
+        10.4
+      ],
+      "initialOrder": "hold",
+      "tag": "boss_overchorus_echo",
+      "displayName": "The Overchorus Remnant",
+      "storyRole": "boss",
+      "facingDeg": 180,
+      "hpMultiplier": 1.3,
+      "damageMultiplier": 0.85,
+      "bossPhases": [
+        {
+          "name": "Forced Chorus",
+          "healthPercentThreshold": 0.66
+        },
+        {
+          "name": "No Door Left",
+          "healthPercentThreshold": 0.33
+        }
+      ]
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "threshold_refusal",
+      "name": "Threshold of Refusal",
+      "shape": "circle",
+      "center": [
+        25.0,
+        14.0
+      ],
+      "radius": 3.0,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "refusal_bell",
+      "name": "Refusal Bell",
+      "shape": "circle",
+      "center": [
+        26.5,
+        16.5
+      ],
+      "radius": 2.4,
+      "color": "#8fe6ff"
+    },
+    {
+      "id": "overchorus_echo",
+      "name": "Overchorus Echo",
+      "shape": "circle",
+      "center": [
+        34.0,
+        10.4
+      ],
+      "radius": 2.5,
+      "color": "#ff8f6b"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1250
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 3500
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "threshold_refusal",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "forced_unity_wave",
+      "name": "The Curator's echo presses the threshold",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1280
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "threshold_refusal",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            31.4,
+            13.0
+          ],
+          "tag": "forced_unity_guard",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "threshold_refusal"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "the First Voice",
+          "text": "The echo wants every door closed. Hold the Threshold open with all four voices!"
+        }
+      ]
+    },
+    {
+      "id": "overchorus_chant_wave",
+      "name": "Overchorus remnant raises a compulsion chord",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2450
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 2,
+          "targetPosition": [
+            31.8,
+            12.0
+          ],
+          "tag": "remnant_chanters"
+        },
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.censer",
+          "count": 1,
+          "targetPosition": [
+            33.2,
+            14.2
+          ],
+          "tag": "remnant_censer"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "threshold_refusal"
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_00_earthans_coalition",
+      "name": "Hearthline Ledger payoff — earthans.sanctuary_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.sanctuary_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetAreaId": "threshold_refusal",
+          "tag": "ledger_earthans_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_00_choir_coalition",
+      "name": "Hearthline Ledger payoff — choir.great_bloom_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.great_bloom_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.wolfpack",
+          "count": 2,
+          "targetAreaId": "threshold_refusal",
+          "tag": "ledger_choir_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_00_unwritten_coalition",
+      "name": "Hearthline Ledger payoff — unwritten.open_sea_promise",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "unwritten.open_sea_promise",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:3",
+          "unitTypeId": "unwritten.skirmisher",
+          "count": 2,
+          "targetAreaId": "threshold_refusal",
+          "tag": "ledger_unwritten_coalition_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_00_long_table",
+      "name": "Hearthline Ledger payoff — earthans.long_table_kept",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.long_table_kept",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:1",
+          "unitTypeId": "earthans.augur",
+          "count": 1,
+          "targetAreaId": "threshold_refusal",
+          "tag": "ledger_long_table_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    },
+    {
+      "id": "ledger_finale_00_asking_grove",
+      "name": "Hearthline Ledger payoff — choir.asking_grove_held",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "choir.asking_grove_held",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "slot:2",
+          "unitTypeId": "choir.chorister",
+          "count": 1,
+          "targetAreaId": "threshold_refusal",
+          "tag": "ledger_asking_grove_reinforcement"
+        },
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "finale.00",
+    "campaignGroup": "finale",
+    "act": "FINALE - THE FIFTH REGISTER",
+    "order": 0,
+    "title": "The First Refusal",
+    "subtitle": "The Threshold of Refusal — Rorgh perspective",
+    "briefing": "Before the Long Garden opens, the First Voice returns carrying the Overchorus's shame. Hold the Threshold of Refusal with the allied Earthan, Choir, and Unwritten commanders against the Curator's forced-unity echo and Overchorus remnant.",
+    "storyRecap": "The Communion's gift to the coalition is not another Welcome: it is the sacred right to refuse.",
+    "levelKind": "finale_coalition",
+    "race": "rorgh",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 6800,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.32,
+        "enemyHpMultiplier": 0.8,
+        "enemyDamageMultiplier": 0.75,
+        "bonusTimerMultiplier": 1.25,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.92,
+        "enemyHpMultiplier": 1.05,
+        "enemyDamageMultiplier": 1.05,
+        "bonusTimerMultiplier": 0.95,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.84,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.85,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 1150,
+      "lumen": 440
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer",
+        "rorgh.shepherd",
+        "rorgh.herald",
+        "rorgh.seraph",
+        "rorgh.weaver",
+        "rorgh.hymn"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter",
+        "rorgh.chanter",
+        "rorgh.cantor",
+        "rorgh.censer"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "refusal_honored",
+        "name": "The First Refusal Honored",
+        "description": "The Threshold holds, the Overchorus Remnant falls, and the Refusal Bell rings.",
+        "requiresObjectives": [
+          "hold_threshold_refusal",
+          "defeat_overchorus_remnant",
+          "ring_refusal_bell"
+        ],
+        "nextMission": "finale.01",
+        "grantLedgerFlags": {
+          "finale.first_refusal_pact": 2
+        }
+      },
+      {
+        "id": "refusal_strained",
+        "name": "The Refusal Stands",
+        "description": "The Threshold holds against the forced-unity echo, though the bell did not ring clean.",
+        "requiresObjectives": [],
+        "nextMission": "finale.01",
+        "grantLedgerFlags": {
+          "finale.first_refusal_pact": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.06",
+      "choir.06",
+      "rorgh.06",
+      "unwritten.06"
+    ],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "sable_of_nine_flights",
+        "displayName": "Sable-of-Nine-Flights",
+        "role": "character",
+        "factionAccent": "choir",
+        "portraitId": "sable_of_nine_flights"
+      },
+      {
+        "id": "reliquary_bell",
+        "displayName": "Reliquary Bell",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_reliquary"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      }
+    ],
+    "mastery": {
+      "parTicks": 6800,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "ring_refusal_bell"
+    },
+    "alliedAi": [
+      "earthans",
+      "choir",
+      "unwritten"
+    ]
+  },
+  "props": [
+    {
+      "id": "refusal_threshold",
+      "propKind": "shrine",
+      "position": [
+        25.0,
+        14.0
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.9,
+      "blocking": false,
+      "tag": "threshold_of_refusal",
+      "label": "Threshold of Refusal",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "refusal_bell_prop",
+      "propKind": "beacon",
+      "position": [
+        25.8,
+        17.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "refusal_bell_prop",
+      "label": "Bell of Refusal",
+      "glowColor": "#8fe6ff"
+    },
+    {
+      "id": "overchorus_echo_prop",
+      "propKind": "quiet_scar",
+      "position": [
+        34.0,
+        10.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "overchorus_echo_prop",
+      "label": "Overchorus Forced-Unity Echo",
+      "glowColor": "#ff7043"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "forced_unity_echo",
+      "name": "Forced-Unity Echo",
+      "shape": "circle",
+      "center": [
+        33.8,
+        10.4
+      ],
+      "radius": 2.8,
+      "enabledInitially": true,
+      "effect": "anchor_drain",
+      "severity": 0.28,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.0,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_threshold_refusal",
+      "description": "Hold the Threshold of Refusal for 150 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "threshold_refusal",
+      "targetTicks": 150,
+      "targetCount": 1
+    },
+    {
+      "id": "defeat_overchorus_remnant",
+      "description": "Defeat the Overchorus Remnant",
+      "kind": "boss",
+      "primary": true,
+      "unitType": "rorgh.weaver",
+      "targetCount": 1
+    },
+    {
+      "id": "ring_refusal_bell",
+      "description": "Hold the Refusal Bell for 120 ticks",
+      "kind": "capture",
+      "primary": false,
+      "areaId": "refusal_bell",
+      "targetTicks": 120,
+      "targetCount": 1
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "finale_00_spline",
+      "name": "The First Refusal — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            13.95,
+            10.5,
+            6.05
+          ],
+          "lookAt": [
+            25.0,
+            0.45,
+            14.0
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.45,
+            9.6,
+            4.0
+          ],
+          "lookAt": [
+            25.5,
+            0.45,
+            14.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            31.05,
+            5.2,
+            8.45
+          ],
+          "lookAt": [
+            25.8,
+            0.5,
+            14.8
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "finale_00_pov",
+      "name": "The First Refusal — first voice point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "threshold_refusal"
+      },
+      "eyeHeightRatio": 0.8,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "finale_00_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The First Refusal — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "ninefold_sanctum",
+          "quietIntensity": 0.12,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "finale_00_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "threshold_refusal"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "Before the Long Garden opens, let the Communion give one gift that costs us everything: the right to say no.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "finale_00_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Overchorus remnant and the Curator's echo are coming to close every door. Hold the Threshold.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "Earthan banners stand with you. We have seen what happens when a garden decides for everyone.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The First Refusal — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "The Overchorus Remnant is binding the echo into one forced chord! Hold the Threshold!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "I did not come to make another Welcome. I came to build a door that opens from both sides.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Sable-of-Nine-Flights",
+          "text": "The Choir's roots will hold the bell. Do not let the echo fold us together.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "sable_of_nine_flights"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You let refusal stand at the synod. That is the door we are defending now.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "You honored the first refusal on the Mercy of Tides. It grew into this Threshold.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 600,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The One Choir you built kept a door open. Let it stand here beside three other peoples.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.one_choir_promise",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 720,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The One Choir cost more than we admitted. This Threshold must cost us less.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.one_choir_promise",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The First Refusal — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The Threshold holds. The Curator's echo is quiet; the Overchorus remnant is answered.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The coalition has its refusal. Now let us carry it into the Long Garden.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The First Refusal — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The Threshold of Refusal is awake. Every ally here is standing on their own two feet.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "finale_00_bark_echo",
+      "eventKind": "boss_spotted",
+      "speaker": "Reliquary Bell",
+      "text": "The Overchorus Remnant is in the echo! Break it before it closes the Threshold!",
+      "portraitOrFlipbookId": "units_rorgh_weaver",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_00_bark_threshold",
+      "eventKind": "objective_halfway",
+      "speaker": "Willbearer Line",
+      "text": "Threshold is half-held! Coalition lines are answering the bell!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "finale_00_bark_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Pilgrim Choir",
+      "text": "The First Voice is faltering! Ring the bell around our speaker!",
+      "portraitOrFlipbookId": "units_rorgh_pilgrim",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
+    }
+  ]
+}

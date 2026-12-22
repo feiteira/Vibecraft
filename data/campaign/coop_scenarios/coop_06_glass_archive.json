@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "coop_06_glass_archive",
   "name": "The Walled Archive",
   "biome": "thin_margin",
@@ -536,6 +536,36 @@
       ],
       "tag": "archive_guard",
       "initialOrder": "hold"
+    },
+    {
+      "id": "coop_06_commander_1",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        10.9,
+        7.5
+      ],
+      "tag": "coop_06_cmdr_a",
+      "displayName": "Chancellor Wen Sora",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
+    },
+    {
+      "id": "coop_06_commander_2",
+      "ownerSlot": 1,
+      "unitType": "unwritten.skirmisher",
+      "position": [
+        10.9,
+        22.5
+      ],
+      "tag": "coop_06_cmdr_b",
+      "displayName": "Quill",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0,
+      "initialOrder": "idle"
     }
   ],
   "preplacedBuildings": [
@@ -817,6 +847,357 @@
           "loam": 80
         }
       ]
+    },
+    {
+      "id": "story_intro",
+      "name": "Co-op opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Co-op mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "cooldownTicks": 0,
+      "maxExecutions": 0,
+      "conditionLogic": "all",
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 420
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "coop_06_memory_vault_prop",
+      "propKind": "memory_monolith",
+      "position": [
+        23.5,
+        8.5
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "coop_memory_vault_prop",
+      "label": "Northern Memory Vault",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "coop_06_archive_wall",
+      "propKind": "ark_bulkhead",
+      "position": [
+        23.5,
+        14.5
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.5,
+      "blocking": false,
+      "tag": "coop_archive_wall",
+      "label": "Walled Archive Divider",
+      "glowColor": "#55d6ff"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "coop_06_archive_quiet",
+      "name": "Archive Margin Quiet Hush",
+      "shape": "circle",
+      "center": [
+        24.0,
+        8.5
+      ],
+      "radius": 2.6,
+      "enabledInitially": true,
+      "effect": "slow_and_mute",
+      "severity": 0.22,
+      "expandPerTick": 0.0009,
+      "maxRadius": 4.4,
+      "anchorTag": "coop_06_cmdr_a"
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "coop_06_spline",
+      "name": "coop.06 \u2014 establishing spline",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            14.0,
+            10.5,
+            1.0
+          ],
+          "lookAt": [
+            23.5,
+            0.45,
+            8.5
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            20.0,
+            7.4,
+            1.0
+          ],
+          "lookAt": [
+            23.5,
+            0.45,
+            8.5
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            28.5,
+            5.4,
+            4.0
+          ],
+          "lookAt": [
+            24.1,
+            0.5,
+            9.1
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "coop_06_pov",
+      "name": "coop.06 \u2014 Chancellor Wen Sora point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "coop_06_cmdr_a"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "memory_vault"
+      },
+      "eyeHeightRatio": 0.84,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "coop_06_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "coop.06 \u2014 twin-commander opening",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "thin_margin",
+          "quietIntensity": 0.14,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "coop_06_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "coop_06_cmdr_a",
+          "lookAtAreaId": "memory_vault"
+        },
+        {
+          "atTick": 12,
+          "kind": "unitAnimate",
+          "targetTag": "coop_06_cmdr_a",
+          "clip": "cast",
+          "durationTicks": 56
+        },
+        {
+          "atTick": 16,
+          "kind": "unitFace",
+          "targetTag": "coop_06_cmdr_b",
+          "lookAtAreaId": "memory_vault"
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "The archive is walled in two wings. Memory in the north, the Margin Prisons in the south.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 20,
+          "kind": "unitAnimate",
+          "targetTag": "coop_06_cmdr_b",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 130,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Then we split the team and hit both before the Curator seals them.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 150,
+          "kind": "cameraShot",
+          "shotId": "coop_06_pov"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Break the Archive Command Nodes. I will keep the north gate from locking behind us.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 750,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 750,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "coop.06 \u2014 escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Quill",
+          "text": "Archive guards are waking in both wings! The Curator knows we are inside the page!",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "quill"
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 4,
+          "kind": "unitFace",
+          "targetTag": "coop_06_cmdr_b",
+          "lookAtAreaId": "memory_vault"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitAnimate",
+          "targetTag": "coop_06_cmdr_b",
+          "clip": "cast",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 12,
+          "kind": "unitFace",
+          "targetTag": "coop_06_cmdr_a",
+          "lookAtAreaId": "memory_vault"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "coop_06_cmdr_a",
+          "clip": "attack",
+          "durationTicks": 48
+        },
+        {
+          "atTick": 110,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Keep the vault and the margin lock covered. What we carry out decides which threshold awaits.",
+          "durationTicks": 110,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "coop_06_bark_1",
+      "eventKind": "objective_halfway",
+      "speaker": "Archivist Ye",
+      "text": "The Memory Vault is half-secured. Keep the north gate clear!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
+    },
+    {
+      "id": "coop_06_bark_2",
+      "eventKind": "ally_under_attack",
+      "speaker": "Quill",
+      "text": "Margin Lock is under attack in the south wing!",
+      "portraitOrFlipbookId": "units_unwritten_marginal",
+      "durationTicks": 140,
+      "cooldownTicks": 360,
+      "maxPlays": 1
     }
   ]
 }

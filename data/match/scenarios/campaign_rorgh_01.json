@@ -1,63 +1,114 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_rorgh_01",
-  "name": "Welcome Field",
+  "name": "The Welcome",
   "biome": "chorus_sanctum",
-  "width": 34,
-  "height": 18,
+  "width": 36,
+  "height": 22,
   "terrain": [
-    "..............ss..................",
-    ".....#####....ss..................",
-    "..............ss..................",
-    "..............ss....ss............",
-    "..............dd..................",
-    "..............dd..................",
-    "..............ss..................",
-    "..............ss..................",
-    "..............bb..................",
-    "..............ss..................",
-    "..............ss..................",
-    "..............ss..................",
-    "..............dd..s...............",
-    "..............dd..ss..............",
-    "..............ss..ssds............",
-    "....#####.....ss..ssss............",
-    "..............ss..sssss...........",
-    "..............ss.................."
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "...............bbbbbb...............",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "...............bbbbbb...............",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................",
+    "................sdds................"
   ],
   "elevation": [
-    "...........^^^..^^^^^^^...........",
-    "...........^^^..^^^^^^^...........",
-    "...........^^^..^^^^^^^r..........",
-    "...........^^^..^^^^..^r..........",
-    "...........^^^..^^^^^^^...........",
-    "............^^..^^^^^^............",
-    ".............^..^^^^^.............",
-    ".............r..rrrrr.............",
-    "..................................",
-    "..................................",
-    ".............r..rrrrr.............",
-    ".............^..^^^^^.............",
-    "............^^..^^.^^^............",
-    "...........^^^..^^..^^^...........",
-    "..........r^^^..^^....^...........",
-    "...........^^^..^^....^...........",
-    "...........^^^..^^................",
-    "...........^^^..^^^^^^^..........."
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "....................................",
+    "...................................."
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Ashfall Landing — the Rorgh rescue fleet lands and is misread as invasion."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "rorgh",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 700,
+      "startingLumen": 180,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "rorgh.pilgrim",
+          "rorgh.willbearer",
+          "rorgh.chanter"
+        ],
+        "buildings": [
+          "rorgh.reliquary",
+          "rorgh.chorus_hall",
+          "rorgh.relay",
+          "rorgh.chorus_lens"
+        ],
+        "upgrades": [
+          "rorgh.vision_1"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "earthans",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.016,
+        11.0
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        26.984,
+        11.0
       ]
     }
   ],
@@ -65,160 +116,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.055,
+        6.545
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        12.934,
+        7.648
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.546,
+        8.919
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        13.86,
+        10.295
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        13.86,
+        11.705
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.546,
+        13.081
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        12.934,
+        14.352
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.055,
+        15.455
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        10.977,
+        5.8
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        10.977,
+        16.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.945,
+        15.455
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.066,
+        14.352
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.454,
+        13.081
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.14,
+        11.705
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.14,
+        10.295
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        22.454,
+        8.919
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.066,
+        7.648
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.945,
+        6.545
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        25.023,
+        16.2
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        25.023,
+        5.8
       ],
       "amount": 600
     }
@@ -226,15 +277,885 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        7.6,
+        11.0
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        28.4,
+        11.0
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "rorgh_01_watch_1",
+      "position": [
+        15.5,
+        11.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "rorgh_01_watch_2",
+      "position": [
+        25.4,
+        12.4
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "rorgh_01_rock_1",
+      "position": [
+        14.0,
+        14.6
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "rorgh_01_rock_2",
+      "position": [
+        23.2,
+        9.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "first_voice_01",
+      "ownerSlot": 0,
+      "unitType": "rorgh.shepherd",
+      "position": [
+        9.4,
+        11.4
+      ],
+      "initialOrder": "idle",
+      "tag": "first_voice",
+      "displayName": "the First Voice",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "ilun_01",
+      "ownerSlot": 0,
+      "unitType": "rorgh.cantor",
+      "position": [
+        10.4,
+        10.2
+      ],
+      "initialOrder": "idle",
+      "tag": "cantor_ilun",
+      "displayName": "Cantor Ilun",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "consent_a",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        8.6,
+        12.6
+      ],
+      "initialOrder": "idle",
+      "tag": "plague_survivors",
+      "displayName": "Consenting Survivor",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "consent_b",
+      "ownerSlot": 0,
+      "unitType": "rorgh.pilgrim",
+      "position": [
+        9.8,
+        12.9
+      ],
+      "initialOrder": "idle",
+      "tag": "plague_survivors",
+      "displayName": "Consenting Survivor",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "landing_shrine",
+      "name": "Landing Shrine",
+      "shape": "circle",
+      "center": [
+        20.4,
+        15.2
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "rescue_line",
+      "name": "Rescue Line",
+      "shape": "circle",
+      "center": [
+        15.5,
+        11.5
+      ],
+      "radius": 2.5,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "plague_ship_wreck",
+      "name": "Plague Ship Wreck",
+      "shape": "circle",
+      "center": [
+        25.8,
+        8.6
+      ],
+      "radius": 2.8,
+      "color": "#ff9e5e"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 720
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2100
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "landing_shrine",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "earthan_boarding_wave",
+      "name": "Earthan boarding parties answer the rescue",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 720
+        },
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "rescue_line",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.banner_guard",
+          "count": 2,
+          "targetPosition": [
+            17.4,
+            13.0
+          ],
+          "tag": "boarding_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "rescue_line"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They call our mercy murder! Hold the rescue line and keep the survivors safe!"
+        }
+      ]
+    },
+    {
+      "id": "plague_ship_volley",
+      "name": "Plague ship crossbows sweep the bridge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1550
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "earthans.repeater_crossbow",
+          "count": 2,
+          "targetPosition": [
+            24.6,
+            9.0
+          ],
+          "tag": "plague_crossbows"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "plague_ship_wreck"
+        }
+      ]
+    },
+    {
+      "id": "ledger_rorgh_01_refusal",
+      "name": "Hearthline Ledger payoff — rorgh.first_refusal_honored",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "rorgh.first_refusal_honored",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 80
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "rorgh.01",
+    "campaignGroup": "rorgh",
+    "act": "ACT I - THE SUMMONS",
+    "order": 1,
+    "title": "The Welcome",
+    "subtitle": "Rescue fleet at Ashfall Landing — accused of murder",
+    "briefing": "The Communion arrives at the Hearthline as a rescue fleet and welcomes the dying of an Earthan plague ship with consent. Drop a Relay to power forward Procession warp-ins, secure the landing shrine, and keep the consenting survivors alive.",
+    "storyRecap": "Mercy is mistaken for invasion before a single shot is fired.",
+    "levelKind": "base_establishment",
+    "race": "rorgh",
+    "enemyRace": "earthans",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 4300,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.33,
+        "enemyHpMultiplier": 0.79,
+        "enemyDamageMultiplier": 0.74,
+        "bonusTimerMultiplier": 1.26,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.91,
+        "enemyHpMultiplier": 1.06,
+        "enemyDamageMultiplier": 1.06,
+        "bonusTimerMultiplier": 0.94,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.83,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.84,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 700,
+      "lumen": 180
+    },
+    "startingForces": {
+      "player": [
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.pilgrim",
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter"
+      ],
+      "enemy": [
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "welcome_rooted",
+        "name": "The Welcome Rooted",
+        "description": "A Relay powers the rescue line, the shrine is held, and both survivors live.",
+        "requiresObjectives": [
+          "root_rescue_line",
+          "secure_landing_shrine",
+          "welcome_with_consent"
+        ],
+        "nextMission": "rorgh.02",
+        "grantLedgerFlags": {
+          "rorgh.welcome_line_rooted": 2
+        }
+      },
+      {
+        "id": "welcome_held",
+        "name": "A Welcome Under Fire",
+        "description": "The rescue line holds, though some consenting names were lost to the Earthan volley.",
+        "requiresObjectives": [],
+        "nextMission": "rorgh.02",
+        "grantLedgerFlags": {
+          "rorgh.welcome_line_rooted": 1
+        }
+      }
+    ],
+    "requiresMissions": [
+      "rorgh.00"
+    ],
+    "cast": [
+      {
+        "id": "the_first_voice",
+        "displayName": "the First Voice",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "the_first_voice"
+      },
+      {
+        "id": "cantor_ilun",
+        "displayName": "Cantor Ilun",
+        "role": "character",
+        "factionAccent": "rorgh",
+        "portraitId": "cantor_ilun"
+      },
+      {
+        "id": "willbearer_line",
+        "displayName": "Willbearer Line",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_willbearer"
+      },
+      {
+        "id": "pilgrim_choir",
+        "displayName": "Pilgrim Choir",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_pilgrim"
+      },
+      {
+        "id": "relay_warden",
+        "displayName": "Relay Warden",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "buildings_rorgh_relay"
+      },
+      {
+        "id": "chanter_platform",
+        "displayName": "Chanter Platform",
+        "role": "field",
+        "factionAccent": "rorgh",
+        "flipbookId": "units_rorgh_chanter"
+      }
+    ],
+    "mastery": {
+      "parTicks": 4300,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "welcome_with_consent"
+    },
+    "hingeEventId": "ashfall_landing"
+  },
+  "props": [
+    {
+      "id": "rorgh_crater_ridge",
+      "propKind": "wreck",
+      "position": [
+        14.6,
+        8.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.4,
+      "blocking": false,
+      "tag": "crater_ridge",
+      "label": "Crater Ridge",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "rorgh_landing_beacon",
+      "propKind": "beacon",
+      "position": [
+        20.4,
+        15.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "landing_beacon",
+      "label": "Landing Beacon",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "rorgh_burned_grove",
+      "propKind": "quiet_scar",
+      "position": [
+        25.8,
+        8.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.3,
+      "blocking": false,
+      "tag": "burned_eastern_grove",
+      "label": "Burned Eastern Grove",
+      "glowColor": "#ff7043"
+    },
+    {
+      "id": "rorgh_plague_hull",
+      "propKind": "ruined_ark",
+      "position": [
+        25.8,
+        8.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.6,
+      "blocking": false,
+      "tag": "plague_ship_hull",
+      "label": "Earthan Plague Ship"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "plague_ship_quiet",
+      "name": "Plague Ship Quiet Wake",
+      "shape": "circle",
+      "center": [
+        25.6,
+        8.8
+      ],
+      "radius": 2.7,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.24,
+      "expandPerTick": 0.0014,
+      "maxRadius": 4.8,
+      "anchorTag": "first_voice"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "root_rescue_line",
+      "description": "Drop a Relay to root the rescue line",
+      "kind": "produce_entity",
+      "primary": true,
+      "buildingType": "rorgh.relay",
+      "targetCount": 1
+    },
+    {
+      "id": "secure_landing_shrine",
+      "description": "Secure the Landing Shrine for 110 ticks",
+      "kind": "capture",
+      "primary": true,
+      "areaId": "landing_shrine",
+      "targetTicks": 110,
+      "targetCount": 1
+    },
+    {
+      "id": "welcome_with_consent",
+      "description": "Keep both consenting plague-ship survivors alive",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "plague_survivors",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "rorgh_01_spline",
+      "name": "The Welcome — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            11.0,
+            11.5,
+            5.6
+          ],
+          "lookAt": [
+            20.4,
+            0.45,
+            15.2
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            17.5,
+            8.6,
+            5.2
+          ],
+          "lookAt": [
+            20.9,
+            0.45,
+            15.7
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            24.8,
+            6.2,
+            11.3
+          ],
+          "lookAt": [
+            21.2,
+            0.5,
+            16.0
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "rorgh_01_pov",
+      "name": "The Welcome — first voice point of view",
+      "mode": "overShoulder",
+      "target": {
+        "kind": "tag",
+        "tag": "first_voice"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "landing_shrine"
+      },
+      "eyeHeightRatio": 0.815,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "rorgh_01_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "The Welcome — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "chorus_sanctum",
+          "quietIntensity": 0.17,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "rorgh_01_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "first_voice",
+          "lookAtAreaId": "landing_shrine"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "first_voice",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The plague ship is dying and her crew called for help. We are here to answer, not to conquer.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "rorgh_01_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They consented to the Welcome. Record every name before we lift them.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Willbearer Line",
+          "text": "Earthan banners on the far bank. They think our rescue is an invasion.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_willbearer"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "The Welcome — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Pilgrim Choir",
+          "text": "A Relay is rising! Its lattice is carrying our Procession across the water!",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_rorgh_pilgrim"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "They are shooting at the people we are carrying. Hold the shrine and do not strike the wounded.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "I was Earthan once. I know what they see. Show them a rescue anyway.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "On the Mercy of Tides you let one who refused walk free. That is the Communion I serve.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 1
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "On the Mercy of Tides we did not honor every refusal. I am trying to do better here.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "rorgh.first_refusal_honored",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "The Welcome — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "the First Voice",
+          "text": "The shrine is lit, and the dying are breathing. Mercy arrived before their fleet did.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "the_first_voice"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "They will call it murder for a while. The survivors know what it was.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "The Welcome — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Cantor Ilun",
+          "text": "The landing shrine is open. Its chorus is lifting every consenting name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "cantor_ilun"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "rorgh_01_bark_relay",
+      "eventKind": "first_building_built",
+      "speaker": "Relay Warden",
+      "text": "Relay rooted! The Procession lattice now powers forward warp-ins.",
+      "portraitOrFlipbookId": "buildings_rorgh_relay",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_01_bark_chanter",
+      "eventKind": "first_unit_trained",
+      "speaker": "Chanter Platform",
+      "text": "Chan­ters hover ready. Their hymns can cover the rescue line from above.",
+      "portraitOrFlipbookId": "units_rorgh_chanter",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "rorgh_01_bark_voice",
+      "eventKind": "hero_low_hp",
+      "speaker": "Willbearer Line",
+      "text": "The First Voice is hurt! Keep the Earthans off the shrine path!",
+      "portraitOrFlipbookId": "units_rorgh_willbearer",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "first_voice"
     }
   ]
 }

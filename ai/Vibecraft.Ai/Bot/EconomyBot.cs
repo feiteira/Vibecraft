@@ -33,6 +33,7 @@ public sealed class EconomyBot : IBot
     private readonly int _expansionWorkers;
     private readonly int _expansionLoam;
     private readonly bool _allowGathererConstruction;
+    private readonly bool _singleConstructionPerDecision;
     private readonly bool _enableFocusFire;
     private readonly bool _enableRetreat;
     private readonly bool _enableAbilities;
@@ -99,6 +100,7 @@ public sealed class EconomyBot : IBot
     private const int RetreatOrderCooldownTicks = 80;
     private const int RetreatDurationTicks = 120;
     private const int RetreatReengageGraceTicks = 300;
+    private const int ChoirWorkerTargetBonus = 2;
 
     private int? _scoutUnitId;
     private int _scoutOrderedTick;
@@ -120,9 +122,11 @@ public sealed class EconomyBot : IBot
     private int _attackHintIndex;
     private readonly List<PendingBuild> _pendingBuilds = new();
     private readonly List<BlockedBuildSite> _blockedBuildSites = new();
+    private readonly Dictionary<int, int> _lastDraftReanchorTicks = new();
     private TeamCoordinator? _teamCoordinator;
     private int _currentPlayerId;
     private int _currentTick;
+    private IReadOnlyList<OwnUnit> _currentOwnUnits = Array.Empty<OwnUnit>();
 
     private sealed record PendingBuild(string BuildingTypeId, float Radius, Vec2 Position, int IssuedTick);
 
@@ -140,10 +144,12 @@ public sealed class EconomyBot : IBot
         bool enableAbilities = true,
         bool enableOpeningTemplates = true,
         bool enableResearch = true,
-        int? ffaOwnershipSlot = null)
+        int? ffaOwnershipSlot = null,
+        bool singleConstructionPerDecision = false)
     {
         _ffaOwnershipSlot = ffaOwnershipSlot;
         _allowGathererConstruction = allowGathererConstruction;
+        _singleConstructionPerDecision = singleConstructionPerDecision;
         _enableFocusFire = enableFocusFire;
         _enableRetreat = enableRetreat;
         _enableAbilities = enableAbilities;
@@ -223,7 +229,26 @@ public sealed class EconomyBot : IBot
     public IReadOnlyList<PlayerCommand> Decide(BotContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        if (context.Tick % _decisionIntervalTicks != 0 ||
+        if (context.AiPaused)
+        {
+            return Array.Empty<PlayerCommand>();
+        }
+
+        var decisionInterval = _decisionIntervalTicks;
+        switch (context.Difficulty)
+        {
+            case CampaignDifficulty.Story:
+                decisionInterval = Math.Max(decisionInterval, Math.Max(10, _decisionIntervalTicks * 2));
+                break;
+            case CampaignDifficulty.Master:
+                decisionInterval = Math.Max(1, _decisionIntervalTicks / 2);
+                break;
+            case CampaignDifficulty.Veteran:
+                decisionInterval = Math.Max(1, _decisionIntervalTicks * 3 / 4);
+                break;
+        }
+
+        if (decisionInterval <= 0 || context.Tick % decisionInterval != 0 ||
             context.Economy is null ||
             context.OwnBuildings is null ||
             context.ResourceNodes is null ||
@@ -247,6 +272,7 @@ public sealed class EconomyBot : IBot
         var ownBuildings = context.OwnBuildings.OrderBy(building => building.BuildingId).ToArray();
         var plannedBuildings = ownBuildings.ToList();
         var ownUnits = context.OwnUnits.OrderBy(unit => unit.UnitId).ToArray();
+        _currentOwnUnits = ownUnits;
         var nodes = context.ResourceNodes.OrderBy(node => node.NodeId).ToArray();
         _ffaPlayerCount = _hostileBaseHints.Length > 1 && nodes.Length > 9 ? _hostileBaseHints.Length + 1 : 0;
         _ffaPlayerId = context.PlayerId;
@@ -291,9 +317,25 @@ public sealed class EconomyBot : IBot
             .Where(unit => unit.BuildTargetBuildingId is int)
             .Select(unit => unit.BuildTargetBuildingId!.Value)
             .ToHashSet();
-        bool IsBuildInProgress(OwnBuilding building) =>
-            !building.IsComplete &&
-            (building.BuildingId < 0 || activeBuilderTargets.Contains(building.BuildingId));
+        bool IsBuildInProgress(OwnBuilding building)
+        {
+            if (building.IsComplete)
+            {
+                return false;
+            }
+
+            if (building.BuildingId < 0 ||
+                building.ConstructionMode is ConstructionMode.WorkerMutate or
+                    ConstructionMode.AutonomousWarp or
+                    ConstructionMode.EchoDraft or
+                    ConstructionMode.CanopySeed or
+                    ConstructionMode.FrameRemote)
+            {
+                return true;
+            }
+
+            return activeBuilderTargets.Contains(building.BuildingId);
+        }
         bool IsOperationalOrBuilding(OwnBuilding building) =>
             building.IsComplete || IsBuildInProgress(building);
         var completeHqs = ownBuildings
@@ -316,6 +358,7 @@ public sealed class EconomyBot : IBot
         _homeBaseHint ??= anchor.Position;
         EnsureSweepHints(nodes);
         var commands = new List<PlayerCommand>();
+        var builtThisDecision = false;
         var loam = economy.Loam;
         var lumen = economy.Lumen;
         var supplyUsed = economy.SupplyUsed;
@@ -323,11 +366,26 @@ public sealed class EconomyBot : IBot
         var localQueues = ownBuildings.ToDictionary(building => building.BuildingId, building => building.QueueCount);
         var reservedWorkers = new HashSet<int>();
         var idleWorkers = workers.Where(unit => unit.IsIdle).OrderBy(unit => unit.UnitId).ToList();
+        var workerTarget = _workerTarget + (race.Id == "choir" ? ChoirWorkerTargetBonus : 0);
+        var existingMutateReservations =
+            ownBuildings.Count(building =>
+                !building.IsComplete &&
+                building.ConstructionMode == ConstructionMode.WorkerMutate &&
+                !building.ForagerConsumed) +
+            _pendingBuilds.Count(pending =>
+                _catalog.Buildings.TryGetValue(pending.BuildingTypeId, out var pendingDefinition) &&
+                pendingDefinition.ConstructionMode == ConstructionMode.WorkerMutate);
 
-        OwnUnit? TakeIdleWorker()
+        OwnUnit? TakeIdleWorker(BuildingDefinition? buildDefinition = null)
         {
+            if (buildDefinition?.ConstructionMode == ConstructionMode.WorkerMutate &&
+                workers.Length - reservedWorkers.Count - existingMutateReservations <= 1)
+            {
+                return null;
+            }
+
             var worker = idleWorkers.FirstOrDefault(candidate => !reservedWorkers.Contains(candidate.UnitId));
-            if (worker is null && _allowGathererConstruction)
+            if (worker is null && (_allowGathererConstruction || race.Id == "unwritten"))
             {
                 // Construction can pull an assigned gatherer off the line; idle-only
                 // selection deadlocks supply/production once every worker is gathering.
@@ -361,6 +419,52 @@ public sealed class EconomyBot : IBot
             building.IsComplete &&
             _catalog.Buildings.TryGetValue(building.BuildingTypeId, out var buildingDefinition) &&
             buildingDefinition.DropOff);
+        if (race.Id == "unwritten")
+        {
+            var ownBuildingIds = ownBuildings.Select(building => building.BuildingId).ToHashSet();
+            foreach (var staleId in _lastDraftReanchorTicks.Keys.Where(id => !ownBuildingIds.Contains(id)).ToArray())
+            {
+                _lastDraftReanchorTicks.Remove(staleId);
+            }
+
+            foreach (var stalled in ownBuildings
+                         .Where(building =>
+                             !building.IsComplete &&
+                             building.ConstructionMode == ConstructionMode.EchoDraft &&
+                             building.IsDraftStalled &&
+                             !ownUnits.Any(unit => unit.BuildTargetBuildingId == building.BuildingId))
+                         .OrderBy(building => building.BuildingId))
+            {
+                if (!CanAddCommand())
+                {
+                    break;
+                }
+
+                if (_lastDraftReanchorTicks.TryGetValue(stalled.BuildingId, out var lastTick) &&
+                    context.Tick - lastTick < _decisionIntervalTicks)
+                {
+                    continue;
+                }
+
+                var worker = idleWorkers.FirstOrDefault(candidate =>
+                                 !reservedWorkers.Contains(candidate.UnitId) && candidate.IsIdle) ??
+                             workers
+                                 .Where(candidate =>
+                                     !reservedWorkers.Contains(candidate.UnitId) &&
+                                     candidate.GatherNodeId is not null)
+                                 .OrderBy(candidate => candidate.UnitId)
+                                 .FirstOrDefault();
+                if (worker is null)
+                {
+                    break;
+                }
+
+                commands.Add(new ResumeBuildCommand(context.PlayerId, new[] { worker.UnitId }, stalled.BuildingId));
+                reservedWorkers.Add(worker.UnitId);
+                _lastDraftReanchorTicks[stalled.BuildingId] = context.Tick;
+            }
+        }
+
         if (race.Id == "earthans" && completeHqs.Length > 0)
         {
             if (economy.EdictId != "hearth" && economy.EdictCooldownTicks == 0 && CanAddCommand())
@@ -431,6 +535,7 @@ public sealed class EconomyBot : IBot
                 .ThenBy(unit => unit.Id, StringComparer.Ordinal)
                 .FirstOrDefault(unit =>
                     economy.SeedCharges > 0 &&
+                    context.IsUnitAllowed(unit.Id) &&
                     CanAfford(unit.Loam, unit.Lumen) &&
                     supplyUsed + unit.Supply <= supplyCap);
             if (hatchUnit is not null && CanAddCommand())
@@ -442,15 +547,23 @@ public sealed class EconomyBot : IBot
         }
 
         // 1) Supply: never float at the supply cap while a worker is available.
+        // Rorgh also drops a Relay first when it has no active Procession power source.
         var supplyInProgress = ownBuildings.Any(building =>
             building.Role == BuildingRole.Supply && IsBuildInProgress(building));
-        if (CanAddCommand() &&
+        var needsRorghPowerSource = race.Id == "rorgh" &&
+            !ownBuildings.Any(building =>
+                building.IsComplete &&
+                _catalog.Buildings.TryGetValue(building.BuildingTypeId, out var sourceDefinition) &&
+                sourceDefinition.ProcessionRadius >= 7f);
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            CanAddCommand() &&
+            context.IsBuildingAllowed(supplyDefinition.Id) &&
             supplyCap < _catalog.MaxSupply &&
-            supplyCap - supplyUsed <= 2 &&
+            (supplyCap - supplyUsed <= 2 || needsRorghPowerSource) &&
             !supplyInProgress &&
             CanAfford(supplyDefinition.Loam, supplyDefinition.Lumen))
         {
-            var worker = TakeIdleWorker();
+            var worker = TakeIdleWorker(supplyDefinition);
             if (worker is not null)
             {
                 var site = FindBuildSite(
@@ -458,7 +571,9 @@ public sealed class EconomyBot : IBot
                     anchor.Position,
                     anchor.Radius,
                     plannedBuildings,
-                    nodes);
+                    nodes,
+                    processionFields: context.ProcessionFields,
+                    canopyClearZones: context.CanopyClearZones);
                 if (site is not null)
                 {
                     commands.Add(new BuildCommand(
@@ -477,6 +592,7 @@ public sealed class EconomyBot : IBot
                         false));
                     Spend(supplyDefinition.Loam, supplyDefinition.Lumen);
                     RecordPendingBuild(supplyDefinition, site.Value, context.Tick);
+                    builtThisDecision = true;
                 }
                 else
                 {
@@ -499,7 +615,9 @@ public sealed class EconomyBot : IBot
             ? completeHqs.Length
             : completeHqs.Length * BaseLayoutRules.MaxHearthwellNodes;
         var maxTaps = Math.Max(1, extraTapBudget);
-        if (CanAddCommand() &&
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            CanAddCommand() &&
+            context.IsBuildingAllowed(tapDefinition.Id) &&
             tappedLumen < maxTaps &&
             workers.Length >= opening.HearthtapWorkers &&
             CanAfford(tapDefinition.Loam, tapDefinition.Lumen))
@@ -518,7 +636,7 @@ public sealed class EconomyBot : IBot
                 .OrderBy(node => completeHqs.Min(hq => Vec2.DistanceSquared(hq.Position, node.Position)))
                 .ThenBy(node => node.NodeId)
                 .FirstOrDefault();
-            var worker = lumenNode is null ? null : TakeIdleWorker();
+            var worker = lumenNode is null ? null : TakeIdleWorker(tapDefinition);
             if (lumenNode is not null && worker is not null)
             {
                 _lastTapNodeId = lumenNode.NodeId;
@@ -542,6 +660,7 @@ public sealed class EconomyBot : IBot
                     tapDefinition.Radius,
                     context.Tick);
                 RecordPendingBuild(tapDefinition, lumenNode.Position, context.Tick);
+                    builtThisDecision = true;
                 Spend(tapDefinition.Loam, tapDefinition.Lumen);
             }
             else if (worker is not null)
@@ -564,13 +683,23 @@ public sealed class EconomyBot : IBot
             : productionCount >= 1 && race.Id == "unwritten"
                 ? _catalog.GetBuilding("unwritten.cathedral")
                 : productionDefinition;
-        if (CanAddCommand() &&
+        if (race.Id == "unwritten" &&
+            productionCount >= 1 &&
+            buildProductionDefinition.Id == "unwritten.cathedral" &&
+            !CanAfford(buildProductionDefinition.Loam, buildProductionDefinition.Lumen) &&
+            CanAfford(productionDefinition.Loam, productionDefinition.Lumen))
+        {
+            buildProductionDefinition = productionDefinition;
+        }
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            CanAddCommand() &&
+            context.IsBuildingAllowed(buildProductionDefinition.Id) &&
             productionCount < desiredProduction &&
             !productionInProgress &&
             HasBuildingPrerequisite(buildProductionDefinition) &&
             CanAfford(buildProductionDefinition.Loam, buildProductionDefinition.Lumen))
         {
-            var worker = TakeIdleWorker();
+            var worker = TakeIdleWorker(buildProductionDefinition);
             if (worker is not null)
             {
                 var site = FindBuildSite(
@@ -578,7 +707,9 @@ public sealed class EconomyBot : IBot
                     anchor.Position,
                     anchor.Radius,
                     plannedBuildings,
-                    nodes);
+                    nodes,
+                    processionFields: context.ProcessionFields,
+                    canopyClearZones: context.CanopyClearZones);
                 if (site is not null)
                 {
                     commands.Add(new BuildCommand(
@@ -597,6 +728,7 @@ public sealed class EconomyBot : IBot
                         false));
                     Spend(buildProductionDefinition.Loam, buildProductionDefinition.Lumen);
                     RecordPendingBuild(buildProductionDefinition, site.Value, context.Tick);
+                    builtThisDecision = true;
                 }
                 else
                 {
@@ -610,7 +742,9 @@ public sealed class EconomyBot : IBot
             building.Role == BuildingRole.Headquarters && IsOperationalOrBuilding(building));
         var expansionInProgress = ownBuildings.Any(building =>
             building.Role == BuildingRole.Headquarters && IsBuildInProgress(building));
-        if (CanAddCommand() &&
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            CanAddCommand() &&
+            context.IsBuildingAllowed(hqDefinition.Id) &&
             hqCount < _maxHqCount &&
             !expansionInProgress &&
             productionCount >= 1 &&
@@ -618,14 +752,16 @@ public sealed class EconomyBot : IBot
             loam >= Math.Max(hqDefinition.Loam, _expansionLoam) &&
             lumen >= hqDefinition.Lumen)
         {
-            var worker = TakeIdleWorker();
+            var worker = TakeIdleWorker(hqDefinition);
             if (worker is not null)
             {
                 var site = FindExpansionSite(
                     hqDefinition,
                     anchor.Position,
                     plannedBuildings,
-                    nodes);
+                    nodes,
+                    context.ProcessionFields,
+                    context.CanopyClearZones);
                 if (site is not null)
                 {
                     commands.Add(new BuildCommand(
@@ -644,6 +780,7 @@ public sealed class EconomyBot : IBot
                         false));
                     Spend(hqDefinition.Loam, hqDefinition.Lumen);
                     RecordPendingBuild(hqDefinition, site.Value, context.Tick);
+                    builtThisDecision = true;
                 }
                 else
                 {
@@ -653,8 +790,10 @@ public sealed class EconomyBot : IBot
         }
 
         // 3b) Race tech buildings (Choir Hearttree / Rorgh Sanctum / Unwritten Observatory).
-        if (techDefinition is not null && (race.Id == "choir" || race.Id == "rorgh" || race.Id == "unwritten") &&
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            techDefinition is not null && (race.Id == "choir" || race.Id == "rorgh" || race.Id == "unwritten") &&
             CanAddCommand() &&
+            context.IsBuildingAllowed(techDefinition.Id) &&
             workers.Length >= opening.TechWorkers &&
             productionCount >= 1 &&
             HasBuildingPrerequisite(techDefinition) &&
@@ -662,7 +801,7 @@ public sealed class EconomyBot : IBot
                 building.BuildingTypeId == techDefinition.Id && IsOperationalOrBuilding(building)) &&
             CanAfford(techDefinition.Loam, techDefinition.Lumen))
         {
-            var worker = TakeIdleWorker();
+            var worker = TakeIdleWorker(techDefinition);
             if (worker is not null)
             {
                 var site = FindBuildSite(
@@ -670,7 +809,9 @@ public sealed class EconomyBot : IBot
                     anchor.Position,
                     anchor.Radius,
                     plannedBuildings,
-                    nodes);
+                    nodes,
+                    processionFields: context.ProcessionFields,
+                    canopyClearZones: context.CanopyClearZones);
                 if (site is not null)
                 {
                     commands.Add(new BuildCommand(
@@ -689,6 +830,7 @@ public sealed class EconomyBot : IBot
                         false));
                     Spend(techDefinition.Loam, techDefinition.Lumen);
                     RecordPendingBuild(techDefinition, site.Value, context.Tick);
+                    builtThisDecision = true;
                 }
                 else
                 {
@@ -706,10 +848,12 @@ public sealed class EconomyBot : IBot
             "unwritten" => "unwritten.palimpsest_hall",
             _ => null
         };
-        if (launchProductionId is not null &&
+        if ((!_singleConstructionPerDecision || !builtThisDecision) &&
+            launchProductionId is not null &&
             CanAddCommand() &&
+            context.IsBuildingAllowed(launchProductionId) &&
             productionCount >= 2 &&
-            workers.Length >= Math.Max(10, _workerTarget - 2) &&
+            workers.Length >= Math.Max(10, workerTarget - 2) &&
             !plannedBuildings.Any(building =>
                 building.Role == BuildingRole.Production &&
                 (building.BuildingId < 0 || activeBuilderTargets.Contains(building.BuildingId))) &&
@@ -719,7 +863,7 @@ public sealed class EconomyBot : IBot
             if (HasBuildingPrerequisite(launchProductionDefinition) &&
                 CanAfford(launchProductionDefinition.Loam, launchProductionDefinition.Lumen))
             {
-                var worker = TakeIdleWorker();
+                var worker = TakeIdleWorker(launchProductionDefinition);
                 if (worker is not null)
                 {
                     var site = FindBuildSite(
@@ -727,7 +871,9 @@ public sealed class EconomyBot : IBot
                         anchor.Position,
                         anchor.Radius,
                         plannedBuildings,
-                        nodes);
+                        nodes,
+                        processionFields: context.ProcessionFields,
+                    canopyClearZones: context.CanopyClearZones);
                     if (site is not null)
                     {
                         commands.Add(new BuildCommand(
@@ -746,6 +892,7 @@ public sealed class EconomyBot : IBot
                             false));
                         Spend(launchProductionDefinition.Loam, launchProductionDefinition.Lumen);
                         RecordPendingBuild(launchProductionDefinition, site.Value, context.Tick);
+                    builtThisDecision = true;
                     }
                     else
                     {
@@ -755,10 +902,23 @@ public sealed class EconomyBot : IBot
             }
         }
 
+        // Keep enough Lumen to finish the planned production building before
+        // spending it on Lumen-costing combat units.
+        var productionLumenReserve =
+            productionCount < desiredProduction &&
+            !productionInProgress &&
+            HasBuildingPrerequisite(buildProductionDefinition) &&
+            loam >= buildProductionDefinition.Loam
+                ? buildProductionDefinition.Lumen
+                : 0;
+        bool CanAffordUnit(int costLoam, int costLumen) =>
+            loam >= costLoam && lumen - costLumen >= productionLumenReserve;
+
         // 4) Workers from every completed headquarters.
         var queuedWorkers = completeHqs.Sum(building => localQueues[building.BuildingId]);
         if (CanAddCommand() &&
-            workers.Length + queuedWorkers < _workerTarget &&
+            context.IsUnitAllowed(race.WorkerUnitId) &&
+            workers.Length + queuedWorkers < workerTarget &&
             supplyUsed + workerDefinition.Supply <= supplyCap &&
             CanAfford(workerDefinition.Loam, workerDefinition.Lumen))
         {
@@ -790,13 +950,15 @@ public sealed class EconomyBot : IBot
             var productionDefinitionForBuilding = _catalog.GetBuilding(production.BuildingTypeId);
             var basicCandidates = productionDefinitionForBuilding.Trains
                 .Select(_catalog.GetUnit)
-                .Where(unit => !unit.IsWorker && unit.Lumen == 0 && unit.RequiresUpgradeId is null)
+                .Where(unit => !unit.IsWorker && unit.Lumen == 0 && unit.RequiresUpgradeId is null &&
+                               context.IsUnitAllowed(unit.Id))
                 .OrderBy(unit => unit.Loam)
                 .ThenBy(unit => unit.Id, StringComparer.Ordinal)
                 .ToArray();
             var advancedCandidates = productionDefinitionForBuilding.Trains
                 .Select(_catalog.GetUnit)
-                .Where(unit => !unit.IsWorker && unit.Lumen > 0 && unit.RequiresUpgradeId is null)
+                .Where(unit => !unit.IsWorker && unit.Lumen > 0 && unit.RequiresUpgradeId is null &&
+                               context.IsUnitAllowed(unit.Id))
                 .OrderBy(unit => unit.Loam + unit.Lumen)
                 .ThenBy(unit => unit.Id, StringComparer.Ordinal)
                 .ToArray();
@@ -805,17 +967,17 @@ public sealed class EconomyBot : IBot
             if (armyIndex % 2 == 1)
             {
                 pick = advancedCandidates.FirstOrDefault(unit =>
-                    CanAfford(unit.Loam, unit.Lumen) &&
+                    CanAffordUnit(unit.Loam, unit.Lumen) &&
                     supplyUsed + unit.Supply <= supplyCap);
             }
 
             pick ??= basicCandidates.FirstOrDefault(unit =>
-                CanAfford(unit.Loam, unit.Lumen) &&
+                CanAffordUnit(unit.Loam, unit.Lumen) &&
                 supplyUsed + unit.Supply <= supplyCap);
             if (pick is null && armyIndex % 2 == 0)
             {
                 pick = advancedCandidates.FirstOrDefault(unit =>
-                    CanAfford(unit.Loam, unit.Lumen) &&
+                    CanAffordUnit(unit.Loam, unit.Lumen) &&
                     supplyUsed + unit.Supply <= supplyCap);
             }
             if (pick is null)
@@ -855,7 +1017,8 @@ public sealed class EconomyBot : IBot
                               buildingDefinition.Addons.Contains("earthans.drill_yard", StringComparer.Ordinal)
                     ? "earthans.drill_yard"
                     : buildingDefinition.Addons[0];
-                if (!_catalog.Addons.TryGetValue(addonId, out var addon) ||
+                if (!context.IsAddonAllowed(addonId) ||
+                    !_catalog.Addons.TryGetValue(addonId, out var addon) ||
                     !CanAfford(addon.Loam + 150, addon.Lumen + 50))
                 {
                     continue;
@@ -877,7 +1040,8 @@ public sealed class EconomyBot : IBot
 
                 foreach (var upgradeId in buildingDefinition.Researches)
                 {
-                    if (!_catalog.Upgrades.TryGetValue(upgradeId, out var upgrade) ||
+                    if (!context.IsUpgradeAllowed(upgradeId) ||
+                        !_catalog.Upgrades.TryGetValue(upgradeId, out var upgrade) ||
                         upgrade.RaceId != race.Id ||
                         researched.Contains(upgrade.Id) ||
                         pendingResearch.Contains(upgrade.Id) ||
@@ -1787,7 +1951,9 @@ public sealed class EconomyBot : IBot
         BuildingDefinition definition,
         Vec2 anchor,
         IReadOnlyList<OwnBuilding> buildings,
-        IReadOnlyList<BotResourceNode> nodes)
+        IReadOnlyList<BotResourceNode> nodes,
+        IReadOnlyList<ObservedProcessionField>? processionFields = null,
+        IReadOnlyList<ObservedCanopyClearZone>? canopyClearZones = null)
     {
         var candidates = nodes
             .Where(node => node.Remaining > 0 &&
@@ -1815,7 +1981,9 @@ public sealed class EconomyBot : IBot
                 0.5f,
                 buildings,
                 nodes,
-                rotateForPlayer: rebuildingHeadquarters);
+                rotateForPlayer: rebuildingHeadquarters,
+                processionFields: processionFields,
+                canopyClearZones: canopyClearZones);
             if (site is null)
             {
                 continue;
@@ -1862,16 +2030,144 @@ public sealed class EconomyBot : IBot
         return true;
     }
 
+    private bool IsPlaceableAt(
+        BuildingDefinition definition,
+        Vec2 candidate,
+        IReadOnlyList<OwnBuilding> buildings,
+        IReadOnlyList<ObservedProcessionField>? processionFields,
+        IReadOnlyList<ObservedCanopyClearZone>? canopyClearZones)
+    {
+        if (definition.RequiresCanopy)
+        {
+            if (canopyClearZones is not null)
+            {
+                foreach (var zone in canopyClearZones)
+                {
+                    if (zone.RemainingTicks > 0 &&
+                        zone.SourcePlayerId != _currentPlayerId &&
+                        Vec2.DistanceSquared(candidate, zone.Position) <= zone.Radius * zone.Radius)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            var inCanopy = false;
+            foreach (var building in buildings)
+            {
+                if (!building.IsComplete ||
+                    !_catalog.Buildings.TryGetValue(building.BuildingTypeId, out var source) ||
+                    source.CanopyRadius <= 0f)
+                {
+                    continue;
+                }
+
+                if (Vec2.DistanceSquared(candidate, building.Position) <=
+                    source.CanopyRadius * source.CanopyRadius)
+                {
+                    inCanopy = true;
+                    break;
+                }
+            }
+
+            if (!inCanopy)
+            {
+                return false;
+            }
+        }
+
+        if (definition.RequiresProcessionPower)
+        {
+            var powered = false;
+            foreach (var building in buildings)
+            {
+                if (!building.IsComplete ||
+                    !_catalog.Buildings.TryGetValue(building.BuildingTypeId, out var source) ||
+                    source.ProcessionRadius < 7f)
+                {
+                    continue;
+                }
+
+                if (Vec2.DistanceSquared(candidate, building.Position) <=
+                    source.ProcessionRadius * source.ProcessionRadius)
+                {
+                    powered = true;
+                    break;
+                }
+            }
+
+            if (!powered && processionFields is not null)
+            {
+                foreach (var field in processionFields)
+                {
+                    if (field.RemainingTicks > 0 &&
+                        Vec2.DistanceSquared(candidate, field.Position) <= field.Radius * field.Radius)
+                    {
+                        powered = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!powered)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool HasOwnFrameSource(IReadOnlyList<OwnBuilding> buildings)
+    {
+        foreach (var building in buildings)
+        {
+            if (building.IsComplete &&
+                _catalog.Buildings.TryGetValue(building.BuildingTypeId, out var definition) &&
+                definition.FrameRadius > 0f)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsInOwnFrameGeometry(Vec2 candidate, IReadOnlyList<OwnBuilding> buildings)
+    {
+        foreach (var building in buildings)
+        {
+            if (!building.IsComplete ||
+                !_catalog.Buildings.TryGetValue(building.BuildingTypeId, out var definition) ||
+                definition.FrameRadius <= 0f)
+            {
+                continue;
+            }
+
+            if (Vec2.DistanceSquared(candidate, building.Position) <=
+                definition.FrameRadius * definition.FrameRadius)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private Vec2? FindBuildSite(
         BuildingDefinition definition,
         Vec2 anchor,
         float anchorRadius,
         IReadOnlyList<OwnBuilding> buildings,
         IReadOnlyList<BotResourceNode> nodes,
-        bool rotateForPlayer = false)
+        bool rotateForPlayer = false,
+        IReadOnlyList<ObservedProcessionField>? processionFields = null,
+        IReadOnlyList<ObservedCanopyClearZone>? canopyClearZones = null)
     {
         var start = anchorRadius + definition.Radius + 0.6f;
         var max = start + 8f;
+        var preferFrame = definition.RaceId == "unwritten" && HasOwnFrameSource(buildings);
+        Vec2? fallback = null;
         for (var radius = start; radius <= max; radius += 0.45f)
         {
             var steps = Math.Max(16, (int)MathF.Ceiling(MathF.PI * 2f * radius / 0.6f));
@@ -1885,7 +2181,29 @@ public sealed class EconomyBot : IBot
                     continue;
                 }
 
+                if (!IsPlaceableAt(definition, candidate, buildings, processionFields, canopyClearZones))
+                {
+                    continue;
+                }
+
                 var blocked = false;
+                if (definition.RaceId == "rorgh")
+                {
+                    foreach (var unit in _currentOwnUnits)
+                    {
+                        var minDistance = definition.Radius + unit.Radius + 0.05f;
+                        if (Vec2.DistanceSquared(candidate, unit.Position) < minDistance * minDistance)
+                        {
+                            blocked = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (blocked)
+                {
+                    continue;
+                }
                 foreach (var building in buildings)
                 {
                     var minDistance = definition.Radius + building.Radius + 0.25f;
@@ -1936,12 +2254,18 @@ public sealed class EconomyBot : IBot
 
                 if (!blocked)
                 {
+                    if (preferFrame && !IsInOwnFrameGeometry(candidate, buildings))
+                    {
+                        fallback ??= candidate;
+                        continue;
+                    }
+
                     return candidate;
                 }
             }
         }
 
-        return null;
+        return fallback;
     }
 
     private bool IsLandFootprint(Vec2 center, float radius)

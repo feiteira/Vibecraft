@@ -1,63 +1,121 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "campaign_earthans_02",
-  "name": "Sanctuary Ridge",
-  "biome": "origin_land",
-  "width": 34,
-  "height": 18,
+  "name": "Sanctuary Under Fire",
+  "biome": "hearthline_meadow",
+  "width": 38,
+  "height": 24,
   "terrain": [
-    "...............ss.................",
-    ".....sssss.....ss.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............dd.................",
-    "...............dd.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............bb.................",
-    "...............ss.................",
-    "...............ss.................",
-    "...............dd.................",
-    "...............dd.................",
-    "...............ss.................",
-    ".....#####.....ss.................",
-    ".....#####.....ss.................",
-    "...............ss................."
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "s..............ssbsssbssss........ssss",
+    "dd............dddbdddbddd..........ddd",
+    "ddd..........ddddbdddbdd............dd",
+    "ssss........sssssbsssbs..............s",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................"
   ],
   "elevation": [
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^.....^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^........^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^rr..rrrr^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^.....^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^.....^^^^^..^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^..^^^^^^^^^^^^^^^^^"
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................",
+    "......................................"
+  ],
+  "metadata": {
+    "layout": "campaign",
+    "symmetry": "none",
+    "author": "Vibecraft",
+    "description": "Hinge Event: Unwriting of Platform Theta — Earthan evacuation under Rorgh rescue."
+  },
+  "players": [
+    {
+      "slot": 0,
+      "defaultRace": "earthans",
+      "team": 0,
+      "controller": "human",
+      "startingLoam": 800,
+      "startingLumen": 250,
+      "spawnDefaultHeadquarters": true,
+      "roster": {
+        "units": [
+          "earthans.artisan",
+          "earthans.banner_guard",
+          "earthans.repeater_crossbow",
+          "earthans.firecart"
+        ],
+        "buildings": [
+          "earthans.chancery",
+          "earthans.supply_depot",
+          "earthans.lantern_kiln",
+          "earthans.drill_hall",
+          "earthans.standards_hall"
+        ],
+        "upgrades": [
+          "earthans.attack_1",
+          "earthans.standard_doctrine"
+        ],
+        "addons": []
+      }
+    },
+    {
+      "slot": 1,
+      "defaultRace": "rorgh",
+      "team": 1,
+      "controller": "ai",
+      "startingLoam": 0,
+      "startingLumen": 0,
+      "spawnDefaultHeadquarters": true
+    }
   ],
   "starts": [
     {
       "slot": 0,
       "center": [
-        6.292,
-        7.774
+        9.216,
+        6.6
       ]
     },
     {
       "slot": 1,
       "center": [
-        27.708,
-        10.226
+        28.784,
+        17.4
       ]
     }
   ],
@@ -65,160 +123,160 @@
     {
       "kind": "loam",
       "position": [
-        0.915,
-        7.369
+        12.255,
+        2.145
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        1.43,
-        6.056
+        13.134,
+        3.248
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        2.225,
-        4.891
+        13.746,
+        4.519
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        3.259,
-        3.931
+        14.06,
+        5.895
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        4.481,
-        3.226
+        14.06,
+        7.305
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        5.829,
-        2.81
+        13.746,
+        8.681
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        7.236,
-        2.704
+        13.134,
+        9.952
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "loam",
       "position": [
-        8.631,
-        2.915
+        12.255,
+        11.055
       ],
-      "amount": 750
+      "amount": 450
     },
     {
       "kind": "lumen",
       "position": [
-        0.808,
-        8.676
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        9.815,
-        3.476
-      ],
-      "amount": 1250
-    },
-    {
-      "kind": "loam",
-      "position": [
-        33.085,
-        10.631
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        32.57,
-        11.944
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        31.775,
-        13.109
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        30.741,
-        14.069
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        29.519,
-        14.774
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        28.171,
-        15.19
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        26.764,
-        15.296
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "loam",
-      "position": [
-        25.369,
-        15.085
-      ],
-      "amount": 225
-    },
-    {
-      "kind": "lumen",
-      "position": [
-        33.192,
-        9.324
+        11.177,
+        1.4
       ],
       "amount": 600
     },
     {
       "kind": "lumen",
       "position": [
-        24.185,
-        14.524
+        11.177,
+        11.8
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.745,
+        21.855
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.866,
+        20.752
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.254,
+        19.481
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.94,
+        18.105
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        23.94,
+        16.695
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.254,
+        15.319
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        24.866,
+        14.048
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "loam",
+      "position": [
+        25.745,
+        12.945
+      ],
+      "amount": 450
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        26.823,
+        22.6
+      ],
+      "amount": 600
+    },
+    {
+      "kind": "lumen",
+      "position": [
+        26.823,
+        12.2
       ],
       "amount": 600
     }
@@ -226,15 +284,875 @@
   "baseSites": [
     {
       "center": [
-        7.0,
-        9.0
+        7.8,
+        6.6
       ]
     },
     {
       "center": [
-        27.0,
-        9.0
+        30.2,
+        17.4
       ]
+    }
+  ],
+  "watchtowers": [
+    {
+      "id": "earthans_02_watch_1",
+      "position": [
+        13.5,
+        14.5
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    },
+    {
+      "id": "earthans_02_watch_2",
+      "position": [
+        26.0,
+        11.8
+      ],
+      "vision": 11.0,
+      "captureRadius": 3.0
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "earthans_02_rock_1",
+      "position": [
+        16.0,
+        15.8
+      ],
+      "radius": 0.55,
+      "hp": 260
+    },
+    {
+      "id": "earthans_02_rock_2",
+      "position": [
+        25.4,
+        16.2
+      ],
+      "radius": 0.55,
+      "hp": 260
+    }
+  ],
+  "preplacedUnits": [
+    {
+      "id": "ye_sanctuary",
+      "ownerSlot": 0,
+      "unitType": "earthans.augur",
+      "position": [
+        8.8,
+        7.0
+      ],
+      "initialOrder": "idle",
+      "tag": "archivist_ye",
+      "displayName": "Archivist Ye",
+      "storyRole": "hero",
+      "revivePolicy": "retreat_and_recover",
+      "facingDeg": 0
+    },
+    {
+      "id": "civ_a",
+      "ownerSlot": 0,
+      "unitType": "earthans.artisan",
+      "position": [
+        7.3,
+        8.0
+      ],
+      "initialOrder": "idle",
+      "tag": "ark_civilians",
+      "displayName": "Ark Civilian",
+      "storyRole": "guest",
+      "facingDeg": 0
+    },
+    {
+      "id": "civ_b",
+      "ownerSlot": 0,
+      "unitType": "earthans.artisan",
+      "position": [
+        8.0,
+        8.6
+      ],
+      "initialOrder": "idle",
+      "tag": "ark_civilians",
+      "displayName": "Ark Civilian",
+      "storyRole": "guest",
+      "facingDeg": 0
+    }
+  ],
+  "preplacedBuildings": [],
+  "areas": [
+    {
+      "id": "evac_beacon_area",
+      "name": "Evacuation Beacon",
+      "shape": "circle",
+      "center": [
+        19.6,
+        14.3
+      ],
+      "radius": 2.6,
+      "color": "#55d6ff"
+    },
+    {
+      "id": "ark_shelter",
+      "name": "Ark Shelter Line",
+      "shape": "circle",
+      "center": [
+        11.4,
+        7.6
+      ],
+      "radius": 2.4,
+      "color": "#f5c45b"
+    },
+    {
+      "id": "theta_hull_break",
+      "name": "Platform Theta Hull Breach",
+      "shape": "circle",
+      "center": [
+        25.8,
+        9.2
+      ],
+      "radius": 2.8,
+      "color": "#9d7cff"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "story_intro",
+      "name": "Opening transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 0
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "intro"
+        }
+      ]
+    },
+    {
+      "id": "story_escalation",
+      "name": "Mid-mission escalation",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 700
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "escalation"
+        }
+      ]
+    },
+    {
+      "id": "story_resolution",
+      "name": "Resolution beat",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 2200
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "story_region_beat",
+      "name": "Objective region transmission",
+      "enabled": true,
+      "repeatable": false,
+      "conditions": [
+        {
+          "kind": "unit_in_area",
+          "owner": "player",
+          "areaId": "evac_beacon_area",
+          "count": 1
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "play_story_sequence",
+          "targetId": "region_beat"
+        }
+      ]
+    },
+    {
+      "id": "rorgh_rescue_wave",
+      "name": "Communion rescue ships sweep the ridge",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 900
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.willbearer",
+          "count": 2,
+          "targetPosition": [
+            23.4,
+            8.4
+          ],
+          "tag": "rescue_wave",
+          "postSpawnOrder": "attack_move",
+          "orderTargetAreaId": "evac_beacon_area"
+        },
+        {
+          "kind": "show_dialogue",
+          "speaker": "General Han Rui",
+          "text": "They are singing at our wounded. Hold the beacon line!"
+        }
+      ]
+    },
+    {
+      "id": "silent_lance_floor",
+      "name": "Chanters lay down a covering hymn",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "elapsed_ticks",
+          "operator": ">=",
+          "ticks": 1800
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "spawn_units",
+          "owner": "enemy",
+          "unitTypeId": "rorgh.chanter",
+          "count": 1,
+          "targetPosition": [
+            24.8,
+            15.6
+          ],
+          "tag": "chanters"
+        },
+        {
+          "kind": "spawn_vfx_cue",
+          "state": "beam",
+          "targetAreaId": "evac_beacon_area"
+        }
+      ]
+    },
+    {
+      "id": "ledger_earthans_02_cores_perfect",
+      "name": "Hearthline Ledger payoff — earthans.cores_saved",
+      "enabled": true,
+      "repeatable": false,
+      "maxExecutions": 1,
+      "conditions": [
+        {
+          "kind": "campaign_flag_compare",
+          "variableName": "earthans.cores_saved",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "tasks": [
+        {
+          "kind": "grant_resources",
+          "owner": "player",
+          "loam": 0,
+          "lumen": 60
+        },
+        {
+          "kind": "reveal_area",
+          "owner": "player",
+          "targetAreaId": "evac_beacon_area",
+          "radius": 9,
+          "durationTicks": 0
+        }
+      ]
+    }
+  ],
+  "story": {
+    "missionId": "earthans.02",
+    "campaignGroup": "earthans",
+    "act": "ACT I - THE SUMMONS",
+    "order": 2,
+    "title": "Sanctuary Under Fire",
+    "subtitle": "Ark civilians at the evacuation beacon",
+    "briefing": "Rorgh rescue ships begin welcoming the wounded from Platform Theta, and to Han Rui it looks like an invasion. Hold the beachhead, escort Archivist Ye to the evacuation beacon, and keep the Ark civilians alive.",
+    "storyRecap": "Mercy arrives speaking a different language, and the Concord reaches for its standards.",
+    "levelKind": "defense_escort",
+    "race": "earthans",
+    "enemyRace": "rorgh",
+    "aiDifficulty": "normal",
+    "enemyAiCount": 1,
+    "parTicks": 4800,
+    "difficultyScaling": {
+      "story": {
+        "waveIntervalMultiplier": 1.34,
+        "enemyHpMultiplier": 0.78,
+        "enemyDamageMultiplier": 0.73,
+        "bonusTimerMultiplier": 1.27,
+        "heroDurabilityMultiplier": 1.25
+      },
+      "standard": {
+        "waveIntervalMultiplier": 1.0,
+        "enemyHpMultiplier": 1.0,
+        "enemyDamageMultiplier": 1.0,
+        "bonusTimerMultiplier": 1.0,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "veteran": {
+        "waveIntervalMultiplier": 0.9,
+        "enemyHpMultiplier": 1.07,
+        "enemyDamageMultiplier": 1.07,
+        "bonusTimerMultiplier": 0.93,
+        "heroDurabilityMultiplier": 1.0
+      },
+      "master": {
+        "waveIntervalMultiplier": 0.82,
+        "enemyHpMultiplier": 1.08,
+        "enemyDamageMultiplier": 1.08,
+        "bonusTimerMultiplier": 0.83,
+        "heroDurabilityMultiplier": 1.0
+      }
+    },
+    "startingResources": {
+      "loam": 800,
+      "lumen": 250
+    },
+    "startingForces": {
+      "player": [
+        "earthans.artisan",
+        "earthans.artisan",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.banner_guard",
+        "earthans.repeater_crossbow",
+        "earthans.repeater_crossbow",
+        "earthans.firecart"
+      ],
+      "enemy": [
+        "rorgh.willbearer",
+        "rorgh.willbearer",
+        "rorgh.chanter"
+      ]
+    },
+    "failOnHeadquartersLoss": true,
+    "outcomes": [
+      {
+        "id": "sanctuary_held",
+        "name": "Sanctuary Held",
+        "description": "Ye reaches the beacon, the Ark civilians survive, and the beachhead holds.",
+        "requiresObjectives": [
+          "hold_beachhead",
+          "escort_ye",
+          "save_civilians"
+        ],
+        "nextMission": "earthans.03",
+        "grantLedgerFlags": {
+          "earthans.civilians_evacuated": 1
+        }
+      },
+      {
+        "id": "beachhead_cost",
+        "name": "The Beachhead Cost",
+        "description": "The beacon answers, but not every civilian name reached the transports.",
+        "requiresObjectives": [],
+        "nextMission": "earthans.03",
+        "grantLedgerFlags": {
+          "earthans.civilians_evacuated": 0
+        }
+      }
+    ],
+    "requiresMissions": [
+      "earthans.01"
+    ],
+    "cast": [
+      {
+        "id": "archivist_ye",
+        "displayName": "Archivist Ye",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "archivist_ye"
+      },
+      {
+        "id": "general_han_rui",
+        "displayName": "General Han Rui",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "general_han_rui"
+      },
+      {
+        "id": "chancellor_wen_sora",
+        "displayName": "Chancellor Wen Sora",
+        "role": "character",
+        "factionAccent": "earthans",
+        "portraitId": "chancellor_wen_sora"
+      },
+      {
+        "id": "banner_guard",
+        "displayName": "Banner Guard",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_banner_guard"
+      },
+      {
+        "id": "firecart_crew",
+        "displayName": "Firecart Crew",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "units_earthans_firecart"
+      },
+      {
+        "id": "chancery_clerk",
+        "displayName": "Chancery Clerk",
+        "role": "field",
+        "factionAccent": "earthans",
+        "flipbookId": "buildings_earthans_chancery"
+      }
+    ],
+    "mastery": {
+      "parTicks": 4800,
+      "idealRequiresAllBonus": true,
+      "unbrokenObjectiveId": "save_civilians"
+    },
+    "hingeEventId": "unwriting_of_platform_theta"
+  },
+  "props": [
+    {
+      "id": "theta_hull",
+      "propKind": "wreck",
+      "position": [
+        25.8,
+        9.2
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.8,
+      "blocking": false,
+      "tag": "platform_theta_hull",
+      "label": "Platform Theta Hull",
+      "glowColor": "#ff9e5e"
+    },
+    {
+      "id": "theta_pylon",
+      "propKind": "beacon",
+      "position": [
+        19.6,
+        14.3
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "distress_pylon",
+      "label": "Distress Pylon",
+      "glowColor": "#55d6ff"
+    },
+    {
+      "id": "theta_timestamp",
+      "propKind": "memory_pillar",
+      "position": [
+        22.6,
+        11.4
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.1,
+      "blocking": false,
+      "tag": "timestamp_t_plus_04_12",
+      "label": "T+04:12",
+      "glowColor": "#f5c45b"
+    },
+    {
+      "id": "theta_standards",
+      "propKind": "shrine",
+      "position": [
+        11.4,
+        7.6
+      ],
+      "yawDeg": 0.0,
+      "scale": 1.2,
+      "blocking": false,
+      "tag": "standards_shrine",
+      "label": "Field Standards Shrine"
+    }
+  ],
+  "quietZones": [
+    {
+      "id": "theta_quiet_field",
+      "name": "Hull Breach Quiet Field",
+      "shape": "circle",
+      "center": [
+        25.2,
+        9.4
+      ],
+      "radius": 2.9,
+      "enabledInitially": true,
+      "effect": "vision_blind",
+      "severity": 0.26,
+      "expandPerTick": 0.0015,
+      "maxRadius": 5.0,
+      "anchorTag": "archivist_ye"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold_beachhead",
+      "description": "Survive the Rorgh rescue wave for 2500 ticks",
+      "kind": "survive_ticks",
+      "primary": true,
+      "targetTicks": 2500
+    },
+    {
+      "id": "escort_ye",
+      "description": "Escort Archivist Ye to the evacuation beacon",
+      "kind": "escort",
+      "primary": true,
+      "unitType": "earthans.augur",
+      "targetTag": "archivist_ye",
+      "targetCount": 1,
+      "areaId": "evac_beacon_area",
+      "failOnLoss": false
+    },
+    {
+      "id": "save_civilians",
+      "description": "Keep both Ark Civilians alive through the evacuation",
+      "kind": "protect_tagged_units",
+      "primary": false,
+      "targetTag": "ark_civilians",
+      "targetCount": 2
+    }
+  ],
+  "cameraShots": [
+    {
+      "id": "earthans_02_spline",
+      "name": "Sanctuary Under Fire — establishing rail",
+      "mode": "spline",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            8.0,
+            12.5,
+            6.9
+          ],
+          "lookAt": [
+            19.6,
+            0.45,
+            14.3
+          ],
+          "fov": 47.0,
+          "roll": 0.0
+        },
+        {
+          "t": 0.5,
+          "position": [
+            14.5,
+            7.6,
+            4.3
+          ],
+          "lookAt": [
+            20.1,
+            0.45,
+            14.8
+          ],
+          "fov": 45.0,
+          "roll": 0.0
+        },
+        {
+          "t": 1.0,
+          "position": [
+            26.2,
+            5.2,
+            8.2
+          ],
+          "lookAt": [
+            20.4,
+            0.5,
+            15.1
+          ],
+          "fov": 43.0,
+          "roll": 0.0
+        }
+      ],
+      "durationTicks": 164,
+      "blendTicks": 18,
+      "ease": "easeInOut",
+      "letterbox": true,
+      "suppressHud": true
+    },
+    {
+      "id": "earthans_02_pov",
+      "name": "Sanctuary Under Fire — archivist ye point of view",
+      "mode": "unitPov",
+      "target": {
+        "kind": "tag",
+        "tag": "archivist_ye"
+      },
+      "lookAt": {
+        "kind": "area",
+        "areaId": "evac_beacon_area"
+      },
+      "eyeHeightRatio": 0.83,
+      "forwardOffset": 0.35,
+      "fov": 56.0,
+      "durationTicks": 142,
+      "blendTicks": 12,
+      "ease": "easeInOut",
+      "follow": true,
+      "letterbox": true,
+      "suppressHud": true,
+      "fallbackShotId": "earthans_02_spline"
+    }
+  ],
+  "storySequences": [
+    {
+      "id": "intro",
+      "name": "Sanctuary Under Fire — opening watch",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "atmosphere",
+          "biome": "hearthline_meadow",
+          "quietIntensity": 0.22,
+          "durationTicks": 60
+        },
+        {
+          "atTick": 0,
+          "kind": "cameraShot",
+          "shotId": "earthans_02_spline"
+        },
+        {
+          "atTick": 0,
+          "kind": "letterbox",
+          "enabled": true
+        },
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "tension"
+        },
+        {
+          "atTick": 8,
+          "kind": "unitFace",
+          "targetTag": "archivist_ye",
+          "lookAtAreaId": "evac_beacon_area"
+        },
+        {
+          "atTick": 16,
+          "kind": "unitAnimate",
+          "targetTag": "archivist_ye",
+          "clip": "cast",
+          "durationTicks": 60
+        },
+        {
+          "atTick": 20,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "Rorgh ships are lifting our wounded from Platform Theta. They have not fired once.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 140,
+          "kind": "cameraShot",
+          "shotId": "earthans_02_pov"
+        },
+        {
+          "atTick": 140,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "They are singing over our dead! Put standards between them and the beacon.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 260,
+          "kind": "dialogue",
+          "speaker": "Chancellor Wen Sora",
+          "text": "Hold the line, Han. Get Ye and the civilians to the beacon before this becomes war.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "chancellor_wen_sora"
+        },
+        {
+          "atTick": 500,
+          "kind": "endCameraShot"
+        },
+        {
+          "atTick": 500,
+          "kind": "letterbox",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "name": "Sanctuary Under Fire — escalation",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "battle"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Banner Guard",
+          "text": "Willbearers on the ridge! They are trying to reach the Ark shelter.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_banner_guard"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Firecart Crew",
+          "text": "Firecarts are in position. Say the word and the crossing burns.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "units_earthans_firecart"
+        },
+        {
+          "atTick": 240,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "No—hold your fire on the wounded. They are answering a distress call, same as us.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        },
+        {
+          "atTick": 360,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "The clean beachhead you took gave us the time to set these standards.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.ashfall_beachhead",
+            "value": 2
+          }
+        },
+        {
+          "atTick": 480,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "After that first landing, every trench we dug here feels earned.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui",
+          "condition": {
+            "kind": "ifCampaignFlag",
+            "flagName": "earthans.ashfall_beachhead",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "name": "Sanctuary Under Fire — resolution",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "musicMood",
+          "mood": "cinematic"
+        },
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "General Han Rui",
+          "text": "Evacuation complete. I still do not know whether we just met a rescue fleet or an occupation.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "general_han_rui"
+        },
+        {
+          "atTick": 120,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "Whatever they are, they are not Choir. And they are not the Quiet.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    },
+    {
+      "id": "region_beat",
+      "name": "Sanctuary Under Fire — objective region",
+      "skippable": true,
+      "lockInput": false,
+      "holdSimulation": false,
+      "pauseAi": false,
+      "steps": [
+        {
+          "atTick": 0,
+          "kind": "dialogue",
+          "speaker": "Archivist Ye",
+          "text": "The beacon is lit. Every transport that clears the ridge buys another name.",
+          "durationTicks": 120,
+          "portraitOrFlipbookId": "archivist_ye"
+        }
+      ]
+    }
+  ],
+  "storyBarks": [
+    {
+      "id": "earthans_02_bark_standards",
+      "eventKind": "first_building_built",
+      "speaker": "Chancery Clerk",
+      "text": "Standards Hall raised. The Banner doctrine now reaches farther down the line.",
+      "portraitOrFlipbookId": "buildings_earthans_standards_hall",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_02_bark_banner",
+      "eventKind": "objective_halfway",
+      "speaker": "Banner Guard",
+      "text": "Civilian column is halfway to the beacon. Keep the standards planted!",
+      "portraitOrFlipbookId": "units_earthans_banner_guard",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1
+    },
+    {
+      "id": "earthans_02_bark_ye",
+      "eventKind": "hero_low_hp",
+      "speaker": "Archivist Ye",
+      "text": "I can still walk. Do not let them take the wounded from the Ark shelter!",
+      "portraitOrFlipbookId": "units_earthans_augur",
+      "durationTicks": 140,
+      "cooldownTicks": 400,
+      "maxPlays": 1,
+      "targetFilter": "archivist_ye"
     }
   ]
 }

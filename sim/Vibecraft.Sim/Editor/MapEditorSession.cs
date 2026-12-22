@@ -22,12 +22,16 @@ public sealed class MapEditorSession
 {
     public const int MaxHistoryDepth = 100;
 
-    private sealed record Snapshot(MapDocument Document, MapSymmetryMode Symmetry);
+    private sealed record Snapshot(
+        MapDocument Document,
+        MapSymmetryMode Symmetry,
+        CampaignManifestDefinition? CampaignManifest);
 
     private readonly List<Snapshot> _undo = new();
     private readonly List<Snapshot> _redo = new();
     private MapDocument _document;
     private MapSymmetryMode _symmetry;
+    private CampaignManifestDefinition? _campaignManifest;
     private bool _strokeActive;
     private Snapshot? _strokeBefore;
     private bool _strokeMutated;
@@ -47,6 +51,8 @@ public sealed class MapEditorSession
     }
 
     public MapDocument Document => _document;
+
+    public CampaignManifestDefinition? CampaignManifest => _campaignManifest;
 
     public string? SourcePath { get; private set; }
 
@@ -97,6 +103,7 @@ public sealed class MapEditorSession
         };
         _document = document;
         _symmetry = symmetry;
+        _campaignManifest = null;
         SourcePath = null;
         ResetHistory();
         IsDirty = true;
@@ -803,8 +810,30 @@ public sealed class MapEditorSession
         string unitTypeId,
         Vec2 position,
         string? tag = null,
-        string initialOrder = "idle") =>
-        UpsertPreplacedUnit(new PreplacedUnitDefinition(id, ownerSlot, unitTypeId, position, tag, initialOrder));
+        string initialOrder = "idle",
+        string? displayName = null,
+        StoryUnitRole? storyRole = null,
+        bool invulnerable = false,
+        StoryRevivePolicy? revivePolicy = null,
+        float hpMultiplier = 1f,
+        float damageMultiplier = 1f,
+        float facingDeg = 0f,
+        IReadOnlyList<BossPhaseDefinition>? bossPhases = null) =>
+        UpsertPreplacedUnit(new PreplacedUnitDefinition(
+            id,
+            ownerSlot,
+            unitTypeId,
+            position,
+            tag,
+            initialOrder,
+            displayName,
+            storyRole,
+            invulnerable,
+            revivePolicy,
+            hpMultiplier,
+            damageMultiplier,
+            facingDeg,
+            bossPhases));
 
     public void RemovePreplacedUnit(string id)
     {
@@ -1007,6 +1036,510 @@ public sealed class MapEditorSession
     }
 
     // ---------------------------------------------------------------------
+    // Story Studio v3: mission sheet, roster, objectives, shots, sequences,
+    // barks, props, quiet zones, story units, campaign manifest & packs
+    // ---------------------------------------------------------------------
+
+    public void SetMissionStory(StoryMissionDefinition story)
+    {
+        ArgumentNullException.ThrowIfNull(story);
+        ExecuteMutation(() => _document.Story = story);
+    }
+
+    public void ClearMissionStory() => ExecuteMutation(() => _document.Story = null);
+
+    public void SetPlayerRoster(int slot, ScenarioRosterRestriction? roster)
+    {
+        if (slot < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(slot), "Player slot must be non-negative.");
+        }
+
+        ExecuteMutation(() =>
+        {
+            var index = _document.PlayerSlots.FindIndex(existing => existing.Slot == slot);
+            if (index >= 0)
+            {
+                _document.PlayerSlots[index] = _document.PlayerSlots[index] with { Roster = roster };
+            }
+            else
+            {
+                _document.PlayerSlots.Add(new ScenarioPlayerSlotDefinition(slot, Roster: roster));
+                _document.PlayerSlots.Sort((left, right) => left.Slot.CompareTo(right.Slot));
+            }
+        });
+    }
+
+    public ScenarioRosterRestriction? GetPlayerRoster(int slot) =>
+        _document.PlayerSlots.FirstOrDefault(existing => existing.Slot == slot)?.Roster;
+
+    public void UpsertObjective(StoryObjectiveDefinition objective)
+    {
+        ArgumentNullException.ThrowIfNull(objective);
+        ExecuteMutation(() =>
+        {
+            var index = _document.Objectives.FindIndex(existing => existing.Id == objective.Id);
+            if (index >= 0)
+            {
+                _document.Objectives[index] = objective;
+            }
+            else
+            {
+                _document.Objectives.Add(objective);
+            }
+        });
+    }
+
+    public void RemoveObjective(string id) =>
+        ExecuteMutation(() => _document.Objectives.RemoveAll(item => item.Id == id));
+
+    public void UpsertCameraShot(CameraShotDefinition shot)
+    {
+        ArgumentNullException.ThrowIfNull(shot);
+        ExecuteMutation(() =>
+        {
+            var index = _document.CameraShots.FindIndex(existing => existing.Id == shot.Id);
+            if (index >= 0)
+            {
+                _document.CameraShots[index] = shot;
+            }
+            else
+            {
+                _document.CameraShots.Add(shot);
+            }
+        });
+    }
+
+    public void RemoveCameraShot(string id) =>
+        ExecuteMutation(() => _document.CameraShots.RemoveAll(item => item.Id == id));
+
+    public void UpsertStorySequence(StorySequenceDefinition sequence)
+    {
+        ArgumentNullException.ThrowIfNull(sequence);
+        ExecuteMutation(() =>
+        {
+            var index = _document.StorySequences.FindIndex(existing => existing.Id == sequence.Id);
+            if (index >= 0)
+            {
+                _document.StorySequences[index] = sequence;
+            }
+            else
+            {
+                _document.StorySequences.Add(sequence);
+            }
+        });
+    }
+
+    public void RemoveStorySequence(string id) =>
+        ExecuteMutation(() => _document.StorySequences.RemoveAll(item => item.Id == id));
+
+    public void UpsertStoryBark(StoryBarkDefinition bark)
+    {
+        ArgumentNullException.ThrowIfNull(bark);
+        ExecuteMutation(() =>
+        {
+            var index = _document.StoryBarks.FindIndex(existing => existing.Id == bark.Id);
+            if (index >= 0)
+            {
+                _document.StoryBarks[index] = bark;
+            }
+            else
+            {
+                _document.StoryBarks.Add(bark);
+            }
+        });
+    }
+
+    public void RemoveStoryBark(string id) =>
+        ExecuteMutation(() => _document.StoryBarks.RemoveAll(item => item.Id == id));
+
+    public void UpsertNarrativeProp(MapPropDefinition prop)
+    {
+        ArgumentNullException.ThrowIfNull(prop);
+        ExecuteMutation(() =>
+        {
+            var index = _document.Props.FindIndex(existing => existing.Id == prop.Id);
+            if (index >= 0)
+            {
+                _document.Props[index] = prop;
+            }
+            else
+            {
+                _document.Props.Add(prop);
+            }
+        });
+    }
+
+    public void RemoveNarrativeProp(string id) =>
+        ExecuteMutation(() => _document.Props.RemoveAll(item => item.Id == id));
+
+    public void UpsertQuietZone(QuietZoneDefinition zone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        ExecuteMutation(() =>
+        {
+            var index = _document.QuietZones.FindIndex(existing => existing.Id == zone.Id);
+            if (index >= 0)
+            {
+                _document.QuietZones[index] = zone;
+            }
+            else
+            {
+                _document.QuietZones.Add(zone);
+            }
+        });
+    }
+
+    public void RemoveQuietZone(string id) =>
+        ExecuteMutation(() => _document.QuietZones.RemoveAll(item => item.Id == id));
+
+    public void SetCampaignManifest(CampaignManifestDefinition manifest)
+    {
+        ArgumentNullException.ThrowIfNull(manifest);
+        ExecuteMutation(() => _campaignManifest = CloneManifest(manifest));
+    }
+
+    public void ClearCampaignManifest() => ExecuteMutation(() => _campaignManifest = null);
+
+    public void UpsertCampaignMission(CampaignManifestMission mission)
+    {
+        ArgumentNullException.ThrowIfNull(mission);
+        ExecuteMutation(() =>
+        {
+            var manifest = EnsureManifest();
+            var missions = (manifest.Missions ?? Array.Empty<CampaignManifestMission>()).ToList();
+            var index = missions.FindIndex(existing => existing.Id == mission.Id);
+            if (index >= 0)
+            {
+                missions[index] = mission;
+            }
+            else
+            {
+                missions.Add(mission);
+            }
+
+            _campaignManifest = manifest with { Missions = missions.ToArray() };
+        });
+    }
+
+    public void UpsertCampaignIntermission(CampaignIntermissionDefinition intermission)
+    {
+        ArgumentNullException.ThrowIfNull(intermission);
+        ExecuteMutation(() =>
+        {
+            var manifest = EnsureManifest();
+            var intermissions = (manifest.Intermissions ?? Array.Empty<CampaignIntermissionDefinition>()).ToList();
+            var index = intermissions.FindIndex(existing => existing.Id == intermission.Id);
+            if (index >= 0)
+            {
+                intermissions[index] = intermission;
+            }
+            else
+            {
+                intermissions.Add(intermission);
+            }
+
+            _campaignManifest = manifest with { Intermissions = intermissions.ToArray() };
+        });
+    }
+
+    public void UpsertCampaignDoctrine(CampaignDoctrineDefinition doctrine)
+    {
+        ArgumentNullException.ThrowIfNull(doctrine);
+        ExecuteMutation(() =>
+        {
+            var manifest = EnsureManifest();
+            var doctrines = (manifest.Doctrines ?? Array.Empty<CampaignDoctrineDefinition>()).ToList();
+            var index = doctrines.FindIndex(existing => existing.Id == doctrine.Id);
+            if (index >= 0)
+            {
+                doctrines[index] = doctrine;
+            }
+            else
+            {
+                doctrines.Add(doctrine);
+            }
+
+            _campaignManifest = manifest with { Doctrines = doctrines.ToArray() };
+        });
+    }
+
+    public void UpsertCampaignHingeEvent(HingeEventDefinition hingeEvent)
+    {
+        ArgumentNullException.ThrowIfNull(hingeEvent);
+        ExecuteMutation(() =>
+        {
+            var manifest = EnsureManifest();
+            var events = (manifest.HingeEvents ?? Array.Empty<HingeEventDefinition>()).ToList();
+            var index = events.FindIndex(existing => existing.Id == hingeEvent.Id);
+            if (index >= 0)
+            {
+                events[index] = hingeEvent;
+            }
+            else
+            {
+                events.Add(hingeEvent);
+            }
+
+            _campaignManifest = manifest with { HingeEvents = events.ToArray() };
+        });
+    }
+
+    public CampaignPack BuildCampaignPack(
+        CampaignManifestDefinition? manifest = null,
+        IReadOnlyDictionary<string, string>? extraMaps = null,
+        IReadOnlyDictionary<string, string>? codex = null,
+        IReadOnlyDictionary<string, string>? localization = null,
+        IReadOnlyDictionary<string, byte[]>? portraits = null)
+    {
+        var resolvedManifest = manifest ?? _campaignManifest ?? new CampaignManifestDefinition(
+            SchemaVersion: 2,
+            Title: _document.Name,
+            Author: _document.Metadata?.Author ?? string.Empty);
+        var maps = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (extraMaps is not null)
+        {
+            foreach (var pair in extraMaps)
+            {
+                maps[pair.Key] = pair.Value;
+            }
+        }
+
+        var currentKey = $"maps/{SanitizePackId(_document.Id)}.vcmap.json";
+        maps[currentKey] = _document.ToJson();
+        var pack = new CampaignPack
+        {
+            Manifest = resolvedManifest,
+            Maps = maps,
+            Codex = codex is null
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                : new Dictionary<string, string>(codex, StringComparer.Ordinal),
+            LocalizationFiles = localization is null
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                : new Dictionary<string, string>(localization, StringComparer.Ordinal),
+            Portraits = portraits is null
+                ? new Dictionary<string, byte[]>(StringComparer.Ordinal)
+                : new Dictionary<string, byte[]>(portraits, StringComparer.Ordinal)
+        };
+        return pack;
+    }
+
+    public byte[] ExportCampaignPack(CampaignManifestDefinition? manifest = null) =>
+        CampaignPackArchive.CreatePack(BuildCampaignPack(manifest));
+
+    public void ExportCampaignPack(
+        string path,
+        CampaignManifestDefinition? manifest = null,
+        IReadOnlyDictionary<string, string>? extraMaps = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        var bytes = CampaignPackArchive.CreatePack(BuildCampaignPack(manifest, extraMaps));
+        var fullPath = Path.GetFullPath(path);
+        var directory = Path.GetDirectoryName(fullPath);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllBytes(fullPath, bytes);
+    }
+
+    public CampaignPack ImportCampaignPack(string path, string? dataRoot = null, string? mapId = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        var (root, resolvedMapId) = ResolveImportOptions(dataRoot, mapId);
+        var pack = CampaignPackArchive.Read(path);
+        return ImportCampaignPack(pack, root, resolvedMapId);
+    }
+
+    public CampaignPack ImportCampaignPack(CampaignPack pack, string? dataRoot = null, string? mapId = null)
+    {
+        ArgumentNullException.ThrowIfNull(pack);
+        var (root, resolvedMapId) = ResolveImportOptions(dataRoot, mapId);
+        if (pack.Maps.Count == 0)
+        {
+            throw new InvalidDataException("Campaign pack contains no maps.");
+        }
+
+        var selectedKey = ResolvePackMapKey(pack, resolvedMapId);
+        var mapJson = pack.Maps[selectedKey];
+        var sourceName = Path.GetFileName(selectedKey);
+        var document = MapDocument.FromJson(mapJson, root, sourceName);
+        _document = document;
+        _symmetry = MapSymmetry.ParseMode(document.Metadata?.Symmetry);
+        _campaignManifest = CloneManifest(pack.Manifest);
+        SourcePath = null;
+        ResetHistory();
+        IsDirty = false;
+        return pack;
+    }
+
+    private CampaignManifestDefinition EnsureManifest() =>
+        _campaignManifest ?? new CampaignManifestDefinition(
+            SchemaVersion: 2,
+            Title: _document.Name,
+            Author: _document.Metadata?.Author ?? string.Empty);
+
+    private static (string DataRoot, string? MapId) ResolveImportOptions(string? dataRootOrMapId, string? mapId)
+    {
+        string? dataRoot = null;
+        var resolvedMapId = mapId;
+        if (!string.IsNullOrWhiteSpace(dataRootOrMapId))
+        {
+            var candidate = dataRootOrMapId!;
+            if (Directory.Exists(candidate) &&
+                File.Exists(Path.Combine(candidate, "terrain", "movement_classes.json")))
+            {
+                dataRoot = candidate;
+            }
+            else if (resolvedMapId is null)
+            {
+                resolvedMapId = candidate;
+            }
+            else if (Directory.Exists(candidate))
+            {
+                dataRoot = candidate;
+            }
+            else
+            {
+                resolvedMapId ??= candidate;
+            }
+        }
+
+        dataRoot ??= FindDataRootForImport();
+        return (Path.GetFullPath(dataRoot), resolvedMapId);
+    }
+
+    private static string ResolvePackMapKey(CampaignPack pack, string? mapId)
+    {
+        if (!string.IsNullOrWhiteSpace(mapId))
+        {
+            var wanted = mapId!.Trim();
+            foreach (var key in pack.Maps.Keys.OrderBy(entry => entry, StringComparer.Ordinal))
+            {
+                var file = Path.GetFileName(key);
+                if (string.Equals(key, wanted, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(file, wanted, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(file.Replace(".vcmap.json", string.Empty, StringComparison.OrdinalIgnoreCase), wanted, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(file.Replace(".json", string.Empty, StringComparison.OrdinalIgnoreCase), wanted, StringComparison.OrdinalIgnoreCase))
+                {
+                    return key;
+                }
+            }
+
+            throw new KeyNotFoundException($"Campaign pack does not contain map '{wanted}'.");
+        }
+
+        var firstMissionMap = pack.Manifest.Missions?.FirstOrDefault()?.MapId;
+        if (!string.IsNullOrWhiteSpace(firstMissionMap))
+        {
+            foreach (var key in pack.Maps.Keys.OrderBy(entry => entry, StringComparer.Ordinal))
+            {
+                if (Path.GetFileName(key).StartsWith(firstMissionMap!, StringComparison.OrdinalIgnoreCase))
+                {
+                    return key;
+                }
+            }
+        }
+
+        return pack.Maps.Keys.OrderBy(entry => entry, StringComparer.Ordinal).First();
+    }
+
+    private static string FindDataRootForImport()
+    {
+        var candidates = new List<string>
+        {
+            Path.Combine(Directory.GetCurrentDirectory(), "data"),
+            Path.Combine(AppContext.BaseDirectory, "data")
+        };
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null)
+        {
+            candidates.Add(Path.Combine(directory.FullName, "data"));
+            directory = directory.Parent;
+        }
+
+        directory = new DirectoryInfo(Directory.GetCurrentDirectory());
+        while (directory is not null)
+        {
+            candidates.Add(Path.Combine(directory.FullName, "data"));
+            directory = directory.Parent;
+        }
+
+        foreach (var candidate in candidates)
+        {
+            if (File.Exists(Path.Combine(candidate, "terrain", "movement_classes.json")))
+            {
+                return Path.GetFullPath(candidate);
+            }
+        }
+
+        return Path.GetFullPath(Directory.GetCurrentDirectory());
+    }
+
+    private static string SanitizePackId(string id)
+    {
+        var builder = new System.Text.StringBuilder(id.Length);
+        foreach (var ch in id)
+        {
+            if (char.IsLetterOrDigit(ch) || ch is '-' or '_' or '.')
+            {
+                builder.Append(ch);
+            }
+            else
+            {
+                builder.Append('_');
+            }
+        }
+
+        return builder.Length == 0 ? "map" : builder.ToString();
+    }
+
+    private static CampaignManifestDefinition? CloneManifest(CampaignManifestDefinition? manifest)
+    {
+        if (manifest is null)
+        {
+            return null;
+        }
+
+        return manifest with
+        {
+            Missions = manifest.Missions?.Select(mission => mission with
+            {
+                RequiresMissions = mission.RequiresMissions?.ToArray(),
+                RequiresOutcomes = mission.RequiresOutcomes?.Select(edge => edge with { }).ToArray()
+            }).ToArray(),
+            HingeEvents = manifest.HingeEvents?.Select(hinge => hinge with
+            {
+                Perspectives = hinge.Perspectives?.Select(perspective => perspective with { }).ToArray(),
+                SharedAnchors = hinge.SharedAnchors?.ToArray()
+            }).ToArray(),
+            Difficulties = manifest.Difficulties?.Select(difficulty => difficulty with { }).ToArray(),
+            Doctrines = manifest.Doctrines?.Select(CloneDoctrine).ToArray(),
+            Intermissions = manifest.Intermissions?.Select(intermission => intermission with
+            {
+                Condition = intermission.Condition is null ? null : intermission.Condition with { },
+                ConversationIds = intermission.ConversationIds?.ToArray()
+            }).ToArray(),
+            Trials = manifest.Trials?.Select(trial => trial with
+            {
+                Mutators = trial.Mutators?.Select(mutator => mutator with { }).ToArray()
+            }).ToArray()
+        };
+    }
+
+    private static CampaignDoctrineDefinition CloneDoctrine(CampaignDoctrineDefinition doctrine) =>
+        doctrine with
+        {
+            Options = doctrine.Options.Select(option => option with
+            {
+                Modifiers = option.Modifiers is null
+                    ? new Dictionary<string, float>(StringComparer.Ordinal)
+                    : new Dictionary<string, float>(option.Modifiers, StringComparer.Ordinal)
+            }).ToArray()
+        };
+
+    // ---------------------------------------------------------------------
     // Validation
     // ---------------------------------------------------------------------
 
@@ -1017,12 +1550,13 @@ public sealed class MapEditorSession
     // Internals
     // ---------------------------------------------------------------------
 
-    private Snapshot Capture() => new(_document.Clone(), _symmetry);
+    private Snapshot Capture() => new(_document.Clone(), _symmetry, CloneManifest(_campaignManifest));
 
     private void Restore(Snapshot snapshot)
     {
         _document = snapshot.Document.Clone();
         _symmetry = snapshot.Symmetry;
+        _campaignManifest = CloneManifest(snapshot.CampaignManifest);
     }
 
     private void ResetHistory()

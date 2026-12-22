@@ -33,6 +33,16 @@ public enum DamageTag
     Massive
 }
 
+public enum ConstructionMode
+{
+    WorkerChannel,
+    WorkerMutate,
+    CanopySeed,
+    AutonomousWarp,
+    EchoDraft,
+    FrameRemote
+}
+
 public sealed record WaterTraits(
     int DamageBonus,
     double VisionBonus,
@@ -210,7 +220,14 @@ public sealed record BuildingDefinition(
     float CanopyRadius = 0f,
     float ProcessionRadius = 0f,
     float FrameRadius = 0f,
-    string? RequiresBuildingId = null);
+    string? RequiresBuildingId = null,
+    ConstructionMode ConstructionMode = ConstructionMode.WorkerChannel,
+    bool RequiresCanopy = false,
+    bool RequiresProcessionPower = false,
+    int InitChannelTicks = 0,
+    bool AllowMultiWorkerAssist = false,
+    int FrameSpeedBonusPercent = 0,
+    int DraftingEchoMaxHp = 0);
 
 public sealed record RaceDefinition(
     string Id,

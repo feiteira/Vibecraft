@@ -312,15 +312,23 @@ public sealed partial class MatchSimulation
             {
                 if (_playerById.TryGetValue(unit.OwnerId, out var player))
                 {
+                    var delivered = unit.CarriedAmount;
+                    if (_doctrineModifiers is not null && IsDoctrineBeneficiary(unit.OwnerId))
+                    {
+                        delivered = Math.Max(
+                            delivered,
+                            (int)MathF.Round(delivered * GetDoctrineModifier("resource_gain_multiplier", 1f)));
+                    }
+
                     if (kind == ResourceKind.Loam)
                     {
-                        player.Loam += unit.CarriedAmount;
-                        player.LoamGathered += unit.CarriedAmount;
+                        player.Loam += delivered;
+                        player.LoamGathered += delivered;
                     }
                     else
                     {
-                        player.Lumen += unit.CarriedAmount;
-                        player.LumenGathered += unit.CarriedAmount;
+                        player.Lumen += delivered;
+                        player.LumenGathered += delivered;
                     }
                 }
 
@@ -398,50 +406,7 @@ public sealed partial class MatchSimulation
 
     private void UpdateBuild(MatchUnit unit)
     {
-        if (unit.BuildBuildingId is not int buildingId ||
-            !_buildingById.TryGetValue(buildingId, out var building) ||
-            !building.IsAlive)
-        {
-            ClearActionState(unit, stopBody: true);
-            unit.Order = UnitOrderKind.Idle;
-            return;
-        }
-
-        if (building.IsComplete)
-        {
-            // The structure may have been finished remotely (e.g. Unwritten Advance) or
-            // by another worker; a completed Lumen collector should put its builder to work.
-            if (!TryAutoGatherCompletedHearthtap(unit, building))
-            {
-                ClearActionState(unit, stopBody: true);
-                unit.Order = UnitOrderKind.Idle;
-            }
-
-            return;
-        }
-
-        var range = building.Radius + unit.Definition.Radius + _catalog.Harvest.BuildRangeBuffer;
-        if (Vec2.Distance(unit.Body.Position, building.Position) <= range)
-        {
-            unit.Body.Stop();
-            building.BuildProgressTicks++;
-            var proportionalHp = (int)MathF.Ceiling(
-                building.MaxHp * (float)building.BuildProgressTicks / building.BuildTicksRequired);
-            if (proportionalHp > building.Hp)
-            {
-                building.Hp = Math.Min(building.MaxHp, proportionalHp);
-            }
-
-            if (building.BuildProgressTicks >= building.BuildTicksRequired)
-            {
-                CompleteBuilding(building);
-                TryAutoGatherCompletedHearthtap(unit, building);
-            }
-
-            return;
-        }
-
-        EnsureUnitPathTo(unit, building.Position);
+        UpdateWorkerBuildOrder(unit);
     }
 
     private bool TryAutoGatherCompletedHearthtap(MatchUnit unit, MatchBuilding building)
@@ -480,9 +445,34 @@ public sealed partial class MatchSimulation
         building.IsComplete = true;
         building.BuildProgressTicks = building.BuildTicksRequired;
         building.Hp = building.MaxHp;
+        building.DraftingEchoHp = 0;
+        building.IsPowerStalled = false;
+        building.InitChannelTicksRemaining = 0;
+        building.ActiveAssistWorkers = 0;
+        building.AssistWorkAccumulator = 0;
+        building.AssignedWorkerId = null;
         if (_playerById.TryGetValue(building.OwnerId, out var player))
         {
             player.BuildingsCompleted++;
+        }
+
+        // Completed sites immediately release on-site workers (preserving the
+        // original same-tick Hearthtap auto-gather behaviour).
+        foreach (var unit in _units)
+        {
+            if (!unit.IsAlive ||
+                unit.OwnerId != building.OwnerId ||
+                unit.Order != UnitOrderKind.Build ||
+                unit.BuildBuildingId != building.Id)
+            {
+                continue;
+            }
+
+            if (!TryAutoGatherCompletedHearthtap(unit, building))
+            {
+                ClearActionState(unit, stopBody: true);
+                unit.Order = UnitOrderKind.Idle;
+            }
         }
     }
 
@@ -534,7 +524,14 @@ public sealed partial class MatchSimulation
                     DamageEntity(target.EntityId, unit);
                 }
 
-                unit.CooldownTicks = unit.Definition.AttackCooldownTicks;
+                var attackCooldown = unit.Definition.AttackCooldownTicks;
+                if (_dynamicWorld is not null && _dynamicWorld.QuietZones.Count > 0)
+                {
+                    var attackSpeed = MathF.Max(0.1f, _dynamicWorld.GetAttackSpeedMultiplier(unit.Body.Position));
+                    attackCooldown = Math.Max(1, (int)MathF.Ceiling(attackCooldown / attackSpeed));
+                }
+
+                unit.CooldownTicks = attackCooldown;
             }
 
             return;
@@ -1110,9 +1107,15 @@ public sealed partial class MatchSimulation
             return;
         }
 
+        raw = ScaleOutgoingDamage(attacker, raw);
         attacker.LastCombatTick = Tick;
         if (_unitById.TryGetValue(entityId, out var target) && target.IsAlive)
         {
+            if (IsUnitInvulnerable(target))
+            {
+                return;
+            }
+
             target.LastCombatTick = Tick;
             ApplyCanopyClearFromAttack(attacker, target.Body.Position);
             if (attacker.Definition.BonusVs is DamageTag bonusTag &&
@@ -1193,6 +1196,15 @@ public sealed partial class MatchSimulation
                 raw = Math.Max(1, (int)MathF.Round(raw * 0.35f));
             }
 
+            if (building.ConstructionMode == ConstructionMode.EchoDraft &&
+                !building.IsComplete &&
+                building.DraftingEchoHp > 0)
+            {
+                var echoDamage = Math.Max(1, raw);
+                building.DraftingEchoHp = Math.Max(0, building.DraftingEchoHp - echoDamage);
+                return;
+            }
+
             var damage = Math.Max(1, raw - GetBuildingArmorTotal(building));
             building.Hp = Math.Max(0, building.Hp - damage);
             if (building.Hp == 0)
@@ -1244,6 +1256,7 @@ public sealed partial class MatchSimulation
     private void UpdateBuildings()
     {
         var snapshot = _buildings.ToArray();
+        UpdateConstructionBuildings(snapshot);
         foreach (var building in snapshot)
         {
             if (!building.IsAlive || building.IsRelocating || building.AddonId is null || building.AddonComplete)
@@ -1263,6 +1276,11 @@ public sealed partial class MatchSimulation
         foreach (var building in snapshot)
         {
             if (!building.IsAlive || !building.IsComplete || building.IsRelocating || building.Queue.Count == 0)
+            {
+                continue;
+            }
+
+            if (IsRorghQueuePaused(building))
             {
                 continue;
             }
@@ -1321,6 +1339,11 @@ public sealed partial class MatchSimulation
         foreach (var building in snapshot)
         {
             if (!building.IsAlive || !building.IsComplete || building.IsRelocating || building.ResearchQueue.Count == 0)
+            {
+                continue;
+            }
+
+            if (IsRorghQueuePaused(building))
             {
                 continue;
             }
@@ -1432,6 +1455,14 @@ public sealed partial class MatchSimulation
                 continue;
             }
 
+            if (unit.ConsumedSilently)
+            {
+                _unitById.Remove(unit.Id);
+                RemoveUnitFromTeamList(unit);
+                _units.RemoveAt(i);
+                continue;
+            }
+
             GrantTestimonyForDeath(unit);
             if (unit.ExpiresAtTick is null)
             {
@@ -1443,6 +1474,7 @@ public sealed partial class MatchSimulation
                     Tick + 800));
             }
 
+            RecordDeadUnit(unit);
             _unitById.Remove(unit.Id);
             RemoveUnitFromTeamList(unit);
             if (_playerById.TryGetValue(unit.OwnerId, out var owner))
@@ -1673,6 +1705,14 @@ public sealed partial class MatchSimulation
         if (kill)
         {
             unit.IsAlive = false;
+            RecordDeadUnit(unit);
+            _unitById.Remove(unit.Id);
+            RemoveUnitFromTeamList(unit);
+            _units.Remove(unit);
+            if (_playerById.TryGetValue(unit.OwnerId, out var owner))
+            {
+                owner.UnitsLost++;
+            }
         }
         else
         {
