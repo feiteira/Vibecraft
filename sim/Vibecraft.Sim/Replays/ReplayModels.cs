@@ -4,7 +4,7 @@ public static class ReplayFormat
 {
     public const string FormatName = "vibecraft-replay";
     public const int Version = 1;
-    public const string GameVersion = "0.2.0";
+    public const string GameVersion = "0.2.1";
     public const string FileExtension = ".vcreplay";
 }
 
@@ -81,6 +81,8 @@ public sealed class ReplayCommandDto
     public string? UnitTypeId { get; set; }
     public string? EdictId { get; set; }
     public string? BiomeId { get; set; }
+    public string? OptionId { get; set; }
+    public string? SequenceId { get; set; }
     public float? X { get; set; }
     public float? Y { get; set; }
     public int? Loam { get; set; }

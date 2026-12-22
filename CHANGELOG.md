@@ -2,6 +2,16 @@
 
 All notable changes to Vibecraft are recorded here. Versions follow the release tags in `docs/VERSIONING.md`; the replay format version is independent (`ReplayFormat.Version`).
 
+## 0.2.1 — 2026-12-22
+
+### Release stabilization, Mission Report, Brood Grove & campaign foundations
+- **Mission Report & building selection:** full-screen post-match report with Summary/Comparison tabs (outcome, objectives, APM, commands, resources, units/buildings, supply, upgrades) and context actions for campaign, skirmish, online PvP and co-op, plus Ctrl+LMB on-screen multi-select for owned buildings (`UI/MissionSummaryView`, `MatchPlayer` command/worker counters, input help and selftest coverage).
+- **Brood Grove 3D model:** replaced the procedural fallback with a 2,932-triangle Blender-authored GLB (`art_source/buildings/choir/brood_grove/3d/`): five ribbed bone-coral/root nesting cradles around a luminous nursery pool, glowing incubation pods, team leaf-silk canopies, porch steps and horn gateway, rear bower arch, drifting spore ring (`Spin`) and nursery heart (`Glow`); 2048² painted atlas, five clips, measured bounds, embedded procedural fallback.
+- **Campaign storytelling & narrative editor plan:** added `docs/CAMPAIGN_STORY_AND_EDITOR_PLAN.md` (progressive roster curriculum, Act 0 prologues, Rorgh Finale, branch-deepening missions, Story Studio map-editor/camera/PoV design, phased roadmap and review gates), updated `docs/30-story.md`, and added the Storyline v2 structure along with the map-format v3 RFC and asymmetric-construction ADR.
+- **Story/construction runtime foundations:** added story command records, `StoryDirector`/`ObjectiveTracker`/`StoryModels`, `CampaignDoctrine`, `DynamicWorldRuntime`, `CampaignPackArchive`, and `ResumeBuildCommand`/`CancelBuildCommand` scaffolding.
+- **Replay codec fix:** `ReplayCommandCodec` now encodes/decodes `AdvanceStoryCommand`, `ChooseStoryOptionCommand`, `SkipStorySequenceCommand` and `CancelBuildCommand`; `ReplayTests` samples every `PlayerCommand` type again so the CI build-test gate passes.
+- **Release 0.2.1:** bumped game/packaging/network versions to `0.2.1` and aligned workflow fallbacks.
+
 ## 0.2.0 — 2026-12-21
 
 ### Dedicated Mission Report screen and Ctrl+LMB building selection

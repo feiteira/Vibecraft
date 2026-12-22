@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE_VERSION="$(sed -n 's/.*public const string GameVersion = "\([^"]*\)";.*/\1/p' sim/Vibecraft.Sim/Replays/ReplayModels.cs | head -n 1)"
-          BASE_VERSION="${BASE_VERSION:-0.2.0}"
+          BASE_VERSION="${BASE_VERSION:-0.2.1}"
           VERSION="${BASE_VERSION}-dev-${GITHUB_RUN_NUMBER}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "base_version=$BASE_VERSION" >> "$GITHUB_OUTPUT"
