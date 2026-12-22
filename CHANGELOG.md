@@ -2,6 +2,11 @@
 
 All notable changes to Vibecraft are recorded here. Versions follow the release tags in `docs/VERSIONING.md`; the replay format version is independent (`ReplayFormat.Version`).
 
+## Unreleased
+
+### README visuals refreshed for 0.2.2
+- Regenerated the README screenshots from the running 0.2.2 client (title screen, Skirmish lobby, Campaign hub, campaign mission, Help & Codex, Replays archive and 3D battlefield hero) and added consistent 256×256 in-game 3D renders for all 46 roster units under `docs/images/units/`, linked from the README Units tables. Added minimal client capture flags `--screenshot=<path>` (with `--screenshot-delay=<frames>`, `--screenshot-wait=<seconds>` and `--screenshot-skip-story`) and `--render-units=<dir>` (reusing the Codex `CodexModelPreview` render stage).
+
 ## 0.2.2 — 2026-12-22
 
 ### Asymmetric Four-Race Construction & Final Balance Review

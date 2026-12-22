@@ -212,6 +212,12 @@ public partial class Main : Node2D
     private int _renderBenchmarkWarmupFrames = 180;
     private int _renderBenchmarkMeasureFrames = 360;
     private int _renderBenchmarkFrames;
+    private string? _screenshotPath;
+    private int _screenshotDelayFrames = 30;
+    private double _screenshotWaitSeconds;
+    private bool _screenshotSkipStory;
+    private string? _renderUnitsDir;
+    private bool _captureToolStarted;
     private readonly List<double> _renderBenchmarkFrameMs = new();
     private double _renderBenchmarkLogicMsTotal;
     private bool _showPerformanceOverlay;
@@ -864,6 +870,28 @@ public partial class Main : Node2D
 
                 directStart = true;
             }
+            else if (argument.StartsWith("--screenshot=", StringComparison.Ordinal))
+            {
+                _screenshotPath = argument["--screenshot=".Length..];
+            }
+            else if (argument.StartsWith("--screenshot-delay=", StringComparison.Ordinal) &&
+                     int.TryParse(argument["--screenshot-delay=".Length..], out var screenshotDelay))
+            {
+                _screenshotDelayFrames = Math.Clamp(screenshotDelay, 1, 600);
+            }
+            else if (argument.StartsWith("--screenshot-wait=", StringComparison.Ordinal) &&
+                     double.TryParse(argument["--screenshot-wait=".Length..], NumberStyles.Float, CultureInfo.InvariantCulture, out var screenshotWait))
+            {
+                _screenshotWaitSeconds = Math.Clamp(screenshotWait, 0.0, 60.0);
+            }
+            else if (argument == "--screenshot-skip-story")
+            {
+                _screenshotSkipStory = true;
+            }
+            else if (argument.StartsWith("--render-units=", StringComparison.Ordinal))
+            {
+                _renderUnitsDir = argument["--render-units=".Length..];
+            }
             else if (argument.StartsWith("--ui-scale=", StringComparison.Ordinal) &&
                      int.TryParse(argument["--ui-scale=".Length..], out var uiScalePercent))
             {
@@ -1245,6 +1273,20 @@ public partial class Main : Node2D
 
     public override void _Process(double delta)
     {
+        if (!_captureToolStarted)
+        {
+            if (!string.IsNullOrWhiteSpace(_screenshotPath))
+            {
+                _captureToolStarted = true;
+                RunScreenshotCapture(_screenshotPath, _screenshotDelayFrames, _screenshotWaitSeconds);
+            }
+            else if (!string.IsNullOrWhiteSpace(_renderUnitsDir))
+            {
+                _captureToolStarted = true;
+                RunUnitRenderMode(_renderUnitsDir);
+            }
+        }
+
         _mousePosition = GetViewport().GetMousePosition();
         PollUpdates();
         PollMultiplayer(delta);
@@ -4562,9 +4604,168 @@ public partial class Main : Node2D
         MaybeStartAutomaticUpdateCheck();
     }
 
+    private async void RunScreenshotCapture(string path, int delayFrames, double waitSeconds)
+    {
+        try
+        {
+            for (var i = 0; i < delayFrames; i++)
+            {
+                await ToSignal(RenderingServer.Singleton, "frame_post_draw");
+            }
+
+            if (waitSeconds > 0.0)
+            {
+                var deadline = Time.GetTicksMsec() + (ulong)Math.Ceiling(waitSeconds * 1000.0);
+                var lastSkippedSequence = string.Empty;
+                while (Time.GetTicksMsec() < deadline)
+                {
+                    if (_screenshotSkipStory && _match is not null)
+                    {
+                        if (_match.StoryDirector.ActiveChoice is not null)
+                        {
+                            OnStorySkipRequested();
+                        }
+                        else if (_match.StoryDirector.CurrentDialogue is not null)
+                        {
+                            OnStoryContinueRequested();
+                        }
+                        else
+                        {
+                            var activeSequence = _match.StoryDirector.ActiveSequenceIds.FirstOrDefault();
+                            if (!string.IsNullOrWhiteSpace(activeSequence) &&
+                                !string.Equals(activeSequence, lastSkippedSequence, StringComparison.Ordinal))
+                            {
+                                lastSkippedSequence = activeSequence;
+                                OnStorySkipRequested();
+                            }
+                        }
+                    }
+
+                    await ToSignal(RenderingServer.Singleton, "frame_post_draw");
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                }
+
+                if (_match is not null && _screen == ScreenMode.Battle)
+                {
+                    _lastObservation = _match.Observe(_localPlayerId);
+                    UpdateStoryPresentation(0.016, force: true);
+                }
+
+                await ToSignal(RenderingServer.Singleton, "frame_post_draw");
+            }
+
+            RenderingServer.ForceDraw();
+            var image = GetViewport().GetTexture().GetImage();
+            var fullPath = Path.GetFullPath(path);
+            var directory = Path.GetDirectoryName(fullPath);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            var error = image.SavePng(fullPath);
+            GD.Print(error == Error.Ok
+                ? $"Vibecraft screenshot: ok path={fullPath} size={image.GetWidth()}x{image.GetHeight()}"
+                : $"Vibecraft screenshot: error - SavePng failed: {error}");
+        }
+        catch (Exception exception)
+        {
+            GD.PrintErr($"Vibecraft screenshot: error - {exception.Message}");
+        }
+
+        GetTree().Quit();
+    }
+
+    private async void RunUnitRenderMode(string outputDir)
+    {
+        var rendered = 0;
+        var expected = _library?.Catalog.Units.Count ?? 0;
+        try
+        {
+            if (_library is null)
+            {
+                GD.PrintErr("Vibecraft unit renders: error - catalog unavailable");
+                GetTree().Quit(1);
+                return;
+            }
+
+            var fullDir = Path.GetFullPath(outputDir);
+            Directory.CreateDirectory(fullDir);
+            var host = new Control
+            {
+                Name = "UnitRenderHost",
+                Position = Vector2.Zero,
+                Size = new Vector2(256f, 256f)
+            };
+            AddChild(host);
+            var preview = new CodexModelPreview
+            {
+                AutoRotate = false,
+                Position = Vector2.Zero,
+                Size = new Vector2(256f, 256f)
+            };
+            host.AddChild(preview);
+            preview.Configure(_assetsRoot, UiPalette.Create(false));
+
+            foreach (var raceId in RaceOrder)
+            {
+                if (!_library.Catalog.Races.TryGetValue(raceId, out var race))
+                {
+                    continue;
+                }
+
+                foreach (var unitId in race.UnitIds)
+                {
+                    if (!preview.ShowModel(unitId, false, CodexView.RaceAccent(raceId)))
+                    {
+                        GD.PrintErr($"Vibecraft unit render: error - model unavailable for {unitId}");
+                        continue;
+                    }
+
+                    for (var i = 0; i < 6; i++)
+                    {
+                        await ToSignal(RenderingServer.Singleton, "frame_post_draw");
+                    }
+
+                    var image = preview.CaptureRenderStageImage(256);
+                    if (image is null)
+                    {
+                        GD.PrintErr($"Vibecraft unit render: error - capture failed for {unitId}");
+                        continue;
+                    }
+
+                    if (image.GetWidth() != 256 || image.GetHeight() != 256)
+                    {
+                        image.Resize(256, 256, Image.Interpolation.Lanczos);
+                    }
+
+                    var file = Path.Combine(fullDir, unitId.Replace('.', '-').ToLowerInvariant() + ".png");
+                    var error = image.SavePng(file);
+                    if (error != Error.Ok)
+                    {
+                        GD.PrintErr($"Vibecraft unit render: error - SavePng failed for {unitId}: {error}");
+                        continue;
+                    }
+
+                    rendered++;
+                    GD.Print($"Vibecraft unit render: ok {unitId} -> {file}");
+                }
+            }
+
+            GD.Print($"Vibecraft unit renders: {(rendered == expected && expected > 0 ? "ok" : "error")} count={rendered}/{expected}");
+        }
+        catch (Exception exception)
+        {
+            GD.PrintErr($"Vibecraft unit renders: error - {exception.Message}");
+        }
+
+        GetTree().Quit(rendered == expected && expected > 0 ? 0 : 1);
+    }
+
     private void MaybeStartAutomaticUpdateCheck()
     {
-        if (_updateAutoCheckStarted || _updates is null || DisplayServer.GetName() == "headless")
+        if (_updateAutoCheckStarted || _updates is null || DisplayServer.GetName() == "headless" ||
+            !string.IsNullOrWhiteSpace(_screenshotPath) || !string.IsNullOrWhiteSpace(_renderUnitsDir))
         {
             return;
         }

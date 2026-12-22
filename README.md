@@ -62,75 +62,75 @@ Nine garden worlds circle a dying star, tended by the Long Garden and its careta
 
 ### Units
 
-Costs are listed as **Loam / Lumen** (`—` means no Lumen cost). Supply is the unit's supply cost.
+Costs are listed as **Loam / Lumen** (`—` means no Lumen cost). Supply is the unit's supply cost. Each render is captured from the unit's in-game 3D model.
 
 #### Earthans — 11 units
 
-| Unit | Role | Cost | Supply | Highlights |
-|---|---|---|---:|---|
-| Artisan | Worker | 50 / — | 1 | Builds structures, gathers Loam and can found expansion headquarters |
-| Banner Guard | Melee / Standard anchor | 100 / — | 2 | Rallying Cry; plants Banner Standards that shield nearby infantry |
-| Repeater Crossbow | Ranged core | 50 / — | 1 | Disciplined core ranged infantry |
-| Firecart | Anti-swarm / Canopy clearer | 100 / — | 2 | Wades shallows; Fireburst clears hostile Canopy |
-| Dragon Cannon | Siege | 150 / 125 | 3 | Long-range siege; Brace channels +2 armor |
-| Sky Lantern | Transport / Heal | 100 / 100 | 2 | Flying transport (4); Lantern Mend heals allies |
-| Jade Ox | Heavy walker | 200 / 75 | 4 | Massive frontline walker |
-| Sky Kite | Air control | 125 / 75 | 2 | Air-control fighter |
-| Augur | Detection / caster | 75 / 75 | 2 | Detector; Farsight reveals, Oathmark marks and slows |
-| Dragon Junk | Capital ship | 350 / 250 | 6 | Heavy air capital ship |
-| Censor | Sniper / stealth | 125 / 75 | 2 | Censor Veil stealth; EMP Pulse jams abilities and breaks Lattice |
+| Render | Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---|---:|---|
+| <a href="docs/images/units/earthans-artisan.png"><img src="docs/images/units/earthans-artisan.png" width="64" height="64" alt="Artisan render"></a> | Artisan | Worker | 50 / — | 1 | Builds structures, gathers Loam and can found expansion headquarters |
+| <a href="docs/images/units/earthans-banner_guard.png"><img src="docs/images/units/earthans-banner_guard.png" width="64" height="64" alt="Banner Guard render"></a> | Banner Guard | Melee / Standard anchor | 100 / — | 2 | Rallying Cry; plants Banner Standards that shield nearby infantry |
+| <a href="docs/images/units/earthans-repeater_crossbow.png"><img src="docs/images/units/earthans-repeater_crossbow.png" width="64" height="64" alt="Repeater Crossbow render"></a> | Repeater Crossbow | Ranged core | 50 / — | 1 | Disciplined core ranged infantry |
+| <a href="docs/images/units/earthans-firecart.png"><img src="docs/images/units/earthans-firecart.png" width="64" height="64" alt="Firecart render"></a> | Firecart | Anti-swarm / Canopy clearer | 100 / — | 2 | Wades shallows; Fireburst clears hostile Canopy |
+| <a href="docs/images/units/earthans-dragon_cannon.png"><img src="docs/images/units/earthans-dragon_cannon.png" width="64" height="64" alt="Dragon Cannon render"></a> | Dragon Cannon | Siege | 150 / 125 | 3 | Long-range siege; Brace channels +2 armor |
+| <a href="docs/images/units/earthans-sky_lantern.png"><img src="docs/images/units/earthans-sky_lantern.png" width="64" height="64" alt="Sky Lantern render"></a> | Sky Lantern | Transport / Heal | 100 / 100 | 2 | Flying transport (4); Lantern Mend heals allies |
+| <a href="docs/images/units/earthans-jade_ox.png"><img src="docs/images/units/earthans-jade_ox.png" width="64" height="64" alt="Jade Ox render"></a> | Jade Ox | Heavy walker | 200 / 75 | 4 | Massive frontline walker |
+| <a href="docs/images/units/earthans-sky_kite.png"><img src="docs/images/units/earthans-sky_kite.png" width="64" height="64" alt="Sky Kite render"></a> | Sky Kite | Air control | 125 / 75 | 2 | Air-control fighter |
+| <a href="docs/images/units/earthans-augur.png"><img src="docs/images/units/earthans-augur.png" width="64" height="64" alt="Augur render"></a> | Augur | Detection / caster | 75 / 75 | 2 | Detector; Farsight reveals, Oathmark marks and slows |
+| <a href="docs/images/units/earthans-dragon_junk.png"><img src="docs/images/units/earthans-dragon_junk.png" width="64" height="64" alt="Dragon Junk render"></a> | Dragon Junk | Capital ship | 350 / 250 | 6 | Heavy air capital ship |
+| <a href="docs/images/units/earthans-censor.png"><img src="docs/images/units/earthans-censor.png" width="64" height="64" alt="Censor render"></a> | Censor | Sniper / stealth | 125 / 75 | 2 | Censor Veil stealth; EMP Pulse jams abilities and breaks Lattice |
 
 #### Choir — 13 units
 
-| Unit | Role | Cost | Supply | Highlights |
-|---|---|---|---:|---|
-| Forager | Worker | 50 / — | 1 | Builds, gathers and reclaims battle Remains as Biomass |
-| Wolfpack | Melee swarm | 50 / — | 1 | Pack Tactics; Terrifying Howl; can molt into a Scythe Mantis |
-| Quillback | Durable short-range | 75 / 25 | 2 | Tough bruiser; regenerates in shallow water |
-| Scythe Mantis | Wading ambusher | 100 / 75 | 2 | Scythe Whirl; Mire Cloak stealth |
-| Tide Serpent | Aquatic skirmisher | 75 / 25 | 2 | Deep-water skirmisher with strong water regeneration |
-| Skyherd | Supply / Scout | 100 / — | 0 | Flying supply and scout |
-| Spitter | Ranged core | 75 / — | 1 | Acid Spit shreds armor and deals damage over time |
-| Blastcap Beetle | Suicide AoE | 50 / 25 | 1 | Blastcap Burst area explosion |
-| Rootweaver | Control / support | 100 / 75 | 2 | Root Snare slows enemies; Regrowth heals allies |
-| Storm Owl | Anti-armor air caster | 125 / 75 | 2 | Storm Call reduces enemy attack and speed |
-| Chorister | Brood support | 100 / 50 | 2 | Brood Ward; raises Seed charge cap |
-| Hornet Cloud | Air swarm | 40 / 25 | 1 | Cheap air swarm; Hornet Swarm envenoms |
-| Mammoth | Massive tank | 250 / 150 | 5 | Stampede area damage |
+| Render | Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---|---:|---|
+| <a href="docs/images/units/choir-forager.png"><img src="docs/images/units/choir-forager.png" width="64" height="64" alt="Forager render"></a> | Forager | Worker | 50 / — | 1 | Builds, gathers and reclaims battle Remains as Biomass |
+| <a href="docs/images/units/choir-wolfpack.png"><img src="docs/images/units/choir-wolfpack.png" width="64" height="64" alt="Wolfpack render"></a> | Wolfpack | Melee swarm | 50 / — | 1 | Pack Tactics; Terrifying Howl; can molt into a Scythe Mantis |
+| <a href="docs/images/units/choir-quillback.png"><img src="docs/images/units/choir-quillback.png" width="64" height="64" alt="Quillback render"></a> | Quillback | Durable short-range | 75 / 25 | 2 | Tough bruiser; regenerates in shallow water |
+| <a href="docs/images/units/choir-scythe_mantis.png"><img src="docs/images/units/choir-scythe_mantis.png" width="64" height="64" alt="Scythe Mantis render"></a> | Scythe Mantis | Wading ambusher | 100 / 75 | 2 | Scythe Whirl; Mire Cloak stealth |
+| <a href="docs/images/units/choir-tide_serpent.png"><img src="docs/images/units/choir-tide_serpent.png" width="64" height="64" alt="Tide Serpent render"></a> | Tide Serpent | Aquatic skirmisher | 75 / 25 | 2 | Deep-water skirmisher with strong water regeneration |
+| <a href="docs/images/units/choir-skyherd.png"><img src="docs/images/units/choir-skyherd.png" width="64" height="64" alt="Skyherd render"></a> | Skyherd | Supply / Scout | 100 / — | 0 | Flying supply and scout |
+| <a href="docs/images/units/choir-spitter.png"><img src="docs/images/units/choir-spitter.png" width="64" height="64" alt="Spitter render"></a> | Spitter | Ranged core | 75 / — | 1 | Acid Spit shreds armor and deals damage over time |
+| <a href="docs/images/units/choir-blastcap_beetle.png"><img src="docs/images/units/choir-blastcap_beetle.png" width="64" height="64" alt="Blastcap Beetle render"></a> | Blastcap Beetle | Suicide AoE | 50 / 25 | 1 | Blastcap Burst area explosion |
+| <a href="docs/images/units/choir-rootweaver.png"><img src="docs/images/units/choir-rootweaver.png" width="64" height="64" alt="Rootweaver render"></a> | Rootweaver | Control / support | 100 / 75 | 2 | Root Snare slows enemies; Regrowth heals allies |
+| <a href="docs/images/units/choir-storm_owl.png"><img src="docs/images/units/choir-storm_owl.png" width="64" height="64" alt="Storm Owl render"></a> | Storm Owl | Anti-armor air caster | 125 / 75 | 2 | Storm Call reduces enemy attack and speed |
+| <a href="docs/images/units/choir-chorister.png"><img src="docs/images/units/choir-chorister.png" width="64" height="64" alt="Chorister render"></a> | Chorister | Brood support | 100 / 50 | 2 | Brood Ward; raises Seed charge cap |
+| <a href="docs/images/units/choir-hornet_cloud.png"><img src="docs/images/units/choir-hornet_cloud.png" width="64" height="64" alt="Hornet Cloud render"></a> | Hornet Cloud | Air swarm | 40 / 25 | 1 | Cheap air swarm; Hornet Swarm envenoms |
+| <a href="docs/images/units/choir-mammoth.png"><img src="docs/images/units/choir-mammoth.png" width="64" height="64" alt="Mammoth render"></a> | Mammoth | Massive tank | 250 / 150 | 5 | Stampede area damage |
 
 #### Rorgh — 11 units
 
-| Unit | Role | Cost | Supply | Highlights |
-|---|---|---|---:|---|
-| Pilgrim | Worker | 50 / — | 1 | Builds, gathers and expands |
-| Willbearer | Melee shield-bearer | 100 / — | 2 | Warpable frontline shield-bearer |
-| Chanter | Ranged hover-platform | 125 / 50 | 2 | Chorus Ward restores shields; hover platform |
-| Weaver | Heavy walker | 250 / 100 | 4 | Massive heavy walker |
-| Visitor | Detector / Scout | 25 / 75 | 1 | Flying detector and scout |
-| Shepherd | Transport / Forward relay | 150 / 100 | 2 | Flying transport; Forward Procession enables forward Warp-In |
-| Cantor | Caster / Welcome | 100 / 75 | 2 | Welcome marks targets for Testimony; can Integrate weakened Welcomed foes |
-| Censer | Tall beam walker | 175 / 125 | 3 | Censure Beam shreds armor and deals damage over time |
-| Herald | Area-denial orb | 125 / 100 | 2 | Herald Orb slows enemies |
-| Seraph | Air superiority | 175 / 125 | 3 | Seraph Lance bursts a single target |
-| Hymn | Long-range artillery | 175 / 125 | 3 | Hover artillery; Hymn Barrage |
+| Render | Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---|---:|---|
+| <a href="docs/images/units/rorgh-pilgrim.png"><img src="docs/images/units/rorgh-pilgrim.png" width="64" height="64" alt="Pilgrim render"></a> | Pilgrim | Worker | 50 / — | 1 | Builds, gathers and expands |
+| <a href="docs/images/units/rorgh-willbearer.png"><img src="docs/images/units/rorgh-willbearer.png" width="64" height="64" alt="Willbearer render"></a> | Willbearer | Melee shield-bearer | 100 / — | 2 | Warpable frontline shield-bearer |
+| <a href="docs/images/units/rorgh-chanter.png"><img src="docs/images/units/rorgh-chanter.png" width="64" height="64" alt="Chanter render"></a> | Chanter | Ranged hover-platform | 125 / 50 | 2 | Chorus Ward restores shields; hover platform |
+| <a href="docs/images/units/rorgh-weaver.png"><img src="docs/images/units/rorgh-weaver.png" width="64" height="64" alt="Weaver render"></a> | Weaver | Heavy walker | 250 / 100 | 4 | Massive heavy walker |
+| <a href="docs/images/units/rorgh-visitor.png"><img src="docs/images/units/rorgh-visitor.png" width="64" height="64" alt="Visitor render"></a> | Visitor | Detector / Scout | 25 / 75 | 1 | Flying detector and scout |
+| <a href="docs/images/units/rorgh-shepherd.png"><img src="docs/images/units/rorgh-shepherd.png" width="64" height="64" alt="Shepherd render"></a> | Shepherd | Transport / Forward relay | 150 / 100 | 2 | Flying transport; Forward Procession enables forward Warp-In |
+| <a href="docs/images/units/rorgh-cantor.png"><img src="docs/images/units/rorgh-cantor.png" width="64" height="64" alt="Cantor render"></a> | Cantor | Caster / Welcome | 100 / 75 | 2 | Welcome marks targets for Testimony; can Integrate weakened Welcomed foes |
+| <a href="docs/images/units/rorgh-censer.png"><img src="docs/images/units/rorgh-censer.png" width="64" height="64" alt="Censer render"></a> | Censer | Tall beam walker | 175 / 125 | 3 | Censure Beam shreds armor and deals damage over time |
+| <a href="docs/images/units/rorgh-herald.png"><img src="docs/images/units/rorgh-herald.png" width="64" height="64" alt="Herald render"></a> | Herald | Area-denial orb | 125 / 100 | 2 | Herald Orb slows enemies |
+| <a href="docs/images/units/rorgh-seraph.png"><img src="docs/images/units/rorgh-seraph.png" width="64" height="64" alt="Seraph render"></a> | Seraph | Air superiority | 175 / 125 | 3 | Seraph Lance bursts a single target |
+| <a href="docs/images/units/rorgh-hymn.png"><img src="docs/images/units/rorgh-hymn.png" width="64" height="64" alt="Hymn render"></a> | Hymn | Long-range artillery | 175 / 125 | 3 | Hover artillery; Hymn Barrage |
 
 #### Unwritten — 11 units
 
 Every non-worker Unwritten unit spawns an **Echo** duplicate and can **Transpose** or **Consolidate** it.
 
-| Unit | Role | Cost | Supply | Highlights |
-|---|---|---|---:|---|
-| Draughtsman | Worker | 50 / — | 1 | Builds, gathers and expands |
-| Skirmisher | Ranged pair | 75 / — | 2 | Ranged fighter and Echo |
-| Eraser | Anti-armor pair | 100 / 25 | 2 | Unwrite and Erasing Mark |
-| Marginal | Scout / Harasser | 75 / 25 | 2 | Hovering scout and harasser |
-| Revisionist | Delayed-barrage artillery | 150 / 125 | 3 | Long-range artillery pair |
-| Skyfold | Transport | 100 / 100 | 2 | Flying transport (4) |
-| Surveyor | Flying detector | 50 / 75 | 1 | Detector; generates Insight |
-| Redactor | Caster / Actualize | 125 / 100 | 2 | Actualize spends Insight to pin and reveal an enemy |
-| Draft Golem | Heavy pair | 250 / 150 | 4 | Rewrite Slam area damage |
-| Palewing | Air fighter pair | 150 / 100 | 2 | Rewrite Bolt |
-| Treatise | Capital ship | 350 / 250 | 6 | Air capital ship; Redline Barrage debuffs armor and speed |
+| Render | Unit | Role | Cost | Supply | Highlights |
+|---|---|---|---|---:|---|
+| <a href="docs/images/units/unwritten-draughtsman.png"><img src="docs/images/units/unwritten-draughtsman.png" width="64" height="64" alt="Draughtsman render"></a> | Draughtsman | Worker | 50 / — | 1 | Builds, gathers and expands |
+| <a href="docs/images/units/unwritten-skirmisher.png"><img src="docs/images/units/unwritten-skirmisher.png" width="64" height="64" alt="Skirmisher render"></a> | Skirmisher | Ranged pair | 75 / — | 2 | Ranged fighter and Echo |
+| <a href="docs/images/units/unwritten-eraser.png"><img src="docs/images/units/unwritten-eraser.png" width="64" height="64" alt="Eraser render"></a> | Eraser | Anti-armor pair | 100 / 25 | 2 | Unwrite and Erasing Mark |
+| <a href="docs/images/units/unwritten-marginal.png"><img src="docs/images/units/unwritten-marginal.png" width="64" height="64" alt="Marginal render"></a> | Marginal | Scout / Harasser | 75 / 25 | 2 | Hovering scout and harasser |
+| <a href="docs/images/units/unwritten-revisionist.png"><img src="docs/images/units/unwritten-revisionist.png" width="64" height="64" alt="Revisionist render"></a> | Revisionist | Delayed-barrage artillery | 150 / 125 | 3 | Long-range artillery pair |
+| <a href="docs/images/units/unwritten-skyfold.png"><img src="docs/images/units/unwritten-skyfold.png" width="64" height="64" alt="Skyfold render"></a> | Skyfold | Transport | 100 / 100 | 2 | Flying transport (4) |
+| <a href="docs/images/units/unwritten-surveyor.png"><img src="docs/images/units/unwritten-surveyor.png" width="64" height="64" alt="Surveyor render"></a> | Surveyor | Flying detector | 50 / 75 | 1 | Detector; generates Insight |
+| <a href="docs/images/units/unwritten-redactor.png"><img src="docs/images/units/unwritten-redactor.png" width="64" height="64" alt="Redactor render"></a> | Redactor | Caster / Actualize | 125 / 100 | 2 | Actualize spends Insight to pin and reveal an enemy |
+| <a href="docs/images/units/unwritten-draft_golem.png"><img src="docs/images/units/unwritten-draft_golem.png" width="64" height="64" alt="Draft Golem render"></a> | Draft Golem | Heavy pair | 250 / 150 | 4 | Rewrite Slam area damage |
+| <a href="docs/images/units/unwritten-palewing.png"><img src="docs/images/units/unwritten-palewing.png" width="64" height="64" alt="Palewing render"></a> | Palewing | Air fighter pair | 150 / 100 | 2 | Rewrite Bolt |
+| <a href="docs/images/units/unwritten-treatise.png"><img src="docs/images/units/unwritten-treatise.png" width="64" height="64" alt="Treatise render"></a> | Treatise | Capital ship | 350 / 250 | 6 | Air capital ship; Redline Barrage debuffs armor and speed |
 
 ### Buildings
 

@@ -13,6 +13,7 @@ public partial class CodexModelPreview : PanelContainer
     private readonly Dictionary<string, Node3D?> _templates = new(StringComparer.Ordinal);
     private string _assetsRoot = string.Empty;
     private SubViewport? _viewport;
+    private Camera3D? _camera;
     private SubViewportContainer? _stageContainer;
     private Control? _stageHost;
     private Viewport? _rootViewport;
@@ -26,6 +27,8 @@ public partial class CodexModelPreview : PanelContainer
     public string? CurrentModelId { get; private set; }
 
     public bool CurrentModelIsBuilding { get; private set; }
+
+    public bool AutoRotate { get; set; } = true;
 
     public bool HasModel => _model is not null;
 
@@ -134,6 +137,7 @@ public partial class CodexModelPreview : PanelContainer
             Near = 0.05f,
             Far = 40f
         };
+        _camera = camera;
         _viewport.AddChild(camera);
         camera.Position = new Vector3(2.8f, 2.05f, 3.4f);
         camera.LookAt(new Vector3(0f, 0.05f, 0f), Vector3.Up);
@@ -329,9 +333,46 @@ public partial class CodexModelPreview : PanelContainer
 
     public override void _Process(double delta)
     {
-        if (_pivot is not null && _model is not null && Visible)
+        if (AutoRotate && _pivot is not null && _model is not null && Visible)
         {
             _pivot.RotateY((float)delta * 0.42f);
+        }
+    }
+
+    /// <summary>Captures the live 3D model stage (without panel chrome) as a PNG-ready image.</summary>
+    public Image? CaptureRenderStageImage(int squareSize = 0)
+    {
+        try
+        {
+            if (_viewport is null || _model is null || DisplayServer.GetName() == "headless")
+            {
+                return null;
+            }
+
+            if (squareSize > 0)
+            {
+                _viewport.Size = new Vector2I(squareSize, squareSize);
+                _viewport.Size2DOverride = new Vector2I(squareSize, squareSize);
+                _viewport.Size2DOverrideStretch = true;
+                if (_camera is not null)
+                {
+                    _camera.Size = 2.7f;
+                    _camera.LookAt(new Vector3(0f, -0.05f, 0f), Vector3.Up);
+                }
+            }
+
+            RenderingServer.ForceDraw();
+            var image = _viewport.GetTexture()?.GetImage();
+            if (image is null || image.GetWidth() <= 0 || image.GetHeight() <= 0)
+            {
+                return null;
+            }
+
+            return image;
+        }
+        catch
+        {
+            return null;
         }
     }
 
