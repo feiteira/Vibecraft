@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using Vibecraft.Sim.Match;
 using Vibecraft.Sim.Movement;
@@ -11,6 +12,27 @@ internal static class Program
     {
         try
         {
+            // Keep stdio JSON-RPC UTF-8 on every platform; Windows defaults to
+            // the console code page when stdout is redirected.
+            var utf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+            try
+            {
+                Console.OutputEncoding = utf8;
+            }
+            catch (IOException)
+            {
+                // Some redirected/headless hosts do not expose a console encoding.
+            }
+
+            try
+            {
+                Console.InputEncoding = utf8;
+            }
+            catch (IOException)
+            {
+                // Some redirected/headless hosts do not expose a console encoding.
+            }
+
             var options = Options.Parse(args);
             if (options.ShowHelp)
             {

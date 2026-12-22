@@ -2291,6 +2291,7 @@ public class MapEditorMcpStoryTests
                 "vibecraft_mcp_story_tests_maps",
                 Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(customMapsDir);
+            var utf8 = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
             var info = new ProcessStartInfo
             {
                 FileName = ResolveDotnetHost(),
@@ -2298,6 +2299,9 @@ public class MapEditorMcpStoryTests
                 RedirectStandardInput = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
+                StandardInputEncoding = utf8,
+                StandardOutputEncoding = utf8,
+                StandardErrorEncoding = utf8,
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
