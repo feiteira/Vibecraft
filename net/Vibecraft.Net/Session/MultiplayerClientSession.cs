@@ -134,8 +134,22 @@ public sealed class MultiplayerClientSession : IAsyncDisposable
             PeerEndpoint.DeduplicateAndSort(_addressBook.GetAll().SelectMany(entry => entry.Endpoints)).ToArray())), ct)
             .ConfigureAwait(false);
 
-        var ackEnvelope = await connection.ReceiveAsync(ct).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("Host closed the connection during handshake.");
+        NetEnvelope ackEnvelope;
+        while (true)
+        {
+            ackEnvelope = await connection.ReceiveAsync(ct).ConfigureAwait(false)
+                ?? throw new InvalidOperationException("Host closed the connection during handshake.");
+            if (ackEnvelope.Kind == NetMessageKinds.Ping)
+            {
+                var ping = ackEnvelope.DeserializePayload<PingMessage>();
+                await connection.SendAsync(
+                    NetEnvelope.Create(NetMessageKinds.Pong, new PongMessage(ping.SentUnixMs)), ct).ConfigureAwait(false);
+                continue;
+            }
+
+            break;
+        }
+
         if (ackEnvelope.Kind != NetMessageKinds.HelloAck)
         {
             throw new InvalidOperationException($"Unexpected handshake response '{ackEnvelope.Kind}'.");

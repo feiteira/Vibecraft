@@ -1200,8 +1200,27 @@ public sealed class MultiplayerHostSession : IAsyncDisposable
         var deviceId = connection.RemoteDeviceId;
         try
         {
-            var first = await connection.ReceiveAsync(ct).ConfigureAwait(false);
-            if (first is null || first.Kind != NetMessageKinds.Hello)
+            NetEnvelope? first;
+            while (true)
+            {
+                first = await connection.ReceiveAsync(ct).ConfigureAwait(false);
+                if (first is null)
+                {
+                    await connection.CloseAsync(ct).ConfigureAwait(false);
+                    return;
+                }
+
+                if (first.Kind != NetMessageKinds.Ping)
+                {
+                    break;
+                }
+
+                var ping = first.DeserializePayload<PingMessage>();
+                await SendAsync(connection, NetEnvelope.Create(NetMessageKinds.Pong, new PongMessage(ping.SentUnixMs)), ct)
+                    .ConfigureAwait(false);
+            }
+
+            if (first.Kind != NetMessageKinds.Hello)
             {
                 await connection.CloseAsync(ct).ConfigureAwait(false);
                 return;
@@ -1241,6 +1260,10 @@ public sealed class MultiplayerHostSession : IAsyncDisposable
             peer.Endpoints.AddRange(hello.SelfEndpoints ?? Array.Empty<PeerEndpoint>());
             AddObservedEndpoint(peer, connection);
 
+            await SendAsync(connection, NetEnvelope.Create(NetMessageKinds.HelloAck,
+                new HelloAckMessage(true, null, _identity.DeviceId, Lobby.Settings.RoomId, Lobby.Settings.RoomName,
+                    slotIndex, isReconnect, Lobby.ToSnapshot(BuildInviteTicket().Encode()))), ct).ConfigureAwait(false);
+
             lock (_peerGate)
             {
                 _peers.RemoveAll(existing => string.Equals(existing.DeviceId, deviceId, StringComparison.OrdinalIgnoreCase));
@@ -1249,10 +1272,6 @@ public sealed class MultiplayerHostSession : IAsyncDisposable
 
             _addressBook.UpsertPeer(deviceId, peer.DisplayName, peer.Endpoints, isTrusted: true);
             _addressBook.Save();
-
-            await SendAsync(connection, NetEnvelope.Create(NetMessageKinds.HelloAck,
-                new HelloAckMessage(true, null, _identity.DeviceId, Lobby.Settings.RoomId, Lobby.Settings.RoomName,
-                    slotIndex, isReconnect, Lobby.ToSnapshot(BuildInviteTicket().Encode()))), ct).ConfigureAwait(false);
 
             DetachTakeoverBot(slotIndex);
             _events.Enqueue(new PeerJoinedEvent(deviceId, peer.DisplayName, slotIndex));

@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using Vibecraft.Net.Identity;
+using Vibecraft.Net.Protocol;
 using Vibecraft.Net.Session;
 using Vibecraft.Net.Transport;
 using Vibecraft.Sim;
@@ -226,6 +228,87 @@ public class MultiplayerMatchSyncTests
     }
 
     [Fact]
+    public async Task ClientHandshake_AnswersPingBeforeHelloAck()
+    {
+        await using var harness = await MultiplayerTestHarness.CreateAsync(
+            LobbyPresetKind.PvpOneVsOne,
+            clientCount: 0,
+            startHosting: true);
+        using var identity = DeviceIdentity.CreateEphemeral();
+        var book = new PeerAddressBook(Path.Combine(Path.GetTempPath(), $"vcnb-client-{Guid.NewGuid():N}.json"));
+        const long pingSentUnixMs = 123456789L;
+        var transport = new PingInjectingPeerTransport(new InMemoryPeerTransport(harness.Hub), pingSentUnixMs);
+        await using var client = new MultiplayerClientSession(
+            identity,
+            harness.Library,
+            harness.Table,
+            harness.Settings,
+            book,
+            transport,
+            relayClient: null,
+            displayName: "Pinged Client");
+
+        var target = new ParsedJoinTarget(
+            harness.HostIdentity.DeviceId,
+            harness.RoomSettings.RoomId,
+            harness.RoomSettings.RoomSecret,
+            new[] { new PeerEndpoint(PeerEndpointKind.Loopback, "mem", harness.Host.BoundPort) },
+            false);
+        await client.ConnectAsync(target);
+
+        Assert.True(client.IsConnected);
+        Assert.NotNull(client.Lobby);
+        Assert.InRange(client.LocalSlotIndex, 0, client.Lobby.Slots.Count - 1);
+        Assert.Contains(
+            transport.SentEnvelopes,
+            envelope => envelope.Kind == NetMessageKinds.Pong &&
+                        envelope.DeserializePayload<PongMessage>().EchoUnixMs == pingSentUnixMs);
+        await NetTestData.WaitUntilAsync(() => harness.Host.ConnectedPeerCount >= 1);
+    }
+
+    [Fact]
+    public async Task HostHandshake_AnswersPingBeforeHello()
+    {
+        await using var harness = await MultiplayerTestHarness.CreateAsync(
+            LobbyPresetKind.PvpOneVsOne,
+            clientCount: 0,
+            startHosting: true);
+        using var identity = DeviceIdentity.CreateEphemeral();
+        var transport = new InMemoryPeerTransport(harness.Hub);
+        await using var connection = await transport.ConnectAsync(
+            identity,
+            new PeerEndpoint(PeerEndpointKind.Loopback, "mem", harness.Host.BoundPort),
+            harness.HostIdentity.DeviceId);
+
+        const long pingSentUnixMs = 987654321L;
+        await connection.SendAsync(NetEnvelope.Create(
+            NetMessageKinds.Ping,
+            new PingMessage(pingSentUnixMs)));
+
+        var pongEnvelope = await connection.ReceiveAsync();
+        Assert.NotNull(pongEnvelope);
+        Assert.Equal(NetMessageKinds.Pong, pongEnvelope!.Kind);
+        Assert.Equal(pingSentUnixMs, pongEnvelope.DeserializePayload<PongMessage>().EchoUnixMs);
+
+        await connection.SendAsync(NetEnvelope.Create(
+            NetMessageKinds.Hello,
+            new HelloMessage(
+                NetConstants.ProtocolVersion,
+                "0.2.2",
+                "Direct Client",
+                harness.RoomSettings.RoomId,
+                harness.RoomSettings.RoomSecret,
+                Array.Empty<PeerEndpoint>())));
+
+        var ackEnvelope = await connection.ReceiveAsync();
+        Assert.NotNull(ackEnvelope);
+        Assert.Equal(NetMessageKinds.HelloAck, ackEnvelope!.Kind);
+        var ack = ackEnvelope.DeserializePayload<HelloAckMessage>();
+        Assert.True(ack.Accepted, ack.Error);
+        Assert.InRange(ack.AssignedSlotIndex, 0, ack.Lobby.Slots.Length - 1);
+    }
+
+    [Fact]
     public async Task DesyncDetection_FiresOnHashMismatch()
     {
         await using var harness = await MultiplayerTestHarness.CreateAsync(LobbyPresetKind.PvpOneVsOne, clientCount: 1);
@@ -243,5 +326,85 @@ public class MultiplayerMatchSyncTests
         Assert.Contains(
             client.PollEvents().OfType<DesyncDetectedEvent>(),
             desync => desync.Tick > 0);
+    }
+
+    private sealed class PingInjectingPeerTransport : IPeerTransport
+    {
+        private readonly IPeerTransport _inner;
+        private readonly long _pingSentUnixMs;
+
+        public PingInjectingPeerTransport(IPeerTransport inner, long pingSentUnixMs)
+        {
+            _inner = inner;
+            _pingSentUnixMs = pingSentUnixMs;
+        }
+
+        public ConcurrentQueue<NetEnvelope> SentEnvelopes { get; } = new();
+
+        public Task<IPeerListener> ListenAsync(DeviceIdentity identity, int port, CancellationToken ct = default) =>
+            _inner.ListenAsync(identity, port, ct);
+
+        public async Task<IPeerConnection> ConnectAsync(
+            DeviceIdentity identity,
+            PeerEndpoint endpoint,
+            string? expectedDeviceId,
+            CancellationToken ct = default)
+        {
+            var connection = await _inner.ConnectAsync(identity, endpoint, expectedDeviceId, ct).ConfigureAwait(false);
+            return new PingInjectingPeerConnection(connection, _pingSentUnixMs, SentEnvelopes);
+        }
+    }
+
+    private sealed class PingInjectingPeerConnection : IPeerConnection
+    {
+        private readonly IPeerConnection _inner;
+        private readonly long _pingSentUnixMs;
+        private readonly ConcurrentQueue<NetEnvelope> _sentEnvelopes;
+        private int _pingInjected;
+
+        public PingInjectingPeerConnection(
+            IPeerConnection inner,
+            long pingSentUnixMs,
+            ConcurrentQueue<NetEnvelope> sentEnvelopes)
+        {
+            _inner = inner;
+            _pingSentUnixMs = pingSentUnixMs;
+            _sentEnvelopes = sentEnvelopes;
+        }
+
+        public string RemoteDeviceId => _inner.RemoteDeviceId;
+
+        public PeerEndpointKind TransportKind => _inner.TransportKind;
+
+        public string RemoteEndpointDescription => _inner.RemoteEndpointDescription;
+
+        public bool IsConnected => _inner.IsConnected;
+
+        public int LastRttMs
+        {
+            get => _inner.LastRttMs;
+            set => _inner.LastRttMs = value;
+        }
+
+        public Task SendAsync(NetEnvelope envelope, CancellationToken ct = default)
+        {
+            _sentEnvelopes.Enqueue(envelope);
+            return _inner.SendAsync(envelope, ct);
+        }
+
+        public Task<NetEnvelope?> ReceiveAsync(CancellationToken ct = default)
+        {
+            if (Interlocked.Exchange(ref _pingInjected, 1) == 0)
+            {
+                return Task.FromResult<NetEnvelope?>(
+                    NetEnvelope.Create(NetMessageKinds.Ping, new PingMessage(_pingSentUnixMs)));
+            }
+
+            return _inner.ReceiveAsync(ct);
+        }
+
+        public Task CloseAsync(CancellationToken ct = default) => _inner.CloseAsync(ct);
+
+        public ValueTask DisposeAsync() => _inner.DisposeAsync();
     }
 }
